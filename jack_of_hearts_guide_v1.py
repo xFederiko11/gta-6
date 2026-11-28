@@ -9,6 +9,7 @@ import json
 
 GUIDE_PATH="guide-e-tutorial/jack-of-hearts-36-cards/"
 VIDEO_ID="LTbw8B0DQHA"
+VIDEO_URL="https://www.youtube.com/watch?v="+VIDEO_ID
 REGIONS=("mariana","vice-dale","leonard","kelly","lummox")
 REGION_NAMES={"mariana":"Mariana County","vice-dale":"Vice-Dale County","leonard":"Leonard County","kelly":"Kelly County","lummox":"Lummox County"}
 VIDEO_RECORDS={"pt-12":"jack-hearts-video-card-3","pt-32":"jack-hearts-video-card-13"}
@@ -21,6 +22,30 @@ def _e(value):
 
 def _load(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def reviewed_video_pairs(registry):
+    """Return only the two exact chapter pairs with site-only embed scope."""
+    if registry.get("schema")!="gta6-editorial-media-rights-v1":
+        raise ValueError("Invalid editorial media rights registry")
+    rows=registry.get("items")
+    if not isinstance(rows,list) or any(not isinstance(x,dict) for x in rows):
+        raise ValueError("Invalid editorial media records")
+    scoped=[x for x in rows if x.get("article_path")==GUIDE_PATH]
+    if len(scoped)!=2 or {x.get("id") for x in scoped}!=set(VIDEO_RECORDS.values()):
+        raise ValueError("Unexpected Jack of Hearts media scope")
+    media={x["id"]:x for x in scoped}
+    for point,ident in VIDEO_RECORDS.items():
+        item=media[ident]
+        if (item.get("point_id")!=point or item.get("timestamp")!=EXPECTED_MOMENTS[point]
+                or item.get("kind")!="youtube_video_chapter"
+                or item.get("source_name")!="GTA Series Videos"
+                or item.get("source_url")!=VIDEO_URL
+                or item.get("rights_status")!="youtube_platform_embed_only"
+                or sorted(item.get("allowed_channels",[]))!=["site_external_link","site_opt_in_embed"]
+                or not any("Non scaricare" in x for x in item.get("restrictions",[]))):
+            raise ValueError("Missing scoped YouTube player record for "+point)
+    return [(VIDEO_ID,str(seconds)) for seconds in EXPECTED_MOMENTS.values()]
 
 
 def validate(routes,video,registry):
@@ -42,18 +67,9 @@ def validate(routes,video,registry):
     for point,seconds in EXPECTED_MOMENTS.items():
         if video["moments"][point].get("at")!=seconds:
             raise ValueError("Unreviewed Jack of Hearts video timestamp")
-    if urlsplit(video.get("source_url","")).hostname not in {"www.youtube.com","youtube.com"}:
+    if video.get("source_url")!=VIDEO_URL:
         raise ValueError("Untrusted video source")
-    media={x.get("id"):x for x in registry.get("items",[])}
-    for point,ident in VIDEO_RECORDS.items():
-        item=media.get(ident)
-        if (not item or item.get("article_path")!=GUIDE_PATH or item.get("point_id")!=point
-                or item.get("timestamp")!=EXPECTED_MOMENTS[point]
-                or item.get("rights_status")!="youtube_platform_embed_only"
-                or "site_opt_in_embed" not in item.get("allowed_channels",[])
-                or "site_external_link" not in item.get("allowed_channels",[])
-                or not any("Non scaricare" in x for x in item.get("restrictions",[]))):
-            raise ValueError("Missing scoped YouTube player record for "+point)
+    reviewed_video_pairs(registry)
     return sorted(cards,key=lambda p:p["source_order"])
 
 

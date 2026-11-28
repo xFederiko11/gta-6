@@ -10,6 +10,7 @@ import html
 import json
 import os
 from pathlib import Path
+from html.parser import HTMLParser
 import re
 import shutil
 import sys
@@ -149,6 +150,42 @@ def gsc_verification_meta(token):
     return '<meta name="google-site-verification" content="'+token+'">'
 
 
+def validate_jack_step_videos(page):
+    """Only the two scoped, reviewed chapter embeds may load on this article."""
+    from jack_of_hearts_guide_v1 import GUIDE_PATH, reviewed_video_pairs
+
+    class ReviewMarkup(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.canonical = []
+            self.pairs = []
+            self.iframe = False
+
+        def handle_starttag(self, tag, attrs):
+            values = dict(attrs)
+            if tag == 'link' and values.get('rel') == 'canonical':
+                self.canonical.append(values.get('href'))
+            if tag == 'iframe':
+                self.iframe = True
+            if 'data-step-video-id' in values or 'data-step-video-seconds' in values:
+                if (len(values) != len(attrs) or tag != 'div'
+                        or 'v-step-video' not in (values.get('class') or '').split()
+                        or not isinstance(values.get('data-step-video-id'), str)
+                        or not isinstance(values.get('data-step-video-seconds'), str)):
+                    raise ValueError('Invalid Jack of Hearts player markup')
+                self.pairs.append((values['data-step-video-id'], values['data-step-video-seconds']))
+
+    registry = json.loads(Path('data/editorial_media_registry_v1.json').read_text(encoding='utf-8'))
+    expected = reviewed_video_pairs(registry)
+    parsed = ReviewMarkup()
+    parsed.feed(page)
+    parsed.close()
+    if (parsed.canonical != [BASE + GUIDE_PATH] or parsed.iframe
+            or sorted(parsed.pairs) != sorted(expected)):
+        raise ValueError('Unreviewed Jack of Hearts player or timestamp')
+    return True
+
+
 def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None, umami_website_id=None):
     if f'name="reader-version" content="{VERSION}"' in page:
         return page
@@ -186,9 +223,11 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
         page = page.replace('</head>',
             f'<link rel="stylesheet" href="{BASE}assets/guide-flow-v1.css?v={version}">'
             f'<link rel="stylesheet" href="{BASE}assets/operational-guide-v1.css?v={version}"></head>',1)
-    if 'data-step-video-id="' in page:
+    from jack_of_hearts_guide_v1 import GUIDE_PATH as JACK_VIDEO_PATH
+    is_jack = '<link rel="canonical" href="'+BASE+JACK_VIDEO_PATH+'"' in page
+    if is_jack or 'data-step-video-id="' in page:
         # Only these explicitly reviewed articles can load a third-party
-        # player inside numbered actions.
+        # player inside numbered actions or their optional source references.
         reviewed_video_paths = ('salvare-auto/',
                                 'guide-e-tutorial/soldi-2500-three-sheets-liquor/',
                                 'guide-e-tutorial/soldi-facili-capitolo-1/',
@@ -198,8 +237,10 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
                                 'guide-e-tutorial/veicoli-per-moses/',
                                 'collezionabili/percorsi/',
                                 'guide-e-tutorial/key-cloner/')
-        if not any('<link rel="canonical" href="'+BASE+path+'"' in page
-                   for path in reviewed_video_paths):
+        if is_jack:
+            validate_jack_step_videos(page)
+        elif not any('<link rel="canonical" href="'+BASE+path+'"' in page
+                     for path in reviewed_video_paths):
             raise ValueError('Unexpected video player outside reviewed guides')
         page = page.replace('</head>',
             f'<link rel="stylesheet" href="{BASE}assets/step-video-opt-in-v1.css?v={version}"></head>',1)
