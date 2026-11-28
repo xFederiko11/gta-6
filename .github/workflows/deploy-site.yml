@@ -296,7 +296,7 @@ jobs:
           python - <<'PY'
           import urllib.request, time, json
           base='https://xfederiko11.github.io/gta-6/'
-          for path in ('','patch/','patch/2026-11-23/','immagini-ufficiali/','video-tutorial/','guide-e-tutorial/key-cloner/','garage-gratuiti/domestic-timbers/','veicoli/','veicoli/declasse-yosemite-1500/','soldi-facili/','auto-speciali/','salvare-auto/','guide-e-tutorial/soldi-facili-capitolo-1/','guide-e-tutorial/soldi-2500-three-sheets-liquor/','guide-e-tutorial/scansionare-veicoli/','guide-e-tutorial/glitch-prima-persona-ps5/','guide-e-tutorial/viaggio-rapido-taxi/','trofei/trofeo-15-stunt-da-capogiro/','trofei/roadmap-platino/','mappe-guide/','trofei/100-percento/','trofei/trofei-difficili/','collezionabili/percorsi/','screenshot-ps5/invia/'):
+          for path in ('','patch/','patch/2026-11-23/','immagini-ufficiali/','video-tutorial/','guide-e-tutorial/key-cloner/','garage-gratuiti/domestic-timbers/','veicoli/','veicoli/declasse-yosemite-1500/','soldi-facili/','auto-speciali/','salvare-auto/','guide-e-tutorial/soldi-facili-capitolo-1/','guide-e-tutorial/soldi-2500-three-sheets-liquor/','guide-e-tutorial/scansionare-veicoli/','guide-e-tutorial/glitch-prima-persona-ps5/','guide-e-tutorial/viaggio-rapido-taxi/','guide-e-tutorial/meditazione-capitolo-1/','guide-e-tutorial/jack-of-hearts-36-cards/','trofei/trofeo-15-stunt-da-capogiro/','trofei/roadmap-platino/','mappe-guide/','trofei/100-percento/','trofei/trofei-difficili/','collezionabili/percorsi/','screenshot-ps5/invia/'):
               for attempt in range(6):
                   try:
                       request=urllib.request.Request(base+path+'?reader=adaptive-v2-20261120',headers={'Cache-Control':'no-cache'})
@@ -384,10 +384,19 @@ jobs:
                           assert 'https://www.youtube.com/watch?v=LTbw8B0DQHA&amp;t=1183s' in text
                           assert 'step-video-opt-in-v1.js?v=' in text
                           print('PUBLIC_COLLECTIBLE_VIDEO_MOMENTS_OK',base+path)
+                      if path == 'guide-e-tutorial/jack-of-hearts-36-cards/':
+                          assert text.count('class="jack-card-item"') == 36
+                          assert text.count('data-step-video-id="LTbw8B0DQHA"') == 2
+                          assert text.count('data-step-video-seconds="577"') == 1
+                          assert text.count('data-step-video-seconds="1183"') == 1
+                          assert 'step-video-opt-in-v1.js?v=' in text
+                          assert text.count('data-vi-map ')==1
+                          assert '<iframe' not in text
+                          print('PUBLIC_JACK_REVIEWED_GUIDE_OK',base+path)
                       if path == 'mappe-guide/':
                           assert text.count('data-vim-curated-link') == 7
                           assert 'https://gtamap.io/?m=permit-keys' in text
-                          assert text.count('data-location-guide=') == 11
+                          assert text.count('data-location-guide=') == 12
                           assert '/gta-6/screenshot-ps5/' in text
                       if path == 'trofei/100-percento/':
                           assert 'data-advanced-platinum-100' in text
@@ -408,7 +417,7 @@ jobs:
                           assert 'data-cr-done' in text and 'Vicki' in text and 'Victor Maravilla' in text
                           assert 'collectible-routes-v4.js?v=' in text
                       if path == 'screenshot-ps5/invia/':
-                          assert text.count('data-photo-guide=') == 55
+                          assert text.count('data-photo-guide=') == 60
                           assert 'data-pi-rights' in text
                           assert 'data-pi-submit disabled' in text
                           assert 'photo-intake-v4.js?v=' in text
@@ -435,6 +444,9 @@ jobs:
                           assert text.count('data-step-video-seconds="377"') == 1
                           assert text.count('data-meditation-video-link') == 10
                           assert 'Learn to Meditate Together' in text
+                          assert 'id="meditazione-video-rockstar"' in text
+                          assert 'data-cv-video-id="tJbzMqJGH4k"' in text
+                          assert 'creator-video-hub-v1.js?v=' in text
                           assert 'step-video-opt-in-v1.js?v=' in text
                           assert '<iframe' not in text
                       if path == 'guide-e-tutorial/glitch-prima-persona-ps5/':
@@ -483,6 +495,7 @@ jobs:
               ('sitemap.xml','trofei/trofei-difficili/'),
               ('sitemap.xml','collezionabili/percorsi/'),
               ('sitemap.xml','screenshot-ps5/invia/'),
+              ('sitemap.xml','guide-e-tutorial/jack-of-hearts-36-cards/'),
           ):
               request=urllib.request.Request(base+path+'?group3-live=20261121',headers={'Cache-Control':'no-cache'})
               with urllib.request.urlopen(request,timeout=20) as response:

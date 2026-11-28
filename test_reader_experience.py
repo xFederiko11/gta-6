@@ -26,6 +26,31 @@ class ReaderTests(unittest.TestCase):
         for bad in ('x', 'token\" onload=\"danger', '<script>alert(1)</script>', 'ä'*30):
             with self.assertRaises(ValueError):gsc_verification_meta(bad)
 
+    def test_jack_player_allowlist_rejects_unreviewed_markup_and_scope(self):
+        from reader_experience import validate_jack_step_videos
+        from jack_of_hearts_guide_v1 import GUIDE_PATH, VIDEO_ID, reviewed_video_pairs
+        registry=json.loads(Path('data/editorial_media_registry_v1.json').read_text(encoding='utf-8'))
+        pair=lambda seconds: ('<div class="v-step-video" data-step-video-id="'+VIDEO_ID+
+                              '" data-step-video-seconds="'+str(seconds)+'"></div>')
+        base='<link rel="canonical" href="'+BASE+GUIDE_PATH+'">'
+        markup=base+pair(577)+pair(1183)
+        self.assertTrue(validate_jack_step_videos(markup))
+        for bad in (markup.replace(VIDEO_ID,'aaaaaaaaaaa'), markup.replace('1183','1184'),
+                    markup+pair(577), base+pair(577), markup+'<iframe></iframe>',
+                    markup.replace(GUIDE_PATH,'guide-e-tutorial/unreviewed/')):
+            with self.assertRaises(ValueError):
+                validate_jack_step_videos(bad)
+        with self.assertRaises(ValueError):
+            transform('<html lang="it"><head>'+base.replace(GUIDE_PATH,'guide-e-tutorial/unreviewed/')+
+                      '</head><body>'+pair(577)+'</body></html>',version='unit')
+        for field,value in (('source_url','https://www.youtube.com/watch?v=aaaaaaaaaaa'),
+                            ('timestamp',1184),('allowed_channels',['site_opt_in_embed','x_attachment']),
+                            ('rights_status','unreviewed')):
+            bad=copy.deepcopy(registry)
+            next(x for x in bad['items'] if x.get('article_path')==GUIDE_PATH)[field]=value
+            with self.assertRaises(ValueError):
+                reviewed_video_pairs(bad)
+
     def test_google_search_console_file_and_meta_survive_static_generation(self):
         from reader_experience import GSC_PUBLIC_VERIFICATION_TOKEN
         token='U1WNfaHHGPHzojaeFvn_GGhVrWb5TYeDyUPgpmCX6Nw'
@@ -93,10 +118,10 @@ class ReaderTests(unittest.TestCase):
             if 'data-design-version=' in text:
                 self.assertEqual(text.count('data-theme-choice="dark"'),1)
                 self.assertEqual(text.count('data-theme-choice="light"'),1)
-    def test_11_guides_are_complete_linear_articles_without_navigation(self):
+    def test_12_guides_are_complete_linear_articles_without_navigation(self):
         guides=json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides']
         guides+=json.loads(Path('data/visual_guides.json').read_text(encoding='utf-8'))['guides']
-        self.assertEqual(len(guides),11)
+        self.assertEqual(len(guides),12)
         css=Path('site/assets/guide-flow-v1.css').read_text(encoding='utf-8')
         js=Path('site/assets/guide-flow-v1.js').read_text(encoding='utf-8')
         self.assertNotIn('[data-gf-next]',js)
@@ -235,7 +260,7 @@ def browser_qa():
                 context=browser.new_context(viewport={'width':width,'height':900},color_scheme='light')
                 bind(context);page=context.new_page();errors=[]
                 page.on('pageerror',lambda error:errors.append(str(error)))
-                paths=['','guide-e-tutorial/key-cloner/','guide-e-tutorial/vendere-veicoli/','glitch/','articoli/','garage-gratuiti/','garage-gratuiti/southside-storage/','garage-gratuiti/domestic-timbers/','garage-gratuiti/garage-storia/','garage-gratuiti/garage-storia/port-gellhorn/','garage-gratuiti/garage-storia/thompson-court/','garage-gratuiti/garage-storia/ne-15th-street/','garage-gratuiti/garage-storia/pegassi-residences/','patch/','patch/2026-11-23/','salvare-auto/','guide-e-tutorial/veicoli-per-moses/','guide-e-tutorial/studiare-animali/','guide-e-tutorial/viaggio-rapido-taxi/','guide-e-tutorial/70-sfide-100-percento/','guide-e-tutorial/poligoni-concentrazione/','guide-e-tutorial/sportive-randy-posizioni/','guide-e-tutorial/soldi-facili-capitolo-1/','guide-e-tutorial/scansionare-veicoli/','guide-e-tutorial/soldi-2500-three-sheets-liquor/','guide-e-tutorial/meditazione-capitolo-1/','guide-e-tutorial/glitch-prima-persona-ps5/','trofei/','trofei/trofeo-14-una-lunga-strada/','trofei/trofeo-17-cecchino/','hdr-oled/','hdr-oled/lg-oled-c4/','hdr-oled/samsung-s90f/','trucchi/','scoperte/','screenshot-ps5/','collezionabili/percorsi/','screenshot-ps5/invia/','screenshot-ps5/priorita/','immagini-ufficiali/','articoli/gta-vi-ultimate-edition-auto-garage/','video-tutorial/','veicoli/','veicoli/declasse-yosemite-1500/','veicoli/pegassi-toros/','veicoli/pegassi-vitello/','veicoli/pegassi-infernus/','veicoli/pegassi-tempesta/','veicoli/buckingham-windsor-drop/','veicoli/ocelot-jagular/','veicoli/buckingham-jubilee/','veicoli/grotti-itali-rsx/','veicoli/pfister-growler/','veicoli/gallivanter-baller-st-d/','veicoli/ascot-paragon/','veicoli/bravado-gauntlet-hellfire/','veicoli/piccia-furia/','veicoli/benefactor-dubsta/','veicoli/bravado-banshee/','veicoli/declasse-akane-anime/','veicoli/annis-drifter-elegy/','veicoli/vapid-rocket-slamvan/','veicoli/invetero-spiderweb-coquette/','veicoli/declasse-applesauce-bobcat/','veicoli/pfister-vanessas-growler/','veicoli/maibatsu-penumbra-ff-verde/','veicoli/invetero-coquette-d10/','guide-e-tutorial/']
+                paths=['','guide-e-tutorial/key-cloner/','guide-e-tutorial/vendere-veicoli/','glitch/','articoli/','garage-gratuiti/','garage-gratuiti/southside-storage/','garage-gratuiti/domestic-timbers/','garage-gratuiti/garage-storia/','garage-gratuiti/garage-storia/port-gellhorn/','garage-gratuiti/garage-storia/thompson-court/','garage-gratuiti/garage-storia/ne-15th-street/','garage-gratuiti/garage-storia/pegassi-residences/','patch/','patch/2026-11-23/','salvare-auto/','guide-e-tutorial/veicoli-per-moses/','guide-e-tutorial/studiare-animali/','guide-e-tutorial/viaggio-rapido-taxi/','guide-e-tutorial/70-sfide-100-percento/','guide-e-tutorial/poligoni-concentrazione/','guide-e-tutorial/sportive-randy-posizioni/','guide-e-tutorial/soldi-facili-capitolo-1/','guide-e-tutorial/scansionare-veicoli/','guide-e-tutorial/soldi-2500-three-sheets-liquor/','guide-e-tutorial/meditazione-capitolo-1/','guide-e-tutorial/jack-of-hearts-36-cards/','guide-e-tutorial/glitch-prima-persona-ps5/','trofei/','trofei/trofeo-14-una-lunga-strada/','trofei/trofeo-17-cecchino/','hdr-oled/','hdr-oled/lg-oled-c4/','hdr-oled/samsung-s90f/','trucchi/','scoperte/','screenshot-ps5/','collezionabili/percorsi/','screenshot-ps5/invia/','screenshot-ps5/priorita/','immagini-ufficiali/','articoli/gta-vi-ultimate-edition-auto-garage/','video-tutorial/','veicoli/','veicoli/declasse-yosemite-1500/','veicoli/pegassi-toros/','veicoli/pegassi-vitello/','veicoli/pegassi-infernus/','veicoli/pegassi-tempesta/','veicoli/buckingham-windsor-drop/','veicoli/ocelot-jagular/','veicoli/buckingham-jubilee/','veicoli/grotti-itali-rsx/','veicoli/pfister-growler/','veicoli/gallivanter-baller-st-d/','veicoli/ascot-paragon/','veicoli/bravado-gauntlet-hellfire/','veicoli/piccia-furia/','veicoli/benefactor-dubsta/','veicoli/bravado-banshee/','veicoli/declasse-akane-anime/','veicoli/annis-drifter-elegy/','veicoli/vapid-rocket-slamvan/','veicoli/invetero-spiderweb-coquette/','veicoli/declasse-applesauce-bobcat/','veicoli/pfister-vanessas-growler/','veicoli/maibatsu-penumbra-ff-verde/','veicoli/invetero-coquette-d10/','guide-e-tutorial/']
                 for path in paths:
                     print('READER_CASE',width,path or 'home',flush=True)
                     page.goto(origin+path,wait_until='load')
@@ -809,6 +834,28 @@ def browser_qa():
                             print('LINEAR_ARTICLE_QA',path,count,flush=True)
                         page.locator('details.v-guide-more > summary').click()
                         assert page.locator('details.v-guide-more').evaluate('(el) => el.open')
+                        if path=='guide-e-tutorial/jack-of-hearts-36-cards/' and width in (390,1440):
+                            route=page.locator('#jack-of-hearts-route')
+                            assert route.locator('.jack-card-item').count()==36
+                            clips=route.locator('.v-step-video')
+                            assert clips.count()==2 and route.locator('iframe').count()==0
+                            for seconds in ('577','1183'):
+                                clip=route.locator('[data-step-video-seconds="'+seconds+'"]')
+                                assert clip.get_attribute('data-step-video-id')=='LTbw8B0DQHA'
+                                play=clip.locator('[data-step-video-open]')
+                                assert play.is_visible()
+                                play.click()
+                                assert clip.locator('iframe').get_attribute('src')=='https://www.youtube-nocookie.com/embed/LTbw8B0DQHA?start='+seconds+'&rel=0'
+                                assert route.locator('iframe').count()==1
+                                assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1')
+                                play.click()
+                                assert route.locator('iframe').count()==0
+                            print('JACK_REVIEWED_VIDEO_OPT_IN_OK',width,flush=True)
+                        if path=='guide-e-tutorial/meditazione-capitolo-1/' and width in (390,1440):
+                            official=page.locator('#meditazione-video-rockstar')
+                            assert official.count()==1 and official.locator('iframe').count()==0
+                            assert official.get_attribute('data-cv-video-id')=='tJbzMqJGH4k'
+                            assert official.locator('[data-cv-load]').is_visible()
                         if path=='salvare-auto/':
                             assert page.locator('#advanced-tracker-details').is_visible()
                             assert 'circa 5–7' in page.locator('#advanced-tracker-details').inner_text()
@@ -952,8 +999,8 @@ def browser_qa():
                             assert page.locator('[data-medal-count]').inner_text()=='0 / 42'
                     if path=='screenshot-ps5/':
                         cards=page.locator('.v-photo-hub-card')
-                        assert cards.count()==11
-                        assert page.locator('[data-visual-request-photo]').count()==55
+                        assert cards.count()==12
+                        assert page.locator('[data-visual-request-photo]').count()==60
                         assert page.locator('details.v-photo-hub-details[open]').count()==0
                         if width in (320,390):
                             first=page.locator('details.v-photo-hub-details').first
@@ -1092,7 +1139,7 @@ def browser_qa():
                         print('COLLECTIBLE_VIDEO_BROWSER_OK',width,flush=True)
                     if path=='screenshot-ps5/invia/' and width in (390,1440):
                         assert page.locator('template[data-pi-role-options]').evaluate(
-                            "(el)=>el.content.querySelectorAll('[data-photo-guide]').length")==55
+                            "(el)=>el.content.querySelectorAll('[data-photo-guide]').length")==60
                         assert page.locator('[data-pi-role] option').count()==5
                         assert page.locator('[data-pi-submit]').is_disabled()
                         page.locator('[data-pi-credit]').fill('@samplephoto')
@@ -1103,13 +1150,13 @@ def browser_qa():
                         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1')
                     if path=='screenshot-ps5/priorita/' and width in (390,1440):
                         tasks=page.locator('[data-pc-task]')
-                        assert tasks.count()==55
-                        assert page.locator('[data-pc-guide]').count()==11
+                        assert tasks.count()==60
+                        assert page.locator('[data-pc-guide]').count()==12
                         page.locator('[data-pc-filter]').select_option('alta')
                         shown=page.locator('[data-pc-task]:visible').count()
-                        assert 12<=shown<55
+                        assert 12<=shown<60
                         page.locator('[data-pc-filter]').select_option('all')
-                        assert page.locator('[data-pc-task]:visible').count()==55
+                        assert page.locator('[data-pc-task]:visible').count()==60
                         link=page.locator('[data-pc-task] a.pc-send').first
                         target=link.get_attribute('href')
                         assert '?guida=' in target and '&passo=' in target
