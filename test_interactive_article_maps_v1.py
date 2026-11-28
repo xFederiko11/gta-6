@@ -1,4 +1,4 @@
-"""No-network verification of 71 consent-first GTA VI embedded map panels."""
+"""No-network verification of 72 consent-first GTA VI embedded map panels."""
 from __future__ import annotations
 from copy import deepcopy
 import json
@@ -32,7 +32,7 @@ class EmbedMapTests(unittest.TestCase):
         self.assertEqual(report["trophy_articles"],55)
         self.assertEqual(report["garage_guide_articles_with_map"],2)
         self.assertEqual(report["articles_with_map"],70)
-        self.assertEqual(report["pages_with_interactive_map"],71)
+        self.assertEqual(report["pages_with_interactive_map"],72)
         self.assertEqual(report["guide_location_descriptions"],19)
         self.assertEqual(report["collectible_descriptions"],157)
         self.assertEqual(report["exact_gameplay_coordinate_pairs_verified"],0)
@@ -41,6 +41,7 @@ class EmbedMapTests(unittest.TestCase):
         self.assertEqual([x["embed"] for x in report["providers"]],[PRIMARY,SECONDARY])
         g,t=article_paths(guides,trophies)
         self.assertEqual(len(g),12)
+        self.assertIn("guide-e-tutorial/jack-of-hearts-36-cards/", g)
         self.assertEqual(len(t),55)
         self.assertTrue(all(x.startswith("trofei/") for x in t))
         self.assertEqual(len(collectible_points(points)),12)
@@ -126,13 +127,13 @@ class EmbedMapTests(unittest.TestCase):
         self.assertNotIn("psn_api",js)
         self.assertNotIn("autoplay",js)
 
-    def test_exported_public_build_contains_71_unique_interactive_map_panels(self):
+    def test_exported_public_build_contains_72_unique_interactive_map_panels(self):
         if not (ROOT/"index.html").exists():
             self.skipTest("Production site not built yet")
         guides,trophies,_,_,_=fixture()
         report=json.loads((ROOT/"map-rollout-v1.json").read_text(encoding="utf-8"))
         self.assertEqual(json.loads(as_json(report)),report)
-        self.assertEqual(report["pages_with_interactive_map"],71)
+        self.assertEqual(report["pages_with_interactive_map"],72)
         g,t=article_paths(guides,trophies)
         for path in [*g,*t,"collezionabili/percorsi/","mappe-guide/","garage-gratuiti/southside-storage/",*VEHICLE_MAP_ARTICLES]:
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")

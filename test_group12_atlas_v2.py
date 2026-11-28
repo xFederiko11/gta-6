@@ -60,7 +60,11 @@ class Group12AtlasTests(unittest.TestCase):
         self.assertTrue(validate_places(guides,loc,med))
         total=sum(len(v) for v in loc["guides"].values())
         self.assertEqual(len(loc["guides"]),12)
-        self.assertEqual(total,18)
+        self.assertEqual(total,19)
+        jack=loc["guides"]["jack-of-hearts-36-cards"]
+        self.assertEqual(len(jack),1)
+        self.assertEqual(jack[0]["precision"],"described")
+        self.assertEqual(jack[0]["kind"],"source-guide")
         self.assertEqual(sum(x["kind"]=="map-category" for v in loc["guides"].values() for x in v),4)
         by={g["id"]:g for g in guides}
         intro=render_guide(by["meditazione-capitolo-1"],loc,med)
