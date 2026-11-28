@@ -111,6 +111,26 @@ class EmbedMapTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(guides,trophies,loc,broken)
 
+    def test_export_contract_matches_validated_inventory_and_rejects_unsafe_rollout(self):
+        guides,trophies,loc,points,_=fixture()
+        report=validate(guides,trophies,loc,points)
+        self.assertEqual(json.loads(as_json(report)),report)
+        for key,value in (
+                ("schema","wrong"),
+                ("pages_with_interactive_map",71),
+                ("articles_with_map",69),
+                ("guide_location_descriptions",18),
+                ("collectible_descriptions",156),
+                ("exact_gameplay_coordinate_pairs_verified",1),
+                ("external_maps_loaded_automatically",True),
+                ("named_place_search_is_exact_pin",True),
+                ("providers",[])):
+            with self.subTest(key=key):
+                broken=deepcopy(report)
+                broken[key]=value
+                with self.assertRaises(ValueError):
+                    as_json(broken)
+
     def test_js_has_no_autoload_no_third_party_code_executed_without_click(self):
         js=Path("site/assets/interactive-map-v1.js").read_text(encoding="utf-8")
         self.assertIn('load.addEventListener("click"',js)

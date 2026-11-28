@@ -312,6 +312,34 @@ def render(title,points=(),*,id_suffix="article",page_label="articolo",curated_r
 
 
 def as_json(data):
-    if data.get("schema")!=SCHEMA or data.get("pages_with_interactive_map")!=71:
+    """Export the validated inventory, preserving its safety and count contract."""
+    expected_counts = {
+        "guide_articles": 12,
+        "trophy_articles": 55,
+        "collectible_pages": 1,
+        "directory_pages": 1,
+        "garage_guide_articles_with_map": 2,
+        "additional_vehicle_guide_articles_with_map": 1,
+        "guide_location_descriptions": 19,
+        "collectible_descriptions": 157,
+        "exact_gameplay_coordinate_pairs_verified": 0,
+    }
+    # Standard guides and trophies, one Southside garage, and the explicitly
+    # sourced vehicle routes. Directory and collectible pages add two panels.
+    article_count = (expected_counts["guide_articles"] +
+                     expected_counts["trophy_articles"] + 1 +
+                     len(VEHICLE_MAP_ARTICLES))
+    expected_counts["articles_with_map"] = article_count
+    expected_counts["pages_with_interactive_map"] = (
+        article_count + expected_counts["directory_pages"] +
+        expected_counts["collectible_pages"])
+    if (not isinstance(data, dict) or data.get("schema") != SCHEMA
+            or any(type(data.get(k)) is not int or data[k] != v
+                   for k, v in expected_counts.items())
+            or data.get("external_maps_loaded_automatically") is not False
+            or data.get("named_place_search_is_exact_pin") is not False
+            or data.get("providers") != [
+                {"name": p["name"], "embed": p["embed"], "terms": p["terms"]}
+                for p in PROVIDERS]):
         raise ValueError("Cannot export invalid map rollout")
     return json.dumps(data,ensure_ascii=False,indent=2)+"\n"
