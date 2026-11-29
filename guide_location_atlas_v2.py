@@ -89,6 +89,8 @@ def meditate_landmarks(meditations):
 
 
 def render_guide(g, data, meditations):
+    if g.get("commands"):
+        return ""
     records=data["guides"].get(g["id"],[])
     if not records: raise ValueError("No map references for guide")
     inner=('<p>I collegamenti rimandano a <strong>mappe filtrate di terzi</strong> o '
