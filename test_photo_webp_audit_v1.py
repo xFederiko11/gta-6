@@ -76,8 +76,9 @@ class WebPPreflightTests(unittest.TestCase):
         guides = enrich(guides)
         requests = json.loads(Path("data/visual_requests.json").read_text(encoding="utf-8"))["guides"]
         clean = _webp()
+        photo_guide=next(g for g in guides if g["id"] in requests)
         record = {
-            "id": "review-proof-01", "guide_id": guides[0]["id"], "role": 1,
+            "id": "review-proof-01", "guide_id": photo_guide["id"], "role": 1,
             "step_number": 1, "platform": "PS5",
             "rights": "explicit_nonexclusive_site_and_social", "author_confirmed": True,
             "approved_by": "xFederiko11", "human_reviewed": True,
