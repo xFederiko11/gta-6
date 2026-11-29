@@ -27,6 +27,8 @@ def e(value):
 def validate_approved(registry,guides,requests):
     if registry.get("schema")!="gta6-approved-screenshots-v4":
         raise ValueError("Unknown approved screenshot manifest")
+    # Command-reference guides have no screenshot steps and do not need five photo roles.
+    guides=[g for g in guides if not g.get("commands")]
     known={g["id"] for g in guides}
     by_guide={g["id"]:g for g in guides}
     if known!=set(requests) or len(known)!=12:
