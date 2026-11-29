@@ -183,7 +183,7 @@ def render(guide):
         + "".join(groups)
         + '<progress class="guide-steps-progress" max="' + str(total) + '" value="0" aria-label="Comandi segnati come provati"></progress>'
         + '<div class="guide-steps-footer"><span data-guide-feedback role="status" aria-live="polite">'
-        + 'Le spunte restano su questo dispositivo, senza collegamento PSN.</span>'
+        + '<strong>Solo su questo dispositivo</strong>: le spunte restano qui, senza collegamento PSN.</span>'
         + f'<button class="guide-copy" type="button" data-guide-copy>📋 Copia i {total} comandi</button></div>'
         + '</div></div></section>'
         + '<aside class="commands-maintenance"><strong>Aggiornamenti futuri</strong>'
