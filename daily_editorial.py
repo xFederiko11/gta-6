@@ -9,7 +9,6 @@ import json
 import os
 from pathlib import Path
 import re
-from threading import Thread
 from time import sleep
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -384,37 +383,37 @@ def verify_sitemap(xml, row):
 
 
 def browser_check(path):
-    from functools import partial
-    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
     from playwright.sync_api import sync_playwright
 
-    class Handler(SimpleHTTPRequestHandler):
-        def translate_path(self, target):
-            if target.startswith("/gta-6/"):
-                target = target.removeprefix("/gta-6")
-            return super().translate_path(target)
+    root = ROOT.resolve()
 
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=ROOT)) as server:
-        worker = Thread(target=server.serve_forever, daemon=True)
-        worker.start()
-        local = f"http://127.0.0.1:{server.server_port}"
-        try:
-            with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(executable_path=os.getenv("EDITORIAL_CHROMIUM"))
-                for width in (390, 768, 1440):
-                    page = browser.new_page(viewport={"width": width, "height": 900})
-                    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(local + "/")
-                               else route.abort())
-                    page.goto(local + "/gta-6/" + path, wait_until="load")
-                    image = page.locator("h1 + figure img")
-                    if not image.is_visible() or image.evaluate("(img) => img.naturalWidth") != 1200:
-                        raise ValueError(f"cover missing at {width}px")
-                    if page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"):
-                        raise ValueError(f"article overflows at {width}px")
-                    page.close()
-                browser.close()
-        finally:
-            server.shutdown()
+    def serve_artifact(route):
+        url = route.request.url
+        if not url.startswith(BASE):
+            route.abort()
+            return
+        relative = urlsplit(url).path.removeprefix("/gta-6/")
+        if relative.endswith("/"):
+            relative += "index.html"
+        target = (root / relative).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            route.fulfill(status=404, body="")
+            return
+        route.fulfill(path=str(target))
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv("EDITORIAL_CHROMIUM"))
+        for width in (390, 768, 1440):
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.route("**/*", serve_artifact)
+            page.goto(BASE + path, wait_until="load")
+            image = page.locator("h1 + figure img")
+            if not image.is_visible() or image.evaluate("(img) => img.naturalWidth") != 1200:
+                raise ValueError(f"cover missing at {width}px")
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"):
+                raise ValueError(f"article overflows at {width}px")
+            page.close()
+        browser.close()
 
 
 def verify_local(candidate):
