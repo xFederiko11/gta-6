@@ -533,6 +533,32 @@ def guide(g,guides):
     details live *after* the action steps, in a closed native details panel.
     Never hide trophy-breaking prerequisites or invent gameplay evidence.
     """
+    if g.get('commands'):
+        path=g['canonical_path']
+        title=g['safe_title']
+        count=len(g['commands'])
+        body=legacy.crumbs([('Guide','guide-e-tutorial/'),(title,path)])
+        body+=('<section class="v-intro v-guide-intro" aria-label="Introduzione alla guida">'
+               '<span class="v-tag">'+e(g['tag'])+' · PS5 / PS5 Pro</span>'
+               '<h1>'+e(title)+'</h1>'
+               '<p>'+e(g['summary'])+'</p>'
+               '<span class="v-guide-step-count">'+str(count)+' comandi verificati</span>'
+               +(('<time class="v-guide-published" datetime="'+e(g['published'])+'">Pubblicata il '+e('/'.join(reversed(g['published'].split('-'))))+'</time>') if g.get('published') else '')
+               +'</section>')
+        body+='<div class="v-guide-layout v-guide-single"><article class="v-guide-main">'
+        body+=legacy.render_commands_guide(g)
+        body+='<aside class="v-notice"><strong>Prima di usare i comandi</strong>'+e(g.get('caution','Verifica lo schema dei comandi attivo nelle impostazioni.'))+'</aside>'
+        body+='<details class="v-guide-more" id="approfondimenti"><summary>Fonti, verifica e aggiornamenti</summary>'
+        body+=legacy.render_command_sources(g)
+        body+='</details></article></div>'
+        body+='<p class="v-guide-return"><a href="'+url('guide-e-tutorial/')+'">← Torna a tutte le guide</a></p>'
+        description=g['seo_description']
+        seo_title=guide_seo_title(title)
+        structured=legacy.schema_article(seo_title,description,url(path),None)
+        if g.get('published'):
+            structured['datePublished']=g['published']
+        legacy.write(path+'index.html',layout(seo_title,description,path,body,'guide',None,structured=structured))
+        return
     path=g['canonical_path']
     title=g['safe_title']
     count=len(g['steps'])
@@ -1073,10 +1099,7 @@ def main():
         legacy.write(path+'index.html',layout(title+' | GTA 6 Italia',desc,path,body,'guide',structured={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':url(path),'inLanguage':'it-IT'}))
         new_paths.append(path)
     for g in guides:
-        if not g.get('commands'):
-            guide(g,guides)
-        # build_site.py has already rendered the structured command guide;
-        # keep its canonical route while avoiding the generic visual overlay.
+        guide(g,guides)
         new_paths.append(g['canonical_path'])
     for vp,vt,vd,vb in vehicle_progression.pages(BASE+'/'):
         legacy.write(vp+'index.html',layout(vt,vd,vp,vb,'guide',structured={'@context':'https://schema.org','@type':'Article','name':vt,'description':vd,'url':url(vp),'inLanguage':'it-IT'}))
