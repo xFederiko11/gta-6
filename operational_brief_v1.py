@@ -9,7 +9,9 @@ SCHEMA="gta6-operational-guide-briefs-v1"
 
 
 def validate(data,guides):
-    by={g["id"]:g for g in guides}
+    # Reference-only command guides have no mission preflight brief.
+    brief_guides=[g for g in guides if not g.get("commands")]
+    by={g["id"]:g for g in brief_guides}
     if data.get("schema")!=SCHEMA or len(by)!=12 or set(data.get("guides",{}))!=set(by):
         raise ValueError("Operational briefs must cover exactly the 12 real guides")
     for ident,row in data["guides"].items():
@@ -29,6 +31,8 @@ def validate(data,guides):
 
 
 def render(data,guide):
+    if guide.get("commands"):
+        return ""
     row=data["guides"][guide["id"]]
     out=['<section class="v-operation-brief" aria-label="Prima di iniziare">',
          '<h2>Prima di iniziare</h2><dl>']
