@@ -4,6 +4,10 @@ from urllib.parse import urlsplit
 APPROVED_HOSTS = frozenset({
     "powerpyx.com", "www.powerpyx.com",
     "insider-gaming.com", "www.insider-gaming.com",
+    "pushsquare.com", "www.pushsquare.com",
+    "howtovideogame.com", "www.howtovideogame.com",
+    "as.com", "www.as.com",
+    "gtabase.com", "www.gtabase.com",
 })
 
 
