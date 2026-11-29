@@ -99,15 +99,36 @@ class VisualSiteTests(unittest.TestCase):
         for guide in data:
             page=ROOT/'guide-e-tutorial'/guide['id']/'index.html'
             text,tags=parse(page)
+            if guide.get('commands'):
+                self.assertEqual(text.count('class="command-card"'),20)
+                self.assertEqual(text.count('data-guide-step='),20)
+                self.assertIn('class="commands-infographic"',text)
+                self.assertIn('commands-guide-v1.css?v=',text)
+                self.assertIn('class="v-guide-layout v-guide-single"',text)
+                self.assertIn('id="approfondimenti"',text)
+                self.assertIn(guide['source_url'].replace('&','&amp;'),text)
+                continue
             self.assertIn('v-step-head',text)
             self.assertEqual(text.count('class="v-step"'),len(guide['steps']))
             self.assertIn('id="fonti"',text)
             self.assertIn(guide['source_url'].replace('&','&amp;'),text)
         self.assertEqual(len(list((ROOT/'trofei').glob('trofeo-*/index.html'))),55)
 
+    def test_command_guide_has_numbered_cards_and_no_fake_location_panel(self):
+        guide=next(g for g in json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides'] if g.get('commands'))
+        source=(ROOT/guide['canonical_path']/'index.html').read_text(encoding='utf-8')
+        self.assertEqual(source.count('class="command-card"'),20)
+        self.assertIn('class="commands-infographic"',source)
+        self.assertIn('class="sunset-blog"',source)
+        self.assertIn('id="procedura"',source)
+        self.assertIn('id="approfondimenti"',source)
+        self.assertNotIn('class="vim-root"',source)
+        self.assertNotIn('class="v-step"',source)
+
     def test_all_guides_start_with_a_clear_tutorial_before_optional_content(self):
         originals=json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides']
         originals+=json.loads(Path('data/visual_guides.json').read_text(encoding='utf-8'))['guides']
+        originals=[g for g in originals if not g.get('commands')]
         self.assertEqual(len(originals),12)
         for guide in originals:
             path=guide.get('canonical_path') or 'guide-e-tutorial/'+guide['id']+'/'

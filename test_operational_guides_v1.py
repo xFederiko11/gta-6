@@ -16,7 +16,7 @@ class OperationalGuidesV1Tests(unittest.TestCase):
         guides=a+b
         briefs=json.loads(Path("data/guide_operational_briefs_v1.json").read_text(encoding="utf-8"))
         self.assertTrue(validate_briefs(briefs,guides))
-        for g in guides:
+        for g in [g for g in guides if not g.get("commands")]:
             path=g.get("canonical_path") or "guide-e-tutorial/"+g["id"]+"/"
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")
             with self.subTest(path=path):
@@ -30,6 +30,10 @@ class OperationalGuidesV1Tests(unittest.TestCase):
                 self.assertIn(briefs["guides"][g["id"]]["goal"].replace("&","&amp;").replace("'","&#x27;"),html)
                 self.assertEqual(html.count('class="v-step"'),len(g["steps"]))
                 self.assertIn('class="v-guide-more"',html)
+        command=next(g for g in guides if g.get("commands"))
+        command_html=(ROOT/command["canonical_path"]/"index.html").read_text(encoding="utf-8")
+        self.assertNotIn('class="v-operation-brief"',command_html)
+        self.assertEqual(command_html.count('class="command-card"'),20)
         for path in ("index.html","hdr-oled/index.html","trofei/index.html"):
             html=(ROOT/path).read_text(encoding="utf-8")
             self.assertNotIn('class="v-operation-brief"',html)
