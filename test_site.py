@@ -126,6 +126,15 @@ class PortalTests(unittest.TestCase):
         self.assertIn("data-medal-tracker",trophy)
         self.assertIn("data-video-id=",trophy)
 
+    def test_command_reference_is_excluded_from_operational_briefs(self):
+        from operational_brief_v1 import validate,render
+        briefs=json.loads(Path("data/guide_operational_briefs_v1.json").read_text(encoding="utf-8"))
+        visual=json.loads(Path("data/visual_guides.json").read_text(encoding="utf-8"))["guides"]
+        guides=self.guides+visual
+        self.assertTrue(validate(briefs,guides))
+        command=next(g for g in self.guides if g.get("commands"))
+        self.assertEqual(render(briefs,command),"")
+
     def test_guide_steps_are_readable_without_javascript(self):
         for guide in self.guides:
             markup=(self.out/"guide-e-tutorial"/guide["id"]/"index.html").read_text(encoding="utf-8")
