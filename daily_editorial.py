@@ -1,0 +1,484 @@
+"""Select, build and verify one source-reviewed article in the scheduled Pages run."""
+import argparse
+from datetime import date, datetime, time, timedelta
+from difflib import SequenceMatcher
+from hashlib import sha256
+from html import escape
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import re
+from time import sleep
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+import xml.etree.ElementTree as ET
+from zoneinfo import ZoneInfo
+
+BASE = "https://xfederiko11.github.io/gta-6/"
+ROOT = Path("_site")
+QUEUE = Path("data/daily_editorial_queue.json")
+LEDGER = Path("data/daily_editorial_releases.json")
+MEDIA = Path("editorial/media")
+ROME = ZoneInfo("Europe/Rome")
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+OFFICIAL = {"www.rockstargames.com", "support.rockstargames.com", "www.playstation.com"}
+INDEPENDENT = {"www.powerpyx.com", "www.gtabase.com", "www.pcgamer.com", "gtaseries.com",
+               "www.ign.com", "insider-gaming.com"}
+COMMUNITY = {"www.reddit.com", "x.com", "gtaforums.com", "gta.fandom.com"}
+CATEGORIES = {"News e patch", "Approfondimenti", "Guide legittime", "Missioni", "Veicoli",
+              "Garage", "Trofei", "Collezionabili", "Trucchi", "Glitch"}
+PUBLISHABLE = {"Ufficiale", "Verificata"}
+
+
+class FixedHost(HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def get(url, maximum, *, opener=None):
+    opener = opener or build_opener(FixedHost()).open
+    request = Request(url, headers={"User-Agent": "GTA-VI-Italia-editorial/1.0",
+                                    "Cache-Control": "no-cache"})
+    with opener(request, timeout=8) as response:
+        if response.status != 200 or response.url != url:
+            raise ValueError("HTTP response did not match the reviewed URL")
+        payload = response.read(maximum + 1)
+    if len(payload) > maximum:
+        raise ValueError("HTTP response exceeds limit")
+    return payload
+
+
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.chunks = []
+        self.skip = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.skip = True
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self.skip = False
+
+    def handle_data(self, value):
+        if not self.skip:
+            self.chunks.append(value)
+
+
+def normalized(value):
+    return " ".join(re.findall(r"\w+", value.casefold()))
+
+
+def snapshot(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_snapshot(path, rows):
+    path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def status_label(row):
+    return "Fonti ufficiali" if row["status"] == "Ufficiale" else row["status"]
+
+
+def path_for(row):
+    return "articoli/" + row["id"] + "/"
+
+
+def releases():
+    return snapshot(LEDGER)
+
+
+def release_at(path):
+    return next((row for row in releases() if path_for(row) == path), None)
+
+
+def publication_time(row):
+    return datetime.combine(date.fromisoformat(row["published"]), time.min, ROME)
+
+
+def field(value, minimum, maximum):
+    if not isinstance(value, str) or not minimum <= len(value.strip()) <= maximum:
+        raise ValueError("missing or invalid editorial text")
+
+
+def web_url(value, hosts=None):
+    parts = urlsplit(value)
+    if (parts.scheme != "https" or not parts.hostname or parts.netloc != parts.hostname
+            or parts.fragment or any(c.isspace() for c in value)
+            or (hosts is not None and parts.hostname not in hosts)):
+        raise ValueError("URL outside the allowed sources")
+    return parts.hostname
+
+
+def source_key(url):
+    parts = urlsplit(url)
+    return (parts.hostname.removeprefix("www."), parts.path.rstrip("/"))
+
+
+def review(row, today):
+    from PIL import Image
+    from article_tags_v1 import TAG_DEFINITIONS
+
+    if not SLUG.fullmatch(row["id"]) or not SLUG.fullmatch(row["topic"]):
+        raise ValueError("invalid article or topic slug")
+    if row["status"] not in PUBLISHABLE or row["category"] not in CATEGORIES:
+        raise ValueError("source classification is not publishable")
+    if row["kind"] not in {"news", "evergreen"}:
+        raise ValueError("invalid editorial format")
+    if (row["kind"] == "news") != (row["category"] == "News e patch"):
+        raise ValueError("news and guides require distinct categories")
+    age = today - date.fromisoformat(row["verified"])
+    if not timedelta(0) <= age <= timedelta(days=7 if row["kind"] == "news" else 45):
+        raise ValueError("editorial verification has expired")
+    field(row["title"], 18, 100)
+    field(row["description"], 60, 165)
+    field(row["answer"], 40, 440)
+    field(row["value"], 24, 360)
+    field(row["reviewer"], 2, 100)
+    if not 2 <= len(row["sections"]) <= 8 or not 1 <= len(row["related"]) <= 4:
+        raise ValueError("incomplete article or related pages")
+    if row["kind"] == "evergreen" and row["category"] != "Approfondimenti":
+        guide = row["procedure"]
+        for key in ("where", "requirements", "result", "warnings", "done"):
+            field(guide[key], 6, 280)
+        if not 2 <= len(guide["steps"]) <= 12:
+            raise ValueError("incomplete tutorial steps")
+        for step in guide["steps"]:
+            field(step["action"], 10, 180)
+            field(step["check"], 12, 220)
+    for section in row["sections"]:
+        field(section["title"], 8, 100)
+        field(section["text"], 55, 900)
+    if not 1 <= len(row["tags"]) <= 5 or len(set(row["tags"])) != len(row["tags"]):
+        raise ValueError("missing or duplicate article tags")
+    for tag in row["tags"]:
+        if tag not in TAG_DEFINITIONS:
+            raise ValueError("tag must be in the existing site taxonomy")
+    for path in row["related"]:
+        if not re.fullmatch(r"(?:[a-z0-9-]+/)+", path):
+            raise ValueError("invalid internal link")
+    if question := row.get("community"):
+        field(question["question"], 12, 260)
+        web_url(question["url"], COMMUNITY)
+        if not re.search(r"/(?:status|comments|topic|threads?)/", urlsplit(question["url"]).path):
+            raise ValueError("community URL must identify the original discussion")
+    hosts = set()
+    urls = set()
+    if not 1 <= len(row["sources"]) <= 4:
+        raise ValueError("missing or too many sources")
+    for source in row["sources"]:
+        host = web_url(source["url"], OFFICIAL | INDEPENDENT)
+        field(source["name"], 3, 90)
+        field(source["evidence"], 20, 165)
+        published = date.fromisoformat(source["date"]) if source["date"] else None
+        if published and published > date.fromisoformat(row["verified"]):
+            raise ValueError("source date follows verification")
+        hosts.add(host)
+        urls.add(source_key(source["url"]))
+    if len(urls) != len(row["sources"]):
+        raise ValueError("duplicate source")
+    if row["status"] == "Ufficiale" and not hosts & OFFICIAL:
+        raise ValueError("official article requires a primary official source")
+    if row["status"] == "Verificata" and len({host.removeprefix("www.").removeprefix("support.") for host in hosts}) < 2:
+        raise ValueError("verified article requires two independent sources")
+    if row["kind"] == "news":
+        stamp = row["sources"][0]["date"]
+        if not stamp or today - date.fromisoformat(stamp) > timedelta(days=7):
+            raise ValueError("news source has no current publication date")
+    media = row["cover"]
+    field(media["alt"], 18, 170)
+    field(media["credit"], 3, 130)
+    field(media["rights"], 20, 280)
+    web_url(media["source"])
+    if media["scope"] != "site-ongoing" or media["kind"] not in {"original_illustration", "approved_gameplay"}:
+        raise ValueError("cover reuse was not approved for this site")
+    if date.fromisoformat(media["review_by"]) < today:
+        raise ValueError("media approval has expired")
+    path = MEDIA / (row["id"] + ".jpg")
+    data = path.read_bytes()
+    if not 8_000 <= len(data) <= 1_600_000 or sha256(data).hexdigest() != media["sha256"]:
+        raise ValueError("cover digest or file size mismatch")
+    with Image.open(path) as image:
+        if image.format != "JPEG" or image.size != (1200, 630):
+            raise ValueError("cover must be a 1200 × 630 JPEG")
+        image.verify()
+
+
+def corroborate(row):
+    for source in row["sources"]:
+        page = VisibleText()
+        page.feed(get(source["url"], 3_000_000).decode("utf-8", errors="replace"))
+        if normalized(source["evidence"]) not in normalized(" ".join(page.chunks)):
+            raise ValueError("reviewed source passage unavailable")
+    if question := row.get("community"):
+        page = VisibleText()
+        page.feed(get(question["url"], 3_000_000).decode("utf-8", errors="replace"))
+        if normalized(question["question"]) not in normalized(" ".join(page.chunks)):
+            raise ValueError("community question unavailable")
+
+
+def duplicate(row, inventory, history, legacy_sources):
+    path = path_for(row)
+    title = normalized(row["title"])
+    if path in inventory or any(SequenceMatcher(None, title, normalized(other)).ratio() >= .88
+                                for other in inventory.values()):
+        return True
+    if row["kind"] == "news" and (source_key(row["sources"][0]["url"]) in legacy_sources or any(
+            item["kind"] == "news" and source_key(item["sources"][0]["url"]) == source_key(row["sources"][0]["url"])
+            for item in history)):
+        return True
+    content = normalized(" ".join(section["text"] for section in row["sections"]))
+    return any(SequenceMatcher(None, content, normalized(
+        " ".join(section["text"] for section in item["sections"]))).ratio() >= .85
+        for item in history)
+
+
+def select(queue, history, inventory, legacy_sources, today, check=corroborate):
+    if any(row["published"] == today.isoformat() for row in history):
+        return None, ["daily release already recorded"]
+    recent = sorted(history, key=lambda row: row["published"], reverse=True)[:3]
+    recent_topics = {row["topic"] for row in recent}
+    recent_categories = {row["category"] for row in recent[:1]}
+    if not isinstance(queue, list) or len(queue) > 30 or any(not isinstance(row, dict) for row in queue):
+        raise ValueError("invalid editorial queue")
+    if len({str(row.get("id")) for row in queue}) != len(queue):
+        raise ValueError("duplicate candidate id in editorial queue")
+    ordered = sorted(queue, key=lambda row: (str(row.get("topic")) in recent_topics,
+                     not bool(row.get("community")), str(row.get("category")) in recent_categories,
+                     row.get("kind") != "news", str(row.get("id", ""))))
+    blocked = []
+    for row in ordered:
+        try:
+            review(row, today)
+            if duplicate(row, inventory, history, legacy_sources):
+                raise ValueError("duplicates a published article")
+            if not set(row["related"]) <= inventory.keys():
+                raise ValueError("related article missing from inventory")
+            check(row)
+            return {**row, "published": today.isoformat()}, blocked
+        except (KeyError, TypeError, OSError, ValueError) as error:
+            slug = row.get("id", "")
+            code = slug if isinstance(slug, str) and SLUG.fullmatch(slug) else "invalid-candidate"
+            reason = str(error) if type(error) is ValueError and error.args else type(error).__name__
+            blocked.append(f"{code}: {reason.replace(chr(10), ' ')}")
+    return None, blocked or ["editorial queue is empty"]
+
+
+def fingerprint(row):
+    return sha256(json.dumps(row, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def output(**values):
+    if path := os.environ.get("GITHUB_OUTPUT"):
+        with open(path, "a", encoding="utf-8") as file:
+            for key, value in values.items():
+                print(f"{key}={value}", file=file)
+
+
+def stage():
+    from article_chronology_v1 import inventory
+
+    today = datetime.now(ROME).date()
+    history = releases()
+    known = {path: title for path, title, _, _ in inventory()}
+    sources = {source_key(source["url"]) for item in snapshot(Path("data/articles.json"))["articles"]
+               for source in item["sources"]}
+    row, blocked = select(snapshot(QUEUE), history, known, sources, today)
+    for entry in blocked:
+        print("EDITORIAL_BLOCK", entry)
+    status = "ALREADY RECORDED" if any(row["published"] == today.isoformat() for row in history) else "NO RELEASE"
+    if row:
+        write_snapshot(LEDGER, [*history, row])
+        status = "CANDIDATE " + row["id"]
+        output(candidate=row["id"], date=row["published"], fingerprint=fingerprint(row))
+    print("DAILY_EDITORIAL", status)
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(path, "a", encoding="utf-8") as file:
+            print("### Redazione quotidiana del sito\n", status, sep="", file=file)
+            for entry in blocked:
+                print("- " + escape(entry), file=file)
+
+
+def persist(candidate, published, expected):
+    matching = [row for row in snapshot(QUEUE) if row["id"] == candidate]
+    history = releases()
+    if len(matching) != 1 or any(row["id"] == candidate or row["published"] == published for row in history):
+        raise ValueError("release no longer matches the queue or day")
+    row = {**matching[0], "published": published}
+    if fingerprint(row) != expected:
+        raise ValueError("release does not match the QA candidate")
+    write_snapshot(LEDGER, [*history, row])
+
+
+def build(write, layout, url, crumbs):
+    paths = []
+    for row in releases():
+        path = path_for(row)
+        published = escape(row["published"])
+        title = escape(row["title"])
+        body = (crumbs([("Articoli", "articoli/"), (row["title"], path)])
+                + '<article class="ed-article" data-daily-editorial="' + fingerprint(row) + '">'
+                + '<header class="ed-intro"><h1>' + title + '</h1>'
+                + '<p class="ed-byline"><time datetime="' + published + '">' + published
+                + '</time> · ' + escape(status_label(row)) + ' · ' + escape(row["category"]) + '</p>'
+                + '<p>' + escape(row["answer"]) + '</p></header>')
+        if row["kind"] == "evergreen" and row["category"] != "Approfondimenti":
+            guide = row["procedure"]
+            body += '<dl class="ed-section">' + "".join(
+                "<dt>" + label + "</dt><dd>" + escape(guide[key]) + "</dd>"
+                for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
+                                   ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
+            body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
+                "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p></li>"
+                for step in guide["steps"]) + "</ol><p>" + escape(guide["done"]) + "</p>"
+        for section in row["sections"]:
+            body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
+                     + escape(section["text"]) + '</p></section>')
+        body += ('<section class="ed-sources"><h2>Fonti</h2><ul>'
+                 + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
+                           + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
+                             'consultata il ' + escape(row["verified"])) + '</li>'
+                           for source in row["sources"]) + '</ul></section>'
+                 + '<nav class="ed-related" aria-label="Articoli correlati">'
+                 + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
+                           + '</a>' for target in row["related"]) + '</nav></article>')
+        card = url("assets/social-cards/" + cover_name(path))
+        schema = {"@context": "https://schema.org", "@type": "NewsArticle" if row["kind"] == "news" else "Article",
+                  "headline": row["title"], "description": row["description"], "url": url(path),
+                  "datePublished": published, "inLanguage": "it-IT", "image": card, "keywords": row["tags"],
+                  "author": {"@type": "Organization", "name": "GTA VI Italia", "url": url()},
+                  "citation": [source["url"] for source in row["sources"]]}
+        page = layout(row["title"], row["description"], path, body, "articles", card, structured=schema)
+        write(path + "index.html", page)
+        paths.append(path)
+    return paths
+
+
+def cover_name(path):
+    from social_cards_v2 import cover_key
+    return cover_key(path) + ".jpg"
+
+
+def verify_page(page, row):
+    card = BASE + "assets/social-cards/" + cover_name(path_for(row))
+    expected = [f'<link rel="canonical" href="{BASE + path_for(row)}"',
+                f'<meta property="og:image" content="{card}"',
+                f'<meta name="twitter:image" content="{card}"',
+                f'data-daily-editorial="{fingerprint(row)}"', 'data-article-cover="shared-social"',
+                f'<meta name="robots" content="index,follow"', "datePublished", escape(row["description"])]
+    if len(re.findall(r"<h1\b", page)) != 1 or any(value not in page for value in expected):
+        raise ValueError("missing required article SEO or cover contract")
+    if any(escape(source["url"], quote=True) not in page for source in row["sources"]):
+        raise ValueError("missing source link")
+
+
+def verify_sitemap(xml, row):
+    locations = [node.text for node in ET.fromstring(xml).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    if locations.count(BASE + path_for(row)) != 1:
+        raise ValueError("missing or duplicate canonical URL in sitemap")
+
+
+def browser_check(path):
+    from playwright.sync_api import sync_playwright
+
+    root = ROOT.resolve()
+
+    def serve_artifact(route):
+        url = route.request.url
+        if not url.startswith(BASE):
+            route.abort()
+            return
+        relative = urlsplit(url).path.removeprefix("/gta-6/")
+        if relative.endswith("/"):
+            relative += "index.html"
+        target = (root / relative).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            route.fulfill(status=404, body="")
+            return
+        route.fulfill(path=str(target))
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv("EDITORIAL_CHROMIUM"))
+        for width in (390, 768, 1440):
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.route("**/*", serve_artifact)
+            page.goto(BASE + path, wait_until="load")
+            image = page.locator("h1 + figure img")
+            if not image.is_visible() or image.evaluate("(img) => img.naturalWidth") != 1200:
+                raise ValueError(f"cover missing at {width}px")
+            if page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"):
+                raise ValueError(f"article overflows at {width}px")
+            page.close()
+        browser.close()
+
+
+def verify_local(candidate):
+    row = next(row for row in releases() if row["id"] == candidate)
+    path = path_for(row)
+    verify_page((ROOT / path / "index.html").read_text(encoding="utf-8"), row)
+    verify_sitemap((ROOT / "sitemap.xml").read_bytes(), row)
+    for target in row["related"]:
+        if not (ROOT / target / "index.html").is_file():
+            raise ValueError("related page not present in final artifact")
+    card = ROOT / "assets/social-cards" / cover_name(path)
+    if sha256(card.read_bytes()).hexdigest() != row["cover"]["sha256"]:
+        raise ValueError("deployed cover differs from reviewed bytes")
+    browser_check(path)
+    print("DAILY_EDITORIAL_QA_OK", path)
+
+
+def verify_live(candidate):
+    latest = max(releases(), key=lambda row: row["published"], default=None)
+    if candidate:
+        latest = next(row for row in releases() if row["id"] == candidate)
+    if latest is None:
+        return
+    path = path_for(latest)
+    for attempt in range(5):
+        try:
+            verify_page(get(BASE + path, 2_000_000).decode("utf-8"), latest)
+            verify_sitemap(get(BASE + "sitemap.xml", 500_000), latest)
+            photo = get(BASE + "assets/social-cards/" + cover_name(path), 1_600_000)
+            if sha256(photo).hexdigest() != latest["cover"]["sha256"]:
+                raise ValueError("live cover differs from reviewed bytes")
+            print("DAILY_EDITORIAL_PUBLIC_OK", BASE + path)
+            if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(summary, "a", encoding="utf-8") as file:
+                    print("Articolo verificato online: " + BASE + path, file=file)
+            return
+        except (OSError, ValueError) as error:
+            if attempt == 4:
+                raise
+            print("DAILY_EDITORIAL_PUBLIC_RETRY", type(error).__name__)
+            sleep(8)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("stage")
+    store = sub.add_parser("persist")
+    store.add_argument("candidate")
+    store.add_argument("date")
+    store.add_argument("fingerprint")
+    local = sub.add_parser("verify-local")
+    local.add_argument("candidate")
+    live = sub.add_parser("verify-live")
+    live.add_argument("--candidate", default="")
+    args = parser.parse_args()
+    if args.action == "stage":
+        stage()
+    elif args.action == "persist":
+        persist(args.candidate, args.date, args.fingerprint)
+    elif args.action == "verify-local":
+        verify_local(args.candidate)
+    else:
+        verify_live(args.candidate)
+
+
+if __name__ == "__main__":
+    main()

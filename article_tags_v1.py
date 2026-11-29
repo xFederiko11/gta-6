@@ -134,9 +134,9 @@ def tag_ids_for(item: dict) -> list[str]:
         add("trofei-bronzo")
     return found[:8]
 
-def enrich_item(item: dict) -> dict:
+def enrich_item(item: dict, *, tag_ids=None) -> dict:
     result = dict(item)
-    ids = tag_ids_for(result)
+    ids = tag_ids_for(result) if tag_ids is None else tag_ids
     result["tags"] = [{"id": tag_id, "label": TAG_DEFINITIONS[tag_id]["label"], "path": tag_path(tag_id), "aliases": list(TAG_DEFINITIONS[tag_id]["aliases"])} for tag_id in ids]
     result["chapter_order"] = chapter_order(result)
     return result

@@ -72,6 +72,10 @@ def sources_for(path: str) -> tuple[str, ...]:
 @lru_cache(maxsize=128)
 def last_modified_at(path: str) -> datetime:
     """Most recent source revision, including the bot scan for community pages."""
+    if path.startswith("articoli/"):
+        from daily_editorial import release_at, publication_time
+        if row := release_at(path):
+            return publication_time(row).astimezone(timezone.utc)
     if path.startswith("scoperte/"):
         try:
             report=json.loads(Path("data/community_feed.json").read_text(encoding="utf-8"))

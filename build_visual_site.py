@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 import build_site as legacy
 import site_info
 import editorial_articles
+import daily_editorial
 import patch_archive_v1
 import cinematic_site
 import garage_guides_v1 as garage_guides
@@ -1169,6 +1170,7 @@ def main():
         'rights_gate':'explicit consent + human review + local WebP + SHA-256'
     },ensure_ascii=False,indent=2)+'\n')
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
+    new_paths.extend(daily_editorial.build(legacy.write,layout,url,legacy.crumbs))
     editorial_paths=editorial_articles.build(legacy.write,layout,url,legacy.crumbs)
     # The media library is browsable but intentionally excluded from the index.
     new_paths.extend(p for p in editorial_paths if p != editorial_articles.GALLERY_PATH)
