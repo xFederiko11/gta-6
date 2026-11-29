@@ -1,7 +1,7 @@
 """Verify the exact public social-cover contract; never authorize X publishing.
 
 Keep the existing photographic checks for the original five routes. Permit
-original illustrations only for the two explicitly reviewed pilot diagrams,
+original illustrations only for the explicitly reviewed original diagrams,
 and only when their guide snapshot, HTML and independently rendered JPEG agree.
 """
 import argparse
@@ -21,7 +21,10 @@ PHOTO_PATHS=("salvare-auto/","guide-e-tutorial/scansionare-veicoli/",
              "guide-e-tutorial/studiare-animali/","articoli/gta-vi-leonida-sei-luoghi/",
              "articoli/gta-vi-ultimate-edition-auto-garage/")
 PILOT={"guide-e-tutorial/scansionare-veicoli/":"waink-tracker-check-v1",
-       "guide-e-tutorial/70-sfide-100-percento/":"sfide-due-traguardi-v1"}
+       "guide-e-tutorial/70-sfide-100-percento/":"sfide-due-traguardi-v1",
+       "guide-e-tutorial/meditazione-capitolo-1/":"meditazione-progressi-v1",
+       "guide-e-tutorial/viaggio-rapido-taxi/":"taxi-supplemento-v1",
+       "guide-e-tutorial/poligoni-concentrazione/":"poligoni-conteggio-ori-v1"}
 PATHS=tuple(dict.fromkeys(PHOTO_PATHS+tuple(PILOT)))
 PHOTO_KINDS=(["official_game_photo"],["approved_gameplay"])
 

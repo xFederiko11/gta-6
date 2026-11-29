@@ -29,7 +29,7 @@ class PublicCoverTests(unittest.TestCase):
     def setUpClass(cls):
         cls.reviewed=c.reviewed_cards()
 
-    def test_both_pilot_cards_independently_reproduced(self):
+    def test_reviewed_cards_independently_reproduced(self):
         self.assertEqual(set(self.reviewed),set(c.PILOT))
         for path,(card,digest) in self.reviewed.items():
             raw=inf.jpeg(card)
