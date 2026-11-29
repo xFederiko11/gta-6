@@ -24,6 +24,8 @@ def e(value):
 
 
 def validate(guides, locations, meditations):
+    # Reference-only command guides have no fixed place entries in the location atlas.
+    guides=[g for g in guides if not g.get("commands")]
     ids={g["id"] for g in guides}
     if locations.get("schema")!="gta6-verified-location-references-v2":
         raise ValueError("Unsupported location reference schema")
