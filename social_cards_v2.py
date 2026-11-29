@@ -511,6 +511,8 @@ def publish():
     import infographic_cards_v1 as inf
     infographics=inf.load()
     guide_rows=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
+    from daily_editorial import MEDIA, path_for, releases
+    daily = {path_for(row): row for row in releases()}
     from editorial_articles import load as load_editorial, LIBRARY
     _,editorial,editorial_images=load_editorial()
     selected={item['path']:editorial_images[item['hero']] for item in editorial}
@@ -537,7 +539,10 @@ def publish():
         preview=approved_preview(html,registry)
         card=infographics.get(relative)
         diagram=card if not preview and card and inf.reviewed_guide(card,guide_rows) else None
-        if preview:
+        daily_article = daily.get(relative)
+        if daily_article:
+            art = preview = diagram = None
+        elif preview:
             row,screenshot=preview
             art=None
             photo=render_screenshot_card(headline,relative,row,screenshot)
@@ -552,7 +557,13 @@ def publish():
             photo=render_card(headline,relative,art["image"] if art else None)
         cover_kind=("approved_gameplay" if preview else "official_game_photo" if art else "original_illustration")
         dest=path/(key+".jpg")
-        if diagram:
+        if daily_article:
+            data = (MEDIA / (daily_article["id"] + ".jpg")).read_bytes()
+            if hashlib.sha256(data).hexdigest() != daily_article["cover"]["sha256"]:
+                raise ValueError("Reviewed daily cover digest mismatch: "+relative)
+            cover_kind = daily_article["cover"]["kind"]
+            dest.write_bytes(data)
+        elif diagram:
             dest.write_bytes(inf.jpeg(diagram))
         else:
             photo.save(dest,"JPEG",quality=83,optimize=True,progressive=True,subsampling=0)
@@ -564,7 +575,10 @@ def publish():
             raise ValueError("Two canonical pages rendered same social image")
         digest.add(binary_hash)
         link=BASE+"assets/social-cards/"+key+".jpg"
-        if preview:
+        if daily_article:
+            alt_text = daily_article["cover"]["alt"]
+            credit = daily_article["cover"]["credit"]
+        elif preview:
             alt_text="Screenshot di gameplay autorizzato: "+preview[0]["alt"]+" · Fonte: "+preview[0]["credit"]
             credit="Screenshot autorizzato · "+preview[0]["credit"]
         elif diagram:
@@ -585,6 +599,8 @@ def publish():
                      "&t="+str(preview[0]["source_second"])+"s") if preview and
                      preview[0].get("capture_kind")=="creator_supplied_video_frame" else
                     (preview[0].get("source_post") if preview else OFFICIAL_PAGE if art else None))
+        if daily_article:
+            source_url = daily_article["cover"]["source"]
         # Always replace generic previews AND source-image previews so X link
         # shares have one dedicated, reliably sized card for each URL.
         for tag,kind in ((r'<meta property="og:image" content="[^"]*">','og'),

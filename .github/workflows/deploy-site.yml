@@ -31,6 +31,10 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 10
+    outputs:
+      editorial_candidate: ${{ steps.editorial.outputs.candidate }}
+      editorial_date: ${{ steps.editorial.outputs.date }}
+      editorial_fingerprint: ${{ steps.editorial.outputs.fingerprint }}
     steps:
       - name: Checkout pinned
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -94,6 +98,18 @@ jobs:
           else
             python x_growth_dashboard_v1.py --output .runtime/x-growth-evidence-v1.json
           fi
+      - name: Evaluate the reviewed editorial queue
+        id: editorial
+        if: >-
+          (github.event_name == 'schedule' && github.ref == 'refs/heads/main' && github.event.repository.private == false) ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$PR_BASE" ] && git diff --quiet "$PR_BASE" HEAD -- daily_editorial.py data/daily_editorial_queue.json; then
+            exit 0
+          fi
+          python daily_editorial.py stage
       - name: Build visual production pages with responsive reader and sourced tips
         env:
           PATCH_LEDGER_REQUIRED: ${{ github.event_name != 'pull_request' && 'true' || 'false' }}
@@ -124,6 +140,8 @@ jobs:
           node --check site/assets/creator-video-hub-v1.js
           node test_hero_slideshow.js
           python -m unittest -q test_editorial_articles.py test_cinematic_site.py
+      - name: Verify editorial release selection and page contracts
+        run: python -m unittest -q test_daily_editorial.py
       - name: Verify source-rated TV picture values and original reference artwork
         run: |
           python -m py_compile hdr_tv_picture_v1.py test_hdr_tv_picture_v1.py
@@ -207,15 +225,58 @@ jobs:
           python public_release_gate.py
           python cloux_preview_v1.py verify
           python sunset_blog_v1.py verify
+      - name: Verify the selected article in the final artifact and browser
+        if: steps.editorial.outputs.candidate != ''
+        env:
+          CANDIDATE: ${{ steps.editorial.outputs.candidate }}
+          EXISTING_CHROMIUM: ${{ github.event_name == 'pull_request' || steps.daily_reader_qa.outputs.enabled == 'true' }}
+        run: |
+          if [ "$EXISTING_CHROMIUM" != "true" ]; then
+            python -m pip install playwright
+            python -m playwright install --with-deps chromium
+          fi
+          python daily_editorial.py verify-local "$CANDIDATE"
       - name: Upload static site to GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: _site
 
-  deploy:
+  record-editorial:
     needs: build
-    if: github.event_name != 'pull_request' && github.event.repository.private == false
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && needs.build.outputs.editorial_candidate != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.record.outputs.sha }}
+    steps:
+      - name: Check out the commit tested in the build
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+      - name: Record exactly the article approved by Pages QA
+        id: record
+        env:
+          CANDIDATE: ${{ needs.build.outputs.editorial_candidate }}
+          RELEASE_DATE: ${{ needs.build.outputs.editorial_date }}
+          FINGERPRINT: ${{ needs.build.outputs.editorial_fingerprint }}
+        run: |
+          set -euo pipefail
+          python3 daily_editorial.py persist "$CANDIDATE" "$RELEASE_DATE" "$FINGERPRINT"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Pubblica articolo $CANDIDATE" -- data/daily_editorial_releases.json
+          # Fast-forward only. A moved main is retried by the next production run.
+          git push origin HEAD:refs/heads/main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: [build, record-editorial]
+    if: >-
+      !cancelled() && needs.build.result == 'success' &&
+      (needs.record-editorial.result == 'success' || needs.record-editorial.result == 'skipped') &&
+      github.event_name != 'pull_request' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -291,12 +352,16 @@ jobs:
       - name: Checkout exact public cover and feed contract (no write credentials)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ needs.record-editorial.outputs.sha || github.sha }}
           persist-credentials: false
       - name: Python pinned for public infographic reproduction
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
+      - name: Verify the daily article, canonical sitemap entry and cover over HTTPS
+        env:
+          CANDIDATE: ${{ needs.build.outputs.editorial_candidate }}
+        run: python daily_editorial.py verify-live --candidate "$CANDIDATE"
       - name: Verify exact public photographic and reviewed infographic bytes (no Buffer access)
         run: |
           python -m pip install 'Pillow>=11,<13'

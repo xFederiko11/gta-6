@@ -1,0 +1,104 @@
+"""Exercise the release boundaries of the scheduled publisher with isolated fixtures."""
+from copy import deepcopy
+from datetime import date
+from hashlib import sha256
+from pathlib import Path
+from random import Random
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from PIL import Image
+
+import daily_editorial as editorial
+
+DAY = date(2026, 11, 29)
+
+
+def candidate(slug="guida-di-test"):
+    return {
+        "id": slug, "topic": "orientamento", "kind": "evergreen", "category": "Approfondimenti",
+        "status": "Verificata", "verified": "2026-11-28", "reviewer": "QA",
+        "title": "Come verificare una pagina di prova su PS5 Pro",
+        "description": "Una pagina di prova per controllare le fonti, i collegamenti e il risultato della pubblicazione.",
+        "answer": "Questa risposta serve soltanto a validare il rendering e la selezione di una scheda.",
+        "value": "Verifica il comportamento della pipeline in ambiente di test.",
+        "sections": [
+            {"title": "Controllo del risultato", "text": "Il primo controllo verifica che la pagina utilizzi la struttura editoriale prevista."},
+            {"title": "Controllo dei riferimenti", "text": "Il secondo controllo verifica la presenza dei collegamenti alla documentazione."},
+        ],
+        "sources": [
+            {"url": "https://www.playstation.com/it-it/support/", "name": "PlayStation",
+             "date": "2026-11-24", "evidence": "Passaggio dimostrativo della prima fonte."},
+            {"url": "https://www.powerpyx.com/qa-fixture/", "name": "PowerPyx",
+             "date": "2026-11-24", "evidence": "Passaggio dimostrativo della seconda fonte."},
+        ],
+        "related": ["guide-e-tutorial/comandi-nascosti-ps5/"], "tags": ["ps5-pro"],
+        "cover": {"alt": "Immagine temporanea di verifica", "credit": "Test automatico",
+                  "rights": "Dati sintetici creati per il test e cancellati a fine esecuzione.",
+                  "scope": "site-ongoing", "kind": "original_illustration", "review_by": "2026-12-15",
+                  "source": "https://example.com/fixture", "sha256": ""},
+    }
+
+
+def test_cover(path):
+    rng = Random(74)
+    small = Image.frombytes("RGB", (240, 126), rng.randbytes(240 * 126 * 3))
+    small.resize((1200, 630)).save(path, "JPEG", quality=85)
+    return sha256(path.read_bytes()).hexdigest()
+
+
+class DailyEditorialTest(unittest.TestCase):
+    def setUp(self):
+        scratch = TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        self.addCleanup(patch.stopall)
+        patch.multiple(editorial, MEDIA=self.root,
+                       QUEUE=self.root / "queue.json", LEDGER=self.root / "ledger.json").start()
+        self.row = candidate()
+        self.row["cover"]["sha256"] = test_cover(self.root / (self.row["id"] + ".jpg"))
+        self.known = {self.row["related"][0]: "Titolo originale già pubblicato"}
+        editorial.write_snapshot(editorial.LEDGER, [])
+
+    def test_tries_next_candidate_and_blocks_duplicate_or_same_day(self):
+        expired = deepcopy(self.row)
+        expired["id"] = "a-scaduto"
+        expired["verified"] = "2026-07-01"
+        forbidden = deepcopy(self.row)
+        forbidden["id"] = "b-rumor"
+        forbidden["status"] = "Rumor"
+        selected, blocks = editorial.select([self.row, expired, forbidden], [], self.known, set(),
+                                             DAY, check=lambda row: None)
+        self.assertEqual(selected["id"], self.row["id"])
+        self.assertEqual(len(blocks), 2)
+        duplicate = {**self.known, "articoli/una-guida-esistente/": self.row["title"]}
+        blocked, _ = editorial.select([self.row], [], duplicate, set(), DAY, check=lambda row: None)
+        self.assertIsNone(blocked)
+        repeat, _ = editorial.select([self.row], [selected], self.known, set(), DAY, check=lambda row: None)
+        self.assertIsNone(repeat)
+
+    def test_rejects_changed_source_and_cover(self):
+        with patch.object(editorial, "get", return_value=b"<script>Passaggio dimostrativo della prima fonte.</script>"):
+            selected, reasons = editorial.select([self.row], [], self.known, set(), DAY)
+        self.assertIsNone(selected)
+        self.assertIn("passage unavailable", reasons[0])
+        self.row["cover"]["sha256"] = "0" * 64
+        selected, reasons = editorial.select([self.row], [], self.known, set(), DAY, check=lambda row: None)
+        self.assertIsNone(selected)
+        self.assertIn("digest", reasons[0])
+
+    def test_persists_only_the_exact_approved_record(self):
+        editorial.write_snapshot(editorial.QUEUE, [self.row])
+        approved = {**self.row, "published": DAY.isoformat()}
+        with self.assertRaisesRegex(ValueError, "QA candidate"):
+            editorial.persist(self.row["id"], DAY.isoformat(), "invalid")
+        self.assertEqual(editorial.releases(), [])
+        editorial.persist(self.row["id"], DAY.isoformat(), editorial.fingerprint(approved))
+        self.assertEqual(editorial.releases(), [approved])
+        with self.assertRaisesRegex(ValueError, "no longer matches"):
+            editorial.persist(self.row["id"], DAY.isoformat(), editorial.fingerprint(approved))
+
+
+if __name__ == "__main__":
+    unittest.main()

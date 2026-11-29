@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 import json,re
+from daily_editorial import releases, path_for, release_at, cover_name, status_label
 from vehicle_progression_guides_v1 import ARTICLES as VEHICLE_PROGRESSION
 from garage_guides_v1 import STORY_ROWS,STORY
 from strip_club_guide_v1 import PATH as STRIP_CLUB_PATH, PUBLISHED as STRIP_CLUB_PUBLISHED
@@ -37,6 +38,7 @@ def ordered(rows):
 def inventory():
     dates=read("data/publication_dates_v1.json")["published"]
     rows=[(a["path"],a["title"],"Approfondimenti",a["published"]) for a in read("data/articles.json")["articles"]]
+    rows += [(path_for(a),a["title"],a["category"],a["published"]) for a in releases()]
     rows += [("patch/"+p["date"]+"/","GTA VI: patch del "+p["date"],"News e patch",p["published"]) for p in read("data/patches_v1.json")["records"]]
     for filename in ("data/guide.json","data/visual_guides.json"):
         for g in read(filename)["guides"]:
@@ -159,10 +161,15 @@ def record(row):
           "Scheda tecnica" if c=="HDR OLED" else "Scheda veicolo" if p.startswith("veicoli/") else
           "Approfondimento" if c=="Approfondimenti" else "Guida")
     from article_tags_v1 import enrich_item
-    return enrich_item({"path":p,"title":t,"category":c,"group":g,"sub":s,"group_label":GROUPS[g][0],
+    item = {"path":p,"title":t,"category":c,"group":g,"sub":s,"group_label":GROUPS[g][0],
             "sub_label":GROUPS[g][2][s],"color":GROUPS[g][1],"published":d,"badge":kind,
             "summary":"Dettagli e requisiti nella guida. Possibili spoiler." if secret else "",
-            "secret":secret,"image":"","credit":""})
+            "secret":secret,"image":"","credit":""}
+    if article := release_at(p):
+        item.update(badge=status_label(article), summary=article["description"],
+                    image="assets/social-cards/"+cover_name(p), credit=article["cover"]["credit"])
+        return enrich_item(item, tag_ids=article["tags"])
+    return enrich_item(item)
 
 def esc(v):return escape(str(v),quote=True)
 
@@ -359,7 +366,7 @@ def decorate(root=Path("_site")):
     assert all(validate_item_tags(item) for item in tag_records)
     build_archives(tag_records,root)
     assert before==feed.read_bytes()
-    print("MAGAZINE_ARCHIVE_BUILT",len(records),"articles",len(list(specs())),"collection pages",sum(bool(x["image"]) for x in records.values()),"approved gameplay covers in listings")
+    print("MAGAZINE_ARCHIVE_BUILT",len(records),"articles",len(list(specs())),"collection pages",sum(bool(x["image"]) for x in records.values()),"reviewed covers in listings")
 
 if __name__=="__main__":
     decorate()
