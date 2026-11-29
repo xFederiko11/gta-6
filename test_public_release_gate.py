@@ -5,8 +5,11 @@ import unittest
 from public_release_gate import BASE, apply, verify
 
 
-def page(text="Hello"):
-    return '<!doctype html><html lang="it"><head><title>Guide</title></head><body>' + text + '</body></html>'
+def page(text="Hello", canonical=BASE, robots="index,follow"):
+    return ('<!doctype html><html lang="it"><head><title>Guide</title>'
+            '<meta name="robots" content="' + robots + '">'
+            '<link rel="canonical" href="' + canonical + '">'
+            '</head><body>' + text + '</body></html>')
 
 
 def fixture(root: Path):
@@ -17,7 +20,8 @@ def fixture(root: Path):
         '<p class="v-step-photo-gap" data-step-photo-status="missing">Segnaposto fotografico</p></li></ol>'
         '<aside id="contributi-foto" data-visual-request-id="registrare-auto-personale">'
         '<p class="v-visual-coverage" data-visual-screenshot-count="0">0/5 screenshot</p>'
-        '<details><summary>55 richieste editoriali</summary></details></aside>'),
+        '<details><summary>55 richieste editoriali</summary></details></aside>',
+        canonical=BASE + "salvare-auto/"),
         encoding="utf-8")
     (root / "crescita-x").mkdir()
     (root / "crescita-x/index.html").write_text(page("Staff dashboard"), encoding="utf-8")
@@ -32,9 +36,52 @@ def fixture(root: Path):
         '<url><loc>' + BASE + 'crescita-x/</loc></url>'
         '<url><loc>' + BASE + 'screenshot-ps5/verifica/</loc></url>'
         '</urlset>', encoding="utf-8")
+    (root / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + BASE + "sitemap.xml\n",
+        encoding="utf-8")
 
 
 class PublicReleaseGateTests(unittest.TestCase):
+
+    def test_sitemap_rejects_wrong_canonical_noindex_and_wrong_robots_path(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fixture(root)
+            apply(root)
+            guide = root / "salvare-auto/index.html"
+            guide.write_text(page("Guide", canonical=BASE), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "single canonical"):
+                verify(root)
+            guide.write_text(page("Guide", canonical=BASE + "salvare-auto/",
+                                  robots="noindex,follow"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "noindex"):
+                verify(root)
+            guide.write_text(page("Guide", canonical=BASE + "salvare-auto/"),
+                             encoding="utf-8")
+            (root / "robots.txt").write_text(
+                "User-agent: *\nAllow: /\nSitemap: https://xfederiko11.github.io/sitemap.xml\n",
+                encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "project sitemap URL"):
+                verify(root)
+
+    def test_sitemap_rejects_duplicates_and_missing_pages(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            fixture(root)
+            apply(root)
+            sitemap_path = root / "sitemap.xml"
+            original = sitemap_path.read_text(encoding="utf-8")
+            duplicate = '<url><loc>' + BASE + 'salvare-auto/</loc></url>'
+            sitemap_path.write_text(original.replace("</urlset>", duplicate + "</urlset>"),
+                                    encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                verify(root)
+            sitemap_path.write_text(original.replace(BASE + "salvare-auto/",
+                                                     BASE + "pagina-mancante/"),
+                                    encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "no built HTML page"):
+                verify(root)
+
     def test_removes_operations_preserves_real_tutorial_screenshots(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
