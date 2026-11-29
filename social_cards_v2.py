@@ -508,6 +508,9 @@ def publish():
     path.mkdir(parents=True,exist_ok=True)
     entries=[];digest=set()
     registry=json.loads(Path("data/approved_screenshots_v4.json").read_text(encoding="utf-8"))
+    import infographic_cards_v1 as inf
+    infographics=inf.load()
+    guide_rows=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
     from editorial_articles import load as load_editorial, LIBRARY
     _,editorial,editorial_images=load_editorial()
     selected={item['path']:editorial_images[item['hero']] for item in editorial}
@@ -532,10 +535,15 @@ def publish():
             with Image.open(LIBRARY/row['file']) as original:
                 art={'name':row['title'],'image':original.convert('RGB')}
         preview=approved_preview(html,registry)
+        card=infographics.get(relative)
+        diagram=card if not preview and card and inf.reviewed_guide(card,guide_rows) else None
         if preview:
             row,screenshot=preview
             art=None
             photo=render_screenshot_card(headline,relative,row,screenshot)
+        elif diagram:
+            art=None
+            photo=inf.render(diagram)
         elif art and (relative in GUIDE_PHOTOS or relative=="articoli/gta-vi-ultimate-edition-auto-garage/"):
             photo=render_screenshot_card(headline,relative,
                                          {"credit":"Rockstar Games · promozionale"},art["image"],
@@ -544,7 +552,10 @@ def publish():
             photo=render_card(headline,relative,art["image"] if art else None)
         cover_kind=("approved_gameplay" if preview else "official_game_photo" if art else "original_illustration")
         dest=path/(key+".jpg")
-        photo.save(dest,"JPEG",quality=83,optimize=True,progressive=True,subsampling=0)
+        if diagram:
+            dest.write_bytes(inf.jpeg(diagram))
+        else:
+            photo.save(dest,"JPEG",quality=83,optimize=True,progressive=True,subsampling=0)
         data=dest.read_bytes()
         if not 8_000<=len(data)<=1_600_000 or not data.startswith(b"\xff\xd8\xff"):
             raise ValueError("Generated social card is not a valid lightweight JPEG")
@@ -556,6 +567,9 @@ def publish():
         if preview:
             alt_text="Screenshot di gameplay autorizzato: "+preview[0]["alt"]+" · Fonte: "+preview[0]["credit"]
             credit="Screenshot autorizzato · "+preview[0]["credit"]
+        elif diagram:
+            alt_text=inf.LABEL+": "+diagram["headline"]+". Non screenshot di gameplay."
+            credit=inf.LABEL+" · fonti nella guida"
         elif art:
             if relative in GUIDE_PHOTOS:
                 alt_text="Immagine promozionale Rockstar Games: "+GUIDE_PHOTOS[relative][1]+". Non mostra la procedura."
@@ -585,13 +599,19 @@ def publish():
              f'<meta property="og:image:type" content="image/jpeg">'
              f'<meta property="og:image:alt" content="{attr}">'
              f'<meta name="twitter:image:alt" content="{attr}">')
+        if diagram:
+            rev=inf.revision(diagram)
+            new+=f'<meta name="gta6:infographic-id" content="{diagram["id"]}"><meta name="gta6:infographic-revision" content="{rev}">'
+            print("REVIEWED_INFOGRAPHIC_CARD",relative,diagram["id"],rev,binary_hash)
         html=html.replace('</head>',new+f'<meta name="gta6:cover-kind" content="{cover_kind}"><meta name="gta6:cover-sha256" content="{binary_hash}"></head>',1)
         html,has_cover=insert_article_cover(html,relative,link,attr,credit,source_url)
         page.write_text(html,encoding="utf-8")
         entries.append({"path":relative,"image":link,"sha256":binary_hash,"artwork":art["name"] if art else None,
                         "approved_screenshot":preview[0]["id"] if preview else None,
                         "screenshot_credit":preview[0]["credit"] if preview else None,
-                        "article_cover":has_cover,"cover_kind":cover_kind,"cover_subject":subject_for_path(relative) if not art and not preview else None})
+                        "article_cover":has_cover,"cover_kind":cover_kind,
+                        "infographic_id":diagram["id"] if diagram else None,
+                        "cover_subject":subject_for_path(relative) if not art and not preview else None})
     if len(entries)<65:
         raise RuntimeError("Too few canonical pages to validate social cards")
     if len({x["image"] for x in entries})!=len(entries):
