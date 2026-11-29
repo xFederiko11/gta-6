@@ -240,6 +240,52 @@ jobs:
       - name: Deploy verified visual site
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+      - name: Verify published sitemap and robots over HTTP
+        run: |
+          python - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit
+          import time
+          import xml.etree.ElementTree as ET
+          base='https://xfederiko11.github.io/gta-6/'
+          def fetch(path):
+              url=base+path
+              for attempt in range(6):
+                  try:
+                      request=Request(url,headers={'Cache-Control':'no-cache','User-Agent':'GTA6Italia-Sitemap-QA/1.0'})
+                      with urlopen(request,timeout=20) as response:
+                          assert response.status==200 and response.geturl()==url
+                          return response.read(2000000), response.headers.get_content_type()
+                  except Exception:
+                      if attempt==5: raise
+                      time.sleep(5*(attempt+1))
+          sitemap_raw,sitemap_mime=fetch('sitemap.xml')
+          assert sitemap_mime in ('application/xml','text/xml'), sitemap_mime
+          sitemap=ET.fromstring(sitemap_raw)
+          ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          assert sitemap.tag==ns+'urlset'
+          locs=[]
+          for row in list(sitemap):
+              assert row.tag==ns+'url'
+              nodes=row.findall(ns+'loc')
+              assert len(nodes)==1 and nodes[0].text
+              loc=nodes[0].text.strip()
+              parsed=urlsplit(loc)
+              assert parsed.scheme=='https' and parsed.netloc=='xfederiko11.github.io'
+              assert parsed.path.startswith('/gta-6/') and parsed.path.endswith('/')
+              assert not parsed.query and not parsed.fragment and '%' not in parsed.path and '//' not in parsed.path
+              assert loc==base+parsed.path.removeprefix('/gta-6/')
+              locs.append(loc)
+          assert locs and len(locs)==len(set(locs))
+          robots_raw,robots_mime=fetch('robots.txt')
+          assert robots_mime=='text/plain', robots_mime
+          robots=robots_raw.decode('utf-8')
+          directives=[line.partition(':')[2].strip() for line in robots.splitlines()
+                      if line.partition(':')[0].strip().lower()=='sitemap']
+          assert directives==[base+'sitemap.xml'], directives
+          print('PUBLIC_SITEMAP_HTTP_XML_OK',len(locs),sitemap_mime,base+'sitemap.xml')
+          print('PUBLIC_ROBOTS_SITEMAP_OK',base+'robots.txt')
+          PY
       - name: Verify exact public photographic cover bytes (no Buffer access)
         run: |
           python - <<'PY'

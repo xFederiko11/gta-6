@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import shutil
@@ -122,6 +123,80 @@ def apply(root: Path = ROOT) -> dict:
     return {"removed_artifacts": sorted(removed), "updated_reader_pages": cleaned}
 
 
+
+def verify_sitemap(root: Path = ROOT) -> None:
+    """Keep the generated sitemap aligned with the public, canonical HTML pages."""
+    robots_path = root / "robots.txt"
+    if not robots_path.is_file():
+        raise ValueError("Missing public robots.txt")
+    sitemap_directives = []
+    for line in robots_path.read_text(encoding="utf-8").splitlines():
+        key, separator, value = line.partition(":")
+        if separator and key.strip().lower() == "sitemap":
+            sitemap_directives.append(value.strip())
+    if sitemap_directives != [BASE + "sitemap.xml"]:
+        raise ValueError("robots.txt must advertise exactly the project sitemap URL")
+
+    sitemap_path = root / "sitemap.xml"
+    try:
+        sitemap = ET.parse(sitemap_path).getroot()
+    except (ET.ParseError, OSError) as exc:
+        raise ValueError("Missing or malformed public sitemap.xml") from exc
+    if sitemap.tag != NS + "urlset":
+        raise ValueError("sitemap.xml must use the standard sitemap urlset namespace")
+
+    class PageMetadata(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.canonicals = []
+            self.robots = []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag.lower() == "link" and "canonical" in attrs.get("rel", "").lower().split():
+                self.canonicals.append(attrs.get("href", ""))
+            if tag.lower() == "meta" and attrs.get("name", "").lower() == "robots":
+                self.robots.append(attrs.get("content", ""))
+
+    locations = []
+    for row in list(sitemap):
+        if row.tag != NS + "url":
+            raise ValueError("sitemap.xml contains a non-url entry")
+        loc_nodes = row.findall(NS + "loc")
+        if len(loc_nodes) != 1 or not loc_nodes[0].text:
+            raise ValueError("Each sitemap URL must contain exactly one loc")
+        location = loc_nodes[0].text.strip()
+        parsed = urlsplit(location)
+        if (parsed.scheme != "https" or parsed.netloc != "xfederiko11.github.io"
+                or not parsed.path.startswith("/gta-6/") or parsed.query or parsed.fragment
+                or "%" in parsed.path or "\\" in parsed.path or "//" in parsed.path):
+            raise ValueError("Sitemap URL is outside the public project path: " + location)
+        relative = parsed.path.removeprefix("/gta-6/")
+        if (location != BASE + relative
+                or (relative and not relative.endswith("/"))
+                or any(part in {"", ".", ".."} for part in relative.rstrip("/").split("/") if relative)):
+            raise ValueError("Sitemap URL is not a normalized canonical route: " + location)
+        if location in locations:
+            raise ValueError("Duplicate sitemap URL: " + location)
+        locations.append(location)
+
+        relative_file = relative + "index.html" if relative else "index.html"
+        html_path = root / relative_file
+        if not html_path.is_file():
+            raise ValueError("Sitemap URL has no built HTML page: " + location)
+        metadata = PageMetadata()
+        metadata.feed(html_path.read_text(encoding="utf-8"))
+        metadata.close()
+        if metadata.canonicals != [location]:
+            raise ValueError("Sitemap URL does not match the page's single canonical: " + location)
+        directives = [part.strip().lower() for value in metadata.robots for part in value.split(",")]
+        if len(metadata.robots) != 1 or "noindex" in directives or "none" in directives:
+            raise ValueError("Sitemap includes a missing or noindex page: " + location)
+
+    if not locations:
+        raise ValueError("sitemap.xml contains no public URLs")
+
+
 def verify(root: Path = ROOT) -> None:
     # These ten legacy references have no documented redistribution permission.
     # Fail before upload even if a stale build cache copied an unused derivative.
@@ -156,6 +231,7 @@ def verify(root: Path = ROOT) -> None:
     for prefix in PRIVATE_PREFIXES:
         if BASE + prefix in sitemap:
             raise ValueError("Private path still in sitemap: " + prefix)
+    verify_sitemap(root)
 
 
 def main() -> None:
