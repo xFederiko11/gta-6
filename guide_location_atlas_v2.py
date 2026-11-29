@@ -24,6 +24,8 @@ def e(value):
 
 
 def validate(guides, locations, meditations):
+    # Reference-only command guides have no fixed place entries in the location atlas.
+    guides=[g for g in guides if not g.get("commands")]
     ids={g["id"] for g in guides}
     if locations.get("schema")!="gta6-verified-location-references-v2":
         raise ValueError("Unsupported location reference schema")
@@ -87,6 +89,8 @@ def meditate_landmarks(meditations):
 
 
 def render_guide(g, data, meditations):
+    if g.get("commands"):
+        return ""
     records=data["guides"].get(g["id"],[])
     if not records: raise ValueError("No map references for guide")
     inner=('<p>I collegamenti rimandano a <strong>mappe filtrate di terzi</strong> o '
@@ -104,6 +108,8 @@ def render_guide(g, data, meditations):
 
 
 def render_hub(guides, data, media, extras, get_local, approved=()):
+    # The hub lists only guides with documented geographic references.
+    guides=[g for g in guides if not g.get("commands")]
     cards=[]
     for g in sorted(guides,key=lambda x:(0 if x["id"]=="meditazione-capitolo-1" else 1,
           x["safe_title"].casefold())):

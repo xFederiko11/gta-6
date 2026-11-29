@@ -533,6 +533,32 @@ def guide(g,guides):
     details live *after* the action steps, in a closed native details panel.
     Never hide trophy-breaking prerequisites or invent gameplay evidence.
     """
+    if g.get('commands'):
+        path=g['canonical_path']
+        title=g['safe_title']
+        count=len(g['commands'])
+        body=legacy.crumbs([('Guide','guide-e-tutorial/'),(title,path)])
+        body+=('<section class="v-intro v-guide-intro" aria-label="Introduzione alla guida">'
+               '<span class="v-tag">'+e(g['tag'])+' · PS5 / PS5 Pro</span>'
+               '<h1>'+e(title)+'</h1>'
+               '<p>'+e(g['summary'])+'</p>'
+               '<span class="v-guide-step-count">'+str(count)+' comandi verificati</span>'
+               +(('<time class="v-guide-published" datetime="'+e(g['published'])+'">Pubblicata il '+e('/'.join(reversed(g['published'].split('-'))))+'</time>') if g.get('published') else '')
+               +'</section>')
+        body+='<div class="v-guide-layout v-guide-single"><article class="v-guide-main">'
+        body+=legacy.render_commands_guide(g)
+        body+='<aside class="v-notice"><strong>Prima di usare i comandi</strong>'+e(g.get('caution','Verifica lo schema dei comandi attivo nelle impostazioni.'))+'</aside>'
+        body+='<details class="v-guide-more" id="approfondimenti"><summary>Fonti, verifica e aggiornamenti</summary>'
+        body+=legacy.render_command_sources(g)
+        body+='</details></article></div>'
+        body+='<p class="v-guide-return"><a href="'+url('guide-e-tutorial/')+'">← Torna a tutte le guide</a></p>'
+        description=g['seo_description']
+        seo_title=guide_seo_title(title)
+        structured=legacy.schema_article(seo_title,description,url(path),None)
+        if g.get('published'):
+            structured['datePublished']=g['published']
+        legacy.write(path+'index.html',layout(seo_title,description,path,body,'guide',None,structured=structured))
+        return
     path=g['canonical_path']
     title=g['safe_title']
     count=len(g['steps'])
@@ -865,7 +891,7 @@ def guide(g,guides):
 
 def validate(guides):
     seen=set()
-    allowed={'powerpyx.com','www.powerpyx.com','insider-gaming.com','www.insider-gaming.com','www.pushsquare.com','www.gamesradar.com','www.gtabase.com','gtabase.com','gta.tech4gamers.com','www.videogameschronicle.com','www.pcgamer.com','www.dexerto.com','www.reddit.com','www.gamepro.de','www.youtube.com','youtube.com'}
+    allowed={'powerpyx.com','www.powerpyx.com','insider-gaming.com','www.insider-gaming.com','www.pushsquare.com','as.com','www.as.com','www.gamesradar.com','www.gtabase.com','gtabase.com','gta.tech4gamers.com','www.videogameschronicle.com','www.pcgamer.com','www.dexerto.com','www.reddit.com','www.gamepro.de','www.youtube.com','youtube.com'}
     for g in guides:
         if g['id'] in seen or not re.fullmatch(r'[a-z0-9-]+',g['id']):
             raise ValueError('Duplicate or invalid guide id')
@@ -909,7 +935,7 @@ def main():
     trophies=json.loads(Path('data/trofei.json').read_text(encoding='utf-8'))['trophies']
     map_rollout=validate_interactive_maps(guides,trophies,LOCATION_REFS,COLLECTIBLE_ROUTES)
     map_rollout.update(validate_curated_external_refs(EXTERNAL_MAP_REFS,guides,trophies,COLLECTIBLE_ROUTES))
-    GUIDE_MAP_PATHS={row['canonical_path'] for row in guides}
+    GUIDE_MAP_PATHS={row['canonical_path'] for row in guides if not row.get('commands')}
     MAP_RENDER_PATHS=set(TROPHY_MAP_PATHS)|GUIDE_MAP_PATHS|set(VEHICLE_MAP_ARTICLES)|{MAP_HUB_PATH,COLLECTIBLE_ROUTE_PATH,garage_guides.SOUTH}
     validate_advanced(ADVANCED,trophies)
     validate_provenance(PHOTO_REVIEW,MEDIA,guides)
@@ -1073,7 +1099,8 @@ def main():
         legacy.write(path+'index.html',layout(title+' | GTA 6 Italia',desc,path,body,'guide',structured={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':url(path),'inLanguage':'it-IT'}))
         new_paths.append(path)
     for g in guides:
-        guide(g,guides); new_paths.append(g['canonical_path'])
+        guide(g,guides)
+        new_paths.append(g['canonical_path'])
     for vp,vt,vd,vb in vehicle_progression.pages(BASE+'/'):
         legacy.write(vp+'index.html',layout(vt,vd,vp,vb,'guide',structured={'@context':'https://schema.org','@type':'Article','name':vt,'description':vd,'url':url(vp),'inLanguage':'it-IT'}))
         new_paths.append(vp)

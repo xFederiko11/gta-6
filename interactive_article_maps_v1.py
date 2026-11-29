@@ -61,7 +61,9 @@ def e(value): return escape(str(value),quote=True)
 
 
 def article_paths(guides,trophies):
-    g={x["canonical_path"]:x["id"] for x in guides}
+    # Reference-only command guides have no verifiable geographic locations.
+    mapped_guides=[x for x in guides if not x.get("commands")]
+    g={x["canonical_path"]:x["id"] for x in mapped_guides}
     t={"trofei/"+x["slug"]+"/" for x in trophies}
     if len(g)!=12 or len(t)!=55 or any(not SAFE_PATH.fullmatch(k) for k in [*g,*t]):
         raise ValueError("Exactly 12 guides and 55 trophy routes required")

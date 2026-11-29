@@ -4,6 +4,685 @@
   "source_note": "Procedure originali sintetizzate da quick_tips_v146.py del progetto bot; verifica patch e dati editoriali prima di pubblicazioni X.",
   "guides": [
     {
+      "id": "comandi-nascosti-ps5",
+      "title": "GTA 6: 20 comandi nascosti e trucchi su PS5 e PS5 Pro",
+      "tag": "Trucchi PS5",
+      "summary": "20 comandi DualSense per veicoli, combattimento, esplorazione e interazioni: combinazione dei tasti, contesto e fonti per PS5 e PS5 Pro.",
+      "steps": [
+        "Abbassati in auto: Jason o Lucia si abbassa al volante per nascondersi.",
+        "Esci lasciando il motore acceso: Scendi dal veicolo senza spegnerlo subito.",
+        "Segnala una svolta con gli indicatori: Attiva l’indicatore sinistro o destro.",
+        "Ispeziona da vicino a piedi: Attiva una visuale d’ispezione per guardarti attorno e leggere dettagli.",
+        "Apri le opzioni del veicolo: Apre il menu delle opzioni extra del mezzo, da cui puoi scegliere funzioni disponibili come luci o tetto.",
+        "Afferra e spingi un nemico: L2 + R2 avvia la presa; dopo, una direzione sulla levetta sinistra insieme a R2 spinge il nemico.",
+        "Attacca dalla portiera o dalla moto: In auto colpisci con la portiera; in moto sferri un calcio laterale.",
+        "Leggi i colori degli edifici sulla mappa: Il blu scuro indica edifici accessibili; il blu chiaro indica interni non accessibili.",
+        "Aggancia una persona mentre guidi: Punta il bersaglio individuale anche dal veicolo.",
+        "Fai il dito medio: Mostra il gesto a un personaggio o agli altri guidatori.",
+        "Accendi o spegni i fari: Alterna i fari del veicolo.",
+        "Siediti, riposa o appoggiati: Attiva l’animazione di riposo o di appoggio quando è disponibile.",
+        "Attiva o disattiva la radio rapidamente: Alterna la radio accesa e spenta senza aprire il menu completo.",
+        "Usa le scorciatoie mentre miri: Mentre miri: Triangolo cambia rapidamente arma lunga, R1 lancia esplosivi, sinistra cambia spalla, R3 usa l’ottica.",
+        "Siediti direttamente sul sedile posteriore: Entra sul retro senza girare attorno al veicolo.",
+        "Insulta chi ti è vicino alla guida: Il personaggio reagisce agli altri con un insulto.",
+        "Imposta una destinazione da un post Snapmatic: Apri le opzioni del post e scegli Imposta destinazione per segnare il luogo sulla mappa.",
+        "Mantieni l’andatura col primo scatto di R2: Il punto di resistenza adattiva aiuta a rispettare il limite di velocità della strada.",
+        "Conserva in modo permanente le armi dorate: Le varianti dorate uniche diventano permanenti nell’inventario quando le riponi nel bagagliaio o nell’armadietto di un negozio d’armi.",
+        "Fai seguire il partner in una seconda auto: Il partner guida un veicolo e ti segue mentre tu ne conduci un altro."
+      ],
+      "commands": [
+        {
+          "poster_item": 1,
+          "id": "post-01",
+          "dedupe_key": "post-1",
+          "group": "Veicoli",
+          "title": "Abbassati in auto",
+          "input_steps": [
+            {
+              "verb": "Tieni premuto",
+              "keys": [
+                {
+                  "label": "○",
+                  "name": "Cerchio",
+                  "tone": "circle"
+                }
+              ]
+            }
+          ],
+          "function": "Jason o Lucia si abbassa al volante per nascondersi.",
+          "context": "Parcheggia in un punto discreto quando la polizia cerca la tua identità ma non riconosce l’auto; non garantisce che la ricerca finisca.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 2,
+          "id": "post-02",
+          "dedupe_key": "post-2",
+          "group": "Veicoli",
+          "title": "Esci lasciando il motore acceso",
+          "input_steps": [
+            {
+              "verb": "Tocca due volte",
+              "keys": [
+                {
+                  "label": "△",
+                  "name": "Triangolo",
+                  "tone": "triangle"
+                },
+                {
+                  "label": "△",
+                  "name": "Triangolo",
+                  "tone": "triangle"
+                }
+              ]
+            }
+          ],
+          "function": "Scendi dal veicolo senza spegnerlo subito.",
+          "context": "Utile per preparare una fuga o lasciare l’auto pronta per ripartire.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 3,
+          "id": "post-03",
+          "dedupe_key": "post-3",
+          "group": "Veicoli",
+          "title": "Segnala una svolta con gli indicatori",
+          "input_steps": [
+            {
+              "verb": "Tocca",
+              "keys": [
+                {
+                  "label": "←",
+                  "name": "Freccia sinistra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            },
+            {
+              "verb": "oppure",
+              "keys": [
+                {
+                  "label": "→",
+                  "name": "Freccia destra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            }
+          ],
+          "function": "Attiva l’indicatore sinistro o destro.",
+          "context": "Mentre guidi un’auto o una moto; il traffico reagisce alle indicazioni secondo la fonte.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 4,
+          "id": "post-04",
+          "dedupe_key": "post-4",
+          "group": "Esplorazione",
+          "title": "Ispeziona da vicino a piedi",
+          "input_steps": [
+            {
+              "verb": "Da fermo, tieni",
+              "keys": [
+                {
+                  "label": "L2",
+                  "name": "L2",
+                  "tone": "shoulder"
+                }
+              ]
+            },
+            {
+              "verb": "e premi",
+              "keys": [
+                {
+                  "label": "R3",
+                  "name": "Levetta destra",
+                  "tone": "stick"
+                }
+              ]
+            }
+          ],
+          "function": "Attiva una visuale d’ispezione per guardarti attorno e leggere dettagli.",
+          "context": "Resta fermo e mantieni L2 mentre muovi la visuale: non è una visuale interna dell’auto né una modalità FPS completa.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 5,
+          "id": "post-05",
+          "dedupe_key": "post-5",
+          "group": "Veicoli",
+          "title": "Apri le opzioni del veicolo",
+          "input_steps": [
+            {
+              "verb": "Tieni",
+              "keys": [
+                {
+                  "label": "←",
+                  "name": "Freccia sinistra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            },
+            {
+              "verb": "spingi in alto",
+              "keys": [
+                {
+                  "label": "↑",
+                  "name": "Levetta destra verso l’alto",
+                  "tone": "stick"
+                }
+              ]
+            }
+          ],
+          "function": "Apre il menu delle opzioni extra del mezzo, da cui puoi scegliere funzioni disponibili come luci o tetto.",
+          "context": "Le voci cambiano in base al veicolo; tieni la croce direzionale sinistra e usa la levetta destra verso l’alto per accedere al menu.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 6,
+          "id": "post-06",
+          "dedupe_key": "post-6",
+          "group": "Combattimento",
+          "title": "Afferra e spingi un nemico",
+          "input_steps": [
+            {
+              "verb": "Premi insieme",
+              "keys": [
+                {
+                  "label": "L2",
+                  "name": "L2",
+                  "tone": "shoulder"
+                },
+                {
+                  "label": "R2",
+                  "name": "R2",
+                  "tone": "shoulder"
+                }
+              ]
+            },
+            {
+              "verb": "dopo averlo afferrato: inclina la levetta sinistra e premi",
+              "keys": [
+                {
+                  "label": "R2",
+                  "name": "R2",
+                  "tone": "shoulder"
+                }
+              ]
+            }
+          ],
+          "function": "L2 + R2 avvia la presa; dopo, una direzione sulla levetta sinistra insieme a R2 spinge il nemico.",
+          "context": "Funziona nel combattimento ravvicinato quando il bersaglio è a portata. Segui lo stato dell’animazione prima del secondo input.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 7,
+          "id": "post-07",
+          "dedupe_key": "post-7",
+          "group": "Combattimento",
+          "title": "Attacca dalla portiera o dalla moto",
+          "input_steps": [
+            {
+              "verb": "Premi mentre guidi",
+              "keys": [
+                {
+                  "label": "□",
+                  "name": "Quadrato",
+                  "tone": "square"
+                }
+              ]
+            }
+          ],
+          "function": "In auto colpisci con la portiera; in moto sferri un calcio laterale.",
+          "context": "Avvicinati a un bersaglio. Il tasto è uguale ma l’azione cambia con il mezzo; le due varianti sono raccolte qui per non contarle due volte.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 8,
+          "id": "post-08",
+          "dedupe_key": "post-8",
+          "group": "Esplorazione",
+          "title": "Leggi i colori degli edifici sulla mappa",
+          "input_steps": [
+            {
+              "verb": "Nessun tasto: apri la mappa",
+              "keys": []
+            }
+          ],
+          "function": "Il blu scuro indica edifici accessibili; il blu chiaro indica interni non accessibili.",
+          "context": "Usa la legenda per scegliere dove provare a entrare. È un’indicazione della mappa, non una combinazione di tasti.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 9,
+          "id": "post-09",
+          "dedupe_key": "post-9",
+          "group": "Combattimento",
+          "title": "Aggancia una persona mentre guidi",
+          "input_steps": [
+            {
+              "verb": "Tieni premuto",
+              "keys": [
+                {
+                  "label": "↑",
+                  "name": "Freccia su della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            }
+          ],
+          "function": "Punta il bersaglio individuale anche dal veicolo.",
+          "context": "Mentre sei alla guida, mantieni la freccia su sulla croce direzionale; la fonte descrive lo stesso aggancio usato a piedi.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 10,
+          "id": "post-10",
+          "dedupe_key": "post-10",
+          "group": "Interazioni",
+          "title": "Fai il dito medio",
+          "input_steps": [
+            {
+              "verb": "A piedi: tieni",
+              "keys": [
+                {
+                  "label": "L2",
+                  "name": "L2",
+                  "tone": "shoulder"
+                },
+                {
+                  "label": "R1",
+                  "name": "R1",
+                  "tone": "shoulder"
+                }
+              ]
+            },
+            {
+              "verb": "In auto: premi",
+              "keys": [
+                {
+                  "label": "R1",
+                  "name": "R1",
+                  "tone": "shoulder"
+                }
+              ],
+              "connector": "oppure"
+            }
+          ],
+          "function": "Mostra il gesto a un personaggio o agli altri guidatori.",
+          "context": "A piedi mantieni L2 sul bersaglio; alla guida la fonte indica R1. È un gesto, non un attacco.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 11,
+          "id": "post-11",
+          "dedupe_key": "post-11",
+          "group": "Veicoli",
+          "title": "Accendi o spegni i fari",
+          "input_steps": [
+            {
+              "verb": "Premi",
+              "keys": [
+                {
+                  "label": "○",
+                  "name": "Cerchio",
+                  "tone": "circle"
+                }
+              ]
+            }
+          ],
+          "function": "Alterna i fari del veicolo.",
+          "context": "Quando sei a bordo, utile per controllare l’illuminazione. È diverso dal tenere Cerchio premuto per abbassarsi o riposare.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 12,
+          "id": "post-12",
+          "dedupe_key": "post-12",
+          "group": "Interazioni",
+          "title": "Siediti, riposa o appoggiati",
+          "input_steps": [
+            {
+              "verb": "Avvicinati a una superficie e tieni",
+              "keys": [
+                {
+                  "label": "○",
+                  "name": "Cerchio",
+                  "tone": "circle"
+                }
+              ]
+            }
+          ],
+          "function": "Attiva l’animazione di riposo o di appoggio quando è disponibile.",
+          "context": "A piedi vicino a una superficie adatta; aspetta che appaia o si attivi l’interazione.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 13,
+          "id": "post-13",
+          "dedupe_key": "post-13",
+          "group": "Veicoli",
+          "title": "Attiva o disattiva la radio rapidamente",
+          "input_steps": [
+            {
+              "verb": "Tocca due volte",
+              "keys": [
+                {
+                  "label": "←",
+                  "name": "Freccia sinistra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            }
+          ],
+          "function": "Alterna la radio accesa e spenta senza aprire il menu completo.",
+          "context": "In un veicolo. Per cambiare stazione usa invece il menu radio tenendo la croce direzionale sinistra.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 14,
+          "id": "post-14",
+          "dedupe_key": "post-14",
+          "group": "Combattimento",
+          "title": "Usa le scorciatoie mentre miri",
+          "input_steps": [
+            {
+              "verb": "Per cambiare arma lunga, premi",
+              "keys": [
+                {
+                  "label": "△",
+                  "name": "Triangolo",
+                  "tone": "triangle"
+                }
+              ]
+            },
+            {
+              "verb": "oppure per lanciare un esplosivo, premi",
+              "keys": [
+                {
+                  "label": "R1",
+                  "name": "R1",
+                  "tone": "shoulder"
+                }
+              ],
+              "connector": "oppure"
+            },
+            {
+              "verb": "oppure per cambiare spalla, tocca",
+              "keys": [
+                {
+                  "label": "←",
+                  "name": "Freccia sinistra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ],
+              "connector": "oppure"
+            },
+            {
+              "verb": "oppure per usare l’ottica, premi",
+              "keys": [
+                {
+                  "label": "R3",
+                  "name": "Levetta destra",
+                  "tone": "stick"
+                }
+              ],
+              "connector": "oppure"
+            }
+          ],
+          "function": "Mentre miri: Triangolo cambia rapidamente arma lunga, R1 lancia esplosivi, sinistra cambia spalla, R3 usa l’ottica.",
+          "context": "Le azioni dipendono dall’arma equipaggiata e dal contesto di mira; verifica i prompt e non confonderle con i comandi a piedi.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 15,
+          "id": "post-15",
+          "dedupe_key": "post-15",
+          "group": "Veicoli",
+          "title": "Siediti direttamente sul sedile posteriore",
+          "input_steps": [
+            {
+              "verb": "Vicino a una porta posteriore, tieni",
+              "keys": [
+                {
+                  "label": "△",
+                  "name": "Triangolo",
+                  "tone": "triangle"
+                }
+              ]
+            }
+          ],
+          "function": "Entra sul retro senza girare attorno al veicolo.",
+          "context": "Disponibile sui veicoli che hanno posti posteriori accessibili.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        },
+        {
+          "poster_item": 16,
+          "id": "post-16",
+          "dedupe_key": "post-16",
+          "group": "Interazioni",
+          "title": "Insulta chi ti è vicino alla guida",
+          "input_steps": [
+            {
+              "verb": "Premi",
+              "keys": [
+                {
+                  "label": "R3",
+                  "name": "Levetta destra",
+                  "tone": "stick"
+                }
+              ]
+            }
+          ],
+          "function": "Il personaggio reagisce agli altri con un insulto.",
+          "context": "In un veicolo, premi la levetta destra quando ci sono persone vicine; la reazione può dipendere dalla situazione.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 17,
+          "id": "post-17",
+          "dedupe_key": "post-17",
+          "group": "Esplorazione",
+          "title": "Imposta una destinazione da un post Snapmatic",
+          "input_steps": [
+            {
+              "verb": "Su una pubblicazione Snapmatic, premi",
+              "keys": [
+                {
+                  "label": "□",
+                  "name": "Quadrato",
+                  "tone": "square"
+                }
+              ]
+            }
+          ],
+          "function": "Apri le opzioni del post e scegli Imposta destinazione per segnare il luogo sulla mappa.",
+          "context": "Funziona con post che mostrano una posizione utile; non tutti i contenuti hanno una destinazione selezionabile.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 18,
+          "id": "post-18",
+          "dedupe_key": "post-18",
+          "group": "Veicoli",
+          "title": "Mantieni l’andatura col primo scatto di R2",
+          "input_steps": [
+            {
+              "verb": "Premi gradualmente fino alla prima resistenza",
+              "keys": [
+                {
+                  "label": "R2",
+                  "name": "R2",
+                  "tone": "shoulder"
+                }
+              ]
+            }
+          ],
+          "function": "Il punto di resistenza adattiva aiuta a rispettare il limite di velocità della strada.",
+          "context": "Richiede la resistenza adattiva DualSense attiva nelle Impostazioni; è un riferimento tattile e non un valore numerico sul display.",
+          "source_ids": [
+            "meristation",
+            "push-square",
+            "rockstar"
+          ]
+        },
+        {
+          "poster_item": 19,
+          "id": "post-19",
+          "dedupe_key": "post-19",
+          "group": "Combattimento",
+          "title": "Conserva in modo permanente le armi dorate",
+          "input_steps": [
+            {
+              "verb": "Nessuna combo: riponi l’arma nel bagagliaio o nell’armadietto",
+              "keys": []
+            }
+          ],
+          "function": "Le varianti dorate uniche diventano permanenti nell’inventario quando le riponi nel bagagliaio o nell’armadietto di un negozio d’armi.",
+          "context": "Non basta raccoglierle: verifica di averle conservate in uno dei due luoghi indicati.",
+          "source_ids": [
+            "meristation"
+          ]
+        },
+        {
+          "poster_item": 20,
+          "id": "post-20",
+          "dedupe_key": "post-20",
+          "group": "Interazioni",
+          "title": "Fai seguire il partner in una seconda auto",
+          "input_steps": [
+            {
+              "verb": "Vicino al primo mezzo, tieni",
+              "keys": [
+                {
+                  "label": "→",
+                  "name": "Freccia destra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            },
+            {
+              "verb": "ordina al partner di guidare con",
+              "keys": [
+                {
+                  "label": "×",
+                  "name": "Croce",
+                  "tone": "cross"
+                }
+              ]
+            },
+            {
+              "verb": "sali sulla seconda auto, poi tieni",
+              "keys": [
+                {
+                  "label": "→",
+                  "name": "Freccia destra della croce direzionale",
+                  "tone": "dpad"
+                }
+              ]
+            },
+            {
+              "verb": "seleziona Seguimi con",
+              "keys": [
+                {
+                  "label": "□",
+                  "name": "Quadrato",
+                  "tone": "square"
+                }
+              ]
+            }
+          ],
+          "function": "Il partner guida un veicolo e ti segue mentre tu ne conduci un altro.",
+          "context": "Nel menu del partner le opzioni dipendono dalla situazione; verifica le etichette a schermo dopo ogni cambio di veicolo.",
+          "source_ids": [
+            "meristation",
+            "push-square"
+          ]
+        }
+      ],
+      "command_schema": "gta6-hidden-controls-v1",
+      "verified_on": "2026-11-29",
+      "sources": [
+        {
+          "id": "meristation",
+          "name": "MeriStation",
+          "url": "https://as.com/meristation/guia_pagina/28-consejos-trucos-controles-y-acciones-avanzadas-que-gta-6-no-te-explica-tan-bien-como-deberia-f202611-n/",
+          "scope": "Verifica le 20 voci dell’infografica e descrive i relativi contesti; aggiornato il 26 novembre 2026."
+        },
+        {
+          "id": "push-square",
+          "name": "Push Square",
+          "url": "https://www.pushsquare.com/guides/gta-6-secret-controls-the-game-doesnt-tell-you",
+          "scope": "Conferma lo schema Default e i comandi di veicoli, ispezione, radio e partner."
+        },
+        {
+          "id": "rockstar",
+          "name": "Rockstar Support",
+          "url": "https://support.rockstargames.com/articles/4jUHNdP22SmaKSF8DWqhXC/how-to-change-grand-theft-auto-vi-settings",
+          "scope": "Conferma che Control Scheme e funzioni DualSense sono configurabili; non certifica ogni comando nascosto."
+        },
+        {
+          "id": "x-post",
+          "name": "Post X di partenza",
+          "url": "https://x.com/xFederiko11/status/2127003240189280546",
+          "scope": "Infografica originale sottoposta a verifica voce per voce; non è l’unica prova tecnica."
+        }
+      ],
+      "source_label": "MeriStation",
+      "source_url": "https://as.com/meristation/guia_pagina/28-consejos-trucos-controles-y-acciones-avanzadas-que-gta-6-no-te-explica-tan-bien-como-deberia-f202611-n/",
+      "source_note": "Le voci dell’infografica X sono state ricontrollate una per una; il post di partenza non è usato come unica prova.",
+      "related_guides": [
+        "viaggio-rapido-taxi",
+        "studiare-animali",
+        "scansionare-veicoli"
+      ],
+      "benefit": "20 voci dell’infografica originale, controllate con fonti di gameplay e distinte per veicoli, combattimento, esplorazione e interazioni.",
+      "caution": "Schema Default del DualSense. Alcune voci sono letture dell’interfaccia e non combinazioni. Le istruzioni di mira, fari e interazioni dipendono dalla situazione; le funzioni DualSense possono essere disattivate nelle Impostazioni.",
+      "related_trophy": null
+    },
+    {
       "id": "soldi-2500-three-sheets-liquor",
       "title": "GTA 6: fino a circa 2.500 GTA$ al Three Sheets Liquor",
       "tag": "Soldi",

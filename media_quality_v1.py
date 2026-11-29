@@ -36,6 +36,9 @@ def audit(root=ROOT):
     if save.is_file(): guides.append(save)
     for page in sorted(guides):
         text=page.read_text(encoding='utf-8')
+        # Reference-only command sheets have no gameplay screenshot slots.
+        if 'class="commands-guide"' in text:
+            continue
         # Read only article content, not related-guide cards or site navigation.
         marker='<article class="v-guide-main">'
         if marker not in text: continue

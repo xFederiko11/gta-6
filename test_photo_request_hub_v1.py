@@ -57,10 +57,12 @@ class CommunityPhotoHubTests(unittest.TestCase):
         available={"save-car","register-car","scooter-phone","scooter-menu","liquor-store","shirley-house","taxi-phone","taxi-ride"}
         body,report=render(guides,requests,media,extras,lambda key:key if key in available else None)
         self.assertEqual(report["schema"],"gta6-community-photo-requests-v1")
-        self.assertEqual(report["guides"],len(guides))
-        self.assertEqual(len(guides),12)
-        self.assertEqual(report["photo_role_examples"],len(guides)*5)
+        photo_guides=[g for g in guides if not g.get("commands")]
+        self.assertEqual(report["guides"],len(photo_guides))
+        self.assertEqual(len(photo_guides),12)
+        self.assertEqual(report["photo_role_examples"],len(photo_guides)*5)
         self.assertEqual(len(report["entries"]),12)
+        self.assertNotIn('data-photo-guide="comandi-nascosti-ps5"',body)
         self.assertEqual(body.count('data-photo-guide='),12)
         self.assertEqual(body.count('data-visual-request-photo='),60)
         self.assertEqual(body.count('<details class="v-photo-hub-details">'),12)
@@ -89,8 +91,10 @@ class CommunityPhotoHubTests(unittest.TestCase):
 
     def test_bad_manifests_fail_before_publication(self):
         guides, requests, media, extras=load_data()
+        photo_guides=[g for g in guides if not g.get("commands")]
+        missing_guide=photo_guides[0]["id"]
         with self.assertRaises(ValueError):
-            render(guides[:-1],requests,media,extras,lambda _:None)
+            render([g for g in guides if g["id"]!=missing_guide],requests,media,extras,lambda _:None)
         corrupted=dict(requests); corrupted[guides[0]["id"]]=["Only one role"]
         with self.assertRaises(ValueError):
             render(guides,corrupted,media,extras,lambda _:None)

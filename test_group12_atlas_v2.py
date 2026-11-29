@@ -58,6 +58,8 @@ class Group12AtlasTests(unittest.TestCase):
     def test_every_guide_has_sourced_places_and_no_fake_pins(self):
         _,_,guides,loc,med,media,extras=fixtures()
         self.assertTrue(validate_places(guides,loc,med))
+        command=next(g for g in guides if g.get("commands"))
+        self.assertEqual(render_guide(command,loc,med),"")
         total=sum(len(v) for v in loc["guides"].values())
         self.assertEqual(len(loc["guides"]),12)
         self.assertEqual(total,19)
@@ -78,6 +80,7 @@ class Group12AtlasTests(unittest.TestCase):
         self.assertIn("Nessun pin",money)
         hub=render_hub(guides,loc,media,extras,lambda key:None)
         self.assertEqual(hub.count('data-location-guide='),12)
+        self.assertNotIn('data-location-guide="comandi-nascosti-ps5"',hub)
         self.assertIn(BASE+"screenshot-ps5/",hub)
         self.assertNotIn("lat=",hub)
         self.assertNotIn("<iframe",hub)

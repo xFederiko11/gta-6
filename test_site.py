@@ -1,5 +1,6 @@
 """Offline validation of generated GTA 6 Pages. No scraping or API calls."""
 from __future__ import annotations
+from collections import Counter
 import json
 from datetime import datetime, timezone
 import html
@@ -69,6 +70,19 @@ class PortalTests(unittest.TestCase):
             html=(self.out/"guide-e-tutorial"/guide["id"]/"index.html").read_text(encoding="utf-8")
             self.assertIn(guide["title"],html)
             self.assertIn(guide["source_url"].replace("&","&amp;"),html)
+            if guide.get("commands"):
+                commands=guide["commands"]
+                self.assertEqual(len(commands),20)
+                self.assertEqual(Counter(command["group"] for command in commands),Counter({"Veicoli":8,"Combattimento":5,"Esplorazione":3,"Interazioni":4}))
+                self.assertEqual(len({command["id"] for command in commands}),20)
+                self.assertEqual(len({command["dedupe_key"] for command in commands}),20)
+                self.assertEqual(sorted(command["poster_item"] for command in commands),list(range(1,21)))
+                self.assertEqual(html.count('class="command-card"'),20)
+                self.assertIn('id="procedura" class="v-tutorial"',html)
+                self.assertIn('class="commands-infographic"',html)
+                self.assertIn("commands-guide-v1.css",html)
+                self.assertEqual(html.count("data-guide-step="),20)
+                continue
             procedural=re.search(r"<h2>🎯 Procedura passo passo</h2><ol>(.*?)</ol>",html,re.S)
             self.assertIsNotNone(procedural)
             self.assertEqual(procedural.group(1).count("<li>"),len(guide["steps"]))
@@ -93,6 +107,18 @@ class PortalTests(unittest.TestCase):
         self.assertIn("loading=\"lazy\"",page)
         for guide in self.guides:
             self.assertIn(guide["title"],page)
+            if guide.get("commands"):
+                self.assertEqual(guide["tag"],"Trucchi PS5")
+                for related_id in guide["related_guides"]:
+                    self.assertIn(related_id+"/",page)
+        commands=next(guide for guide in self.guides if guide.get("commands"))
+        self.assertEqual(len(commands["sources"]),4)
+        command_css=(self.out/"assets"/"commands-guide-v1.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width: 680px)",command_css)
+        self.assertIn("grid-template-columns: minmax(0,1fr)",command_css)
+        command_page=(self.out/"guide-e-tutorial"/commands["id"]/"index.html").read_text(encoding="utf-8")
+        for glyph in ("△","○","×","□"):
+            self.assertIn(glyph,command_page)
         related=(self.out/"guide-e-tutorial"/"studiare-animali"/"index.html").read_text(encoding="utf-8")
         self.assertIn("70-sfide-100-percento/",related)
         self.assertIn("scansionare-veicoli/",related)
@@ -100,9 +126,25 @@ class PortalTests(unittest.TestCase):
         self.assertIn("data-medal-tracker",trophy)
         self.assertIn("data-video-id=",trophy)
 
+    def test_command_reference_is_excluded_from_operational_briefs(self):
+        from operational_brief_v1 import validate,render
+        briefs=json.loads(Path("data/guide_operational_briefs_v1.json").read_text(encoding="utf-8"))
+        visual=json.loads(Path("data/visual_guides.json").read_text(encoding="utf-8"))["guides"]
+        guides=self.guides+visual
+        self.assertTrue(validate(briefs,guides))
+        command=next(g for g in self.guides if g.get("commands"))
+        self.assertEqual(render(briefs,command),"")
+
     def test_guide_steps_are_readable_without_javascript(self):
         for guide in self.guides:
             markup=(self.out/"guide-e-tutorial"/guide["id"]/"index.html").read_text(encoding="utf-8")
+            if guide.get("commands"):
+                self.assertIn('class="command-card"',markup)
+                self.assertIn('class="guide-step-text"',markup)
+                self.assertIn("Solo su questo dispositivo",markup)
+                self.assertIn("senza collegamento PSN",markup)
+                self.assertIn("Copia i 20 comandi",markup)
+                continue
             self.assertIn("<h2>🎯 Procedura passo passo</h2><ol>",markup)
             self.assertIn('class="guide-step-text"',markup)
             self.assertIn('type="checkbox"',markup)

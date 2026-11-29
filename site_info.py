@@ -30,6 +30,8 @@ def sources_for(path: str) -> tuple[str, ...]:
     shared = ("build_site.py", "site_info.py", "site/assets/style.css", "social_preview.py",
               "cinematic_site.py", "site/assets/cinematic-v3.css", "site/assets/cinematic-v3.js",
               "site/assets/hero-slideshow.css", "site/assets/hero-slideshow.js")
+    if path == "guide-e-tutorial/comandi-nascosti-ps5/":
+        return shared + ("data/guide.json", "commands_guide_v1.py", "site/assets/commands-guide-v1.css")
     if path.startswith(("articoli/", "media/rockstar/")) or path == "":
         shared += ("editorial_articles.py", "data/articles.json", "site/assets/editorial-articles.css",
                    "article_chronology_v1.py","data/publication_dates_v1.json","site/assets/article-chronology-v1.js",

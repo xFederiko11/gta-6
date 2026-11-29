@@ -135,6 +135,8 @@ class ConsentPhotoTests(unittest.TestCase):
         self.assertEqual(render_approved_for_guide(guides[0],registry),"")
         html=render_intake(guides,requests,registry)
         self.assertEqual(html.count('data-guide-link='),12)
+        self.assertNotIn('data-guide-link="guide-e-tutorial/comandi-nascosti-ps5/"',html)
+        self.assertNotIn('data-photo-guide="comandi-nascosti-ps5"',html)
         self.assertEqual(html.count('data-photo-guide='),60)
         self.assertEqual(html.count('data-photo-guide="jack-of-hearts-36-cards"'),5)
         self.assertIn('data-photo-intake',html)

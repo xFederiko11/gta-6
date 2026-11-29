@@ -41,6 +41,7 @@ class EmbedMapTests(unittest.TestCase):
         self.assertEqual([x["embed"] for x in report["providers"]],[PRIMARY,SECONDARY])
         g,t=article_paths(guides,trophies)
         self.assertEqual(len(g),12)
+        self.assertNotIn("guide-e-tutorial/comandi-nascosti-ps5/",g)
         self.assertIn("guide-e-tutorial/jack-of-hearts-36-cards/", g)
         self.assertEqual(len(t),55)
         self.assertTrue(all(x.startswith("trofei/") for x in t))
@@ -99,7 +100,8 @@ class EmbedMapTests(unittest.TestCase):
     def test_invalid_source_data_fails_closed(self):
         guides,trophies,loc,points,med=fixture()
         broken=deepcopy(loc)
-        broken["guides"][guides[0]["id"]][0]["precision"]="exact"
+        mapped_guide=next(g for g in guides if not g.get("commands"))
+        broken["guides"][mapped_guide["id"]][0]["precision"]="exact"
         with self.assertRaises(ValueError):
             validate(guides,trophies,broken,points)
         broken=deepcopy(points)

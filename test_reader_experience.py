@@ -121,6 +121,7 @@ class ReaderTests(unittest.TestCase):
     def test_12_guides_are_complete_linear_articles_without_navigation(self):
         guides=json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides']
         guides+=json.loads(Path('data/visual_guides.json').read_text(encoding='utf-8'))['guides']
+        guides=[g for g in guides if not g.get('commands')]
         self.assertEqual(len(guides),12)
         css=Path('site/assets/guide-flow-v1.css').read_text(encoding='utf-8')
         js=Path('site/assets/guide-flow-v1.js').read_text(encoding='utf-8')
@@ -141,6 +142,12 @@ class ReaderTests(unittest.TestCase):
                 self.assertNotIn('class="v-step" hidden',html)
                 self.assertLess(html.index('<ol class="v-steps">'),
                                 html.index('class="v-guide-more"'))
+        command=next(g for g in json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides'] if g.get('commands'))
+        command_path=command.get('canonical_path') or 'guide-e-tutorial/'+command['id']+'/'
+        command_html=(ROOT/command_path/'index.html').read_text(encoding='utf-8')
+        self.assertEqual(command_html.count('class="command-card"'),20)
+        self.assertIn('commands-guide-v1.css?v=',command_html)
+        self.assertIn('class="commands-infographic"',command_html)
         for path in ('index.html','trofei/index.html','hdr-oled/index.html'):
             html=(ROOT/path).read_text(encoding='utf-8')
             self.assertNotIn('guide-flow-v1.js?v=',html,path)

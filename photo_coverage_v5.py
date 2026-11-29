@@ -26,6 +26,8 @@ def e(v):return escape(str(v),quote=True)
 
 
 def audit(guides,requests,registry,provenance):
+    # Command-reference guides have no screenshot steps; keep them out of this photo workboard.
+    guides=[g for g in guides if not g.get("commands")]
     ids={x["id"] for x in guides}
     if len(ids)!=12 or len(guides)!=12 or ids!=set(requests):
         raise ValueError("Exactly 12 real guides and role lists required")
