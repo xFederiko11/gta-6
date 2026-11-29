@@ -25,6 +25,7 @@ from kenton_tutorial_v1 import render as render_kenton_tutorial
 from bret_tutorial_v1 import render as render_bret_tutorial
 from social_preview import render as render_social_preview
 from guide_source_validation import validate_guide_source
+from commands_guide_v1 import render as render_commands_guide, render_sources as render_command_sources
 
 BASE = "https://xfederiko11.github.io/gta-6"
 OUT = Path(os.getenv("SITE_OUT", "_site"))
@@ -101,6 +102,8 @@ def layout(title, desc, path, body, section=None, image=None, robots="index,foll
          ("Scoperte","scoperte/",section=="community")]
     links="".join(f'<a href="{url(p)}"'+(' aria-current="page"' if selected else '')+f'>{e(n)}</a>' for n,p,selected in nav)
     modified=iso_modified(path)
+    command_styles = url("assets/commands-guide-v1.css") + "?v=1"
+    extra_styles = f'<link rel="stylesheet" href="{command_styles}" media="all">' if path == "guide-e-tutorial/comandi-nascosti-ps5/" else ""
     if structured:
         structured=dict(structured)
         structured["dateModified"]=modified
@@ -112,7 +115,7 @@ def layout(title, desc, path, body, section=None, image=None, robots="index,foll
                 structured["datePublished"]=publication
     meta=news_meta(title,desc,canonical,image,robots=robots,structured=structured,modified=modified)
     info=page_meta(canonical,path)
-    return (f'<!doctype html><html lang="it"><head>{meta}</head><body>'
+    return (f'<!doctype html><html lang="it"><head>{meta}{extra_styles}</head><body>'
        '<a class="skip" href="#contenuto">Vai al contenuto</a>'
        '<header class="site-header"><div class="wrap header-inner">'
        f'<a class="brand" href="{url()}"><strong>GTA 6</strong> / ITALIA</a>'
@@ -402,6 +405,7 @@ def guide_detail(g, tro):
     related=next((t for t in tro if t["number"]==num),None)
     intro=crumbs([("Guide e tutorial","guide-e-tutorial/"),(g["title"],path)])
     step_revision=hashlib.sha256("\n".join(g["steps"]).encode("utf-8")).hexdigest()[:12]
+    command_mode=bool(g.get("commands"))
     steps="".join(
         f'<li><label class="guide-step-option"><input type="checkbox" data-guide-step="{n}" '
         f'aria-label="Passaggio {n} completato">'
@@ -423,7 +427,7 @@ def guide_detail(g, tro):
     else:
         photo=""
     theme=g["tag"]
-    guide_source = "Insider Gaming" if "insider-gaming.com" in g["source_url"] else "PowerPyx"
+    guide_source = g.get("source_label") or ("Insider Gaming" if "insider-gaming.com" in g["source_url"] else "PowerPyx")
     spoiler_guard = g["tag"] == "Soldi"
     intro_block=f'''{intro}<section class="guide-hero"><span class="eyebrow">🎮 {e(theme)} · GTA VI PS5 / PS5 Pro</span>
     <h1>{e(g["title"])}</h1><p class="lead">{e(g["summary"])}</p>
@@ -438,7 +442,10 @@ def guide_detail(g, tro):
         -(num is not None and item.get("related_trophy")==num),
         -(item["tag"]==g["tag"]),
         item["title"].casefold()))
-    suggestions=other_guides[:3]
+    preferred_ids=g.get("related_guides",[])
+    preferred=[item for preferred_id in preferred_ids for item in other_guides if item["id"]==preferred_id]
+    preferred_ids={item["id"] for item in preferred}
+    suggestions=(preferred+[item for item in other_guides if item["id"] not in preferred_ids])[:3]
     cards="".join(
         f'<a class="discovery-card" href="{url(guide_path(item))}">'
         f'<span class="discovery-label">🎮 {e(item["tag"])}</span>'
@@ -452,23 +459,27 @@ def guide_detail(g, tro):
         + f'<p>{e(g["benefit"])}</p></div>'
         +photo
         + ('<p class="v-spoiler-warning" role="note">⚠️ <strong>Attenzione spoiler:</strong> qui trovi luoghi, passaggi e possibili eventi della storia.</p>' if spoiler_guard else '')
-        + f'<section id="passaggi" class="guide-steps" data-guide-steps="{e(g["id"])}" data-guide-version="{step_revision}">'
-        + f'<div class="guide-steps-header"><span class="eyebrow">CHECKLIST PERSONALE</span>'
-        + f'<span class="guide-steps-count" data-guide-count aria-live="polite">0 / {len(g["steps"])}</span></div>'
-        + f'<h2>🎯 Procedura passo passo</h2><ol>{steps}</ol>'
-        + f'<progress class="guide-steps-progress" max="{len(g["steps"])}" value="0" '
-        + f'aria-label="Avanzamento personale dei passaggi"></progress>'
-        + '<div class="guide-steps-footer"><span data-guide-feedback role="status" aria-live="polite">'
-        + 'Spunta i passaggi mentre giochi. Solo su questo dispositivo, senza collegamento PSN.</span>'
-        + '<button class="guide-copy" type="button" data-guide-copy>📋 Copia passaggi</button></div></section>'
+        + (render_commands_guide(g) if command_mode else (
+            f'<section id="passaggi" class="guide-steps" data-guide-steps="{e(g["id"])}" data-guide-version="{step_revision}">'
+            f'<div class="guide-steps-header"><span class="eyebrow">CHECKLIST PERSONALE</span>'
+            f'<span class="guide-steps-count" data-guide-count aria-live="polite">0 / {len(g["steps"])}</span></div>'
+            f'<h2>🎯 Procedura passo passo</h2><ol>{steps}</ol>'
+            f'<progress class="guide-steps-progress" max="{len(g["steps"])}" value="0" '
+            f'aria-label="Avanzamento personale dei passaggi"></progress>'
+            '<div class="guide-steps-footer"><span data-guide-feedback role="status" aria-live="polite">'
+            'Spunta i passaggi mentre giochi. Solo su questo dispositivo, senza collegamento PSN.</span>'
+            '<button class="guide-copy" type="button" data-guide-copy>📋 Copia passaggi</button></div></section>'
+        ))
         + f'<div class="guide-caution"><strong>⚠️ Da verificare prima di procedere</strong><p>{e(g["caution"])}</p></div>'
         + (video_panel() if g["id"]=="poligoni-concentrazione" else "")
         +new_related_research(g["id"])
-        +f'<details class="source-details" id="fonte-guida"><summary>🔎 Fonti e note editoriali</summary>'
-        + f'<p>Approfondimento originale: <a href="{e(g["source_url"])}" target="_blank" '
-        + f'rel="noopener noreferrer">{e(guide_source)} — guida consultata ↗</a>.</p>'
-        + '<p>Le istruzioni sono una sintesi originale in italiano e non riproducono l’articolo integrale. '
-        + 'La foto è illustrativa: non rappresenta il passaggio descritto.</p></details>'
+        + (render_command_sources(g) if command_mode else (
+            f'<details class="source-details" id="fonte-guida"><summary>🔎 Fonti e note editoriali</summary>'
+            f'<p>Approfondimento originale: <a href="{e(g["source_url"])}" target="_blank" '
+            f'rel="noopener noreferrer">{e(guide_source)} — guida consultata ↗</a>.</p>'
+            '<p>Le istruzioni sono una sintesi originale in italiano e non riproducono l’articolo integrale. '
+            'La foto è illustrativa: non rappresenta il passaggio descritto.</p></details>'
+        ))
         + '</article><aside class="sidebox guide-sidebar"><h3>Continua a giocare</h3>'
         + f'<a href="{url("guide-e-tutorial/")}">← Tutte le guide</a>'
         +related_html
