@@ -1,5 +1,6 @@
 """Offline validation of generated GTA 6 Pages. No scraping or API calls."""
 from __future__ import annotations
+from collections import Counter
 import json
 from datetime import datetime, timezone
 import html
