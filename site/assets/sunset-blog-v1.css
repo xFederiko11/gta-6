@@ -272,3 +272,7 @@ html[data-theme] .ed-home .archive-grid .ed-home-card.chronology-card[data-tag-a
 .ma-tag-directory .ma-tag{min-height:44px;gap:8px;border-radius:8px}
 .ma-tag-directory small{color:var(--r-muted)}
 [data-tag-pager][hidden]{display:none!important}
+
+
+/* Mobile article tags meet a 44px touch target without changing desktop density. */
+@media(max-width:700px){.ma-tags{gap:9px}.ma-tags .ma-tag{min-height:44px;padding:8px 12px}}
