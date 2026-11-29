@@ -78,6 +78,7 @@ class Group12AtlasTests(unittest.TestCase):
         self.assertIn("Nessun pin",money)
         hub=render_hub(guides,loc,media,extras,lambda key:None)
         self.assertEqual(hub.count('data-location-guide='),12)
+        self.assertNotIn('data-location-guide="comandi-nascosti-ps5"',hub)
         self.assertIn(BASE+"screenshot-ps5/",hub)
         self.assertNotIn("lat=",hub)
         self.assertNotIn("<iframe",hub)
