@@ -909,7 +909,7 @@ def main():
     trophies=json.loads(Path('data/trofei.json').read_text(encoding='utf-8'))['trophies']
     map_rollout=validate_interactive_maps(guides,trophies,LOCATION_REFS,COLLECTIBLE_ROUTES)
     map_rollout.update(validate_curated_external_refs(EXTERNAL_MAP_REFS,guides,trophies,COLLECTIBLE_ROUTES))
-    GUIDE_MAP_PATHS={row['canonical_path'] for row in guides}
+    GUIDE_MAP_PATHS={row['canonical_path'] for row in guides if not row.get('commands')}
     MAP_RENDER_PATHS=set(TROPHY_MAP_PATHS)|GUIDE_MAP_PATHS|set(VEHICLE_MAP_ARTICLES)|{MAP_HUB_PATH,COLLECTIBLE_ROUTE_PATH,garage_guides.SOUTH}
     validate_advanced(ADVANCED,trophies)
     validate_provenance(PHOTO_REVIEW,MEDIA,guides)
@@ -1073,7 +1073,11 @@ def main():
         legacy.write(path+'index.html',layout(title+' | GTA 6 Italia',desc,path,body,'guide',structured={'@context':'https://schema.org','@type':'CollectionPage','name':title,'url':url(path),'inLanguage':'it-IT'}))
         new_paths.append(path)
     for g in guides:
-        guide(g,guides); new_paths.append(g['canonical_path'])
+        if not g.get('commands'):
+            guide(g,guides)
+        # build_site.py has already rendered the structured command guide;
+        # keep its canonical route while avoiding the generic visual overlay.
+        new_paths.append(g['canonical_path'])
     for vp,vt,vd,vb in vehicle_progression.pages(BASE+'/'):
         legacy.write(vp+'index.html',layout(vt,vd,vp,vb,'guide',structured={'@context':'https://schema.org','@type':'Article','name':vt,'description':vd,'url':url(vp),'inLanguage':'it-IT'}))
         new_paths.append(vp)
