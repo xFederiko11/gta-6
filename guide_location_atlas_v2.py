@@ -106,6 +106,8 @@ def render_guide(g, data, meditations):
 
 
 def render_hub(guides, data, media, extras, get_local, approved=()):
+    # The hub lists only guides with documented geographic references.
+    guides=[g for g in guides if not g.get("commands")]
     cards=[]
     for g in sorted(guides,key=lambda x:(0 if x["id"]=="meditazione-capitolo-1" else 1,
           x["safe_title"].casefold())):
