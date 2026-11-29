@@ -143,7 +143,8 @@ class ReaderTests(unittest.TestCase):
                 self.assertLess(html.index('<ol class="v-steps">'),
                                 html.index('class="v-guide-more"'))
         command=next(g for g in json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides'] if g.get('commands'))
-        command_html=(ROOT/command['canonical_path']/'index.html').read_text(encoding='utf-8')
+        command_path=command.get('canonical_path') or 'guide-e-tutorial/'+command['id']+'/'
+        command_html=(ROOT/command_path/'index.html').read_text(encoding='utf-8')
         self.assertEqual(command_html.count('class="command-card"'),20)
         self.assertIn('commands-guide-v1.css?v=',command_html)
         self.assertIn('class="commands-infographic"',command_html)

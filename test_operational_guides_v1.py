@@ -31,7 +31,8 @@ class OperationalGuidesV1Tests(unittest.TestCase):
                 self.assertEqual(html.count('class="v-step"'),len(g["steps"]))
                 self.assertIn('class="v-guide-more"',html)
         command=next(g for g in guides if g.get("commands"))
-        command_html=(ROOT/command["canonical_path"]/"index.html").read_text(encoding="utf-8")
+        command_path=command.get("canonical_path") or "guide-e-tutorial/"+command["id"]+"/"
+        command_html=(ROOT/command_path/"index.html").read_text(encoding="utf-8")
         self.assertNotIn('class="v-operation-brief"',command_html)
         self.assertEqual(command_html.count('class="command-card"'),20)
         for path in ("index.html","hdr-oled/index.html","trofei/index.html"):

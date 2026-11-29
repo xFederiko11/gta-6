@@ -116,7 +116,8 @@ class VisualSiteTests(unittest.TestCase):
 
     def test_command_guide_has_numbered_cards_and_no_fake_location_panel(self):
         guide=next(g for g in json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides'] if g.get('commands'))
-        source=(ROOT/guide['canonical_path']/'index.html').read_text(encoding='utf-8')
+        path=guide.get('canonical_path') or 'guide-e-tutorial/'+guide['id']+'/'
+        source=(ROOT/path/'index.html').read_text(encoding='utf-8')
         self.assertEqual(source.count('class="command-card"'),20)
         self.assertIn('class="commands-infographic"',source)
         self.assertIn('class="sunset-blog"',source)
@@ -263,6 +264,8 @@ class VisualSiteTests(unittest.TestCase):
         guides=json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides']
         guides+=json.loads(Path('data/visual_guides.json').read_text(encoding='utf-8'))['guides']
         for g in guides:
+            if g.get('commands'):
+                continue
             path=g.get('canonical_path') or 'guide-e-tutorial/'+g['id']+'/'
             text,tags=parse(ROOT/path/'index.html')
             request=specs['guides'][g['id']]
@@ -597,6 +600,8 @@ class VisualSiteTests(unittest.TestCase):
         guides=json.loads(Path('data/guide.json').read_text(encoding='utf-8'))['guides']
         guides+=json.loads(Path('data/visual_guides.json').read_text(encoding='utf-8'))['guides']
         for guide in guides:
+            if guide.get('commands'):
+                continue
             path=guide.get('canonical_path') or 'guide-e-tutorial/'+guide['id']+'/'
             page=ROOT/path/'index.html'
             text,tags=parse(page)

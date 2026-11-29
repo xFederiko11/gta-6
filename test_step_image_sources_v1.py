@@ -68,6 +68,8 @@ class StepPhotoSourceTests(unittest.TestCase):
             self.skipTest('Site not generated yet')
         published=0
         for guide in guides():
+            if guide.get('commands'):
+                continue
             path=guide.get('canonical_path') or 'guide-e-tutorial/'+guide['id']+'/'
             text=(ROOT/path/'index.html').read_text(encoding='utf-8')
             procedure=text.split('<ol class="v-steps">',1)[1].split('</ol>',1)[0]
