@@ -3,7 +3,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 import json,re
-from daily_editorial import releases, path_for, release_at, cover_name, status_label
+from daily_editorial import releases, path_for, release_at, status_label
 from vehicle_progression_guides_v1 import ARTICLES as VEHICLE_PROGRESSION
 from garage_guides_v1 import STORY_ROWS,STORY
 from strip_club_guide_v1 import PATH as STRIP_CLUB_PATH, PUBLISHED as STRIP_CLUB_PUBLISHED
@@ -166,8 +166,7 @@ def record(row):
             "summary":"Dettagli e requisiti nella guida. Possibili spoiler." if secret else "",
             "secret":secret,"image":"","credit":""}
     if article := release_at(p):
-        item.update(badge=status_label(article), summary=article["description"],
-                    image="assets/social-cards/"+cover_name(p), credit=article["cover"]["credit"])
+        item.update(badge=status_label(article), summary=article["description"])
         return enrich_item(item, tag_ids=article["tags"])
     return enrich_item(item)
 
@@ -352,7 +351,8 @@ def decorate(root=Path("_site")):
                 item["image"]=rel
                 item["credit"]="Screenshot autorizzato · crediti nella guida"
         from article_tags_v1 import enrich_item
-        item=enrich_item(item)
+        article=release_at(p)
+        item=enrich_item(item, tag_ids=article["tags"] if article else None)
         records[p]=item
     pattern=re.compile(r'<a class="ed-home-card chronology-card" data-chronology-path="([^"]+)"[^>]*>.*?</a>',re.S)
     for f in [root/"index.html",root/"glitch/index.html",*(root/p/"index.html" for _,_,_,p,_,_ in specs())]:
