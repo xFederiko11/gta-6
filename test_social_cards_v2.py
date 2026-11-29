@@ -36,6 +36,25 @@ class SocialCardTests(unittest.TestCase):
             binaries.append(hashlib.sha256(data.getvalue()).hexdigest())
         self.assertEqual(len(binaries),len(set(binaries)))
 
+    def test_reviewed_original_infographics_match_guide_and_render(self):
+        import infographic_cards_v1 as inf
+        guides=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
+        cards=inf.load()
+        self.assertEqual(len(cards),2)
+        digests=set()
+        for path,card in cards.items():
+            self.assertTrue(inf.reviewed_guide(card,guides))
+            data=inf.jpeg(card)
+            self.assertTrue(8000<=len(data)<=1600000)
+            with Image.open(BytesIO(data)) as img:
+                self.assertEqual(img.size,(1200,630))
+                self.assertEqual(img.format,"JPEG")
+            self.assertEqual(inf.jpeg_digest(card),hashlib.sha256(data).hexdigest())
+            self.assertNotIn(inf.jpeg_digest(card),digests)
+            digests.add(inf.jpeg_digest(card))
+            changed=[dict(g,summary="Updated after patch") if g["id"]==card["guide_id"] else g for g in guides]
+            self.assertFalse(inf.reviewed_guide(card,changed))
+
     def test_no_random_rockstar_photo_on_specific_article_social_cards(self):
         images=[{'image':Image.new('RGB',(1400,800)), 'name':'official art'}]
         self.assertIs(c.artwork_for_page('',images),images[0])
@@ -164,7 +183,7 @@ class SocialCardTests(unittest.TestCase):
         selected.update({route:images[name]['title'] for route,(name,_) in c.GUIDE_PHOTOS.items()})
         for row in obj['entries']:
             if row['path'] in selected:
-                if not row['approved_screenshot']:
+                if not row['approved_screenshot'] and not row.get('infographic_id'):
                     self.assertEqual(row['artwork'],selected[row['path']])
             elif row['path']:
                 self.assertIsNone(row['artwork'])
@@ -191,8 +210,17 @@ class SocialCardTests(unittest.TestCase):
             self.assertIn(f'<meta name="gta6:cover-kind" content="{expected_kind}">',source)
             self.assertEqual(source.count('<meta name="gta6:cover-sha256" content="'),1)
             self.assertIn('<meta name="gta6:cover-sha256" content="'+record["sha256"]+'">',source)
-            if record['path'] in c.GUIDE_PHOTOS and not record['approved_screenshot']:
+            if record['path'] in c.GUIDE_PHOTOS and not record['approved_screenshot'] and not record.get('infographic_id'):
                 self.assertIn('Non mostra la procedura.',source)
+            if record.get("infographic_id"):
+                import infographic_cards_v1 as inf
+                card=inf.load()[record["path"]]
+                self.assertIsNone(record["artwork"])
+                self.assertIsNone(record["approved_screenshot"])
+                self.assertEqual(record["sha256"],inf.jpeg_digest(card))
+                self.assertIn('name="gta6:infographic-id" content="'+card["id"]+'"',source)
+                self.assertIn('name="gta6:infographic-revision" content="'+inf.revision(card)+'"',source)
+                self.assertIn("Non screenshot di gameplay",source)
             self.assertIn('content="'+record["image"]+'"',source)
             self.assertEqual(record["article_cover"],c.is_article(source,record["path"]))
             if record["article_cover"]:
