@@ -173,6 +173,8 @@ def render_approved_for_guide(guide,registry):
 
 def render(guides,requests,registry):
     validate_approved(registry,guides,requests)
+    # Only guides with five documented screenshot roles belong in the intake form.
+    guides=[g for g in guides if not g.get("commands")]
     ordered=sorted(guides,key=lambda g:g["safe_title"].casefold())
     options=[]
     roleoptions=[]
