@@ -48,6 +48,8 @@ def x_photo_intent(role, guide_url):
 
 def render(guides, requests, media, extras, get_local, approved=()):
     """Return valid static HTML and a factual public audit JSON snapshot."""
+    # Reference-only command guides have no screenshot roles to request.
+    guides=[g for g in guides if not g.get("commands")]
     if len(guides) < 11:
         raise ValueError("Guide catalog is incomplete")
     ids = {g["id"] for g in guides}
