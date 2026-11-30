@@ -513,6 +513,8 @@ def publish():
     guide_rows=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
     from daily_editorial import MEDIA, path_for, releases
     daily = {path_for(row): row for row in releases()}
+    from patch_archive_v1 import load as load_patches
+    daily.update({"patch/"+row["date"]+"/":row for row in load_patches() if row.get("cover")})
     from editorial_articles import load as load_editorial, LIBRARY
     _,editorial,editorial_images=load_editorial()
     selected={item['path']:editorial_images[item['hero']] for item in editorial}

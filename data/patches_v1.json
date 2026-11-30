@@ -70,6 +70,87 @@
           "path": "guide-e-tutorial/"
         }
       ]
+    },
+    {
+      "id": "patch-gta-vi-2026-11-30",
+      "date": "2026-11-30",
+      "reviewed": "2026-11-30",
+      "published": "2026-11-30",
+      "official_version": "930.087.001",
+      "platforms": [
+        "PS5",
+        "Xbox Series X|S"
+      ],
+      "official_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "fixes": [
+        {
+          "title": "Storia e missioni",
+          "detail": "Correzioni ai blocchi di avanzamento, missioni opzionali ferme e missioni non disponibili. Per Catering Truck Rockstar indica un miglioramento che permette al riavvio di risolvere la comparsa doppia della missione."
+        },
+        {
+          "title": "Personaggi e obiettivi",
+          "detail": "Corretti lo scambio bloccato dopo Missing Tourists nel Capitolo 3, il marcatore di It’s a Date e la perdita della borsa con i vestiti di Lucia."
+        },
+        {
+          "title": "Stabilità, meteo e audio",
+          "detail": "Interventi su crash, schermate nere, meteo fermo o troppo rapido, orario bloccato nel Capitolo 2 e audio assente o fuori sincrono."
+        },
+        {
+          "title": "Autosave e console Xbox",
+          "detail": "Corretti avvisi di autosalvataggio mostrati erroneamente e framerate errato su Xbox Series X e S dopo la ripresa del gioco. Le note non annunciano un nuovo obiettivo di framerate."
+        },
+        {
+          "title": "Telefono, GPS e contenuti",
+          "detail": "Correzioni alla visuale in prima persona rimasta bloccata dopo il telefono, indicazioni GPS, contenuti Ultimate Edition mancanti nei negozi e riquadri dello Store."
+        },
+        {
+          "title": "Giocatore e partner",
+          "detail": "Interventi su controllo del personaggio, spostamenti anomali, collisioni, animazioni, armi e oggetti; corretti scambi di armi e personaggi e vari comportamenti del partner."
+        },
+        {
+          "title": "NPC, animali e polizia",
+          "detail": "Correzioni a reazioni, percorsi e animazioni degli NPC, attività e animali. Interventi sul livello di ricercato, allarmi, CCTV e comportamento della polizia."
+        },
+        {
+          "title": "Negozi ed economia",
+          "detail": "Corretti negozianti assenti, chiusure dei negozi, Pay ’n’ Spray indisponibili, acquisti e prezzi, vestiti e interessi BuckMe bloccati."
+        },
+        {
+          "title": "Attività e progressi",
+          "detail": "Corretti Stunt Jumps registrati male, voci del menu Progressi, bersagli del poligono, mira in biliardo e minigolf, pesca, giochi JoySystem, ossigeno con attrezzatura sub e Zombix illimitato in una missione."
+        },
+        {
+          "title": "Grafica e WAiNK",
+          "detail": "Interventi su texture, riflessi, ombre, anti-aliasing, artefatti, caricamento di luce/acqua/erba, Focus Mode e mirini. Corretto un flash durante l’uso di WAiNK e un problema HDR relativo agli indicatori audio direzionali."
+        },
+        {
+          "title": "Veicoli e ambiente",
+          "detail": "Correzioni a peso, apparizioni, scomparse, collisioni e cadute sotto il terreno, paraurti, rimorchi, traffico, mitragliatrici montate e aerei dopo un incidente; corretta la risposta del danno ridotto."
+        },
+        {
+          "title": "Interfaccia e mappa",
+          "detail": "Corretti comandi indisponibili dopo uno scambio, marker missione scomparsi, regioni, interazione nella vasca, app del telefono segnate indisponibili e galleria foto segnalata piena."
+        }
+      ],
+      "version_reports": [],
+      "version_sources": [],
+      "related": [
+        {
+          "label": "Archivio patch",
+          "path": "patch/"
+        },
+        {
+          "label": "Guide",
+          "path": "guide-e-tutorial/"
+        }
+      ],
+      "cover": {
+        "kind": "original_illustration",
+        "alt": "Schema editoriale della patch 930.087.001: storia, stabilità e interfaccia. Non gameplay.",
+        "credit": "Infografica originale GTA VI Italia · fonte Rockstar Support",
+        "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+        "sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2"
+      }
     }
   ]
 }
