@@ -40,7 +40,8 @@ class SocialCardTests(unittest.TestCase):
         import infographic_cards_v1 as inf
         guides=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
         cards=inf.load()
-        self.assertEqual(len(cards),2)
+        from public_cover_contract_v1 import PILOT
+        self.assertEqual({path: card['id'] for path, card in cards.items()}, PILOT)
         digests=set()
         for path,card in cards.items():
             self.assertTrue(inf.reviewed_guide(card,guides))
