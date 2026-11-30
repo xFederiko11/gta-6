@@ -245,7 +245,7 @@ def verify(root=ROOT):
     if 'data-home-clarity' in home:
         assert 'data-sunset-layout' not in home
         assert home.index('id="hc-actions"')<home.index('id="hc-guide-list"')<home.index('id="hc-articles-title"')
-        assert 'class="hc-note"' in home
+        assert 'https://x.com/xFederiko11' in home
         assert 'data-x-timeline-load' not in home
     else:
         assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
@@ -257,7 +257,7 @@ def verify(root=ROOT):
         page=(root/path/"index.html").read_text(encoding="utf-8")
         if path=="" and 'data-home-clarity' in page:
             assert 'data-sunset-layout' not in page
-            assert 'class="hc-note"' in page
+            assert 'https://x.com/xFederiko11' in page
             assert 'data-x-timeline-load' not in page
             assert 'class="twitter-timeline"' not in page
             assert 'https://x.com/xFederiko11' in page

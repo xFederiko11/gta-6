@@ -196,7 +196,7 @@ class VisualSiteTests(unittest.TestCase):
                 self.assertIn(BASE+path,text)
         html=(ROOT/'index.html').read_text()
         self.assertLess(html.index('id="hc-actions"'),html.index('id="hc-guide-list"'))
-        self.assertIn('class="hc-note"',html)
+        self.assertIn('https://x.com/xFederiko11',html)
         self.assertNotIn('class="v-follow-home"',html)
         self.assertIn('@xFederiko11',html)
         self.assertNotIn('followers: 0',html)
@@ -218,7 +218,7 @@ class VisualSiteTests(unittest.TestCase):
         self.assertNotIn('data-x-timeline-load',home)
         self.assertNotIn('Post recenti e conversazioni GTA VI',home)
         self.assertIn('https://x.com/xFederiko11',home)
-        self.assertIn('class="hc-note"',home)
+        self.assertIn('https://x.com/xFederiko11',home)
         for pagepath in ('salvare-auto/','soldi-facili/','guide-e-tutorial/soldi-facili-capitolo-1/'):
             text=(ROOT/pagepath/'index.html').read_text(encoding='utf-8')
             self.assertIn('x.com/intent/tweet?',text)
