@@ -919,7 +919,8 @@ def browser_qa():
                         assert page.locator('.v-glitch-status').is_visible()
                         warning=page.locator('[data-glitch-patch-status="community"]')
                         assert warning.is_visible()
-                        assert 'dopo la patch del 23 novembre' in warning.inner_text()
+                        assert 'patch del 30 novembre' in warning.inner_text()
+                        assert 'non è riconfermata' in warning.inner_text()
                         assert warning.bounding_box()['y'] < page.locator('#procedura').bounding_box()['y']
                         page.locator('.v-glitch-status').screenshot(path=str(out/'glitch-post-patch-sources-390.png'))
                         assert page.locator('iframe[data-original-video-player]').count()==0
