@@ -1,1 +1,79 @@
-[]
+[
+  {
+    "id": "salvataggi-gta-vi-ps5-cloud-usb",
+    "topic": "salvataggi-ps5",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-11-29",
+    "reviewer": "GTA VI Italia · WORK 04",
+    "title": "GTA VI su PS5: come controllare il salvataggio nel cloud",
+    "description": "Come verificare che il salvataggio di GTA VI sia nel cloud PlayStation Plus prima di cambiare PS5 e quando ha senso usare il backup USB della console.",
+    "answer": "Prima di cambiare console, chiudi GTA VI e controlla lo stato di sincronizzazione dalla sua icona nella Home giochi. Ti serve PlayStation Plus per usare il cloud. Senza abbonamento, puoi valutare il backup PS5 su USB.",
+    "value": "Distingue il controllo della copia cloud del singolo gioco dal backup della console e dal rischio del ripristino USB.",
+    "procedure": {
+      "where": "Home giochi della PS5 da cui vuoi trasferire i progressi.",
+      "requirements": "Connessione a Internet e PlayStation Plus attivo sull’account che usa il salvataggio.",
+      "result": "Puoi verificare se i dati di GTA VI sono sincronizzati prima di usare una seconda PS5.",
+      "warnings": "Controlla quale console contiene i progressi desiderati prima di avviare un trasferimento. Il cloud PS5 sincronizza i dati più recenti.",
+      "done": "Prima di scollegare la vecchia console, avvia GTA VI sulla nuova e verifica che riesca a caricare i progressi desiderati.",
+      "steps": [
+        {
+          "action": "Chiudi GTA VI dopo aver salvato i progressi.",
+          "check": "Torna alla Home giochi con il gioco chiuso."
+        },
+        {
+          "action": "Evidenzia GTA VI nella Home giochi e premi Options.",
+          "check": "Cerca la voce per controllare lo stato di sincronizzazione dei dati salvati."
+        },
+        {
+          "action": "Apri lo stato di sincronizzazione.",
+          "check": "Se la copia cloud manca, usa il comando di caricamento dalla console che contiene il salvataggio da conservare, poi ricontrolla."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Prima di passare a PS5 Pro",
+        "text": "Accedi alla nuova console con lo stesso account PlayStation. Puoi scaricare i dati del gioco dal menu dei dati salvati PS5 nelle impostazioni. Controlla la copia sulla nuova PS5 prima di inizializzare o cedere quella precedente."
+      },
+      {
+        "title": "Backup USB senza PlayStation Plus",
+        "text": "La PS5 può includere i dati salvati in un backup della console su USB. Il comando si trova in Impostazioni, poi Sistema, Software di sistema e Backup e ripristino. La procedura di ripristino elimina i dati presenti sulla console di destinazione. Valuta prima se su quella PS5 ci sono progressi o dati di altri utenti da conservare."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/subscriptions/ps5-ps-plus-cloud-storage/",
+        "name": "PlayStation · archiviazione nel cloud PS5",
+        "date": null,
+        "evidence": "la console e la memoria di archiviazione nel cloud verranno sincronizzate ai dati più recenti"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/back-up-ps5-data-USB/",
+        "name": "PlayStation · backup e ripristino PS5",
+        "date": null,
+        "evidence": "Durante il ripristino dei dati, verranno eliminati tutti i dati salvati sulla console PS5."
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/comandi-nascosti-ps5/",
+      "trofei/roadmap-platino/"
+    ],
+    "tags": [
+      "gta-vi",
+      "ps5-pro"
+    ],
+    "cover": {
+      "alt": "Riepilogo illustrato delle due opzioni PS5: cloud PlayStation Plus per gioco e backup della console su USB.",
+      "credit": "Infografica originale · GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-14",
+      "rights": "Infografica tipografica creata per GTA VI Italia in questa implementazione, con geometrie originali e font DejaVu Sans. Nessun logo, screenshot o asset di terzi.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/salvataggi-gta-vi-ps5-cloud-usb.jpg",
+      "sha256": "452a4cd8d888dc425847d93d33731eeaf39b9ac235835cf451a95125c0bc6dc4"
+    },
+    "published": "2026-11-30"
+  }
+]
