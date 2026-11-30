@@ -162,12 +162,21 @@ def inject(page,path,digest,catalog=None):
     track='id="growth-analytics-v1"' in page
     if catalog is not None:
         page=magazine_article.enhance(page,path,catalog,track)
-    if path=="" or eligible(path,page):
+    cloux_home = path=="" and 'data-home-clarity' in page
+    if (path=="" and not cloux_home) or eligible(path,page):
         page=page.replace('</head>','<script src="'+BASE+'assets/'+SEARCH_JS+'?v='+digest+'" defer></script></head>',1)
     if path=="":
-        start=page.index(HOME_START)
-        stop=page.rindex('</div>',start,page.index('</main>',start))
-        # Preserve the full-width photographic hero and ticker unchanged.
+        if cloux_home:
+            # This home already has its own search, categories and direct X link.
+            # Avoid the legacy sidebar feed and duplicate search overlay.
+            return page
+        if 'data-home-clarity' in page:
+            start=page.index('<div class="home-clarity" data-home-clarity>')
+            end=page.index('</div></main>',start)
+            stop=end+len('</div>')
+        else:
+            start=page.index(HOME_START)
+            stop=page.rindex('</div>',start,page.index('</main>',start))
         return page[:start]+wrap(page[start:stop],path,home=True,track=track)+page[stop:]
     if eligible(path,page):
         start=page.index(MAIN)+len(MAIN)
@@ -233,13 +242,29 @@ def apply(root=ROOT):
 
 def verify(root=ROOT):
     home=(root/"index.html").read_text(encoding="utf-8")
-    assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
+    if 'data-home-clarity' in home:
+        assert 'data-sunset-layout' not in home
+        assert home.index('id="hc-actions"')<home.index('id="hc-guide-list"')<home.index('id="hc-articles-title"')
+        assert 'https://x.com/xFederiko11' in home
+        assert 'data-x-timeline-load' not in home
+    else:
+        assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
     guides=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
     guides+=json.loads(Path("data/visual_guides.json").read_text(encoding="utf-8"))["guides"]
     paths=[g.get("canonical_path") or "guide-e-tutorial/"+g["id"]+"/" for g in guides]
     assert EXAMPLE in paths
     for path in ["",*paths,"articoli/","patch/"]:
         page=(root/path/"index.html").read_text(encoding="utf-8")
+        if path=="" and 'data-home-clarity' in page:
+            assert 'data-sunset-layout' not in page
+            assert 'https://x.com/xFederiko11' in page
+            assert 'data-x-timeline-load' not in page
+            assert 'class="twitter-timeline"' not in page
+            assert 'https://x.com/xFederiko11' in page
+            assert 'id="hc-query"' in page and 'id="hc-suggestions"' in page
+            assert 'id="hc-pagination"' in page
+            assert SEARCH_JS+'?v=' not in page
+            continue
         assert page.count('data-sunset-layout="right-blog"')==1,path
         assert page.count('data-x-timeline-load')==1,path
         assert page.count('data-magazine-search')==1,path

@@ -61,17 +61,17 @@ class VisualSiteTests(unittest.TestCase):
 
     def test_home_is_real_new_layout(self):
         text,tags=parse(ROOT/'index.html')
-        self.assertIn('class="focus-hero"',text)
-        self.assertIn('Cosa vuoi fare in GTA VI?',text)
+        self.assertIn('data-home-clarity',text)
+        self.assertIn('Cosa vuoi fare?',text)
         self.assertNotIn('Tutto GTA 6.<br>',text)
         self.assertNotIn('128.941',text)
         self.assertNotIn('50 guide',text)
         self.assertIn('/guide-e-tutorial/',text)
+        self.assertIn('/veicoli/',text)
         self.assertIn('/trofei/',text)
-        self.assertIn('/scoperte/',text)
-        # Promotional discovery images remain separate from tutorial evidence.
+        self.assertIn('/collezionabili/percorsi/',text)
         self.assertFalse(any(t=='img' and 'data-visual-image' in a for t,a in tags.tags))
-        self.assertEqual(text.count('class="focus-choice"'),3)
+        self.assertEqual(text.count('class="hc-chip"'),5)
         self.assertNotIn('v-promo-no-media',text)
 
     def test_sitemap_pages_exist_keep_canonicals_and_one_h1(self):
@@ -195,8 +195,8 @@ class VisualSiteTests(unittest.TestCase):
             for path in ('soldi-facili/','auto-speciali/','salvare-auto/'):
                 self.assertIn(BASE+path,text)
         html=(ROOT/'index.html').read_text()
-        self.assertLess(html.index('class="focus-choice-grid"'),html.index('id="focus-guide-title"'))
-        self.assertIn('class="focus-x"',html)
+        self.assertLess(html.index('id="hc-actions"'),html.index('id="hc-guide-list"'))
+        self.assertIn('https://x.com/xFederiko11',html)
         self.assertNotIn('class="v-follow-home"',html)
         self.assertIn('@xFederiko11',html)
         self.assertNotIn('followers: 0',html)
@@ -215,15 +215,10 @@ class VisualSiteTests(unittest.TestCase):
 
     def test_home_and_articles_have_social_discussion_and_x_content(self):
         home=(ROOT/'index.html').read_text(encoding='utf-8')
-        # The new editorial rail lives below the hero; X never loads before consent.
-        if 'data-sunset-layout=' in home:
-            self.assertLess(home.index('data-hero-slideshow'),home.index('data-x-timeline-load'))
-            self.assertNotIn('src="https://platform.twitter.com/widgets.js"',home)
-        else:
-            self.assertNotIn('data-x-timeline-load',home)
+        self.assertNotIn('data-x-timeline-load',home)
         self.assertNotIn('Post recenti e conversazioni GTA VI',home)
         self.assertIn('https://x.com/xFederiko11',home)
-        self.assertIn('class="focus-x"',home)
+        self.assertIn('https://x.com/xFederiko11',home)
         for pagepath in ('salvare-auto/','soldi-facili/','guide-e-tutorial/soldi-facili-capitolo-1/'):
             text=(ROOT/pagepath/'index.html').read_text(encoding='utf-8')
             self.assertIn('x.com/intent/tweet?',text)

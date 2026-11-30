@@ -200,7 +200,7 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
     if '<div class="wrap v-spoiler-inner">' in page:
         page = page.replace('<div class="wrap v-spoiler-inner">',
                             '<div class="wrap v-spoiler-inner">'+CONTROLS,1)
-    elif 'class="focus-hero"' in page:
+    elif 'data-home-clarity' in page or 'class="focus-hero"' in page:
         # Homepage has no spoiler warning; retain the light/dark selector
         # in the header rather than adding a redundant warning banner.
         page = page.replace('<details class="v-menu">',

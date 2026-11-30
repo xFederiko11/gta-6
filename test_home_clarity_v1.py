@@ -6,31 +6,24 @@ import unittest
 SITE=Path("_site")
 
 class SimpleHomeTests(unittest.TestCase):
-    def test_three_immediate_destinations_without_public_operations(self):
+    def test_home_has_clear_search_paths_and_no_unapproved_media(self):
         page=(SITE/"index.html").read_text(encoding="utf-8")
+        self.assertIn('data-home-clarity',page)
         self.assertIn('id="focus-title"',page)
         self.assertEqual(len(re.findall(r"<h1(?:\s|>)",page)),1)
-        self.assertEqual(page.count('class="focus-choice"'),3)
-        self.assertIn("Guide pratiche",page)
-        self.assertIn("Trofei e platino",page)
-        self.assertIn("Scoperte community",page)
-        self.assertIn("/gta-6/guide-e-tutorial/",page)
-        self.assertIn("/gta-6/trofei/",page)
-        self.assertIn("/gta-6/scoperte/",page)
-        self.assertIn("Fonti chiare, curiosità accesa.",page)
-        self.assertIn('https://www.rockstargames.com/newswire',page)
-        self.assertEqual(page.count('class="focus-quick"'),1)
-        self.assertIn('guide-e-tutorial/veicoli-per-moses/',page)
-        self.assertIn('site-focus-v1.css?v=',page)
-        self.assertNotIn('class="social-home-rail"',page)
-        self.assertNotIn('class="v-photo-hub-invite"',page)
-        self.assertNotIn('class="v-promo',page)
+        self.assertEqual(page.count('class="hc-chip"'),5)
+        for label in ("Missioni e attività","Veicoli","Collezionabili","Trofei","100%"):
+            self.assertIn(label,page)
+        self.assertIn('id="hc-query"',page)
+        self.assertIn('id="hc-suggestions"',page)
+        self.assertIn('role="listbox"',page)
+        self.assertIn('id="hc-pagination"',page)
+        self.assertIn("Articoli recenti",page)
+        self.assertIn('https://www.rockstargames.com/VI/launch-trailer',page)
+        self.assertIn('https://x.com/xFederiko11',page)
+        self.assertNotIn('data-visual-image',page)
         self.assertNotIn('class="v-spoilerbar"',page)
-        self.assertNotIn("data-visual-image",page)
-        self.assertNotIn("gta-v142-publication-global",page)
-        self.assertNotIn("REDDIT-LEAD",page)
-        self.assertNotIn("data-admin",page)
-        self.assertIn("rel=\"canonical\"",page)
+        self.assertIn('rel="canonical"',page)
 
     def test_chronology_and_strict_glitch_archive(self):
         from article_chronology_v1 import inventory,GLITCH,PAGE_SIZE,specs,tree,taxonomy,BASE,CATALOG
@@ -39,7 +32,7 @@ class SimpleHomeTests(unittest.TestCase):
         self.assertEqual([r[3] for r in dated],sorted([r[3] for r in dated],reverse=True))
         home=(SITE/"index.html").read_text(encoding="utf-8")
         index=(SITE/"articoli/index.html").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r'data-chronology-path="([^"]+)"',home),[r[0] for r in rows[:PAGE_SIZE]])
+        self.assertEqual(re.findall(r'data-chronology-path="([^"]+)"',home),[r[0] for r in rows[:4]])
         self.assertEqual(re.findall(r'data-chronology-path="([^"]+)"',index),[r[0] for r in rows[:PAGE_SIZE]])
         import json,xml.etree.ElementTree as ET
         sitemap={n.text for n in ET.parse(SITE/"sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
@@ -127,17 +120,14 @@ class SimpleHomeTests(unittest.TestCase):
             self.assertIn('data-magazine-popular="measured"',markup)
             self.assertIn("9 visualizzazioni",markup)
         home=(SITE/"index.html").read_text(encoding="utf-8")
-        self.assertIn("data-magazine-photo-nav",home)
-        self.assertLess(home.index("data-magazine-photo-nav"),home.index('id="ultimi-articoli"'))
-        self.assertLess(home.index("data-magazine-search"),home.index("data-magazine-popular"))
-        self.assertLess(home.index("data-magazine-popular"),home.index('class="sb-categories"'))
-        self.assertIn('method="get" action="https://xfederiko11.github.io/gta-6/articoli/"',home)
-        self.assertIn('name="q" maxlength="100"',home)
-        self.assertIn('magazine-quick-search-v1.js?v=',home)
-        self.assertTrue((SITE/"assets/magazine-quick-search-v1.js").is_file())
-        self.assertNotIn('class="archive-tile"',home)
-        self.assertNotIn('Grafica editoriale · non gameplay',home)
-        print("MAGAZINE_REAL_POPULARITY_AND_PHOTO_LAYOUT_OK")
+        self.assertIn('data-home-clarity',home)
+        self.assertLess(home.index('id="hc-actions"'),home.index('id="hc-guide-list"'))
+        self.assertIn('id="hc-query"',home)
+        self.assertIn('id="hc-suggestions"',home)
+        self.assertIn('id="hc-pagination"',home)
+        self.assertIn('home-clarity-v1.js?v=',home)
+        self.assertTrue((SITE/"assets/home-clarity-v1.js").is_file())
+        print("MAGAZINE_REAL_POPULARITY_AND_TEXT_FIRST_HOME_OK")
 
     def test_documented_publication_history(self):
         import json

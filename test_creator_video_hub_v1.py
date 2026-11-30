@@ -112,7 +112,7 @@ class CreatorVideoHubTests(unittest.TestCase):
         self.assertIn('Tutti i 9 video tutorial',home)
         for key in ("southside-powerpyx-video","waink-tutorial","meditazione-capitolo-1"):
             self.assertIn('video-tutorial/#video-'+key,home)
-        self.assertLess(home.index('id="cv-home-title"'),home.index('id="ultimi-articoli"'))
+        self.assertLess(home.index('id="hc-guide-list"'),home.index('id="hc-articles-title"'))
         self.assertIn('video-tutorial/',(ROOT/"guide-e-tutorial/index.html").read_text(encoding="utf-8"))
         script=Path("site/assets/creator-video-hub-v1.js").read_text(encoding="utf-8")
         self.assertIn("youtube-nocookie.com/embed/",script)
