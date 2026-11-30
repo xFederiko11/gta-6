@@ -16,6 +16,7 @@ import editorial_articles
 import daily_editorial
 import patch_archive_v1
 import cinematic_site
+import home_clarity_v1
 import garage_guides_v1 as garage_guides
 import vehicle_progression_guides_v1 as vehicle_progression
 import article_chronology_v1 as chronology
@@ -142,10 +143,11 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
     page=ORIGINAL_LAYOUT(title,desc,path,body,section,image,robots,structured)
     page=re.sub(r'<header class="site-header">.*?</header>',lambda _:header(path),page,count=1,flags=re.S)
     page=re.sub(r'<footer class="footer">.*?</footer>',lambda _:footer(),page,count=1,flags=re.S)
-    page=page.replace('<body>',f'<body data-design-version="{DESIGN_VERSION}">',1)
+    body_class=' class="home-clarity-page"' if path == '' else ''
+    page=page.replace('<body>',f'<body data-design-version="{DESIGN_VERSION}"{body_class}>',1)
     page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/visual-v2.css")}?v={ASSET_VERSION}"><meta name="color-scheme" content="light"></head>',1)
     page=page.replace('</body>',f'<script src="{url("assets/visual-v2.js")}?v={ASSET_VERSION}" defer></script></body>',1)
-    if path in ('', CREATOR_VIDEO_PATH, 'guide-e-tutorial/meditazione-capitolo-1/'):
+    if path in (CREATOR_VIDEO_PATH, 'guide-e-tutorial/meditazione-capitolo-1/'):
         css='creator-video-hub-v1.css'
         version=hashlib.sha256(Path('site/assets',css).read_bytes()).hexdigest()[:12]
         page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
@@ -153,19 +155,19 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         js='creator-video-hub-v1.js'
         version=hashlib.sha256(Path('site/assets',js).read_bytes()).hexdigest()[:12]
         page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={version}" defer></script></body>',1)
-    if path == '' or path.startswith(('articoli/','media/rockstar/','patch/','glitch/')):
+    if path.startswith(('articoli/','media/rockstar/','patch/','glitch/')):
         css='editorial-articles.css'
         version=hashlib.sha256(Path('site/assets',css).read_bytes()).hexdigest()[:12]
         page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
-    if path=='' or path=='articoli/' or path.startswith(('articoli/pagina/','articoli/categoria/')):
+    if path=='articoli/' or path.startswith(('articoli/pagina/','articoli/categoria/')):
         js='article-chronology-v1.js'
         digest=hashlib.sha256(Path('site/assets',js).read_bytes()).hexdigest()[:12]
         page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={digest}" defer></script></body>',1)
     if path == '':
-        css='site-focus-v1.css'
-        version=hashlib.sha256(Path('site/assets',css).read_bytes()).hexdigest()[:12]
-        page=page.replace('</head>',
-            f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
+        css,js='home-clarity-v1.css','home-clarity-v1.js'
+        version=hashlib.sha256(Path('site/assets',css).read_bytes()+Path('site/assets',js).read_bytes()).hexdigest()[:12]
+        page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
+        page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={version}" defer></script></body>',1)
     if path == GROWTH_PATH:
         css='x-growth-dashboard-v1.css'
         version=hashlib.sha256(Path('site/assets',css).read_bytes()).hexdigest()[:12]
@@ -454,18 +456,27 @@ def categories():
 
 
 def home(guides):
-    """A photographic route into the existing guides, trophies and discoveries."""
-    video_links=(
-        '<section class="cv-home-link" aria-labelledby="cv-home-title">'
-        '<h2 id="cv-home-title">Video tutorial originali</h2>'
-        '<p>'+str(len(CREATOR_VIDEO_SELECTION))+' video con guide italiane e riferimenti utili. Apri il player del creator soltanto quando ti serve.</p>'
-        '<div class="cv-home-shortcuts">'
-        '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-southside-powerpyx-video"><strong>Garage Southside</strong><small>5 murales e ricompensa · PowerPyx</small></a>'
-        '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-waink-tutorial"><strong>Scansione WAiNK</strong><small>Video dello scanner veicoli</small></a>'
-        '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-meditazione-capitolo-1"><strong>Le 10 meditazioni</strong><small>Luoghi · Maka91Productions</small></a>'
-        '</div><a href="'+url(CREATOR_VIDEO_PATH)+'">Tutti i '+str(len(CREATOR_VIDEO_SELECTION))+' video tutorial →</a></section>')
-    return cinematic_site.home(guides,url).replace('<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">','<nav class="focus-choice-grid" data-magazine-photo-nav aria-label="Scegli cosa cercare">',1).replace('<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>','<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p>'+video_links+chronology.render(url)+'</section>',1)
-
+    """A clear route into current guides and editorial articles."""
+    recent=chronology.inventory()[:4]
+    article_cards=''.join(chronology.card(chronology.record(row),url) for row in recent)
+    recent_paths={row[0] for row in recent}
+    illustrated_articles=editorial_articles.load()[1]
+    article_links=''.join(
+        '<a href="'+e(url(article['path']))+'">'+e(article['title'])+' →</a>'
+        for article in illustrated_articles if article['path'] not in recent_paths
+    )
+    article_links+=('<a href="'+e(url(CREATOR_VIDEO_PATH))+'">Tutti i '
+                    +str(len(CREATOR_VIDEO_SELECTION))+' video tutorial →</a>')
+    articles=(
+        '<section class="hc-articles hc-shell" aria-labelledby="hc-articles-title">'
+        '<p class="hc-eyebrow">APPROFONDIMENTI E NOTIZIE</p>'
+        '<div class="hc-article-heading"><h2 id="hc-articles-title">Articoli recenti</h2>'
+        '<a href="'+url("articoli/")+'">Tutti gli articoli →</a></div>'
+        '<div class="hc-article-grid">'+article_cards+'</div>'
+        '<nav class="hc-feature-links" aria-label="Approfondimenti e video">'
+        '<span>Da leggere anche:</span>'+article_links+'</nav></section>'
+    )
+    return home_clarity_v1.render(guides,url,articles)
 
 def directory(guides,kind='all'):
     config={
@@ -951,6 +962,8 @@ def main():
     site_info.sources_for=lambda path: original_patch_sources(path)+(('patch_archive_v1.py','patch_observations_v1.py','data/patches_v1.json','site/assets/editorial-articles.css') if path.startswith('patch/') else ())
     original_garage_sources=site_info.sources_for
     site_info.sources_for=lambda path: original_garage_sources(path)+(('garage_guides_v1.py','site/assets/vehicle-finder-v1.css') if path.startswith(garage_guides.PATH) else ())
+    source_registry=site_info.sources_for
+    site_info.sources_for=lambda path: source_registry(path)+('home_clarity_v1.py','site/assets/home-clarity-v1.css','site/assets/home-clarity-v1.js') if path=='' else source_registry(path)
     site_info.last_modified_at.cache_clear()
     legacy.layout=layout
     from community_discovery_v2 import render as community_render

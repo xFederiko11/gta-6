@@ -165,9 +165,13 @@ def inject(page,path,digest,catalog=None):
     if path=="" or eligible(path,page):
         page=page.replace('</head>','<script src="'+BASE+'assets/'+SEARCH_JS+'?v='+digest+'" defer></script></head>',1)
     if path=="":
-        start=page.index(HOME_START)
-        stop=page.rindex('</div>',start,page.index('</main>',start))
-        # Preserve the full-width photographic hero and ticker unchanged.
+        if 'data-home-clarity' in page:
+            start=page.index('<div class="home-clarity" data-home-clarity>')
+            end=page.index('</div></main>',start)
+            stop=end+len('</div>')
+        else:
+            start=page.index(HOME_START)
+            stop=page.rindex('</div>',start,page.index('</main>',start))
         return page[:start]+wrap(page[start:stop],path,home=True,track=track)+page[stop:]
     if eligible(path,page):
         start=page.index(MAIN)+len(MAIN)
@@ -233,7 +237,10 @@ def apply(root=ROOT):
 
 def verify(root=ROOT):
     home=(root/"index.html").read_text(encoding="utf-8")
-    assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
+    if 'data-home-clarity' in home:
+        assert home.index('data-sunset-layout')<home.index('data-home-clarity')<home.index('id="hc-actions"')
+    else:
+        assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
     guides=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
     guides+=json.loads(Path("data/visual_guides.json").read_text(encoding="utf-8"))["guides"]
     paths=[g.get("canonical_path") or "guide-e-tutorial/"+g["id"]+"/" for g in guides]
