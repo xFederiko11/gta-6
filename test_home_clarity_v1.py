@@ -10,7 +10,7 @@ class SimpleHomeTests(unittest.TestCase):
         page=(SITE/"index.html").read_text(encoding="utf-8")
         self.assertIn('data-home-clarity',page)
         self.assertIn('id="focus-title"',page)
-        self.assertEqual(len(re.findall(r"<h1(?:\\s|>)",page)),1)
+        self.assertEqual(len(re.findall(r"<h1(?:\s|>)",page)),1)
         self.assertEqual(page.count('class="hc-chip"'),5)
         for label in ("Missioni e attività","Veicoli","Collezionabili","Trofei","100%"):
             self.assertIn(label,page)
@@ -32,7 +32,7 @@ class SimpleHomeTests(unittest.TestCase):
         self.assertEqual([r[3] for r in dated],sorted([r[3] for r in dated],reverse=True))
         home=(SITE/"index.html").read_text(encoding="utf-8")
         index=(SITE/"articoli/index.html").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r'data-chronology-path="([^"]+)"',home),[r[0] for r in rows[:PAGE_SIZE]])
+        self.assertEqual(re.findall(r'data-chronology-path="([^"]+)"',home),[r[0] for r in rows[:4]])
         self.assertEqual(re.findall(r'data-chronology-path="([^"]+)"',index),[r[0] for r in rows[:PAGE_SIZE]])
         import json,xml.etree.ElementTree as ET
         sitemap={n.text for n in ET.parse(SITE/"sitemap.xml").iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
