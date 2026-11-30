@@ -162,9 +162,14 @@ def inject(page,path,digest,catalog=None):
     track='id="growth-analytics-v1"' in page
     if catalog is not None:
         page=magazine_article.enhance(page,path,catalog,track)
-    if path=="" or eligible(path,page):
+    cloux_home = path=="" and 'data-home-clarity' in page
+    if (path=="" and not cloux_home) or eligible(path,page):
         page=page.replace('</head>','<script src="'+BASE+'assets/'+SEARCH_JS+'?v='+digest+'" defer></script></head>',1)
     if path=="":
+        if cloux_home:
+            # This home already has its own search, categories and direct X link.
+            # Avoid the legacy sidebar feed and duplicate search overlay.
+            return page
         if 'data-home-clarity' in page:
             start=page.index('<div class="home-clarity" data-home-clarity>')
             end=page.index('</div></main>',start)
