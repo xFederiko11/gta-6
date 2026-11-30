@@ -67,7 +67,7 @@
     },
     "salvare-auto/": {
       "spoiler": false,
-      "checked": "20 novembre 2026",
+      "checked": "30 novembre 2026",
       "gallery_title": "Riferimento visivo: il richiamo",
       "gallery": [
         {
@@ -78,14 +78,20 @@
       "tips": [
         {
           "kind": "tip",
-          "title": "Controlla il tracker prima di fare strada",
-          "text": "La scansione con WAiNK permette di controllare se il mezzo ha un tracker. PowerPyx descrive la prima registrazione solo per veicoli senza tracker: verificare prima evita un viaggio inutile.",
-          "source": "https://www.powerpyx.com/gta-6-how-to-get-new-personal-car/"
+          "title": "Chiavi: puoi partire, ma l’auto non è ancora registrata",
+          "text": "Il Key Cloner permette di avviare i veicoli senza chiave compatibili. Non sostituisce la registrazione: prima di tentare Register controlla anche il tracker e gli sblocchi richiesti. Avere aperto o guidato il mezzo non è una conferma di proprietà.",
+          "source": "https://www.gtabase.com/gta-6/articles/how-to-get-key-cloner-in-gta-6-to-steal-keyless-cars"
+        },
+        {
+          "kind": "tip",
+          "title": "Registrazione: cerca la conferma di veicolo personale",
+          "text": "All’officina abilitata scegli Register e controlla il prezzo prima di confermare. Poi verifica che la vettura compaia fra i veicoli registrati in Scooter Bros: il richiamo dall’app è distinto dall’avere semplicemente parcheggiato il mezzo.",
+          "source": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-personal-vehicles-how-to-register-switch-recover-car/"
         },
         {
           "kind": "avoid",
-          "title": "Uno spazio occupato non si libera da solo",
-          "text": "Quando tutti gli slot sono pieni, la guida indica di vendere un veicolo o ottenere altro spazio con un garage. Non sostituire alla cieca l’auto che vuoi conservare.",
+          "title": "Garage pieno: fermati prima di vendere",
+          "text": "Un posto libero consente di aggiungere un altro veicolo registrato; possedere un garage non registra automaticamente le auto. Se manca spazio, controlla quale vettura vuoi conservare e valuta altro spazio prima di confermare una vendita. Non vendere alla cieca per provare se Register si sblocca.",
           "source": "https://www.powerpyx.com/gta-6-how-to-get-new-personal-car/"
         }
       ]

@@ -158,7 +158,7 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(release['default_theme'],'unified-dark-mobile-desktop')
         self.assertEqual(release['reader_version'],VERSION)
         self.assertEqual(release['guides_with_extras'],5)
-        self.assertEqual(release['tip_count'],12)  # includes sourced time-skip note
+        self.assertEqual(release['tip_count'],13)  # includes three distinct car-ownership checks
         page=(ROOT/'salvare-auto/index.html').read_text()
         self.assertEqual(transform(page,version='anything'),page)
     def test_sourced_tips_and_images_visible_with_warning(self):
