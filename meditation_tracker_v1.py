@@ -78,6 +78,11 @@ def render(data=None):
         '<p class="v-meditation-note" data-meditation-map><strong>Mappa originale:</strong> '
         '<a href="'+h(data["map_source"],quote=True)+'" target="_blank" rel="noopener noreferrer">Apri le meditazioni su GTABase ↗</a>. '
         'La mappa elenca anche il punto alternativo di Port Gellhorn: non è una sessione aggiuntiva da sommare alla checklist.</p>',
+        '<aside class="v-meditation-note" data-meditation-proof><strong>Tre controlli prima di segnare una sessione</strong>'
+        '<ol><li>Nel gioco apri Progressi → Collezioni → Esplorazione → Meditazioni e controlla la sessione completata.</li>'
+        '<li>Segna qui il personaggio corretto. Le spunte appartengono a questo browser: cambiarlo o cancellarne i dati può farle perdere.</li>'
+        '<li>Per il trofeo verifica lo sblocco nella lista trofei della console. Il nostro contatore non legge PSN e non certifica il risultato.</li></ol>'
+        '<p>Azzera le mie spunte cancella soltanto il promemoria del sito, non il salvataggio del gioco. Se il browser non consente di conservare la selezione, usa il menu del gioco come riferimento.</p></aside>',
         '<ol class="v-meditation-spots">',
     ]
     for number,spot in enumerate(data["spots"],1):
