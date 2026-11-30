@@ -938,38 +938,33 @@ def browser_qa():
                         assert iframe.get_attribute('src').startswith(
                             'https://www.youtube-nocookie.com/embed/R0GdEkPZSvM?start=675')
                     if path=='' and width in (390,1440):
-                        page.wait_for_function("document.querySelector('[data-hero-slideshow]').dataset.heroIndex !== undefined")
-                        assert page.locator('.ci-hero-image[data-hero-active="true"]').is_visible()
-                        original=page.locator('[data-hero-slideshow]').get_attribute('data-hero-name')
-                        page.get_by_role('button',name='Foto successiva',exact=True).click()
-                        page.wait_for_function("""()=>{const a=document.querySelector('.ci-hero-image[data-hero-fade=true]'),b=document.querySelector('.ci-hero-image[data-hero-underlay=true]');if(!a||!b)return false;const x=getComputedStyle(a),y=getComputedStyle(b);return +x.opacity>0&&+x.opacity<1&&+y.opacity===1&&+x.zIndex>+y.zIndex&&a.naturalWidth>0&&b.naturalWidth>0}""")
-                        page.wait_for_function("name => document.querySelector('[data-hero-slideshow]').dataset.heroName !== name",arg=original)
-                        page.wait_for_function("!document.querySelector('[data-hero-fade=true],[data-hero-underlay=true]')")
-                        print('HERO_CROSSFADE_OK',width,flush=True)
-                        page.get_by_role('button',name='Foto precedente',exact=True).click()
-                        page.wait_for_function("name => document.querySelector('[data-hero-slideshow]').dataset.heroName === name",arg=original)
-                        page.locator('[data-hero-toggle]').click()
-                        assert page.locator('[data-hero-toggle]').get_attribute('aria-pressed')=='true'
-                        assert page.locator('[data-hero-slideshow]').get_attribute('data-hero-playing')=='false'
-                        page.locator('[data-hero-toggle]').click()
-                        assert page.locator('[data-hero-slideshow]').get_attribute('data-hero-playing')=='true'
-                        if width==1440:
-                            page.wait_for_function("name => document.querySelector('[data-hero-slideshow]').dataset.heroName !== name",arg=original,timeout=14000)
-                            page.emulate_media(reduced_motion='reduce')
-                            page.wait_for_function("document.querySelector('[data-hero-toggle]').getAttribute('aria-pressed') === 'true'")
-                            assert page.locator('[data-hero-toggle]').get_attribute('aria-pressed')=='true'
-                            assert page.locator('[data-hero-slideshow]').get_attribute('data-hero-playing')=='false'
-                            page.emulate_media(reduced_motion='no-preference')
-                        assert page.locator('.focus-choice').count()==3
-                        for photo in page.locator('.ci-choice-image').all():
-                            assert photo.bounding_box()['height'] < 350
-                        page.get_by_role('tab',name='Leonida Keys',exact=True).click()
-                        assert page.locator('#place-leonida-keys').is_visible()
-                        assert page.locator('#place-vice-city').is_hidden()
-                        page.get_by_role('tab',name='Vice City',exact=True).click()
-                        page.locator('#inizio').scroll_into_view_if_needed()
-                        page.screenshot(path=str(out/f'home-dark-{width}.png'))
-                        page.locator('[data-theme-choice="light"]').click();page.screenshot(path=str(out/f'home-light-{width}.png'))
+                        assert page.locator('[data-home-clarity]').count()==1
+                        assert page.locator('[data-hero-slideshow]').count()==0
+                        assert page.locator('.hc-hero').is_visible()
+                        query=page.locator('#hc-query')
+                        query.fill('veicoli')
+                        suggestions=page.locator('#hc-suggestions')
+                        assert suggestions.is_visible()
+                        first=suggestions.locator('a').first
+                        query.press('ArrowDown')
+                        assert first.evaluate('(el)=>document.activeElement===el')
+                        first.press('Escape')
+                        assert suggestions.is_hidden()
+                        assert query.evaluate('(el)=>document.activeElement===el')
+                        query.fill('')
+                        cards=page.locator('[data-guide-card]')
+                        total=cards.count()
+                        assert total>8,total
+                        assert page.locator('[data-guide-card]:visible').count()==8
+                        pager=page.locator('#hc-pagination')
+                        assert pager.is_visible()
+                        page.get_by_role('button',name='Vai alla pagina successiva').click()
+                        assert page.locator('[data-guide-card]:visible').count()==total-8
+                        assert pager.locator('[aria-current="page"]').inner_text()=='2'
+                        page.locator('#hc-guides-title').scroll_into_view_if_needed()
+                        page.screenshot(path=str(out/f'home-dark-{width}.png'),full_page=True)
+                        page.locator('[data-theme-choice="light"]').click()
+                        page.screenshot(path=str(out/f'home-light-{width}.png'),full_page=True)
                         page.locator('[data-theme-choice="dark"]').click()
                     if path in ('trofei/trofeo-14-una-lunga-strada/',
                                 'trofei/trofeo-17-cecchino/') and width in (390,1440):
