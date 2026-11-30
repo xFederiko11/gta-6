@@ -90,7 +90,7 @@ def build(write, layout, url, crumbs):
              '<section class="ed-section"><h2>Ultimi aggiornamenti verificati</h2><ul>')
     for row in records:
         path = PATH+row['date']+'/'
-        title = 'Patch GTA VI del '+display_date(row['date'])
+        title = 'Patch GTA VI '+(row['official_version']+' ' if row.get('official_version') else '')+'del '+display_date(row['date'])
         desc = f"{len(row['fixes'])} correzioni ufficiali di GTA VI del {display_date(row['date'])}: riepilogo in italiano, piattaforme e fonte Rockstar."
         index += ('<li><a href="'+url(path)+'">'+e(title)+'</a> · '+str(len(row['fixes']))+' correzioni · Ufficiale</li>')
         body = (crumbs([('Patch GTA VI', PATH), (display_date(row['date']), path)]) +
@@ -102,7 +102,7 @@ def build(write, layout, url, crumbs):
                 '<section class="v-section" id="correzioni-ufficiali"><h2>Correzioni ufficiali</h2><ul>')
         for fix in row['fixes']:
             body += '<li data-patch-fix><strong>'+e(fix['title'])+'</strong> — '+e(fix['detail'])+'</li>'
-        body += '</ul><p>Fonte primaria: '+source_link(row['official_source'], 'Rockstar Support – note di lancio GTA VI')+'</p></section>'
+        body += '</ul>'+('<p><strong>Versione ufficiale: '+e(row['official_version'])+'</strong>. Sintesi per temi, non elenco integrale né prova in gioco.</p>' if row.get('official_version') else '')+'<p>Fonte primaria: '+source_link(row['official_source'], 'Rockstar Support – note ufficiali GTA VI')+'</p></section>'
         if row['version_reports']:
             body += '<section class="v-section" id="versioni-segnalate"><h2>Numeri di versione</h2><p>Riportati da fonti indipendenti; non presenti nelle note ufficiali consultate.</p><ul>'
             for version in row['version_reports']:
