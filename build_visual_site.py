@@ -465,6 +465,13 @@ def home(guides):
         '<a href="'+e(url(article['path']))+'">'+e(article['title'])+' →</a>'
         for article in illustrated_articles if article['path'] not in recent_paths
     )
+    for key,label in (
+        ('southside-powerpyx-video','Garage Southside'),
+        ('waink-tutorial','Scanner auto WAiNK'),
+        ('meditazione-capitolo-1','Meditazioni: Capitolo 1'),
+    ):
+        article_links+=('<a href="'+e(url(CREATOR_VIDEO_PATH+'#video-'+key))+'">'
+                        +e(label)+' →</a>')
     article_links+=('<a href="'+e(url(CREATOR_VIDEO_PATH))+'">Tutti i '
                     +str(len(CREATOR_VIDEO_SELECTION))+' video tutorial →</a>')
     articles=(
