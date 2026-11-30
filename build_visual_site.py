@@ -643,7 +643,7 @@ def guide(g,guides):
                'le precauzioni sotto il tutorial.</p>')
     if g['id']=='prima-persona-glitch-ps5':
         body+=('<p class="v-guide-urgent" data-glitch-patch-status="community" role="note">'
-               '<strong>🟡 Community:</strong> segnalato funzionante anche dopo la patch del 23 novembre; non testato da noi. '
+               '<strong>🟡 Community:</strong> La patch del 30 novembre corregge il blocco in prima persona dopo il telefono. Questa procedura precedente non è riconfermata sulla nuova versione; non testata da noi. '
                '<strong>🏆 Trofei non verificati.</strong> '
                'Non usare il salvataggio principale del platino: crea prima '
                'un salvataggio di prova separato.</p>')
