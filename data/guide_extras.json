@@ -98,14 +98,26 @@
     },
     "guide-e-tutorial/scansionare-veicoli/": {
       "spoiler": false,
-      "checked": "20 novembre 2026",
+      "checked": "30 novembre 2026",
       "gallery": [],
       "tips": [
         {
           "kind": "tip",
-          "title": "La scansione serve anche prima della registrazione",
-          "text": "WAiNK non è utile soltanto per il catalogo: consente di controllare la presenza di un tracker. Leggi questo dato prima di portare un’auto a registrare.",
-          "source": "https://www.powerpyx.com/gta-6-how-to-get-new-personal-car/"
+          "title": "Veicoli: controlla i modelli base in Progressi",
+          "text": "Per questa quota del 100% servono 200 dei 277 modelli base. Apri Progressi → Veicoli e confronta il catalogo prima e dopo una nuova scansione. Non è il numero di auto possedute né il totale dei luoghi WAiNK visitati; i veicoli speciali Standout non sostituiscono questo requisito.",
+          "source": "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/"
+        },
+        {
+          "kind": "tip",
+          "title": "Luoghi: usa la raccolta WAiNK Locations",
+          "text": "I 100 WAiNK Locations sono punti d’interesse come monumenti e sculture. Cerca la raccolta dei luoghi in Progressi → Collezioni: GTABase indica la voce WAiNK Locations. Una scansione per questo obiettivo va controllata lì, separatamente dal catalogo Veicoli.",
+          "source": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"
+        },
+        {
+          "kind": "avoid",
+          "title": "Per catalogare un mezzo non devi guidarlo",
+          "text": "Puoi inquadrare e scansionare i veicoli che passano davanti a te, senza salirci o portarli in garage. Contano anche barche e velivoli. Per cercare modelli diversi varia le zone e il tipo di mezzo osservato; una scheda WAiNK non equivale alla registrazione del veicolo come proprietà personale.",
+          "source": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
         }
       ]
     },

@@ -1,0 +1,47 @@
+{
+  "article": "guide-e-tutorial/scansionare-veicoli/",
+  "reviewed_on": "2026-11-30",
+  "classification": "Verificato",
+  "scope": "Three advice cards only; core procedure, canonical, first publication date and infographic basis unchanged.",
+  "value": "Separates the base-model vehicle quota from WAiNK landmark scans and gives distinct menu checks, avoiding a false ownership requirement.",
+  "sources": [
+    {
+      "url": "https://www.powerpyx.com/gta-6-how-to-study-animals-scan-vehicles/",
+      "published": "2026-11-18",
+      "modified": "2026-11-19",
+      "access": "HTTPS200 direct",
+      "supports": "200 of277 base models; boat/aircraft scans; vehicles seen from outside; Progress Vehicles."
+    },
+    {
+      "url": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+      "published": "2026-11-18",
+      "modified": "2026-11-30",
+      "access": "HTTPS200 direct",
+      "supports": "Separate100 WAiNK Locations and200/277 base-model requirement, excluding280 Standout vehicles."
+    },
+    {
+      "url": "https://www.gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist",
+      "published": null,
+      "access": "Public full sections via web tool",
+      "supports": "Independent200/277 base-model and100 landmark requirements, Progress Vehicles versus Progress Collections WAiNK Locations."
+    }
+  ],
+  "source_discrepancy": "PowerPyx introduction mentions200 of557 aggregate vehicles; its dedicated Discovery section specifies200 of277 base models and excludes280 Standout vehicles. GTABase independently agrees with the dedicated section. Do not present557 as the required base-model pool.",
+  "excluded": [
+    "No exact Italian localization of WAiNK Locations invented.",
+    "No new landmark positions, guaranteed spawn, total100% completion or trophy unlock inferred from a single counter."
+  ],
+  "media": {
+    "format": "Original semantic HTML cards rendered by existing reader_experience.py",
+    "author": "GTA VI Italia · BOT X",
+    "allowed_channels": [
+      "site:guide-e-tutorial/scansionare-veicoli/"
+    ],
+    "x_reuse_approved": false,
+    "images_added": false,
+    "existing_media_changed": false,
+    "note": "No provider screenshots copied; existing diagrams, cover and infographic manifest are unchanged.",
+    "copy_sha256": "f3442c6e9dc2ff6db4f701bf36194e3f5574b4d336afe209e20b570183833f34"
+  },
+  "publication_time": "non programmato"
+}
