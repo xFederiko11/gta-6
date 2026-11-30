@@ -36,7 +36,10 @@ class ClouxHomepageTests(unittest.TestCase):
         self.assertIn('Articoli recenti',self.page)
         self.assertIn('https://www.rockstargames.com/VI/launch-trailer',self.page)
         self.assertIn('https://x.com/xFederiko11',self.page)
-        self.assertIn('data-sunset-layout="right-blog"',self.page)
+        self.assertNotIn('data-sunset-layout',self.page)
+        self.assertNotIn('data-x-timeline-load',self.page)
+        self.assertNotIn('class="twitter-timeline"',self.page)
+        self.assertNotIn('magazine-quick-search-v1.js',self.page)
 
     def test_home_links_resolve_to_existing_pages(self):
         parser=HomeLinks(); parser.feed(self.page)
