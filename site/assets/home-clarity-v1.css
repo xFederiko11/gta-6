@@ -86,3 +86,13 @@
 .hc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:700px){.hc-shell{width:min(100% - 30px,1280px)}.hc-hero{min-height:150px}.hc-hero-inner{padding-block:20px}.hc-hero-mark{display:none}.hc-hero h1{font-size:28px}.hc-hero-text{margin:9px 0 10px;font-size:14px}.hc-trailer{font-size:12px}.hc-actions{padding-block:24px 22px}.hc-eyebrow{font-size:10px}.hc-intro{font-size:15px}.hc-search{min-height:52px}.hc-search input{padding-inline:11px;font-size:14px}.hc-search button{flex-basis:84px;font-size:12px}.hc-shortcuts{gap:7px}.hc-chip{min-height:39px;padding-inline:10px;font-size:12px}.hc-guides{padding-block:27px 18px}.hc-section-head{align-items:start;flex-direction:column;gap:10px}.hc-grid{grid-template-columns:1fr;gap:10px}.hc-card article{padding:17px}.hc-card h3{font-size:19px}.hc-card p{font-size:14px}.hc-pagination button{min-height:40px}.hc-article-heading{align-items:start;flex-direction:column}.hc-article-grid{grid-template-columns:1fr}.hc-article-grid .archive-copy{padding:16px}}
 @media(prefers-reduced-motion:reduce){.home-clarity *{scroll-behavior:auto}}
+
+
+/* Keep the theme switch and mobile menu inside very narrow screens. */
+@media(max-width:390px){
+ .home-clarity-page .v-header-inner{gap:4px;padding-inline:10px}
+ .home-clarity-page .v-brand{gap:6px}
+ .home-clarity-page .v-brand strong{font-size:.78rem}
+ .home-clarity-page .v-mark{font-size:1.35rem}
+ .home-clarity-page .v-menu summary{padding:6px 7px;font-size:.72rem}
+}
