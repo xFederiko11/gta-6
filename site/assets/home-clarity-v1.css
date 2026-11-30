@@ -96,3 +96,12 @@
  .home-clarity-page .v-mark{font-size:1.35rem}
  .home-clarity-page .v-menu summary{padding:6px 7px;font-size:.72rem}
 }
+
+
+@media(max-width:390px){
+ .home-clarity-page .v-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "theme theme";align-items:center;gap:4px 8px;padding-block:7px}
+ .home-clarity-page .v-brand{grid-area:brand;min-width:0}
+ .home-clarity-page .focus-theme{grid-area:theme;justify-self:start}
+ .home-clarity-page .v-menu{grid-area:menu;justify-self:end}
+ .home-clarity-page .v-menu nav{top:100%}
+}
