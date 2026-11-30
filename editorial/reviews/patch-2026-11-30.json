@@ -9,15 +9,17 @@
     "author": "GTA VI Italia",
     "method": "Original typographic diagram rendered with existing infographic renderer, no external image",
     "channels": [
-      "site:patch/2026-11-30/"
+      "site:patch/2026-11-30/",
+      "X:xFederiko11:patch-930-087-001"
     ],
-    "x_reuse_approved": false,
-    "sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2"
+    "x_reuse_approved": true,
+    "sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2",
+    "x_review": "Original project-owned diagram approved only for exact copy/digest in bot patch-social-review-v1.json; no third-party imagery grant inferred."
   },
-  "x_status": "draft_only_not_queued",
+  "x_status": "integrated_candidate_not_verified_sent",
   "x_drafts": [
     "Patch GTA VI 930.087.001: Rockstar elenca correzioni per missioni, stabilità e interfaccia su PS5 e Xbox Series X|S. Sintesi italiana: https://xfederiko11.github.io/gta-6/patch/2026-11-30/",
     "Rockstar segnala anche una correzione al framerate Xbox dopo la ripresa del gioco. Non è l’annuncio di una nuova modalità grafica. Dettagli nella sintesi della patch: https://xfederiko11.github.io/gta-6/patch/2026-11-30/"
   ],
-  "block": "No direct Buffer access; no X media approval or queue receipt. Do not enqueue or retry automatically from this draft."
+  "block": "Natural publisher must pass live queue, ledger dedupe, media digest, window and existing cooldown. No queue or Sent receipt for this integration observed yet."
 }
