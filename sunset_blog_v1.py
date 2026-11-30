@@ -243,7 +243,10 @@ def apply(root=ROOT):
 def verify(root=ROOT):
     home=(root/"index.html").read_text(encoding="utf-8")
     if 'data-home-clarity' in home:
-        assert home.index('data-sunset-layout')<home.index('data-home-clarity')<home.index('id="hc-actions"')
+        assert 'data-sunset-layout' not in home
+        assert home.index('id="hc-actions"')<home.index('id="hc-guide-list"')<home.index('id="hc-articles-title"')
+        assert 'class="hc-note"' in home
+        assert 'data-x-timeline-load' not in home
     else:
         assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
     guides=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
@@ -252,6 +255,16 @@ def verify(root=ROOT):
     assert EXAMPLE in paths
     for path in ["",*paths,"articoli/","patch/"]:
         page=(root/path/"index.html").read_text(encoding="utf-8")
+        if path=="" and 'data-home-clarity' in page:
+            assert 'data-sunset-layout' not in page
+            assert 'class="hc-note"' in page
+            assert 'data-x-timeline-load' not in page
+            assert 'class="twitter-timeline"' not in page
+            assert 'https://x.com/xFederiko11' in page
+            assert 'id="hc-query"' in page and 'id="hc-suggestions"' in page
+            assert 'id="hc-pagination"' in page
+            assert SEARCH_JS+'?v=' not in page
+            continue
         assert page.count('data-sunset-layout="right-blog"')==1,path
         assert page.count('data-x-timeline-load')==1,path
         assert page.count('data-magazine-search')==1,path
