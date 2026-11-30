@@ -5,6 +5,8 @@ from hashlib import sha256
 from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
+from contextlib import redirect_stdout
+from io import StringIO
 import unittest
 from unittest.mock import patch
 
@@ -98,6 +100,32 @@ class DailyEditorialTest(unittest.TestCase):
         self.assertEqual(editorial.releases(), [approved])
         with self.assertRaisesRegex(ValueError, "no longer matches"):
             editorial.persist(self.row["id"], DAY.isoformat(), editorial.fingerprint(approved))
+
+    def test_stage_reports_consumed_queue_even_after_todays_release(self):
+        editorial.write_snapshot(editorial.QUEUE, [self.row])
+        editorial.write_snapshot(editorial.LEDGER, [{**self.row, "published": "2026-11-30"}])
+        summary = self.root / "summary.md"
+        with patch("article_chronology_v1.inventory", return_value=[]), \
+             patch.object(editorial, "datetime") as clock, \
+             patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": str(summary)}), \
+             redirect_stdout(StringIO()) as log:
+            clock.now.return_value.date.return_value = date(2026, 11, 30)
+            editorial.stage()
+        self.assertIn("DAILY_EDITORIAL_QUEUE_PENDING 0", log.getvalue())
+        self.assertIn("Coda esaurita", summary.read_text())
+        self.assertEqual(len(editorial.releases()), 1)
+
+    def test_stage_does_not_describe_unreviewed_candidate_as_eligible(self):
+        editorial.write_snapshot(editorial.QUEUE, [self.row])
+        summary = self.root / "summary.md"
+        with patch("article_chronology_v1.inventory", return_value=[]), \
+             patch.object(editorial, "select", return_value=(None, ["source not available"])), \
+             patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": str(summary)}), \
+             redirect_stdout(StringIO()) as log:
+            editorial.stage()
+        self.assertIn("DAILY_EDITORIAL_QUEUE_PENDING 1", log.getvalue())
+        self.assertIn("restano da verificare", summary.read_text())
+        self.assertEqual(editorial.releases(), [])
 
 
 if __name__ == "__main__":

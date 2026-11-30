@@ -1,0 +1,21 @@
+{
+  "id": "spazio-gta-vi-ps5-usb-dati-salvati",
+  "created": "2026-11-30",
+  "author": "GTA VI Italia · BOT X",
+  "medium": "Diagramma tipografico composto da testo, rettangoli e colori originali con Pillow; nessuna immagine di partenza.",
+  "font": "DejaVu Sans e DejaVu Sans Bold, installazione locale",
+  "content_sources": [
+    "https://www.playstation.com/it-it/support/hardware/ps5-manage-storage-space/",
+    "https://www.playstation.com/it-it/support/hardware/ps5-extended-storage/"
+  ],
+  "specific_use": "Copertina dell’articolo spazio-gta-vi-ps5-usb-dati-salvati sul sito GTA VI Italia",
+  "channels": [
+    "site-ongoing"
+  ],
+  "x_reuse_approved": false,
+  "sha256": "231c7a79c4f361aefca00dccc3304a4beeef6a39b643dd4d015f7d549910a9a6",
+  "size": [
+    1200,
+    630
+  ]
+}

@@ -287,7 +287,19 @@ def stage():
     known = {path: title for path, title, _, _ in inventory()}
     sources = {source_key(source["url"]) for item in snapshot(Path("data/articles.json"))["articles"]
                for source in item["sources"]}
-    row, blocked = select(snapshot(QUEUE), history, known, sources, today)
+    queue = snapshot(QUEUE)
+    registered = {row["id"] for row in history}
+    pending = {row.get("id") for row in (queue if isinstance(queue, list) else []) if isinstance(row, dict)
+               and isinstance(row.get("id"), str) and row["id"] not in registered
+               and path_for(row) not in known}
+    row, blocked = select(queue, history, known, sources, today)
+    if row:
+        pending.discard(row["id"])
+    print("DAILY_EDITORIAL_QUEUE_PENDING", len(pending))
+    coverage = (f"Candidati restanti dopo questo ciclo: {len(pending)}. "
+                "Fonti, qualità e media restano da verificare al ciclo di selezione.")
+    if not pending:
+        coverage = "Coda esaurita: nessun articolo futuro pronto alla selezione."
     for entry in blocked:
         print("EDITORIAL_BLOCK", entry)
     status = "ALREADY RECORDED" if any(row["published"] == today.isoformat() for row in history) else "NO RELEASE"
@@ -299,6 +311,7 @@ def stage():
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a", encoding="utf-8") as file:
             print("### Redazione quotidiana del sito\n", status, sep="", file=file)
+            print("\n" + coverage, file=file)
             for entry in blocked:
                 print("- " + escape(entry), file=file)
 

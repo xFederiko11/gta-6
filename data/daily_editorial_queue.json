@@ -74,5 +74,84 @@
       "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/salvataggi-gta-vi-ps5-cloud-usb.jpg",
       "sha256": "452a4cd8d888dc425847d93d33731eeaf39b9ac235835cf451a95125c0bc6dc4"
     }
+  },
+  {
+    "id": "spazio-gta-vi-ps5-usb-dati-salvati",
+    "topic": "archiviazione-ps5",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-11-30",
+    "reviewer": "GTA VI Italia · BOT X",
+    "title": "GTA VI su PS5: spazio, USB e dati salvati",
+    "description": "Come controllare lo spazio su PS5 e archiviare i giochi su USB: cosa va ricopiato per giocare e perché i dati salvati si gestiscono separatamente.",
+    "answer": "Per liberare spazio su PS5, controlla prima Giochi e app nella memoria di archiviazione. Un gioco PS5 può essere archiviato su USB estesa, ma va ricopiato nella memoria della console o su SSD M.2 per essere avviato. I salvataggi si gestiscono separatamente.",
+    "value": "Spiega la differenza tra file di installazione, archivio USB e dati salvati; non ripete la guida al cloud né inventa lo spazio necessario per GTA VI.",
+    "procedure": {
+      "where": "Impostazioni della PS5, sezione Memoria di archiviazione.",
+      "requirements": "Accesso alla console; per lo spostamento su USB serve un’unità compatibile già configurata come memoria di archiviazione estesa.",
+      "result": "Puoi scegliere quali file di gioco spostare o eliminare, distinguendoli dai dati salvati.",
+      "warnings": "La formattazione di un’unità USB elimina i dati che contiene. Non formattare un disco con file da conservare. Questa guida non richiede un nuovo acquisto.",
+      "done": "Controlla lo spazio libero nella memoria di archiviazione e, prima di giocare, verifica dove si trovano i file del titolo PS5.",
+      "steps": [
+        {
+          "action": "Apri Impostazioni, Memoria di archiviazione, Memoria di archiviazione della console, Giochi e app.",
+          "check": "Leggi lo spazio occupato prima di selezionare i titoli da gestire; non usare il menu Dati salvati per liberare lo spazio dei file di gioco."
+        },
+        {
+          "action": "Se vuoi conservare i file su una USB estesa già configurata, apri Raccolta giochi e premi Options sul titolo.",
+          "check": "Usa Sposta i giochi e le app e controlla la destinazione indicata prima di confermare lo spostamento."
+        },
+        {
+          "action": "Per riavviare un gioco PS5 archiviato su USB, selezionalo nella scheda Installati della Raccolta giochi.",
+          "check": "Premi Options e scegli Copia per riportarlo nella memoria della console; attendi che la copia sia terminata."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "L’USB è un archivio per i giochi PS5",
+        "text": "La memoria di archiviazione estesa USB può contenere i file dei giochi PS5, ma non consente di avviarli direttamente da lì. Il supporto PlayStation indica di trasferirli nella memoria della console o su un SSD M.2 compatibile prima di giocare. Questa è una regola della console: non è una misura delle prestazioni o dei tempi di caricamento di GTA VI."
+      },
+      {
+        "title": "File del gioco e progressi hanno menu diversi",
+        "text": "I dati di installazione si gestiscono in Giochi e app. I progressi si trovano invece nella sezione Dati salvati e impostazioni giochi/app. La tabella PlayStation distingue le due categorie: un archivio USB dei file di un gioco PS5 non è una copia dei suoi salvataggi. Se stai cambiando console, consulta la guida dedicata alla sincronizzazione cloud prima di rimuovere dati."
+      },
+      {
+        "title": "Prima di eliminare o formattare",
+        "text": "PlayStation permette di scaricare nuovamente gli acquisti dalla Raccolta giochi. Prima di scegliere Elimina, controlla di aver selezionato il gioco giusto. La formattazione USB è un’operazione diversa e cancella il contenuto dell’unità. Non attribuiamo a GTA VI una dimensione di installazione, uno spazio richiesto per gli aggiornamenti o una velocità di trasferimento: vanno letti sulla propria console."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/ps5-manage-storage-space/",
+        "name": "PlayStation · gestione dello spazio su PS5",
+        "date": null,
+        "evidence": "Per giocare ai titoli per PS5, devi trasferire i dati di gioco dalla memoria di archiviazione estesa USB"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/ps5-extended-storage/",
+        "name": "PlayStation · memoria di archiviazione estesa USB",
+        "date": null,
+        "evidence": "Quando formatti un’unità USB, eventuali dati salvati sull’unità verranno eliminati."
+      }
+    ],
+    "related": [
+      "articoli/salvataggi-gta-vi-ps5-cloud-usb/",
+      "guide-e-tutorial/comandi-nascosti-ps5/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema originale: SSD console o M.2 per giocare, USB estesa per archiviare i file e gestione separata dei dati salvati.",
+      "credit": "Infografica originale · GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-14",
+      "rights": "Infografica tipografica originale composta per questo articolo da GTA VI Italia con geometrie e testo propri e font DejaVu Sans. Nessun asset di terzi, logo o gameplay. Approvata per questo articolo sul sito; nessuna licenza X dedotta.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/spazio-gta-vi-ps5-usb-dati-salvati.jpg",
+      "sha256": "231c7a79c4f361aefca00dccc3304a4beeef6a39b643dd4d015f7d549910a9a6"
+    }
   }
 ]
