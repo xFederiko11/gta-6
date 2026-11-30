@@ -111,31 +111,31 @@
     },
     "guide-e-tutorial/viaggio-rapido-taxi/": {
       "spoiler": false,
-      "checked": "27 novembre 2026",
+      "checked": "30 novembre 2026",
       "gallery": [],
       "tips": [
         {
           "kind": "avoid",
-          "title": "I 100 GTA$ sono un supplemento",
-          "text": "Secondo PowerPyx, saltare il tragitto costa 100 GTA$ in più rispetto alla corsa, non 100 GTA$ complessivi. Controlla entrambe le cifre prima di confermare.",
+          "title": "Tariffa e supplemento sono due voci diverse",
+          "text": "I 100 GTA$ servono a saltare il tragitto e si aggiungono al prezzo della corsa: non sono il totale del viaggio. Controlla prima la destinazione e la tariffa indicata, poi il costo del salto. Se scegli di restare a bordo senza saltare, non confondere questa scelta con una corsa gratuita.",
           "source": "https://www.powerpyx.com/gta-6-how-to-fast-travel/"
         },
         {
           "kind": "tip",
-          "title": "Imposta prima il punto di arrivo",
-          "text": "Segna la destinazione sulla mappa prima di salire: la guida indica che il taxi accetta un segnaposto anche in un’area non ancora esplorata. Non serve scoprire tutta la zona a piedi.",
-          "source": "https://www.powerpyx.com/gta-6-how-to-fast-travel/"
+          "title": "Paradise Taxi: contanti e strada accessibile",
+          "text": "Paradise Taxi usa il denaro contante che porti con te. Prima di chiamare, controlla i contanti e raggiungi un punto accessibile vicino alla strada. Il segnaposto può indicare anche un’area inesplorata, ma il servizio non raggiunge qualsiasi punto isolato della mappa.",
+          "source": "https://www.gtabase.com/gta-6/articles/how-to-fast-travel-in-gta-6"
         },
         {
           "kind": "tip",
-          "title": "Alternativa dal Capitolo 2",
-          "text": "Quando hai l’app RydeMe, prenota la corsa dall’app dopo lo sblocco del conto. Anche qui saltare il viaggio costa 100 GTA$ oltre alla tariffa; se non trovi un conducente, chiama Paradise Taxi.",
-          "source": "https://www.powerpyx.com/gta-6-how-to-fast-travel/"
+          "title": "RydeMe: controlla il conto, non solo i contanti",
+          "text": "RydeMe addebita la corsa sul conto bancario e diventa disponibile dopo lo sblocco del conto con Buck Me. Scegli la destinazione e leggi la tariffa prima di confermare; anche qui saltare costa 100 GTA$ in più. Se non trovi un conducente, Paradise Taxi resta un’alternativa, ma richiede contanti.",
+          "source": "https://www.gtabase.com/gta-6/articles/how-to-fast-travel-in-gta-6"
         },
         {
           "kind": "tip",
-          "title": "Aspetta il momento giusto senza pagare un taxi",
-          "text": "Nel rifugio interagisci con il letto, scegli Riposa e poi Dormi: seleziona mattina (7:00), mezzogiorno (12:30), sera (18:00) o notte. Per attendere fuori casa, un viaggio rapido fa avanzare l’orario in base alla distanza; costa la corsa più il supplemento. Controlla sempre l’ora in gioco prima di cercare un evento.",
+          "title": "Saltare una corsa non fissa un orario esatto",
+          "text": "Il viaggio rapido fa avanzare il tempo in base alla distanza, ma non permette di scegliere un’ora precisa. Controlla l’orologio in gioco dopo l’arrivo. Se devi aspettare una parte della giornata senza pagare il trasporto, nel rifugio puoi usare Riposa e poi Dormi; considera anche il tempo necessario per raggiungere l’evento.",
           "source": "https://www.gtabase.com/gta-6/articles/gta-6-time-guide-how-to-quickly-wait-several-hours-in-game"
         }
       ]
