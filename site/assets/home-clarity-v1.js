@@ -12,6 +12,7 @@
   const empty = root.querySelector("#hc-empty");
   const pager = root.querySelector("#hc-pagination");
   let page = 1;
+  let suggestionsDismissed = false;
 
   const normalize = value => value.toLocaleLowerCase("it-IT")
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
@@ -81,13 +82,17 @@
   }
 
   input.addEventListener("input", () => {
+    suggestionsDismissed = false;
     page = 1;
     render();
     drawSuggestions();
   });
-  input.addEventListener("focus", drawSuggestions);
+  input.addEventListener("focus", () => {
+    if (!suggestionsDismissed) drawSuggestions();
+  });
   input.addEventListener("keydown", event => {
     if (event.key === "Escape") {
+      suggestionsDismissed = true;
       suggestions.hidden = true;
       input.setAttribute("aria-expanded", "false");
     } else if (event.key === "ArrowDown" && !suggestions.hidden) {
@@ -103,6 +108,7 @@
     const current = links.indexOf(document.activeElement);
     if (event.key === "Escape") {
       event.preventDefault();
+      suggestionsDismissed = true;
       suggestions.hidden = true;
       input.setAttribute("aria-expanded", "false");
       input.focus();
