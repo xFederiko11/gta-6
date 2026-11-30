@@ -106,10 +106,14 @@ def build(write, layout, url, crumbs):
         if row.get('official_version') == '930.087.001':
             glitches=json.loads(Path('data/patch-glitches-v1.json').read_text(encoding='utf-8'))
             body+='<section id="glitch-dopo-patch"><h2>Glitch dopo la patch: cosa sappiamo</h2><p>Stato ricontrollato il '+e(glitches['checked'])+'. Verde significa segnalazione community, non garanzia. Il silenzio delle note non conferma un glitch. Effetti su salvataggi e trofei non verificati; solo single-player.</p>'
+            body+='<div class="patch-glitch-table-wrap" role="region" aria-label="Stato dei glitch, tabella scorrevole" tabindex="0" style="overflow-x:auto"><table class="patch-glitch-table" style="width:100%;border-collapse:collapse;text-align:left"><caption>GTA VI · Patch '+e(glitches['patch'])+'</caption><thead><tr>'
+            for label in ('Status','Nome Glitch','Descrizione Glitch','Link Articolo'):
+                body+='<th scope="col" style="padding:.8rem;border-bottom:2px solid currentColor">'+label+'</th>'
+            body+='</tr></thead><tbody>'
             for item in glitches['rows']:
-                body+='<article><h3>'+e(item['status'])+' · '+e(item['name'])+'</h3><p>'+e(item['detail'])+'</p><p>'+source_link(item['source'],'Fonte e contesto')
-                if item.get('guide'):body+=' · <a href="'+e(item['guide'],quote=True)+'">Procedura sul sito ↓</a>'
-                body+='</p></article>'
+                target=item.get('guide') or item['source']
+                body+='<tr><td style="padding:.8rem;vertical-align:top;border-bottom:1px solid">'+e(item['status'])+'</td><th scope="row" style="padding:.8rem;vertical-align:top;border-bottom:1px solid">'+e(item['name'])+'</th><td style="padding:.8rem;vertical-align:top;border-bottom:1px solid">'+e(item['detail'])+'</td><td style="padding:.8rem;vertical-align:top;border-bottom:1px solid"><a href="'+e(target,quote=True)+'" aria-label="Link: '+e(item['name'],quote=True)+'">Link</a></td></tr>'
+            body+='</tbody></table></div>'
             body+='<details id="duplicazione-borse"><summary>Duplicazione valore borse: procedura segnalata (Community)</summary><p>Fonte: Insider Gaming, prova dichiarata dopo la patch del30/11; non testato da noi, piattaforma non specificata. Prima crea un salvataggio separato; nessuna garanzia per il platino.</p><ol><li>Con una borsa contenente bottino, annota il valore mostrato prima del tentativo.</li><li>Accovacciati, lascia la borsa a terra, guardala e raccoglila di nuovo, come descritto dalla fonte. Non inventiamo una combinazione di tasti.</li><li>Confronta il valore: se non cambia, il tentativo non dimostra che il metodo funzioni sulla tua build. Interrompi se noti problemi; non assumere una duplicazione della quantità di droga.</li></ol><p>'+source_link(glitches['rows'][0]['source'],'Resoconto originale')+'</p></details></section>'
         if row['version_reports']:
             body += '<section class="v-section" id="versioni-segnalate"><h2>Numeri di versione</h2><p>Riportati da fonti indipendenti; non presenti nelle note ufficiali consultate.</p><ul>'
