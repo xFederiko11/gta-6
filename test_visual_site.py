@@ -436,7 +436,7 @@ class VisualSiteTests(unittest.TestCase):
         text,tags=parse(path)
         self.assertEqual(sum(t=='h1' for t,_ in tags.tags),1)
         self.assertIn('v-glitch-status',text)
-        self.assertIn('Community · segnalato funzionante dopo la patch del 23 novembre',text)
+        self.assertIn('Community · procedura non riconfermata dopo la patch del 30 novembre',text)
         self.assertLess(text.index('data-glitch-patch-status="community"'),text.index('id="procedura"'))
         warning=text.split('data-glitch-patch-status="community"',1)[1].split('</p>',1)[0]
         self.assertIn('patch del 30 novembre',warning)

@@ -842,8 +842,8 @@ def guide(g,guides):
                'Fonti indipendenti, non test diretti del nostro team.</p>'
                '</details><p class="v-photo-hub-guide-callout"><a href="'+url('screenshot-ps5/')+'">Vedi tutte le richieste fotografiche della community →</a></p></aside>')
     if g['id']=='prima-persona-glitch-ps5':
-        body+=('<aside class="v-glitch-status" role="note"><strong>🟡 Community · segnalato funzionante dopo la patch del 23 novembre</strong>'
-               '<p>Verifica fonti: 25 novembre 2026. PC Gamer ha provato il metodo al lancio. '
+        body+=('<aside class="v-glitch-status" role="note"><strong>🟡 Community · procedura non riconfermata dopo la patch del 30 novembre</strong>'
+               '<p>Stato al 30 novembre 2026: Rockstar ha corretto il blocco della visuale dopo il telefono; la procedura qui sotto non è riconfermata sulla nuova patch. I riscontri seguenti sono storici. PC Gamer ha provato il metodo al lancio. '
                'Il 23 novembre utenti PS5 e PS5 Pro hanno riferito di riuscire ancora ad attivarlo dopo l’aggiornamento. '
                'GamePro il 24 novembre riprende una testimonianza della community; GamesRadar indica che le note non menzionano il glitch. '
                'Versione riportata: 01.002.002. Non abbiamo provato personalmente questa versione; '

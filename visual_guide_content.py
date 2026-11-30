@@ -75,7 +75,7 @@ SUMMARIES = {
     'soldi-facili-capitolo-1': 'Quattro luoghi segnalati da Insider Gaming, con azioni e controlli per ciascuno. Non perdere i soldi passando al Capitolo 2: leggi prima l’avviso.',
     'soldi-2500-three-sheets-liquor': 'Un percorso breve: incarico, retro del negozio e nascondiglio. Passi numerati e fonti consultabili senza immagini fuori contesto.',
     'meditazione-capitolo-1': '18 sessioni in 10 luoghi: 15 bastano per il 100%. Le fonti recenti indicano la prima sessione facoltativa per il trofeo. Video con i minuti e checklist per ogni luogo.',
-    'prima-persona-glitch-ps5': 'Chiudi il telefono e premi rapidamente il touchpad impostato su Camera. Community: segnalato funzionante anche dopo la patch del 23 novembre; trofei non verificati.',
+    'prima-persona-glitch-ps5': 'Chiudi il telefono e premi rapidamente il touchpad impostato su Camera. Community: procedura precedente non riconfermata dopo la patch del 30 novembre; trofei non verificati.',
     'sportive-randy-posizioni': 'Sedici modelli richiesti da Randy: distingui indizi attivati, ricerca libera e registrazione Advanced Tracker dopo Dale Mamba. Nessuno spawn garantito.',
     'registrare-auto-personale': 'Dopo Girl’s Trip, registra gratis la prima auto senza tracker da Moses. Per le auto Standard e Advanced consulta gli sblocchi successivi qui sotto.',
     'jack-of-hearts-36-cards': 'GTA 6: tutte le 36 carte Jack of Hearts in cinque contee, con numero del menu, landmark e indizio per ogni tappa.',
