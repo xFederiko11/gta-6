@@ -291,5 +291,104 @@
     "publish_after": "2026-12-02T10:00:00+01:00",
     "published": "2026-12-01",
     "release_slot": "2026-12-01T16:29:50.456612+01:00"
+  },
+  {
+    "id": "gta-vi-ps5-remote-play-smartphone",
+    "topic": "remote-play-ps5",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-12-01",
+    "reviewer": "GTA VI Italia · CODEX 01",
+    "title": "GTA VI su PS5: come preparare Remote Play su smartphone e tablet",
+    "description": "Configura PS Remote Play per GTA VI su smartphone e tablet: impostazioni PS5, accesso dall’app, controllo della connessione e limiti da conoscere.",
+    "answer": "Per usare GTA VI su un telefono tramite PS Remote Play, il gioco viene eseguito dalla tua PS5: il dispositivo mobile riceve lo streaming della console. La scheda italiana PlayStation di GTA VI indica il supporto al gioco in remoto. Verifica prima il collegamento alla tua PS5, vicino alla console, prima di provare una sessione lontano da casa.",
+    "value": "Riordina la configurazione intorno al primo controllo locale; distingue il supporto al titolo dalle prestazioni della rete e lo streaming dalla propria PS5 dai servizi cloud.",
+    "procedure": {
+      "where": "Sulla tua PS5 e nell’app PS Remote Play dello smartphone o tablet compatibile.",
+      "requirements": "PS5 aggiornata, app PS Remote Play e stesso account PlayStation su console e dispositivo. Per accedere dalla modalità di riposo servono connessione e accensione dalla rete abilitate.",
+      "result": "Puoi preparare il collegamento alla PS5 e riconoscere nell’app quando la connessione è riuscita.",
+      "warnings": "Controlla compatibilità dell’app e piano dati prima dell’uso fuori casa. Le soglie di velocità Sony non garantiscono stabilità o latenza nella tua rete.",
+      "done": "Il primo collegamento vicino alla console permette di controllare account e configurazione prima di aggiungere le variabili di una connessione esterna.",
+      "steps": [
+        {
+          "action": "Sulla PS5 apri Impostazioni → Sistema → Riproduzione remota e attiva Abilita Riproduzione remota.",
+          "check": "Abilita la funzione per l’utente che utilizzerai nell’app PS Remote Play."
+        },
+        {
+          "action": "Per collegarti anche dalla modalità di riposo, apri Sistema → Risparmio energetico → Funzioni disponibili in modalità di riposo.",
+          "check": "Attiva Rimani connesso a Internet e Abilita l’accensione della PS5 dalla rete."
+        },
+        {
+          "action": "Installa PS Remote Play dallo store del dispositivo e avvia l’app.",
+          "check": "Accedi con l’account della PS5 e seleziona PS5; se ne vengono rilevate più di una, scegli la tua."
+        },
+        {
+          "action": "Esegui il primo collegamento vicino alla console.",
+          "check": "La comparsa della schermata PS5 nell’app conferma la connessione; da lì puoi avviare GTA VI e valutare la sessione nella tua rete."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Dispositivo e connessione da preparare",
+        "text": "Servono una PS5 aggiornata e un dispositivo compatibile con l’app PS Remote Play. Consulta lo store del telefono per i requisiti aggiornati. Sony indica almeno 5 Mbps sia in upload sia in download e raccomanda 15 Mbps per un’esperienza migliore: questi valori non garantiscono da soli una sessione stabile nella tua rete."
+      },
+      {
+        "title": "Comandi sullo schermo o controller",
+        "text": "Puoi usare i comandi sullo schermo o un controller supportato dal dispositivo. Prima di acquistare accessori, verifica la compatibilità del modello e del sistema operativo nella documentazione Sony. Non tutti i dispositivi offrono le stesse funzioni del controller."
+      },
+      {
+        "title": "Se usi la rete mobile",
+        "text": "L’app prevede l’abilitazione dei dati mobili nelle proprie impostazioni. Il traffico può essere elevato e dipende anche dalla qualità video scelta. Controlla il tuo piano dati prima di attivarlo; operatore e condizioni della rete possono impedire o peggiorare la connessione."
+      },
+      {
+        "title": "Se la PS5 non viene trovata",
+        "text": "Torna al controllo locale e consulta la risoluzione dei problemi Sony. Questa guida riguarda la configurazione della console: non propone correzioni ai salvataggi, glitch o vantaggi in gioco. Lo streaming cloud su PS Portal è un servizio distinto, con requisiti propri."
+      },
+      {
+        "title": "Come abbiamo verificato la guida",
+        "text": "I passaggi sono stati confrontati con le tre fonti ufficiali PlayStation il 1 dicembre 2026. Non abbiamo misurato latenza, qualità dell’immagine o prestazioni del gioco tramite Remote Play, né testato una build di GTA VI sulla console. Il supporto al titolo è separato dalle prestazioni effettive della sessione. La copertina è uno schema originale, non gameplay."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/games/grand-theft-auto-vi/",
+        "name": "PlayStation Italia · scheda di Grand Theft Auto VI",
+        "date": null,
+        "evidence": "Gioco in remoto supportato"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+        "name": "Supporto PlayStation · PS Remote Play su dispositivi mobili",
+        "date": null,
+        "evidence": "Prima di provare a connetterti in remoto da fuori casa"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/remote-play/",
+        "name": "PlayStation Italia · PS Remote Play",
+        "date": null,
+        "evidence": "PS Remote Play ti consente di riprodurre in streaming"
+      }
+    ],
+    "related": [
+      "articoli/salvataggi-gta-vi-ps5-cloud-usb/",
+      "guide-e-tutorial/comandi-nascosti-ps5/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema originale per la guida Remote Play PS5: configura, collega e controlla la connessione allo smartphone.",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-31",
+      "rights": "Composizione originale per questo articolo e relativo post X: testo, geometrie e DejaVu Sans. Nessun asset esterno o gameplay. Prova e licenza: editorial/media/gta-vi-ps5-remote-play-smartphone.provenance.json.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-ps5-remote-play-smartphone.provenance.json",
+      "sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61"
+    },
+    "published": "2026-12-01",
+    "release_slot": "2026-12-01T22:27:07.247091+01:00"
   }
 ]
