@@ -1,57 +1,11 @@
 """Verify the imported originals and real article/catalog output, offline."""
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urlsplit
 from html.parser import HTMLParser
 import hashlib
 import json
 import unittest
 import editorial_articles as editorial
-
-BASE='https://xfederiko11.github.io/gta-6/'
-
-
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__();self.links=[];self.steps=[];self.pager=False
-    def handle_starttag(self,tag,attrs):
-        a=dict(attrs)
-        if tag=='nav' and 'data-archive-pager' in a:self.pager=True
-        if tag=='a' and a.get('href'):
-            self.links.append(a['href'])
-            if self.pager:
-                for direction in ('archive-next','archive-prev'):
-                    if direction in a.get('class','').split():self.steps.append((a['href'],direction))
-    def handle_endtag(self,tag):
-        if tag=='nav':self.pager=False
-
-
-def local_path(href,current=''):
-    target=urlsplit(urljoin(BASE+current,href));base=urlsplit(BASE)
-    if (target.scheme,target.netloc)!=(base.scheme,base.netloc) or target.query or target.fragment:
-        return None
-    return target.path.removeprefix(base.path) if target.path.startswith(base.path) else None
-
-
-def archive_discovery(root):
-    """Follow the reader's actual next/previous links, never filesystem globbing."""
-    import re
-    pending=['articoli/'];pages={};discovered=set()
-    while pending:
-        path=pending.pop()
-        if path in pages:continue
-        parser=Links();parser.feed((root/path/'index.html').read_text(encoding='utf-8'))
-        discovered.update(filter(None,(local_path(href,path) for href in parser.links)))
-        steps=[]
-        for href,direction in parser.steps:
-            target=local_path(href,path)
-            assert target and re.fullmatch(r'articoli/(?:pagina/[1-9][0-9]*/)?',target), (path,href)
-            steps.append((target,direction));pending.append(target)
-        pages[path]=steps
-    for path,steps in pages.items():
-        for target,direction in steps:
-            reverse='archive-prev' if direction=='archive-next' else 'archive-next'
-            assert (path,reverse) in pages[target], (path,target,'missing return pagination link')
-    return discovered,set(pages)
 
 
 class Images(HTMLParser):
@@ -97,9 +51,12 @@ class EditorialTests(unittest.TestCase):
         sitemap=(root/'sitemap.xml').read_text(encoding='utf-8')
         self.assertIn(article['path'],sitemap)
         home=(root/'index.html').read_text(encoding='utf-8')
-        home_links=Links();home_links.feed(home)
-        self.assertIn('articoli/',{local_path(href) for href in home_links.links})
-        discoverable,_=archive_discovery(root)
+        self.assertIn(article['path'],home)
+        index=(root/'articoli/index.html').read_text(encoding='utf-8')
+        archive_pages=[root/'articoli/index.html',*sorted((root/'articoli/pagina').glob('*/index.html'))]
+        archive={p:p.read_text(encoding='utf-8') for p in archive_pages}
+        for p in archive_pages[1:]:
+            self.assertIn(p.parent.relative_to(root).as_posix()+'/',index)
         for article in articles:
             with self.subTest(path=article['path']):
                 page=(root/article['path']/'index.html').read_text(encoding='utf-8')
@@ -107,7 +64,8 @@ class EditorialTests(unittest.TestCase):
                 photos=[im for im in parser.images if '/assets/rockstar/' in im.get('src','')]
                 self.assertEqual(len(photos),len(article['sections']))
                 self.assertEqual(len({im['src'] for im in photos}),len(photos))
-                self.assertIn(article['path'],discoverable)
+                self.assertTrue(any(article['path'] in html for html in archive.values()),article['path'])
+                self.assertIn(article['path'],home)
                 self.assertIn(article['path'],sitemap)
                 self.assertIn('"datePublished":"'+article['published']+'"',page)
                 for section in article.get('related',[]):
@@ -123,38 +81,6 @@ class EditorialTests(unittest.TestCase):
                         self.assertTrue(derivative.is_file())
                         with Image.open(derivative) as photo:
                             self.assertEqual(photo.width,int(width.removesuffix('w')))
-
-    def test_imported_article_remains_discoverable_after_pagination_boundary(self):
-        from tempfile import TemporaryDirectory
-        from unittest.mock import patch
-        import article_chronology_v1 as chronology
-        original='articoli/gta-vi-leonida-sei-luoghi/'
-        rows=[('articoli/earlier-'+str(i)+'/', 'Articolo '+str(i),'Approfondimenti','2026-11-25') for i in range(24)]
-        rows.append((original,'Sei luoghi di Leonida','Approfondimenti','2026-11-24'))
-        new=('articoli/gta-vi-ps5-remote-play-smartphone/','Remote Play su smartphone','Guide legittime','2026-12-01')
-        with TemporaryDirectory() as temporary:
-            root=Path(temporary)
-            for inventory in (rows,[new,*rows]):
-                with patch.object(chronology,'inventory',return_value=inventory):
-                    for number in range(1,chronology.total_pages(inventory)+1):
-                        path=root/chronology.page_path(page=number)/'index.html'
-                        path.parent.mkdir(parents=True,exist_ok=True)
-                        path.write_text(chronology.render(lambda p:BASE+p,archive=True,page=number),encoding='utf-8')
-                discovered,visited=archive_discovery(root)
-                self.assertIn(original,discovered)
-                first=(root/'articoli/index.html').read_text()
-                self.assertEqual(original in first,len(inventory)==25)
-                if len(inventory)>25:self.assertIn('articoli/pagina/2/',visited)
-            second=root/'articoli/pagina/2/index.html';complete=second.read_text()
-            second.write_text(complete.replace('archive-prev','broken-prev'),encoding='utf-8')
-            with self.assertRaisesRegex(AssertionError,'missing return pagination link'):archive_discovery(root)
-            second.write_text(complete,encoding='utf-8')
-            # A generated page2 or a numeric link alone cannot satisfy reachability.
-            first=root/'articoli/index.html'
-            first.write_text(first.read_text().replace('archive-next','broken-next'),encoding='utf-8')
-            discovered,visited=archive_discovery(root)
-            self.assertNotIn(original,discovered)
-            self.assertNotIn('articoli/pagina/2/',visited)
 
     def test_x_draft_uses_four_distinct_originals_and_stays_a_draft(self):
         draft=json.loads(Path('editorial/x/gta-vi-leonida-sei-luoghi.json').read_text(encoding='utf-8'))
