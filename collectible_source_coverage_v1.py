@@ -7,12 +7,12 @@ from pathlib import Path
 def render(data):
  reviews=json.loads(Path('data/dossier-source-coverage-v1.json').read_text())['reviews']
  counts=Counter(p['source'] for p in data['points'] if p['type']=='cards')
- body=['<section class="cr-alert" data-source-coverage-review><h2>Carte: punti in questa checklist e set completi</h2>',
+ body=['<section class="cr-alert" data-source-coverage-review style="min-width:0"><h2>Carte: punti in questa checklist e set completi</h2>',
  '<p>Il contatore locale misura i checkpoint descritti qui. Per capire quanto manca a un set, confrontalo con il menu del gioco e con le fonti dedicate. Confronto delle fonti del 1 dicembre 2026.</p>',
- '<table><caption>Copertura della checklist, senza nuove posizioni verificate</caption><thead><tr><th>Set</th><th>Punti qui</th><th>Totale nelle fonti</th><th>Confronto</th></tr></thead><tbody>']
+ '<div style="max-width:100%;overflow-x:auto"><table><caption>Copertura della checklist, senza nuove posizioni verificate</caption><thead><tr><th>Set</th><th>Punti qui</th><th>Totale nelle fonti</th><th>Confronto</th></tr></thead><tbody>']
  for row in reviews:
   assert row['scope']=='source_coverage_only' and row['reviewed_originals'] and not row['gameplay_method_ready']
   body.append('<tr><th><a href="'+escape(row['powerpyx'],quote=True)+'">'+escape(row['topic'])+'</a></th><td>'+str(sum(p['type']=='cards' and (p['source'] in row['local_source_keys'] or row['topic'].casefold() in p['name'].casefold()) for p in data['points']))+'</td><td>'+(str(row['powerpyx_total']) if row['powerpyx_total']==row['pushsquare_total'] else str(row['powerpyx_total'])+' / '+str(row['pushsquare_total'])+' — divergenti')+'</td><td><a href="'+escape(row['pushsquare'],quote=True)+'">Push Square · Sammy Barker</a> / PowerPyx</td></tr>')
- body+=['</tbody></table><p><strong>Corkers, carta #2 Victor Maravilla: fonti divergenti.</strong> Push Square indica lo Starlet Motel; PowerPyx indica Ambrosia. Il punto locale conserva la precedente attribuzione a Push Square: non considerarlo una posizione riconfermata o una prova di mancabilità dopo la patch.</p>',
+ body+=['</tbody></table></div><p><strong>Corkers, carta #2 Victor Maravilla: fonti divergenti.</strong> Push Square indica lo Starlet Motel; PowerPyx indica Ambrosia. Il punto locale conserva la precedente attribuzione a Push Square: non considerarlo una posizione riconfermata o una prova di mancabilità dopo la patch.</p>',
  '<p><strong>Pounders: totale non concorde.</strong> PowerPyx indica 24 carte, Push Square 18: prima di pianificare il completamento, controlla il contatore del tuo gioco. La concordanza degli altri totali non conferma tutti i luoghi. Versione della patch e sicurezza dei trofei non sono state accertate da questo confronto; nessun nuovo metodo è dichiarato funzionante.</p></section>']
  return ''.join(body)
