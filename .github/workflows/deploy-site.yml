@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 10
+    timeout-minutes: 12
     outputs:
       publication_batch: ${{ steps.editorial.outputs.batch }}
       editorial_candidate: ${{ steps.editorial.outputs.candidate }}
@@ -145,7 +145,7 @@ jobs:
           node test_hero_slideshow.js
           python -m unittest -q test_editorial_articles.py test_cinematic_site.py
       - name: Verify editorial release selection and page contracts
-        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py test_editorial_originality_v1.py test_publishing_batch_v1.py test_public_http_probe_v1.py
+        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py test_editorial_originality_v1.py test_publishing_batch_v1.py test_public_http_probe_v1.py test_public_release_gate.py test_public_private_paths_live_v1.py
       - name: Verify source-rated TV picture values and original reference artwork
         run: |
           python -m py_compile hdr_tv_picture_v1.py test_hdr_tv_picture_v1.py
@@ -224,7 +224,6 @@ jobs:
       - name: Publish only reader content (editorial artifacts remain in CI)
         run: |
           python -m py_compile public_release_gate.py test_public_release_gate.py test_public_private_paths_live_v1.py
-          python -m unittest -q test_public_release_gate.py test_public_private_paths_live_v1.py
           python public_release_gate.py --apply
           python public_release_gate.py
           python cloux_preview_v1.py verify
@@ -650,6 +649,7 @@ jobs:
                                    'do not describe them as confirmed private.\n')
                       for private,status in unverified_private:
                           report.write('- '+private+' — '+str(status)+' (inconclusive)\n')
+          # End of private-path CDN verification.
           home=public_fetch(base+'?public-nav=1',limit=1000000)
           assert 'crescita-x/' not in home
           assert 'screenshot-ps5/verifica/' not in home
