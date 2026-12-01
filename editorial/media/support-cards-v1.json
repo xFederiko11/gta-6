@@ -1,0 +1,14 @@
+{
+  "gta-vi-ps5-lucchetto-ripristino-licenze": {
+    "headline": "PS5: verifica delle licenze",
+    "subtitle": "Gioco digitale con lucchetto: controlli della console",
+    "rows": [["Apri", "Utenti e account > Altro"], ["Seleziona", "Ripristina licenze"], ["Ricontrolla", "Il titolo dopo la procedura"]],
+    "footer": "Non rinnova PlayStation Plus • non cancella i salvataggi"
+  },
+  "gta-vi-ps5-aggiornamenti-modalita-riposo": {
+    "headline": "PS5: aggiornamenti in riposo",
+    "subtitle": "Download e installazione sono due scelte diverse",
+    "rows": [["Connessione", "Rimani connesso a Internet"], ["Scaricamento", "Download automatico"], ["Installazione", "Automatica in modalità di riposo"]],
+    "footer": "Solo download? Decidi quando installare al ritorno"
+  }
+}
