@@ -1,6 +1,6 @@
 """Exercise the release boundaries of the scheduled publisher with isolated fixtures."""
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime
 from hashlib import sha256
 from pathlib import Path
 from random import Random
@@ -109,7 +109,7 @@ class DailyEditorialTest(unittest.TestCase):
              patch.object(editorial, "datetime") as clock, \
              patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": str(summary)}), \
              redirect_stdout(StringIO()) as log:
-            clock.now.return_value.date.return_value = date(2026, 11, 30)
+            clock.now.return_value = datetime(2026,11,30,12,tzinfo=editorial.ROME)
             editorial.stage()
         self.assertIn("DAILY_EDITORIAL_QUEUE_PENDING 0", log.getvalue())
         self.assertIn("Coda esaurita", summary.read_text())

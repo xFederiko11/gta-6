@@ -238,8 +238,6 @@ def duplicate(row, inventory, history, legacy_sources):
 
 
 def select(queue, history, inventory, legacy_sources, today, check=corroborate):
-    if any(row["published"] == today.isoformat() for row in history):
-        return None, ["daily release already recorded"]
     recent = sorted(history, key=lambda row: row["published"], reverse=True)[:3]
     recent_topics = {row["topic"] for row in recent}
     recent_categories = {row["category"] for row in recent[:1]}
@@ -247,7 +245,7 @@ def select(queue, history, inventory, legacy_sources, today, check=corroborate):
         raise ValueError("invalid editorial queue")
     if len({str(row.get("id")) for row in queue}) != len(queue):
         raise ValueError("duplicate candidate id in editorial queue")
-    ordered = sorted(queue, key=lambda row: (str(row.get("topic")) in recent_topics,
+    ordered = sorted(queue, key=lambda row: (row.get("kind") != "news", str(row.get("topic")) in recent_topics,
                      not bool(row.get("community")), str(row.get("category")) in recent_categories,
                      row.get("kind") != "news", str(row.get("id", ""))))
     blocked = []
@@ -282,7 +280,8 @@ def output(**values):
 def stage():
     from article_chronology_v1 import inventory
 
-    today = datetime.now(ROME).date()
+    now = datetime.now(ROME)
+    today = now.date()
     history = releases()
     known = {path: title for path, title, _, _ in inventory()}
     sources = {source_key(source["url"]) for item in snapshot(Path("data/articles.json"))["articles"]
@@ -292,7 +291,11 @@ def stage():
     pending = {row.get("id") for row in (queue if isinstance(queue, list) else []) if isinstance(row, dict)
                and isinstance(row.get("id"), str) and row["id"] not in registered
                and path_for(row) not in known}
-    row, blocked = select(queue, history, known, sources, today)
+    from editorial_slots_v1 import candidates
+    available, slots = candidates(queue, history, now)
+    row, blocked = select(available, history, known, sources, today)
+    if row:
+        row["release_slot"] = slots[row["id"]]
     if row:
         pending.discard(row["id"])
     print("DAILY_EDITORIAL_QUEUE_PENDING", len(pending))
@@ -302,11 +305,11 @@ def stage():
         coverage = "Coda esaurita: nessun articolo futuro pronto alla selezione."
     for entry in blocked:
         print("EDITORIAL_BLOCK", entry)
-    status = "ALREADY RECORDED" if any(row["published"] == today.isoformat() for row in history) else "NO RELEASE"
+    status = "NO RELEASE (quality, source or available slot)"
     if row:
         write_snapshot(LEDGER, [*history, row])
         status = "CANDIDATE " + row["id"]
-        output(candidate=row["id"], date=row["published"], fingerprint=fingerprint(row))
+        output(candidate=row["id"], date=row["published"], fingerprint=fingerprint(row), slot=row["release_slot"])
     print("DAILY_EDITORIAL", status)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a", encoding="utf-8") as file:
@@ -316,12 +319,17 @@ def stage():
                 print("- " + escape(entry), file=file)
 
 
-def persist(candidate, published, expected):
+def persist(candidate, published, expected, slot=""):
+    from editorial_slots_v1 import aware
+    if slot and aware(slot).date().isoformat() > published:
+        raise ValueError("slot follows release date")
     matching = [row for row in snapshot(QUEUE) if row["id"] == candidate]
     history = releases()
-    if len(matching) != 1 or any(row["id"] == candidate or row["published"] == published for row in history):
+    if len(matching) != 1 or any(row["id"] == candidate or (slot and row.get("release_slot") == slot) for row in history):
         raise ValueError("release no longer matches the queue or day")
     row = {**matching[0], "published": published}
+    if slot:
+        row["release_slot"] = aware(slot).isoformat()
     if fingerprint(row) != expected:
         raise ValueError("release does not match the QA candidate")
     write_snapshot(LEDGER, [*history, row])
@@ -478,6 +486,7 @@ def main():
     store.add_argument("candidate")
     store.add_argument("date")
     store.add_argument("fingerprint")
+    store.add_argument("--slot", default="")
     local = sub.add_parser("verify-local")
     local.add_argument("candidate")
     live = sub.add_parser("verify-live")
@@ -486,7 +495,7 @@ def main():
     if args.action == "stage":
         stage()
     elif args.action == "persist":
-        persist(args.candidate, args.date, args.fingerprint)
+        persist(args.candidate, args.date, args.fingerprint, args.slot)
     elif args.action == "verify-local":
         verify_local(args.candidate)
     else:

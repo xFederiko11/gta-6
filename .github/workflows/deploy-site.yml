@@ -14,7 +14,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '15 6 21 11 *'
+    - cron: '0 10,18 * * *'
+      timezone: Europe/Rome
     - cron: '45 */4 * * *'
 
 permissions:
@@ -33,6 +34,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       editorial_candidate: ${{ steps.editorial.outputs.candidate }}
+      editorial_slot: ${{ steps.editorial.outputs.slot }}
       editorial_date: ${{ steps.editorial.outputs.date }}
       editorial_fingerprint: ${{ steps.editorial.outputs.fingerprint }}
     steps:
@@ -106,7 +108,7 @@ jobs:
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          if [ -n "$PR_BASE" ] && git diff --quiet "$PR_BASE" HEAD -- daily_editorial.py data/daily_editorial_queue.json; then
+          if [ -n "$PR_BASE" ] && git diff --quiet "$PR_BASE" HEAD -- daily_editorial.py editorial_slots_v1.py data/daily_editorial_queue.json; then
             exit 0
           fi
           python daily_editorial.py stage
@@ -141,7 +143,7 @@ jobs:
           node test_hero_slideshow.js
           python -m unittest -q test_editorial_articles.py test_cinematic_site.py
       - name: Verify editorial release selection and page contracts
-        run: python -m unittest -q test_daily_editorial.py
+        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py
       - name: Verify source-rated TV picture values and original reference artwork
         run: |
           python -m py_compile hdr_tv_picture_v1.py test_hdr_tv_picture_v1.py
@@ -260,11 +262,12 @@ jobs:
         id: record
         env:
           CANDIDATE: ${{ needs.build.outputs.editorial_candidate }}
+          RELEASE_SLOT: ${{ needs.build.outputs.editorial_slot }}
           RELEASE_DATE: ${{ needs.build.outputs.editorial_date }}
           FINGERPRINT: ${{ needs.build.outputs.editorial_fingerprint }}
         run: |
           set -euo pipefail
-          python3 daily_editorial.py persist "$CANDIDATE" "$RELEASE_DATE" "$FINGERPRINT"
+          python3 daily_editorial.py persist "$CANDIDATE" "$RELEASE_DATE" "$FINGERPRINT" --slot "$RELEASE_SLOT"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "Pubblica articolo $CANDIDATE" -- data/daily_editorial_releases.json
           # Fast-forward only. A moved main is retried by the next production run.
