@@ -53,6 +53,10 @@ class EditorialTests(unittest.TestCase):
         home=(root/'index.html').read_text(encoding='utf-8')
         self.assertIn(article['path'],home)
         index=(root/'articoli/index.html').read_text(encoding='utf-8')
+        archive_pages=[root/'articoli/index.html',*sorted((root/'articoli/pagina').glob('*/index.html'))]
+        archive={p:p.read_text(encoding='utf-8') for p in archive_pages}
+        for p in archive_pages[1:]:
+            self.assertIn(p.parent.relative_to(root).as_posix()+'/',index)
         for article in articles:
             with self.subTest(path=article['path']):
                 page=(root/article['path']/'index.html').read_text(encoding='utf-8')
@@ -60,7 +64,7 @@ class EditorialTests(unittest.TestCase):
                 photos=[im for im in parser.images if '/assets/rockstar/' in im.get('src','')]
                 self.assertEqual(len(photos),len(article['sections']))
                 self.assertEqual(len({im['src'] for im in photos}),len(photos))
-                self.assertIn(article['path'],index)
+                self.assertTrue(any(article['path'] in html for html in archive.values()),article['path'])
                 self.assertIn(article['path'],home)
                 self.assertIn(article['path'],sitemap)
                 self.assertIn('"datePublished":"'+article['published']+'"',page)
