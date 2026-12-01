@@ -145,7 +145,7 @@ jobs:
           node test_hero_slideshow.js
           python -m unittest -q test_editorial_articles.py test_cinematic_site.py
       - name: Verify editorial release selection and page contracts
-        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py test_editorial_originality_v1.py test_publishing_batch_v1.py
+        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py test_editorial_originality_v1.py test_publishing_batch_v1.py test_public_http_probe_v1.py
       - name: Verify source-rated TV picture values and original reference artwork
         run: |
           python -m py_compile hdr_tv_picture_v1.py test_hdr_tv_picture_v1.py
@@ -389,6 +389,7 @@ jobs:
         run: |
           python - <<'PY'
           import urllib.request, time, json
+          from public_http_probe_v1 import fetch as public_fetch
           base='https://xfederiko11.github.io/gta-6/'
           for path in ('','patch/','patch/2026-11-23/','immagini-ufficiali/','video-tutorial/','guide-e-tutorial/key-cloner/','garage-gratuiti/domestic-timbers/','veicoli/','veicoli/declasse-yosemite-1500/','soldi-facili/','auto-speciali/','salvare-auto/','guide-e-tutorial/soldi-facili-capitolo-1/','guide-e-tutorial/soldi-2500-three-sheets-liquor/','guide-e-tutorial/scansionare-veicoli/','guide-e-tutorial/glitch-prima-persona-ps5/','guide-e-tutorial/viaggio-rapido-taxi/','guide-e-tutorial/meditazione-capitolo-1/','guide-e-tutorial/jack-of-hearts-36-cards/','trofei/trofeo-15-stunt-da-capogiro/','trofei/roadmap-platino/','mappe-guide/','trofei/100-percento/','trofei/trofei-difficili/','collezionabili/percorsi/','screenshot-ps5/invia/'):
               for attempt in range(6):
@@ -592,9 +593,7 @@ jobs:
               ('sitemap.xml','guide-e-tutorial/jack-of-hearts-36-cards/'),
           ):
               request=urllib.request.Request(base+path+'?group3-live=20261121',headers={'Cache-Control':'no-cache'})
-              with urllib.request.urlopen(request,timeout=20) as response:
-                  body=response.read(1500000).decode('utf-8')
-                  assert response.status==200
+              body=public_fetch(request,limit=1500000)
               assert marker in body, (path, marker)
               print('PUBLIC_GROUP3_ASSET_OK',base+path)
           # Verify that the live CDN does not serve operational artifacts.
@@ -651,7 +650,7 @@ jobs:
                                    'do not describe them as confirmed private.\n')
                       for private,status in unverified_private:
                           report.write('- '+private+' — '+str(status)+' (inconclusive)\n')
-          home=urllib.request.urlopen(base+'?public-nav=1',timeout=20).read(1000000).decode('utf-8')
+          home=public_fetch(base+'?public-nav=1',limit=1000000)
           assert 'crescita-x/' not in home
           assert 'screenshot-ps5/verifica/' not in home
           assert 'screenshot-ps5/priorita/' not in home
