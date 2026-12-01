@@ -66,5 +66,30 @@
     "gameplay_or_streaming_tested": false,
     "publication": "not performed",
     "tests": "python -m unittest -q test_daily_editorial test_editorial_originality_v1:6 passed"
+  },
+  "ci_followup": {
+    "status": "EDITORIAL_DISCOVERY_TEST_CORRECTED_PENDING_CI",
+    "run_url": "https://github.com/xFederiko11/gta-6/actions/runs/46677693338",
+    "job_id": 142750024814,
+    "head": "2d487f8",
+    "observed_failure": "test_editorial_articles.py:63 requires every original photographic article path in the first /articoli/ page. Reported missing path: articoli/gta-vi-leonida-sei-luoghi/.",
+    "cause": "article_chronology_v1.PAGE_SIZE is25. Before staging, Leonida is item25 of160; adding the approved PS5 Remote Play candidate with a01/12 preview date makes it item26 of161 and places it on /articoli/pagina/2/. The original article and publication date are unchanged.",
+    "minimal_reproduction": "Read-only inventory/render calls with article_chronology_v1.releases patched to the existing release list plus the single preview candidate; no full site build and no release ledger writes.",
+    "verified_discovery": {
+      "baseline_rank": 25,
+      "preview_rank": 26,
+      "preview_archive_page": "articoli/pagina/2/",
+      "present_in_page2_render": true,
+      "first_page_links_to_page2": true,
+      "page2_in_archive_generation_specs": true,
+      "present_in_photo_category_render": "articoli/categoria/news/foto/",
+      "homepage_feature": "cinematic_site.ARTICLE and cinematic_site.home retain explicit Leonida feature links independently of chronology pagination."
+    },
+    "ownership": "Only the stale editorial discovery test was corrected following explicit root authorization. No workflow, selector, publisher, page size, ordering, date or production CMS code changed.",
+    "recommended_fix_for_codex02": "Align the legacy imported-article discovery assertion with the existing paginated archive contract: require each original article in the archive-page union or complete public catalog, verify its containing archive page is linked through pagination/category, and preserve homepage/sitemap/article/media assertions. Verify a boundary case that moves an old item25 to26 after a new candidate. Do not remove the discovery assertion without replacement.",
+    "optional_product_alternative": "If every imported photographic original must stay directly linked on archive page1 as a product requirement, CODEX02 can add an explicit curated photographic-section navigation outside the25 chronological cards, then verify both persistent discovery and unchanged chronological page size. This requires an intentional CMS/discovery decision, not a change to article dates or priorities.",
+    "editorial_workaround": "None applied. Do not backdate the new guide, republish Leonida as new, remove the approved candidate, or weaken gates merely to make CI green.",
+    "implemented_fix": "Preserved all photograph/hash/count/H1/date/related-link/sitemap assertions. Replaced mandatory direct first-page/home links for every photographic original with homepage-to-archive navigation and discovery through actual archive-next/archive-prev anchors starting at /articoli/. Linked archive pages must exist and pagination must provide reciprocal return links. No glob of generated HTML or catalog file is used as the discovery proof.",
+    "regression": "Production chronology render over25 and26 fixture articles moves Leonida from first page to page2. Discovery still passes through real pagination. Removing the next link makes the original undiscoverable even when page2 and numeric links exist; removing the return link raises an assertion. Regression passed locally; full artifact/CI still required."
   }
 }
