@@ -22,6 +22,15 @@
       "first_verified_at": "2026-12-01T16:31:55.211114+01:00",
       "source_commit": "baba5752c5f7cef9050e10967c073aa6ba8d0b92",
       "state": "PUBLISHED_SITE"
+    },
+    "4fe19592b44ccac6e9bebd755df8a1c0b594ecee15355548b8a475bf3dff0552": {
+      "id": "gta-vi-ps5-remote-play-smartphone",
+      "revision": "4fe19592b44ccac6e9bebd755df8a1c0b594ecee15355548b8a475bf3dff0552",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/",
+      "cover_sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+      "first_verified_at": "2026-12-01T22:29:25.086829+01:00",
+      "source_commit": "f5f782bedbd5cdc8f4a5ab90e5d73004d99589c2",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
