@@ -1,0 +1,70 @@
+{
+  "reviewed_on": "2026-12-01",
+  "scope": "Editorial evidence only; not a publication receipt or a new queue.",
+  "items": [
+    {
+      "id": "gta-vi-ps5-remote-play-smartphone",
+      "priority": "P2",
+      "subcategory": "Supporto PS5",
+      "operation": "new_article",
+      "editorial_status": "READY",
+      "candidate_signature": "70f6382097cb0dd7f53b3c8cb5d3f95d980cd9a881241425c1c6abb5b39b9b76",
+      "cover_sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+      "origin_markdown_url": "https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/35162b9598bdd0d024328cfeea8f7b082305c0ba/reviews/recovery-codex01-2026-12-01/ps5-remote-play-smartphone.md",
+      "origin_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0",
+      "seo_title": "GTA VI su PS5: Remote Play su smartphone e tablet",
+      "proposed_canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/"
+    },
+    {
+      "id": "gta-vi-xbox-cloud-remote-play",
+      "editorial_status": "BLOCKED",
+      "candidate_signature": "9a6a95c80fde48f7668b2da78393b0063673aae04b30cc23c04bd3cf01d8152a",
+      "cover_sha256": "e6d1f0d3c6dbe15c40910cb6d15a8502140ff62108004a4fd864f0738f64f35e",
+      "candidate_file": "editorial/reviews/gta-vi-xbox-cloud-remote-play.blocked.json",
+      "reason": "Microsoft Xbox e Xbox Wire non appartengono agli host consentiti da daily_editorial.review. Nessuna allowlist modificata; candidato fuori dalla coda consumata."
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-01T15:17:49.381273+00:00",
+    "source_access": "Three exact source URLs returned HTTP200 with no redirect in this session; bodies read and matched to candidate evidence. Cached body bytes reused for corroborate/originality, no source text copied to repository.",
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/games/grand-theft-auto-vi/",
+        "http": 200,
+        "final_url": "https://www.playstation.com/it-it/games/grand-theft-auto-vi/",
+        "body_sha256": "c7eadc8bc467adb9cd000e033d70b28d143761860f9bc5df9b7c8226bbb75b08",
+        "evidence_matched": true
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+        "http": 200,
+        "final_url": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+        "body_sha256": "6f98be7a00ac7b15acf0ee5c695884e085f8bca582ef1319d9b46d563861e9a7",
+        "evidence_matched": true
+      },
+      {
+        "url": "https://www.playstation.com/it-it/remote-play/",
+        "http": 200,
+        "final_url": "https://www.playstation.com/it-it/remote-play/",
+        "body_sha256": "d46d97a8b095aeafe936dcb89fd021b73783e7052a859b20f47184d54fe700ff",
+        "evidence_matched": true
+      }
+    ],
+    "candidate_review": "passed",
+    "corroborate_originality": "passed",
+    "duplicate_check": "No existing equivalent detected in articles catalog, current queue and release ledger.",
+    "preview_path": ".runtime/streaming-preview/articoli/gta-vi-ps5-remote-play-smartphone/index.html",
+    "preview_checks": [
+      "one H1",
+      "canonical and SEO metadata",
+      "source permalinks",
+      "OpenGraph/Twitter/shared cover",
+      "exact JPEG SHA-256"
+    ],
+    "preview_scope": "One article rendered locally. The social-card renderer produced the page/cover then rejected the isolated directory because its final whole-site check requires at least65 canonical pages. Per-page verify_page passed; no whole-site build or QA success claimed.",
+    "release_ledger_unchanged": true,
+    "gameplay_or_streaming_tested": false,
+    "publication": "not performed",
+    "tests": "python -m unittest -q test_daily_editorial test_editorial_originality_v1:6 passed"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "editorial_status": "BLOCKED",
+  "reason": "Microsoft Xbox e Xbox Wire non appartengono agli host consentiti da daily_editorial.review. Nessuna allowlist modificata; candidato fuori dalla coda consumata.",
+  "reviewed_on": "2026-12-01",
+  "priority": "P2",
+  "subcategory": "Xbox e streaming",
+  "proposed_canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-xbox-cloud-remote-play/",
+  "origin_markdown_sha256": "d3cb8b49ae0d73dae281819238885de24c87ccfd1b1881cb942f440b3480cd56",
+  "origin_markdown_url": "https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/35162b9598bdd0d024328cfeea8f7b082305c0ba/reviews/recovery-codex01-2026-12-01/xbox-cloud-remote-play.md",
+  "candidate_signature": "9a6a95c80fde48f7668b2da78393b0063673aae04b30cc23c04bd3cf01d8152a",
+  "candidate": {
+    "id": "gta-vi-xbox-cloud-remote-play",
+    "topic": "streaming-xbox",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-12-01",
+    "reviewer": "GTA VI Italia · CODEX 01",
+    "title": "GTA VI su Xbox: come scegliere tra Cloud Gaming e Remote Play",
+    "description": "Cloud Gaming o Remote Play per GTA VI? Requisiti, passaggi ufficiali e limiti da controllare prima di giocare in streaming su Xbox e dispositivi compatibili.",
+    "answer": "Vuoi continuare GTA VI lontano dalla TV? Prima di configurare lo streaming, identifica da dove arriverà il gioco. Con Remote Play lo esegue la tua console; con Cloud Gaming lo ricevi dal servizio Xbox. La distinzione serve anche a capire quale apparecchio controllare se la sessione non parte.",
+    "value": "Separa cloud e console personale, rende espliciti i limiti regionali e aggiorna l’accesso mobile al browser, evitando istruzioni obsolete dell’app Xbox.",
+    "procedure": {
+      "where": "Sulla Xbox per il cloud o nelle funzioni remote della propria Series X|S; browser del dispositivo mobile per Remote Play.",
+      "requirements": "Copia di GTA VI, account e dispositivo compatibili. Cloud soggetto alle condizioni del proprio account/paese; Remote Play da Series X|S con gioco installato.",
+      "result": "Puoi distinguere i due percorsi e preparare quello disponibile per il tuo account e dispositivo.",
+      "warnings": "Le condizioni USA non garantiscono disponibilità o ore incluse in Italia. Nessuna prova di streaming da un account italiano effettuata dalla redazione.",
+      "done": "Annota modalità scelta, dispositivo e risultato del test remoto prima di una richiesta di assistenza: non sono misure di qualità o latenza.",
+      "steps": [
+        {
+          "action": "Per il cloud sulla console, premi il pulsante Xbox e cerca GTA VI.",
+          "check": "Apri Gestisci, quindi la voce che rimanda alla scheda nel Microsoft Store."
+        },
+        {
+          "action": "Se disponibile per il tuo account, seleziona Gioca con Cloud.",
+          "check": "Se il pulsante manca, verifica le condizioni del servizio mostrate nella scheda prima di reinstallare il gioco."
+        },
+        {
+          "action": "Per Remote Play sulla Series X|S, apri Impostazioni → Dispositivi e connessioni → Funzionalità remote.",
+          "check": "Abilita le funzioni remote ed esegui il test disponibile nello stesso menu."
+        },
+        {
+          "action": "Dal browser del dispositivo mobile apri xbox.com/remoteplay.",
+          "check": "Seleziona la console e avvia la riproduzione remota; il gioco viene eseguito sulla tua Series X|S."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Quale strada scegliere",
+        "text": "Xbox Wire conferma entrambe le possibilità per GTA VI. Nel cloud il titolo usa le impostazioni grafiche di Xbox Series S e può essere trasmesso anche a Xbox One. Questo accesso non equivale a installare il gioco sulla vecchia console. Per Remote Play, invece, il riferimento è la propria Xbox Series X|S: il dispositivo che hai in mano riceve la sessione avviata lì."
+      },
+      {
+        "title": "Controlla le condizioni del tuo account",
+        "text": "Il cloud richiede una copia del gioco e condizioni di accesso compatibili con account, paese e dispositivo. Prima di acquistare un piano o tempo aggiuntivo, controlla cosa offre la schermata del tuo account italiano. Le condizioni descritte nell’articolo statunitense non bastano a garantire ore incluse o disponibilità in Italia."
+      },
+      {
+        "title": "Requisiti documentati per Remote Play",
+        "text": "La pagina Xbox italiana richiede un account Microsoft con profilo Xbox, un dispositivo compatibile e una connessione adatta. Per smartphone e tablet indica anche un controller Bluetooth supportato; cita Wi-Fi a 5 GHz o rete mobile con almeno 10 Mbps in download. Questa soglia documentale non è una misurazione della qualità della tua rete."
+      },
+      {
+        "title": "Il collegamento mobile passa dal browser",
+        "text": "Microsoft ha spostato l’accesso mobile al browser: una vecchia guida che cerca il comando nell’app Xbox del telefono può quindi portarti nel posto sbagliato. La documentazione generale descrive la riproduzione dei giochi installati sulla console; per GTA VI questo significa preparare la Series X|S che ospita la propria copia."
+      },
+      {
+        "title": "Controlli utili e limiti della verifica",
+        "text": "Se sei già davanti alla Series X|S, annota quale modalità stai avviando: l’icona cloud e la scelta della console remota identificano due percorsi diversi. La guida riordina istruzioni ufficiali verificate il 1 dicembre 2026. Non abbiamo effettuato prove di streaming, misurato latenza, confrontato qualità video o verificato una partita da un account italiano. Non promettiamo un risultato equivalente al gioco eseguito direttamente sulla console."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/",
+        "name": "WIRE Team · Xbox Wire · Cloud e Remote Play GTA VI",
+        "date": "2026-11-23",
+        "evidence": "How to Play Grand Theft Auto VI"
+      },
+      {
+        "url": "https://www.xbox.com/it-IT/consoles/remote-play",
+        "name": "Microsoft Xbox · Gioco remoto Xbox",
+        "date": null,
+        "evidence": "Gioca con i giochi installati sulla tua console Xbox"
+      },
+      {
+        "url": "https://news.xbox.com/en-us/2025/04/16/xbox-april-update-buy-games-xbx-app-stream-your-own-game-console/",
+        "name": "Dean Shimabukuro · Xbox Wire · Xbox April Update",
+        "date": "2025-04-16",
+        "evidence": "Remote Play"
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ps5-remote-play-smartphone/",
+      "articoli/salvataggi-gta-vi-ps5-cloud-usb/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema originale sui due percorsi Xbox: streaming dal cloud o dalla propria console verso un dispositivo.",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-31",
+      "rights": "Composizione originale per questo articolo e relativo post X: testo, geometrie e DejaVu Sans. Nessun asset esterno o gameplay. Prova e licenza: editorial/media/gta-vi-xbox-cloud-remote-play.provenance.json.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-xbox-cloud-remote-play.provenance.json",
+      "sha256": "e6d1f0d3c6dbe15c40910cb6d15a8502140ff62108004a4fd864f0738f64f35e"
+    }
+  }
+}

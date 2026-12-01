@@ -1,0 +1,52 @@
+{
+  "id": "gta-vi-ps5-remote-play-smartphone",
+  "path": "editorial/media/gta-vi-ps5-remote-play-smartphone.jpg",
+  "format": "JPEG",
+  "dimensions": [
+    1200,
+    630
+  ],
+  "sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+  "kind": "original_illustration",
+  "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+  "alt": "Schema originale per la guida Remote Play PS5: configura, collega e controlla la connessione allo smartphone.",
+  "description": "Console → rete → smartphone. Schema editoriale senza immagini di gameplay.",
+  "created_on": "2026-12-01",
+  "reviewed_on": "2026-12-01",
+  "author": "BOT X · CODEX 01 per GTA VI Italia",
+  "rights_basis": "Composizione originale creata per il progetto su incarico dell'utente; solo testo, forme geometriche e caratteri DejaVu Sans. Nessun logo, screenshot, mappa, fotogramma, texture o altro asset esterno.",
+  "source": "editorial/media/streaming-cover-renderer-2026-12-01.py",
+  "allowed_channels": [
+    "site",
+    "x"
+  ],
+  "channel_scope": "Uso editoriale della singola copertina per questo articolo e relativo post X; la conformità del media non promuove automaticamente il contenuto o un allegato Buffer.",
+  "font": {
+    "name": "DejaVu Sans",
+    "source": "https://dejavu-fonts.github.io/",
+    "license_file": "editorial/media/streaming-font-license.txt",
+    "license": "Bitstream Vera / DejaVu changes public domain",
+    "font_bytes_distributed": false
+  },
+  "verification": {
+    "script_bounds_checked": true,
+    "jpeg_dimensions_checked": true,
+    "exif_absent": true,
+    "gameplay_evidence": false,
+    "step_screenshot": false,
+    "visual_review": {
+      "result": "passed",
+      "method": "Contact sheet opened and inspected: headings, labels and footer readable; no clipping observed. Six full-size JPEG outputs also passed script text-bounds assertions.",
+      "reviewer": "BOT X · CODEX 01 media",
+      "reviewed_on": "2026-12-01",
+      "contact_sheet_sha256": "b2a692e5bda7aba0c1deca5fb09fd0e9a884b2422d44e7f5a0b722479d869cab"
+    }
+  },
+  "scope": "site-ongoing",
+  "origin": {
+    "repository": "xFederiko11/federiko-gta-playstation-bot",
+    "commit": "35162b9598bdd0d024328cfeea8f7b082305c0ba",
+    "path": "reviews/recovery-codex01-2026-12-01/media/ps5-remote-play-smartphone.jpg",
+    "sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61"
+  }
+}
