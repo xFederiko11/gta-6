@@ -1,0 +1,95 @@
+{
+  "reviewed_on": "2026-12-01",
+  "scope": "Editorial evidence only; not a publication receipt or a new queue.",
+  "items": [
+    {
+      "id": "gta-vi-ps5-remote-play-smartphone",
+      "priority": "P2",
+      "subcategory": "Supporto PS5",
+      "operation": "new_article",
+      "editorial_status": "READY",
+      "candidate_signature": "70f6382097cb0dd7f53b3c8cb5d3f95d980cd9a881241425c1c6abb5b39b9b76",
+      "cover_sha256": "514b67646939b652662211e54f43e5963a791aac4ef32a1eb8033410a0dfef61",
+      "origin_markdown_url": "https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/35162b9598bdd0d024328cfeea8f7b082305c0ba/reviews/recovery-codex01-2026-12-01/ps5-remote-play-smartphone.md",
+      "origin_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0",
+      "seo_title": "GTA VI su PS5: Remote Play su smartphone e tablet",
+      "proposed_canonical": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-remote-play-smartphone/"
+    },
+    {
+      "id": "gta-vi-xbox-cloud-remote-play",
+      "editorial_status": "BLOCKED",
+      "candidate_signature": "9a6a95c80fde48f7668b2da78393b0063673aae04b30cc23c04bd3cf01d8152a",
+      "cover_sha256": "e6d1f0d3c6dbe15c40910cb6d15a8502140ff62108004a4fd864f0738f64f35e",
+      "candidate_file": "editorial/reviews/gta-vi-xbox-cloud-remote-play.blocked.json",
+      "reason": "Microsoft Xbox e Xbox Wire non appartengono agli host consentiti da daily_editorial.review. Nessuna allowlist modificata; candidato fuori dalla coda consumata."
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-12-01T15:17:49.381273+00:00",
+    "source_access": "Three exact source URLs returned HTTP200 with no redirect in this session; bodies read and matched to candidate evidence. Cached body bytes reused for corroborate/originality, no source text copied to repository.",
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/games/grand-theft-auto-vi/",
+        "http": 200,
+        "final_url": "https://www.playstation.com/it-it/games/grand-theft-auto-vi/",
+        "body_sha256": "c7eadc8bc467adb9cd000e033d70b28d143761860f9bc5df9b7c8226bbb75b08",
+        "evidence_matched": true
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+        "http": 200,
+        "final_url": "https://www.playstation.com/it-it/support/games/playstation-remote-play-on-mobile-devices/",
+        "body_sha256": "6f98be7a00ac7b15acf0ee5c695884e085f8bca582ef1319d9b46d563861e9a7",
+        "evidence_matched": true
+      },
+      {
+        "url": "https://www.playstation.com/it-it/remote-play/",
+        "http": 200,
+        "final_url": "https://www.playstation.com/it-it/remote-play/",
+        "body_sha256": "d46d97a8b095aeafe936dcb89fd021b73783e7052a859b20f47184d54fe700ff",
+        "evidence_matched": true
+      }
+    ],
+    "candidate_review": "passed",
+    "corroborate_originality": "passed",
+    "duplicate_check": "No existing equivalent detected in articles catalog, current queue and release ledger.",
+    "preview_path": ".runtime/streaming-preview/articoli/gta-vi-ps5-remote-play-smartphone/index.html",
+    "preview_checks": [
+      "one H1",
+      "canonical and SEO metadata",
+      "source permalinks",
+      "OpenGraph/Twitter/shared cover",
+      "exact JPEG SHA-256"
+    ],
+    "preview_scope": "One article rendered locally. The social-card renderer produced the page/cover then rejected the isolated directory because its final whole-site check requires at least65 canonical pages. Per-page verify_page passed; no whole-site build or QA success claimed.",
+    "release_ledger_unchanged": true,
+    "gameplay_or_streaming_tested": false,
+    "publication": "not performed",
+    "tests": "python -m unittest -q test_daily_editorial test_editorial_originality_v1:6 passed"
+  },
+  "ci_followup": {
+    "status": "EDITORIAL_DISCOVERY_TEST_CORRECTED_PENDING_CI",
+    "run_url": "https://github.com/xFederiko11/gta-6/actions/runs/46677693338",
+    "job_id": 142750024814,
+    "head": "2d487f8",
+    "observed_failure": "test_editorial_articles.py:63 requires every original photographic article path in the first /articoli/ page. Reported missing path: articoli/gta-vi-leonida-sei-luoghi/.",
+    "cause": "article_chronology_v1.PAGE_SIZE is25. Before staging, Leonida is item25 of160; adding the approved PS5 Remote Play candidate with a01/12 preview date makes it item26 of161 and places it on /articoli/pagina/2/. The original article and publication date are unchanged.",
+    "minimal_reproduction": "Read-only inventory/render calls with article_chronology_v1.releases patched to the existing release list plus the single preview candidate; no full site build and no release ledger writes.",
+    "verified_discovery": {
+      "baseline_rank": 25,
+      "preview_rank": 26,
+      "preview_archive_page": "articoli/pagina/2/",
+      "present_in_page2_render": true,
+      "first_page_links_to_page2": true,
+      "page2_in_archive_generation_specs": true,
+      "present_in_photo_category_render": "articoli/categoria/news/foto/",
+      "homepage_feature": "cinematic_site.ARTICLE and cinematic_site.home retain explicit Leonida feature links independently of chronology pagination."
+    },
+    "ownership": "Only the stale editorial discovery test was corrected following explicit root authorization. No workflow, selector, publisher, page size, ordering, date or production CMS code changed.",
+    "recommended_fix_for_codex02": "Align the legacy imported-article discovery assertion with the existing paginated archive contract: require each original article in the archive-page union or complete public catalog, verify its containing archive page is linked through pagination/category, and preserve homepage/sitemap/article/media assertions. Verify a boundary case that moves an old item25 to26 after a new candidate. Do not remove the discovery assertion without replacement.",
+    "optional_product_alternative": "If every imported photographic original must stay directly linked on archive page1 as a product requirement, CODEX02 can add an explicit curated photographic-section navigation outside the25 chronological cards, then verify both persistent discovery and unchanged chronological page size. This requires an intentional CMS/discovery decision, not a change to article dates or priorities.",
+    "editorial_workaround": "None applied. Do not backdate the new guide, republish Leonida as new, remove the approved candidate, or weaken gates merely to make CI green.",
+    "implemented_fix": "Preserved all photograph/hash/count/H1/date/related-link/sitemap assertions. Replaced mandatory direct first-page/home links for every photographic original with homepage-to-archive navigation and discovery through actual archive-next/archive-prev anchors starting at /articoli/. Linked archive pages must exist and pagination must provide reciprocal return links. No glob of generated HTML or catalog file is used as the discovery proof.",
+    "regression": "Production chronology render over25 and26 fixture articles moves Leonida from first page to page2. Discovery still passes through real pagination. Removing the next link makes the original undiscoverable even when page2 and numeric links exist; removing the return link raises an assertion. Regression passed locally; full artifact/CI still required."
+  }
+}

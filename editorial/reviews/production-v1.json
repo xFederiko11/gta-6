@@ -18,6 +18,17 @@
       "platform": "PlayStation 5",
       "game_version": "Non applicabile: impostazioni della console, nessun bug o metodo di gioco dichiarato verificato.",
       "verification_method": "Passaggi confrontati con supporto PlayStation originale; fonti live ricontrollate dal ciclo di selezione. Nessun test personale sulla console dichiarato."
+    },
+    "gta-vi-ps5-remote-play-smartphone": {
+      "fingerprint": "70f6382097cb0dd7f53b3c8cb5d3f95d980cd9a881241425c1c6abb5b39b9b76",
+      "reviewer": "CODEX 01 · revisione originale 01/12/2026",
+      "independent_structure": "Obiettivo del lettore, configurazione con primo controllo locale, requisiti, connessione mobile e diagnosi; nessuna traduzione integrale o narrazione Sony riprodotta.",
+      "value_added": "Riordina la configurazione intorno al primo controllo locale; distingue il supporto al titolo dalle prestazioni della rete e lo streaming dalla propria PS5 dai servizi cloud.",
+      "platform": "PlayStation 5; Android, iPhone e iPad compatibili con l’app corrente.",
+      "game_version": "Documentazione Sony consultata il 01/12/2026; software di sistema aggiornato. Nessuna build GTA VI testata dalla redazione.",
+      "verification_method": "Confronto documentale dei passaggi con tre fonti PlayStation originali; evidenze HTTP ricontrollate. Nessun test personale sulla console o misurazione di streaming dichiarati.",
+      "origin_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0",
+      "origin_markdown_url": "https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/35162b9598bdd0d024328cfeea8f7b082305c0ba/reviews/recovery-codex01-2026-12-01/ps5-remote-play-smartphone.md"
     }
   }
 }
