@@ -1,0 +1,23 @@
+{
+  "schema": "botx-editorial-review-v1",
+  "items": {
+    "gta-vi-ps5-lucchetto-ripristino-licenze": {
+      "fingerprint": "981931bc9c67a3fdec0230187d28b312682f9b8461560173a238f130841ec0ad",
+      "reviewer": "BOT X, revisione originale 01/12/2026",
+      "independent_structure": "Problema del lettore, controlli pertinenti, limiti e verifica conclusiva. Nessuna traduzione integrale o struttura narrativa riprodotta.",
+      "value_added": "Distingue un problema di accesso al contenuto da una modifica al gioco.",
+      "platform": "PlayStation 5",
+      "game_version": "Non applicabile: impostazioni della console, nessun bug o metodo di gioco dichiarato verificato.",
+      "verification_method": "Passaggi confrontati con supporto PlayStation originale; fonti live ricontrollate dal ciclo di selezione. Nessun test personale sulla console dichiarato."
+    },
+    "gta-vi-ps5-aggiornamenti-modalita-riposo": {
+      "fingerprint": "ab8f8a3f41539f8eb4153135f80e8265c6d2160a3ea2fc148344319341a0be1b",
+      "reviewer": "BOT X, revisione originale 01/12/2026",
+      "independent_structure": "Problema del lettore, controlli pertinenti, limiti e verifica conclusiva. Nessuna traduzione integrale o struttura narrativa riprodotta.",
+      "value_added": "Evita di confondere file scaricati e aggiornamento installato.",
+      "platform": "PlayStation 5",
+      "game_version": "Non applicabile: impostazioni della console, nessun bug o metodo di gioco dichiarato verificato.",
+      "verification_method": "Passaggi confrontati con supporto PlayStation originale; fonti live ricontrollate dal ciclo di selezione. Nessun test personale sulla console dichiarato."
+    }
+  }
+}
