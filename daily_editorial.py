@@ -209,9 +209,11 @@ def review(row, today):
 
 
 def corroborate(row):
+    source_texts = []
     for source in row["sources"]:
         page = VisibleText()
         page.feed(get(source["url"], 3_000_000).decode("utf-8", errors="replace"))
+        source_texts.append(" ".join(page.chunks))
         if normalized(source["evidence"]) not in normalized(" ".join(page.chunks)):
             raise ValueError("reviewed source passage unavailable")
     if question := row.get("community"):
@@ -219,6 +221,9 @@ def corroborate(row):
         page.feed(get(question["url"], 3_000_000).decode("utf-8", errors="replace"))
         if normalized(question["question"]) not in normalized(" ".join(page.chunks)):
             raise ValueError("community question unavailable")
+
+    from editorial_originality_v1 import validate as review_originality
+    review_originality(row, source_texts)
 
 
 def duplicate(row, inventory, history, legacy_sources):
@@ -359,7 +364,7 @@ def build(write, layout, url, crumbs):
         for section in row["sections"]:
             body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                      + escape(section["text"]) + '</p></section>')
-        body += ('<section class="ed-sources"><h2>Fonti</h2><ul>'
+        body += ('<section class="ed-sources"><h2>Fonti e approfondimenti</h2><ul>'
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
                              'consultata il ' + escape(row["verified"])) + '</li>'
