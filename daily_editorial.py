@@ -246,7 +246,7 @@ def select(queue, history, inventory, legacy_sources, today, check=corroborate):
     recent = sorted(history, key=lambda row: row["published"], reverse=True)[:3]
     recent_topics = {row["topic"] for row in recent}
     recent_categories = {row["category"] for row in recent[:1]}
-    if not isinstance(queue, list) or len(queue) > 30 or any(not isinstance(row, dict) for row in queue):
+    if not isinstance(queue, list) or any(not isinstance(row, dict) for row in queue):
         raise ValueError("invalid editorial queue")
     if len({str(row.get("id")) for row in queue}) != len(queue):
         raise ValueError("duplicate candidate id in editorial queue")

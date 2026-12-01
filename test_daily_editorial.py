@@ -80,6 +80,15 @@ class DailyEditorialTest(unittest.TestCase):
         repeat, _ = editorial.select([self.row], [selected], self.known, set(), DAY, check=lambda row: None)
         self.assertIsNone(repeat)
 
+    def test_large_inbox_does_not_starve_a_valid_candidate(self):
+        pending = [{"id": f"a-incompleto-{i}"} for i in range(40)]
+        selected, blocks = editorial.select(pending + [self.row], [], self.known, set(),
+                                            DAY, check=lambda row: None)
+        self.assertEqual(selected["id"], self.row["id"])
+        self.assertEqual(len(blocks), 40)
+        with self.assertRaisesRegex(ValueError, "duplicate candidate"):
+            editorial.select(pending + [self.row, self.row], [], self.known, set(), DAY)
+
     def test_rejects_changed_source_and_cover(self):
         with patch.object(editorial, "get", return_value=b"<script>Passaggio dimostrativo della prima fonte.</script>"):
             selected, reasons = editorial.select([self.row], [], self.known, set(), DAY)
