@@ -49,8 +49,13 @@ def persist(batch):
  e.write_snapshot(e.LEDGER,history+new)
 
 def verify(mode,batch):
+ cache={}
  for row in batch:
   (e.verify_local if mode=='local' else e.verify_live)(row['id'])
+  if mode=='live':cache[row['fingerprint']]={'checked_at':datetime.now(e.ROME).isoformat()}
+ if mode=='live':
+  Path('.runtime').mkdir(exist_ok=True)
+  Path('.runtime/publication-verified.json').write_text(json.dumps(cache))
 
 def record_events(batch):
  import base64,subprocess
@@ -59,18 +64,24 @@ def record_events(batch):
  payload={'message':'Record independently verified public article events','branch':'main'}
  if old.returncode:
   if 'HTTP 404' not in old.stderr:raise RuntimeError('Event journal unavailable')
-  events={}
+  events={};baseline=[]
  else:
-  data=json.loads(old.stdout);payload['sha']=data['sha'];events=json.loads(base64.b64decode(data['content']))['events']
+  data=json.loads(old.stdout);payload['sha']=data['sha'];document=json.loads(base64.b64decode(data['content']));events=document['events'];baseline=document.get('baseline_release_ids',[])
  now=datetime.now(e.ROME).isoformat();rows={r['id']:r for r in e.releases()}
- for item in batch:
-  row=rows[item['id']];e.verify_live(row['id']);key=e.fingerprint(row)
+ cache_path=Path('.runtime/publication-verified.json');cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
+ added=0
+ for row in rows.values():
+  key=e.fingerprint(row)
+  if row['id'] in baseline or key in events:continue
+  if key not in cache:e.verify_live(row['id'])
+  checked=cache.get(key,{}).get('checked_at',now);added+=1
   events.setdefault(key,{'id':row['id'],'revision':key,'url':e.BASE+e.path_for(row),'cover_sha256':row['cover']['sha256'],
-                         'first_verified_at':now,'source_commit':os.environ.get('GITHUB_SHA'),'state':'PUBLISHED_SITE'})
- raw=json.dumps({'schema':'botx-publication-events-v1','events':events},ensure_ascii=False,indent=2).encode()
+                         'first_verified_at':checked,'source_commit':os.environ.get('GITHUB_SHA'),'state':'PUBLISHED_SITE'})
+ if not added:return
+ raw=json.dumps({'schema':'botx-publication-events-v1','baseline_release_ids':baseline,'events':events},ensure_ascii=False,indent=2).encode()
  payload['content']=base64.b64encode(raw).decode()
  subprocess.run(['gh','api',endpoint,'--method','PUT','--input','-'],input=json.dumps(payload),text=True,check=True,stdout=subprocess.DEVNULL)
- print('VERIFIED_PUBLIC_EVENTS',len(batch))
+ print('VERIFIED_PUBLIC_EVENTS',added)
 
 if __name__=='__main__':
  import argparse

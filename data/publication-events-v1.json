@@ -1,0 +1,8 @@
+{
+  "schema": "botx-publication-events-v1",
+  "baseline_release_ids": [
+    "salvataggi-gta-vi-ps5-cloud-usb",
+    "spazio-gta-vi-ps5-usb-dati-salvati"
+  ],
+  "events": {}
+}

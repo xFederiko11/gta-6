@@ -961,7 +961,6 @@ jobs:
           PY
 
       - name: Record verified public publication events for CODEX02 consumer
-        if: needs.build.outputs.editorial_candidate != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLICATION_BATCH: ${{ needs.build.outputs.publication_batch }}
