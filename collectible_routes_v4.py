@@ -10,6 +10,7 @@ from urllib.parse import urlsplit, urlencode
 from collectible_photo_evidence_v1 import validate as validate_photo_evidence, render as render_photo_evidence
 from collectible_video_refs_v1 import render as render_collectible_video
 import re
+from collectible_source_coverage_v1 import render as render_source_coverage
 
 BASE="https://xfederiko11.github.io/gta-6/"
 PATH="collezionabili/percorsi/"
@@ -140,10 +141,11 @@ def render(data,curated_refs=(),photo_evidence=None):
         '<a class="v-button secondary" href="'+BASE+'screenshot-ps5/invia/">Invia screenshot PS5 →</a>',
         '<a class="v-button secondary" href="https://x.com/intent/follow?screen_name=xFederiko11" target="_blank" rel="noopener noreferrer" data-cr-follow>Segui X per nuove posizioni ↗</a>',
         '</nav></header>',
+        render_source_coverage(data),
         '<aside class="cr-alert" role="note"><strong>⚠️ Prima di lasciare il Capitolo 2:</strong>',
-        ' recupera Vicki nel bagno dell’ufficio e Victor Maravilla nella cucina dello Starlet Motel',
+        ' la fonte precedente indica Vicki nel bagno dell’ufficio e Victor Maravilla nella cucina dello Starlet Motel',
         ' a Gellhorn. Le fonti riportano che questi luoghi non sono più accessibili',
-        ' dopo il Capitolo 2. La perdita delle carte può compromettere le relative collezioni,',
+        ' dopo il Capitolo 2. Per Victor la nuova fonte diverge: leggi il confronto sopra prima di affidarti a questa indicazione. La perdita delle carte può compromettere le relative collezioni,',
         ' anche se per il 100% bastano 15 set completi su 18.</aside>',
         '<aside class="cr-alert" role="note"><strong>⚠️ Copie di riviste legate ai capitoli:</strong>',
         ' cinque copie nella casa di Jason (Capitolo 1), due allo Starlet Motel (Capitolo 2),',
@@ -254,7 +256,7 @@ def render(data,curated_refs=(),photo_evidence=None):
                 'aria-label="Segna '+e(item["name"])+' come trovato"><span>Fatto</span></label></div>'
                 +warning+limited+
                 '<p class="cr-instruction-where"><strong>1 · VAI QUI</strong> '+e(item["place"])+'</p>'
-                '<p class="cr-instruction-do"><strong>2 · FAI QUESTO</strong> '+e(item["hint"])+'</p>'+
+                '<p class="cr-instruction-do"><strong>2 · FAI QUESTO</strong> '+e(item["hint"])+('<strong> Fonte contestata per Victor: confronta le indicazioni sopra; posizione e mancabilità dopo patch non riconfermate.</strong>' if item['id']=='pt-66' else '')+'</p>'+
                 (render_photo_evidence(item,photo_evidence,data) if photo_evidence is not None else '')+
                 '<details class="cr-step-extra"><summary>📷 Foto, mappa e fonti (facoltativi)</summary>'
                 +contextual_link+
