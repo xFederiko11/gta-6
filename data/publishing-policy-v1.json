@@ -1,0 +1,8 @@
+{
+  "schema": "botx-publishing-policy-v1",
+  "release_reviewed_without_old_target": {
+    "gta-vi-ps5-lucchetto-ripristino-licenze": "981931bc9c67a3fdec0230187d28b312682f9b8461560173a238f130841ec0ad",
+    "gta-vi-ps5-aggiornamenti-modalita-riposo": "ab8f8a3f41539f8eb4153135f80e8265c6d2160a3ea2fc148344319341a0be1b"
+  },
+  "reason": "CODEX02 releases already reviewed articles on next authorized automatic production event; editorial embargoes remain respected for other content."
+}
