@@ -155,5 +155,141 @@
       "sha256": "231c7a79c4f361aefca00dccc3304a4beeef6a39b643dd4d015f7d549910a9a6"
     },
     "published": "2026-12-01"
+  },
+  {
+    "id": "gta-vi-ps5-aggiornamenti-modalita-riposo",
+    "topic": "aggiornamenti-ps5",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-12-01",
+    "reviewer": "BOT X · fonti PlayStation 01/12/2026",
+    "title": "GTA VI su PS5: download e installazione in modalità di riposo",
+    "description": "Come distinguere download e installazione automatica degli aggiornamenti PS5 e controllare la connessione in modalità di riposo, prima di giocare.",
+    "answer": "PS5 distingue lo scaricamento di un aggiornamento dalla sua installazione durante il riposo. Puoi scegliere il solo download e decidere quando installare.",
+    "value": "Evita di confondere file scaricati e aggiornamento installato.",
+    "procedure": {
+      "where": "Impostazioni PS5.",
+      "requirements": "Connessione Internet disponibile.",
+      "result": "Preferenze di download e installazione controllate.",
+      "warnings": "Nessuna dimensione o durata della patch GTA VI è confermata da queste impostazioni.",
+      "done": "Al prossimo avvio controlla se resta un aggiornamento da installare.",
+      "steps": [
+        {
+          "action": "Apri Sistema, Risparmio energetico, Funzioni disponibili in modalità di riposo.",
+          "check": "Attiva Rimani connesso a Internet."
+        },
+        {
+          "action": "Apri Dati salvati e impostazioni giochi/app, poi Aggiornamenti automatici.",
+          "check": "Scegli Download automatico oppure Installazione automatica in modalità di riposo."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Scaricare non equivale a installare",
+        "text": "Con il solo download automatico puoi decidere se installare al ritorno al gioco. L’opzione di installazione durante il riposo ha uno scopo diverso."
+      },
+      {
+        "title": "Una procedura della console",
+        "text": "La fonte descrive PS5: non conferma una nuova patch Rockstar né risolve uno specifico difetto di GTA VI. Alcuni aggiornamenti possono richiedere approvazione."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/automatic-updates-playstation/",
+        "name": "Supporto ufficiale PlayStation",
+        "date": null,
+        "evidence": "Solo il download è automatico in modalità di riposo"
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/comandi-nascosti-ps5/"
+    ],
+    "tags": [
+      "gta-vi",
+      "ps5-pro"
+    ],
+    "cover": {
+      "alt": "Schema originale dei controlli PS5 descritti nella guida, senza screenshot o gameplay.",
+      "credit": "Infografica originale · GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-15",
+      "rights": "Schema tipografico originale per questo articolo e il relativo post X: testo e geometrie propri, font DejaVu Sans. Nessun logo, screenshot, gameplay o asset di terzi.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-ps5-aggiornamenti-modalita-riposo.jpg",
+      "sha256": "dbfe32b6984fc704e26b7162059ba2edc6b4809a14a2d2a5296b5e13f14ca496"
+    },
+    "publish_after": "2026-12-02T18:00:00+01:00",
+    "published": "2026-12-01",
+    "release_slot": "2026-12-01T16:29:50.456611+01:00"
+  },
+  {
+    "id": "gta-vi-ps5-lucchetto-ripristino-licenze",
+    "topic": "licenze-ps5",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-12-01",
+    "reviewer": "BOT X · fonti PlayStation 01/12/2026",
+    "title": "GTA VI digitale su PS5: cosa controllare se compare un lucchetto",
+    "description": "Una verifica delle licenze PS5 per chi vede un lucchetto sul gioco digitale: procedura ufficiale e limiti del ripristino, senza cancellare dati.",
+    "answer": "Per un gioco digitale bloccato, PlayStation suggerisce il ripristino delle licenze. È un controllo della console, non una correzione confermata per un bug di GTA VI.",
+    "value": "Distingue un problema di accesso al contenuto da una modifica al gioco.",
+    "procedure": {
+      "where": "Impostazioni della PS5.",
+      "requirements": "Gioco digitale associato al proprio account.",
+      "result": "Licenze selezionate ripristinate.",
+      "warnings": "Il ripristino non rinnova un abbonamento scaduto.",
+      "done": "Prova ad aprire il gioco dopo il controllo.",
+      "steps": [
+        {
+          "action": "Apri Utenti e account, poi Altro nelle impostazioni.",
+          "check": "Entra nella sezione Ripristina licenze."
+        },
+        {
+          "action": "Scegli le licenze interessate dal ripristino.",
+          "check": "Completa la procedura e ricontrolla il titolo."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Una verifica senza cancellare i progressi",
+        "text": "La procedura non modifica i dati salvati. Non occorre eliminare il gioco come primo controllo delle licenze."
+      },
+      {
+        "title": "Quando il controllo non basta",
+        "text": "Un lucchetto dovuto alla scadenza di PlayStation Plus richiede una verifica diversa. Segui i collegamenti del supporto se il problema continua."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/games/restore-licences-playstation/",
+        "name": "Supporto ufficiale PlayStation",
+        "date": null,
+        "evidence": "il ripristino delle licenze non influisce sui tuoi dati"
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/comandi-nascosti-ps5/"
+    ],
+    "tags": [
+      "gta-vi",
+      "ps5-pro"
+    ],
+    "cover": {
+      "alt": "Schema originale dei controlli PS5 descritti nella guida, senza screenshot o gameplay.",
+      "credit": "Infografica originale · GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-15",
+      "rights": "Schema tipografico originale per questo articolo e il relativo post X: testo e geometrie propri, font DejaVu Sans. Nessun logo, screenshot, gameplay o asset di terzi.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/gta-vi-ps5-lucchetto-ripristino-licenze.jpg",
+      "sha256": "f2da296b775bd01a509cab65f0f5fc091a20f116a4bf0d1e4a02dc70020e1176"
+    },
+    "publish_after": "2026-12-02T10:00:00+01:00",
+    "published": "2026-12-01",
+    "release_slot": "2026-12-01T16:29:50.456612+01:00"
   }
 ]

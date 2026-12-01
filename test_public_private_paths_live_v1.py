@@ -18,7 +18,7 @@ class LivePrivatePathChecks(unittest.TestCase):
     def block(self):
         workflow = Path(".github/workflows/deploy-site.yml").read_text(encoding="utf-8")
         marker = "          # Verify that the live CDN does not serve operational artifacts."
-        ending = "          home=urllib.request.urlopen(base+'?public-nav=1'"
+        ending = "          # End of private-path CDN verification."
         start = workflow.index(marker)
         end = workflow.index(ending, start)
         raw = workflow[start:end]

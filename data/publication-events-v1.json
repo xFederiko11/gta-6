@@ -1,0 +1,27 @@
+{
+  "schema": "botx-publication-events-v1",
+  "baseline_release_ids": [
+    "salvataggi-gta-vi-ps5-cloud-usb",
+    "spazio-gta-vi-ps5-usb-dati-salvati"
+  ],
+  "events": {
+    "569ed9e91057bf894433a88b565f29eec2b6004ef7329f075d765e5ffee8ea03": {
+      "id": "gta-vi-ps5-aggiornamenti-modalita-riposo",
+      "revision": "569ed9e91057bf894433a88b565f29eec2b6004ef7329f075d765e5ffee8ea03",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/",
+      "cover_sha256": "dbfe32b6984fc704e26b7162059ba2edc6b4809a14a2d2a5296b5e13f14ca496",
+      "first_verified_at": "2026-12-01T16:31:54.888157+01:00",
+      "source_commit": "baba5752c5f7cef9050e10967c073aa6ba8d0b92",
+      "state": "PUBLISHED_SITE"
+    },
+    "7083feb204462ffce7294741e9d53d8d1aa1a50ec352626ca1c78d14ca3fdeab": {
+      "id": "gta-vi-ps5-lucchetto-ripristino-licenze",
+      "revision": "7083feb204462ffce7294741e9d53d8d1aa1a50ec352626ca1c78d14ca3fdeab",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-ps5-lucchetto-ripristino-licenze/",
+      "cover_sha256": "f2da296b775bd01a509cab65f0f5fc091a20f116a4bf0d1e4a02dc70020e1176",
+      "first_verified_at": "2026-12-01T16:31:55.211114+01:00",
+      "source_commit": "baba5752c5f7cef9050e10967c073aa6ba8d0b92",
+      "state": "PUBLISHED_SITE"
+    }
+  }
+}
