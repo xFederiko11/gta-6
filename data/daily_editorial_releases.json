@@ -390,5 +390,233 @@
     },
     "published": "2026-12-01",
     "release_slot": "2026-12-01T22:27:07.247091+01:00"
+  },
+  {
+    "id": "stock-305-negozio-ultimate",
+    "topic": "stock-305-negozio-ultimate",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "Stock 305 in GTA VI: dove cercare il negozio della Ultimate Edition",
+    "description": "Dove si trova Stock 305, quale filtro usare sulla mappa e come distinguere il negozio di Stockyard dagli altri bonus estetici della Ultimate Edition.",
+    "answer": "Stock 305 è il negozio di abbigliamento a Stockyard incluso nella Ultimate Edition. Per individuarlo parti dalla categoria Style e apri Casual & Street.",
+    "value": "Dove si trova Stock 305, quale filtro usare sulla mappa e come distinguere il negozio di Stockyard dagli altri bonus estetici della Ultimate Edition.",
+    "procedure": {
+      "where": "Stockyard, negozio Stock 305",
+      "requirements": "Accesso alla Ultimate Edition",
+      "result": "Prima di partire verifica il nome sulla scheda della destinazione.",
+      "warnings": "Verifica documentale su console. La build delle prove delle guide non è specificata.",
+      "done": "Prima di partire verifica il nome sulla scheda della destinazione.",
+      "steps": [
+        {
+          "action": "Verifica che la tua edizione includa Stock 305 Clothing Store.",
+          "check": "La scheda Rockstar elenca Stock 305 tra i vantaggi."
+        },
+        {
+          "action": "Apri l’indice della mappa e seleziona Style, poi Casual & Street.",
+          "check": "La mappa propone rivenditori di abbigliamento casual."
+        },
+        {
+          "action": "Cerca Stock 305 nella zona Stockyard e imposta la destinazione sul negozio.",
+          "check": "Prima di partire verifica il nome sulla scheda della destinazione."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Un negozio da raggiungere",
+        "text": "Stock 305 identifica un esercizio commerciale. Cercare quella scritta tra gli outfit già salvati nel guardaroba non aiuta a localizzarlo: è la mappa a indicare dove andare."
+      },
+      {
+        "title": "Quali bonus distinguere",
+        "text": "Rockstar elenca separatamente Stock 305, Vice City Style e il salone di Sara. Se stai cercando vestiti del negozio, resta nella categoria casual. Il salone è una destinazione diversa."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.rockstargames.com/VI/editions/ultimate-edition",
+        "name": "Rockstar Games · Ultimate Edition",
+        "date": null,
+        "evidence": "Stock 305 Clothing Store"
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "name": "PC Gamer · accesso ai bonus",
+        "date": null,
+        "evidence": "A clothing store in Stockyard that includes various unique looks for Jason and Lucia."
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ultimate-edition-auto-garage/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Trovare Stock 305. Ultimate Edition, Style → Casual & Street, Stockyard.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/stock-305-negozio-ultimate.jpg",
+      "sha256": "ea8898afa34a62a96dfe3ebb20969c11db14f7c995f2a61dbb59cfbc189b400e"
+    },
+    "published": "2026-12-02",
+    "release_slot": "2026-12-02T10:05:50.324305+01:00"
+  },
+  {
+    "id": "ultimate-varianti-armi-armadietto",
+    "topic": "ultimate-varianti-armi-armadietto",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI Ultimate: dove trovare revolver Morgan e varianti delle pistole",
+    "description": "Come distinguere i revolver Morgan dalle varianti estetiche di Jason e Lucia e dove controllare i bonus Ultimate nell’armadietto di Ammu-Nation.",
+    "answer": "Le due voci della Ultimate Edition corrispondono a ricompense diverse. Per le pistole personalizzate controlla la sezione Variants dell’armadietto di Ammu-Nation. Per i Morgan la guida di PC Gamer indica il capitolo 2.",
+    "value": "Come distinguere i revolver Morgan dalle varianti estetiche di Jason e Lucia e dove controllare i bonus Ultimate nell’armadietto di Ammu-Nation.",
+    "procedure": {
+      "where": "Armadietto di Ammu-Nation",
+      "requirements": "Ultimate Edition e accesso al negozio nel gioco",
+      "result": "Verifica la voce Morgan prima di considerare mancante la ricompensa.",
+      "warnings": "Verifica documentale su console. La build delle prove delle guide non è specificata.",
+      "done": "Verifica la voce Morgan prima di considerare mancante la ricompensa.",
+      "steps": [
+        {
+          "action": "Con il personaggio interessato raggiungi un Ammu-Nation nel gioco.",
+          "check": "Stai consultando i bonus della Ultimate Edition."
+        },
+        {
+          "action": "Accedi all’armadietto e cerca Variants per la pistola del personaggio.",
+          "check": "Confronta il modello con quelli riportati nella guida."
+        },
+        {
+          "action": "Dal capitolo 2 controlla anche la disponibilità dei revolver Morgan.",
+          "check": "Verifica la voce Morgan prima di considerare mancante la ricompensa."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Quale pistola cercare",
+        "text": "PC Gamer associa la Girardi ES9 a Jason e la Klose K17 a Lucia. Indica il capitolo 2 per la variante di Lucia. Cercare lo stesso modello con entrambi i protagonisti può quindi portare alla conclusione sbagliata."
+      },
+      {
+        "title": "Come leggere la lista dei bonus",
+        "text": "Rockstar distingue Hawk & Little Morgan Revolvers da Personalized Weapon Variants. Se trovi una variante della pistola ma non il revolver, annota personaggio e capitolo: sono due verifiche distinte."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.rockstargames.com/VI/editions/ultimate-edition",
+        "name": "Rockstar Games · Ultimate Edition",
+        "date": null,
+        "evidence": "Personalized Weapon Variants"
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "name": "PC Gamer · accesso ai bonus",
+        "date": null,
+        "evidence": "Find these in the Variants section of the weapon locker at Ammu-Nation."
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ultimate-edition-auto-garage/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Le varianti Ultimate. Variante Girardi ES9, Variante Klose K17, Controlla dal capitolo 2.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-varianti-armi-armadietto.jpg",
+      "sha256": "b579f84e8a53ea71a1c94973eb862a1b7454d4c731e489327e29094a3894d7af"
+    },
+    "published": "2026-12-02",
+    "release_slot": "2026-12-02T10:05:50.324306+01:00"
+  },
+  {
+    "id": "vestiti-guardaroba-bagagliaio",
+    "topic": "vestiti-guardaroba-bagagliaio",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "Come cambiare vestiti in GTA VI e portare un cambio in auto",
+    "description": "Scegli un negozio sulla mappa, recupera i capi acquistati dal guardaroba e prepara un cambio da portare nel bagagliaio della tua auto.",
+    "answer": "Una volta acquistati, i vestiti sono disponibili nel guardaroba di casa. Se vuoi cambiarti durante uno spostamento, prepara prima un outfit da tenere in auto.",
+    "value": "Scegli un negozio sulla mappa, recupera i capi acquistati dal guardaroba e prepara un cambio da portare nel bagagliaio della tua auto.",
+    "procedure": {
+      "where": "Guardaroba di casa e auto personale",
+      "requirements": "Accesso al guardaroba e a un veicolo personale",
+      "result": "Raggiungi la tua auto e verifica che il cambio sia selezionabile dal bagagliaio.",
+      "warnings": "Verifica documentale su console. La build delle prove delle guide non è specificata.",
+      "done": "Raggiungi la tua auto e verifica che il cambio sia selezionabile dal bagagliaio.",
+      "steps": [
+        {
+          "action": "Apri la mappa e scegli Style, la categoria indicata dalla maglietta.",
+          "check": "Compare la lista dei tipi di negozio."
+        },
+        {
+          "action": "Seleziona il tipo di abbigliamento e controlla marca e assortimento del negozio.",
+          "check": "La scheda del punto indica la categoria che cercavi."
+        },
+        {
+          "action": "Dopo l’acquisto componi il cambio nel guardaroba e riponilo nel bagagliaio.",
+          "check": "Raggiungi la tua auto e verifica che il cambio sia selezionabile dal bagagliaio."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Quale negozio scegliere",
+        "text": "Due negozi della stessa catena possono offrire gli stessi capi. Se cerchi un completo diverso, confronta prima le marche sulla mappa. Per le scarpe esiste anche la voce Footwear."
+      },
+      {
+        "title": "Quando preparare il cambio",
+        "text": "Il guardaroba serve a scegliere tra i capi già tuoi. Il bagagliaio serve a portare una selezione fuori casa. Prova il cambio prima di partire per una missione: così puoi tornare al guardaroba se manca un pezzo."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+        "name": "PowerPyx · mappa dei negozi",
+        "date": "2026-11-18",
+        "evidence": "The purchased clothes can then be equipped at the wardrobe in your home."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/your-gta-6-car-is-your-red-dead-2-horse-and-its-perfect/",
+        "name": "PC Gamer · prova del bagagliaio",
+        "date": null,
+        "evidence": "The car trunk is also where extra outfits can be stored."
+      }
+    ],
+    "related": [
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Vestiti in viaggio. Filtra per tipo di negozio, Componi il cambio, Verifica gli abiti a bordo.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Schema originale GTA VI Italia per questo articolo e il relativo post X: testi e geometrie propri, font DejaVu Sans. Riutilizzo editoriale su sito e X.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/vestiti-guardaroba-bagagliaio.jpg",
+      "sha256": "e9eef732b1379c598ebb0b6d028b0be13c69b80a9c79b68990b2511a16d7e176"
+    },
+    "published": "2026-12-02",
+    "release_slot": "2026-12-02T10:05:50.324307+01:00"
   }
 ]
