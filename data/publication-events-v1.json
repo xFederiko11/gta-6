@@ -31,6 +31,33 @@
       "first_verified_at": "2026-12-01T22:29:25.086829+01:00",
       "source_commit": "f5f782bedbd5cdc8f4a5ab90e5d73004d99589c2",
       "state": "PUBLISHED_SITE"
+    },
+    "10d4ed51b22a54d4a6ced7c8acfec71d1b3428a3d06fd4c216c3b2393fa5ece9": {
+      "id": "stock-305-negozio-ultimate",
+      "revision": "10d4ed51b22a54d4a6ced7c8acfec71d1b3428a3d06fd4c216c3b2393fa5ece9",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/stock-305-negozio-ultimate/",
+      "cover_sha256": "ea8898afa34a62a96dfe3ebb20969c11db14f7c995f2a61dbb59cfbc189b400e",
+      "first_verified_at": "2026-12-02T10:08:17.072118+01:00",
+      "source_commit": "3f57a96cf37cf79e8759c1297250024f8281a2ca",
+      "state": "PUBLISHED_SITE"
+    },
+    "8560df98a528927e74953024aaebeab4db239485579dfd2fa390634f987f3e53": {
+      "id": "ultimate-varianti-armi-armadietto",
+      "revision": "8560df98a528927e74953024aaebeab4db239485579dfd2fa390634f987f3e53",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-varianti-armi-armadietto/",
+      "cover_sha256": "b579f84e8a53ea71a1c94973eb862a1b7454d4c731e489327e29094a3894d7af",
+      "first_verified_at": "2026-12-02T10:08:17.205347+01:00",
+      "source_commit": "3f57a96cf37cf79e8759c1297250024f8281a2ca",
+      "state": "PUBLISHED_SITE"
+    },
+    "b67ec3f31269b6984d6d84a7db5e37589ab4e61e2f1311a74c6b4246ed2d7c08": {
+      "id": "vestiti-guardaroba-bagagliaio",
+      "revision": "b67ec3f31269b6984d6d84a7db5e37589ab4e61e2f1311a74c6b4246ed2d7c08",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/vestiti-guardaroba-bagagliaio/",
+      "cover_sha256": "e9eef732b1379c598ebb0b6d028b0be13c69b80a9c79b68990b2511a16d7e176",
+      "first_verified_at": "2026-12-02T10:08:17.330853+01:00",
+      "source_commit": "3f57a96cf37cf79e8759c1297250024f8281a2ca",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
