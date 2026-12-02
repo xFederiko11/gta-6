@@ -29,6 +29,33 @@
       "verification_method": "Confronto documentale dei passaggi con tre fonti PlayStation originali; evidenze HTTP ricontrollate. Nessun test personale sulla console o misurazione di streaming dichiarati.",
       "origin_markdown_sha256": "66c7a9e1b74f34c668495576b0223e5b2d98b117c758092209cf8dd7a33814f0",
       "origin_markdown_url": "https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/35162b9598bdd0d024328cfeea8f7b082305c0ba/reviews/recovery-codex01-2026-12-01/ps5-remote-play-smartphone.md"
+    },
+    "vestiti-guardaroba-bagagliaio": {
+      "fingerprint": "38d780cb5bbf2c7bc637a5bedc6f56ab4d7be3f04292e6fb82e56fb71dc1c4b2",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Percorso originale per obiettivo e riscontro nel menu.",
+      "value_added": "Scegli un negozio sulla mappa, recupera i capi acquistati dal guardaroba e prepara un cambio da portare nel bagagliaio della tua auto.",
+      "platform": "Console PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build delle guide non dichiarata.",
+      "verification_method": "Confronto dei passaggi con fonti dirette elencate. Nessun test personale di gameplay."
+    },
+    "stock-305-negozio-ultimate": {
+      "fingerprint": "d2a289876e41f4eca40a0147ab169ca0d5a32f6922a0c0ce85ec59418b28715e",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Percorso originale per obiettivo e riscontro nel menu.",
+      "value_added": "Dove si trova Stock 305, quale filtro usare sulla mappa e come distinguere il negozio di Stockyard dagli altri bonus estetici della Ultimate Edition.",
+      "platform": "Console PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build delle guide non dichiarata.",
+      "verification_method": "Confronto dei passaggi con fonti dirette elencate. Nessun test personale di gameplay."
+    },
+    "ultimate-varianti-armi-armadietto": {
+      "fingerprint": "c78038932c74c2e87ec1d8971b7a1fa7e86922d8c223e3865cdc14dcad1a1d50",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Percorso originale per obiettivo e riscontro nel menu.",
+      "value_added": "Come distinguere i revolver Morgan dalle varianti estetiche di Jason e Lucia e dove controllare i bonus Ultimate nell’armadietto di Ammu-Nation.",
+      "platform": "Console PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build delle guide non dichiarata.",
+      "verification_method": "Confronto dei passaggi con fonti dirette elencate. Nessun test personale di gameplay."
     }
   }
 }
