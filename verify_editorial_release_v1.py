@@ -4,7 +4,7 @@ from creator_video_hub_v1 import CURATED as REVIEWED_VIDEOS
 from urllib.request import Request,urlopen
 BASE="https://xfederiko11.github.io/gta-6/"
 CHECKS={
- "":('data-chronology-path="garage-gratuiti/southside-storage/"','id="ultimi-articoli"','data-magazine-search','magazine-quick-search-v1.js?v='),
+ "":('id="ultimi-articoli"','data-magazine-search','magazine-quick-search-v1.js?v='),
  "articoli/":('data-chronology-search','data-chronology-subfilter','data-archive-pager','archive-summary','data-umami-event="category-open"','<title>Articoli GTA 6: guide, news e aggiornamenti</title>'),
  "guide-e-tutorial/":('data-editorial-route="salvare-auto"','/gta-6/salvare-auto/'),
  "articoli/categoria/veicoli/":('data-archive-group="veicoli"','<title>Auto GTA 6: veicoli, garage e registrazione</title>','aria-label="Percorsi consigliati"'),
@@ -31,7 +31,13 @@ CHECKS={
 for key in ("port-gellhorn","thompson-court","ne-15th-street","pegassi-residences"):
     CHECKS["garage-gratuiti/garage-storia/"+key+"/"]=("data-garage-guide","www.gtabase.com/gta-6/properties/")
 def verify():
-    for path,markers in CHECKS.items():
+    from article_chronology_v1 import PAGE_SIZE, inventory, page_path
+    paths = [row[0] for row in inventory()]
+    southside = "garage-gratuiti/southside-storage/"
+    archive = page_path(page=1 + paths.index(southside) // PAGE_SIZE)
+    checks = CHECKS.copy()
+    checks[archive] = (*checks.get(archive, ()), f'data-chronology-path="{southside}"', f'href="{BASE}{southside}"')
+    for path,markers in checks.items():
         for attempt in range(4):
             try:
                 with urlopen(Request(BASE+path,headers={"Cache-Control":"no-cache","User-Agent":"GTA6Italia-ReleaseQA/1.0"}),timeout=15) as response:
@@ -39,7 +45,10 @@ def verify():
                     body=response.read(1500001).decode()
                 assert len(body)<=1500000
                 assert 'rel="canonical" href="'+BASE+path+'"' in body
-                assert all(m in body for m in markers),path
+                missing = [marker for marker in markers if marker not in body]
+                assert not missing, (path or "/", missing)
+                if path == "":
+                    assert re.findall(r'data-chronology-path="([^"]+)"', body) == paths[:PAGE_SIZE], "Home chronology order"
                 if path=="glitch/":assert len(re.findall(r'data-chronology-path="',body))==1
                 if path in ("","articoli/","articoli/pagina/2/"):
                     assert len(re.findall(r'data-chronology-path="',body))==25,path
