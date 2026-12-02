@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import hashlib
 import json
 import unittest
+from article_chronology_v1 import PAGE_SIZE, inventory
 import editorial_articles as editorial
 
 
@@ -12,7 +13,10 @@ class Images(HTMLParser):
     def __init__(self):
         super().__init__()
         self.images=[]
+        self.card_links=[]
     def handle_starttag(self, tag, attrs):
+        if tag == 'a' and 'data-chronology-path' in dict(attrs):
+            self.card_links.append(dict(attrs)['href'])
         if tag == 'img':
             self.images.append(dict(attrs))
 
@@ -51,7 +55,10 @@ class EditorialTests(unittest.TestCase):
         sitemap=(root/'sitemap.xml').read_text(encoding='utf-8')
         self.assertIn(article['path'],sitemap)
         home=(root/'index.html').read_text(encoding='utf-8')
-        self.assertIn(article['path'],home)
+        home_links=Images();home_links.feed(home)
+        catalog=inventory()
+        expected=[row[0] for row in catalog[:PAGE_SIZE]]
+        self.assertEqual([urlsplit(link).path for link in home_links.card_links], ['/gta-6/'+path for path in expected])
         index=(root/'articoli/index.html').read_text(encoding='utf-8')
         archive_pages=[root/'articoli/index.html',*sorted((root/'articoli/pagina').glob('*/index.html'))]
         archive={p:p.read_text(encoding='utf-8') for p in archive_pages}
@@ -65,7 +72,10 @@ class EditorialTests(unittest.TestCase):
                 self.assertEqual(len(photos),len(article['sections']))
                 self.assertEqual(len({im['src'] for im in photos}),len(photos))
                 self.assertTrue(any(article['path'] in html for html in archive.values()),article['path'])
-                self.assertIn(article['path'],home)
+                position=[row[0] for row in catalog].index(article['path'])
+                archive_number=position//PAGE_SIZE+1
+                archive_path=root/('articoli/index.html' if archive_number==1 else f'articoli/pagina/{archive_number}/index.html')
+                self.assertIn('/gta-6/'+article['path'],archive[archive_path])
                 self.assertIn(article['path'],sitemap)
                 self.assertIn('"datePublished":"'+article['published']+'"',page)
                 for section in article.get('related',[]):
