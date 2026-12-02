@@ -2,13 +2,96 @@
   "gta-vi-ps5-lucchetto-ripristino-licenze": {
     "headline": "PS5: verifica delle licenze",
     "subtitle": "Gioco digitale con lucchetto: controlli della console",
-    "rows": [["Apri", "Utenti e account > Altro"], ["Seleziona", "Ripristina licenze"], ["Ricontrolla", "Il titolo dopo la procedura"]],
+    "rows": [
+      [
+        "Apri",
+        "Utenti e account > Altro"
+      ],
+      [
+        "Seleziona",
+        "Ripristina licenze"
+      ],
+      [
+        "Ricontrolla",
+        "Il titolo dopo la procedura"
+      ]
+    ],
     "footer": "Non rinnova PlayStation Plus • non cancella i salvataggi"
   },
   "gta-vi-ps5-aggiornamenti-modalita-riposo": {
     "headline": "PS5: aggiornamenti in riposo",
     "subtitle": "Download e installazione sono due scelte diverse",
-    "rows": [["Connessione", "Rimani connesso a Internet"], ["Scaricamento", "Download automatico"], ["Installazione", "Automatica in modalità di riposo"]],
+    "rows": [
+      [
+        "Connessione",
+        "Rimani connesso a Internet"
+      ],
+      [
+        "Scaricamento",
+        "Download automatico"
+      ],
+      [
+        "Installazione",
+        "Automatica in modalità di riposo"
+      ]
+    ],
     "footer": "Solo download? Decidi quando installare al ritorno"
+  },
+  "vestiti-guardaroba-bagagliaio": {
+    "headline": "Vestiti in viaggio",
+    "subtitle": "Come preparare un cambio in GTA VI",
+    "rows": [
+      [
+        "Mappa",
+        "Filtra per tipo di negozio"
+      ],
+      [
+        "Guardaroba",
+        "Componi il cambio"
+      ],
+      [
+        "Bagagliaio",
+        "Verifica gli abiti a bordo"
+      ]
+    ],
+    "footer": "Schema editoriale • GTA VI Italia"
+  },
+  "stock-305-negozio-ultimate": {
+    "headline": "Trovare Stock 305",
+    "subtitle": "Il percorso nella mappa di Leonida",
+    "rows": [
+      [
+        "Edizione",
+        "Ultimate Edition"
+      ],
+      [
+        "Filtro",
+        "Style → Casual & Street"
+      ],
+      [
+        "Quartiere",
+        "Stockyard"
+      ]
+    ],
+    "footer": "Schema editoriale • GTA VI Italia"
+  },
+  "ultimate-varianti-armi-armadietto": {
+    "headline": "Le varianti Ultimate",
+    "subtitle": "Due pistole personali e il bonus Morgan",
+    "rows": [
+      [
+        "Jason",
+        "Variante Girardi ES9"
+      ],
+      [
+        "Lucia",
+        "Variante Klose K17"
+      ],
+      [
+        "Morgan",
+        "Controlla dal capitolo 2"
+      ]
+    ],
+    "footer": "Schema editoriale • GTA VI Italia"
   }
 }
