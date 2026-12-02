@@ -50,6 +50,8 @@ class VehicleCatalogTests(unittest.TestCase):
 
     def test_vehicle_progression_articles_are_distinct_and_sourced(self):
         from vehicle_progression_guides_v1 import pages,CLONER,SELL
+        from article_chronology_v1 import inventory, PAGE_SIZE, page_path
+        catalog_paths=[row[0] for row in inventory()]
         rows=list(pages(BASE))
         self.assertEqual([row[0] for row in rows],[CLONER,SELL])
         sitemap=(ROOT/"sitemap.xml").read_text()
@@ -66,7 +68,8 @@ class VehicleCatalogTests(unittest.TestCase):
             self.assertIn('rel="canonical" href="'+BASE+path+'"',rendered)
             self.assertIn('vehicle-finder-v1.css?v=',rendered)
             self.assertIn(BASE+path,(ROOT/"guide-e-tutorial/index.html").read_text())
-            self.assertIn(BASE+path,(ROOT/"articoli/index.html").read_text())
+            archive=page_path(page=catalog_paths.index(path)//PAGE_SIZE+1)
+            self.assertIn(f'href="{BASE}{path}"',(ROOT/archive/"index.html").read_text())
             self.assertIn('data-sunset-layout="right-blog"',rendered)
     def test_cloner_original_video_is_opt_in_and_rewards_are_sourced(self):
         from vehicle_progression_guides_v1 import cloner_body, sell_body
