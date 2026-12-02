@@ -56,6 +56,78 @@
       "platform": "Console PS5 e Xbox Series, senza comandi specifici.",
       "game_version": "Build delle guide non dichiarata.",
       "verification_method": "Confronto dei passaggi con fonti dirette elencate. Nessun test personale di gameplay."
+    },
+    "wyman-transgressor": {
+      "fingerprint": "c4efe79d67ab8344f62c0bf394faddf58c542ab21edb53a16da8e8738f088276",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "Il campo a nord del negozio e il terreno dietro Dirt Merchants sono due soste distinte, anche se in entrambe vedi roulotte. Usa i nomi delle attività sulla mappa prima di cercare il veicolo a piedi.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "wyman-riata": {
+      "fingerprint": "03bc1cdbc83767609387bc05100da4e7f5931f52dae8088ad910072b4d7b65c3",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "Con le tre posizioni inviate, aspetta che Wyman chieda il compenso. PC Gamer indica 1.500 dollari tramite BuckMe. Il successivo indicatore porta allo sfasciacarrozze dove trovi il Riata ricostruito.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "wyman-mamba-gt": {
+      "fingerprint": "2af0802218f74d35e6fedd7b3a71313741d4a54c461078398e55d60375655bed",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "Quando Wyman richiama, apri la richiesta di pagamento da 1.500 dollari. Solo dopo il pagamento segui il nuovo indicatore fino allo sfasciacarrozze per ritirare la vettura restaurata.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "wyman-kit-car": {
+      "fingerprint": "a4a6e0759ebab70019d812f0ede78f912cd9c2731a222f103fb14ff1732f3ba9",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "Il conto per la Reynolds è di 1.500 dollari. Ritirala dallo sfasciacarrozze. In una chiamata successiva Wyman propone la Deviant per altri 1.000 dollari: questa volta puoi accettare e ritirarla senza una nuova serie di scansioni.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "squalo-ultimate-washington-beach": {
+      "fingerprint": "f1f48a14f1610155efdde4286f4970fdd8faad61d45fe9e9da5ebc0bc10f6398",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "PC Gamer colloca il ritiro in questo capitolo e PowerPyx indica una disponibilità limitata al capitolo stesso. Per usare la barca, raggiungi il pontile prima di far avanzare la storia. Il recupero dopo il capitolo 4 resta da verificare.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "ultimate-officine-rideout-one-eyed-willie": {
+      "fingerprint": "0693b8a4483e7c17af946ca351851fce8da031850eff40b468766502d31e35bb",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "One-Eyed Willie’s concentra nello stesso luogo modifiche orientate al fuoristrada e decorazioni dipinte a mano. Prima di spendere, verifica nel menu se vuoi intervenire sull’allestimento del mezzo o soltanto sulla finitura.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "ultimate-guardaroba-vice-city-style": {
+      "fingerprint": "5c9f04bf750d8df0e23d9716038e54dde22f65cd65adbc5ffcaf2a509de3d723",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "PC Gamer distingue gli outfit dai tatuaggi Vice City Style, che compaiono nella sezione Special di molti tatuatori, e dalle opzioni per capelli e barba al salone di Sara. È utile controllare il tipo di bonus prima di tornare in un negozio di abbigliamento.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "ultimate-sara-electric-fang": {
+      "fingerprint": "5d12ac69466539545f2b1ade234534a85d2bdeb184ad0de804cf08977f3d4ce4",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Itinerario originale con riferimenti sul posto e verifiche al termine di ogni passaggio.",
+      "value_added": "Il catalogo Electric Fang comprende oltre cinquanta tatuaggi firmati dal collettivo FAILE. Il salone di Sara è invece la tappa per cambiare l’aspetto del viso e dei capelli. Per una singola acconciatura specifica resta da documentare il momento esatto dello sblocco.",
+      "platform": "PS5 e Xbox Series, senza comandi specifici.",
+      "game_version": "Build non dichiarata dalle fonti.",
+      "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
     }
   }
 }

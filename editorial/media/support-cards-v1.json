@@ -93,5 +93,157 @@
       ]
     ],
     "footer": "Schema editoriale • GTA VI Italia"
+  },
+  "wyman-transgressor": {
+    "headline": "I tre Transgressor",
+    "subtitle": "Port Gellhorn",
+    "rows": [
+      [
+        "Sud",
+        "Retro di Dirt Merchants"
+      ],
+      [
+        "Centro",
+        "A nord di Sarena’s"
+      ],
+      [
+        "Deposito",
+        "Garage di fronte a Kolt"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "wyman-riata": {
+    "headline": "I relitti del Riata",
+    "subtitle": "Key Lento, Southwind e Shoeless Keys",
+    "rows": [
+      [
+        "Key Lento",
+        "Casa a nord del minimarket"
+      ],
+      [
+        "Southwind",
+        "Palafitta a est di Xero"
+      ],
+      [
+        "Shoeless Keys",
+        "Retro del distributore"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "wyman-mamba-gt": {
+    "headline": "I quattro punti della Mamba GT",
+    "subtitle": "Fattoria a nord della prigione, Ambrosia, Mud Club e costa di Bonanza",
+    "rows": [
+      [
+        "Al coperto",
+        "Fattoria e garage di Ambrosia"
+      ],
+      [
+        "Circuito",
+        "Pozza del Mud Club"
+      ],
+      [
+        "Bonanza",
+        "Sotto il ponte crollato"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "wyman-kit-car": {
+    "headline": "Reynolds Kit Car e Deviant",
+    "subtitle": "Vice City, Casanova Island, Watson Bay, Capri e Wild Hog Point",
+    "rows": [
+      [
+        "Città",
+        "Vice City e Casanova"
+      ],
+      [
+        "Garage",
+        "Watson Bay e Capri"
+      ],
+      [
+        "Container",
+        "Wild Hog Point • capitolo 3"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "squalo-ultimate-washington-beach": {
+    "headline": "Lo Squalo a Washington Beach",
+    "subtitle": "Canale di Washington Beach",
+    "rows": [
+      [
+        "Storia",
+        "Capitolo 4"
+      ],
+      [
+        "Mappa",
+        "Categoria Personal"
+      ],
+      [
+        "Ritiro",
+        "Canale di Washington Beach"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "ultimate-officine-rideout-one-eyed-willie": {
+    "headline": "Le officine della Ultimate Edition",
+    "subtitle": "Indice delle officine sulla mappa di Leonida",
+    "rows": [
+      [
+        "Indice",
+        "Vehicles → Mod Shops"
+      ],
+      [
+        "Rideout",
+        "Cerchi e interni"
+      ],
+      [
+        "One-Eyed Willie’s",
+        "Fuoristrada a Lake Leonida"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "ultimate-guardaroba-vice-city-style": {
+    "headline": "Gli outfit dei capitoli 4 e 5",
+    "subtitle": "Guardaroba accessibile al personaggio",
+    "rows": [
+      [
+        "Capitolo 4",
+        "Good Time Gear"
+      ],
+      [
+        "Capitolo 5",
+        "Vice City Style"
+      ],
+      [
+        "Entrambi",
+        "Guardaroba del protagonista"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "ultimate-sara-electric-fang": {
+    "headline": "Salone di Sara ed Electric Fang",
+    "subtitle": "Hamlet per il salone, Stockyard per il tatuatore",
+    "rows": [
+      [
+        "Hamlet",
+        "Style → Hair & Beauty"
+      ],
+      [
+        "Stockyard",
+        "Style → Tattoos"
+      ],
+      [
+        "Electric Fang",
+        "Disegni del collettivo FAILE"
+      ]
+    ],
+    "footer": "GTA VI Italia • Ricostruzione editoriale"
   }
 }

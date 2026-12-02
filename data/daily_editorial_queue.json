@@ -604,5 +604,615 @@
       "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-varianti-armi-armadietto.jpg",
       "sha256": "b579f84e8a53ea71a1c94973eb862a1b7454d4c731e489327e29094a3894d7af"
     }
+  },
+  {
+    "id": "wyman-transgressor",
+    "topic": "wyman-transgressor",
+    "kind": "evergreen",
+    "category": "Missioni",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: i tre relitti del Transgressor a Port Gellhorn",
+    "description": "Dopo il Dominator, Wyman chiede tre scansioni. Il primo restauro si completa a Port Gellhorn, tra un’officina, un parcheggio di roulotte e un garage privato.",
+    "answer": "Dopo il Dominator, Wyman chiede tre scansioni. Il primo restauro si completa a Port Gellhorn, tra un’officina, un parcheggio di roulotte e un garage privato.",
+    "value": "Il campo a nord del negozio e il terreno dietro Dirt Merchants sono due soste distinte, anche se in entrambe vedi roulotte. Usa i nomi delle attività sulla mappa prima di cercare il veicolo a piedi.",
+    "procedure": {
+      "where": "Port Gellhorn",
+      "requirements": "Ultimate Edition, capitolo 2, missione Thrillbillies conclusa e Dominator Buggy ritirato.",
+      "result": "Il girasole metallico in giardino identifica la casa; il relitto è nel garage sul retro.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "Il girasole metallico in giardino identifica la casa; il relitto è nel garage sul retro.",
+      "steps": [
+        {
+          "action": "Al messaggio di Wyman, raggiungi Dirt Merchants nella zona sud. Segui la recinzione lungo il retro dell’officina.",
+          "check": "Inquadra con WAiNK il relitto dietro l’area delle roulotte."
+        },
+        {
+          "action": "Al centro di Port Gellhorn attraversa la strada a nord di Sarena’s Bargain Store ed entra nel campo di roulotte.",
+          "check": "Cerca tra le piazzole il secondo esemplare da scansionare."
+        },
+        {
+          "action": "Vai alla casa di fronte al deposito Kolt & Associates e percorri il vialetto laterale.",
+          "check": "Il girasole metallico in giardino identifica la casa; il relitto è nel garage sul retro."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Quando arriva la richiesta di pagamento",
+        "text": "Dopo le tre scansioni Wyman deve assemblare la macchina. Attendi la sua chiamata e apri la richiesta su BuckMe. I 1.500 dollari servono per ritirare il Transgressor restaurato allo sfasciacarrozze a est di Capri."
+      },
+      {
+        "title": "Se manca ancora un relitto",
+        "text": "Il campo a nord del negozio e il terreno dietro Dirt Merchants sono due soste distinte, anche se in entrambe vedi roulotte. Usa i nomi delle attività sulla mappa prima di cercare il veicolo a piedi."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+        "name": "PowerPyx · Gage",
+        "date": "2026-11-30",
+        "evidence": "All three of the scans are located within the town of Port Gellhorn."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-transgressor-locations/",
+        "name": "PC Gamer · Sean Martin",
+        "date": "2026-11-21",
+        "evidence": "There are three of these junks located around Port Gellhorn"
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/scansionare-veicoli/",
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Retro di Dirt Merchants, A nord di Sarena’s, Garage di fronte a Kolt.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-transgressor.jpg",
+      "sha256": "924eb5f38abb5edc9d18b60a674434e1c2cae96aa1d9c2fa6a5878bb51ab7794"
+    }
+  },
+  {
+    "id": "wyman-riata",
+    "topic": "wyman-riata",
+    "kind": "evergreen",
+    "category": "Missioni",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: dove trovare i tre Riata tra Key Lento e Shoeless Keys",
+    "description": "Per il secondo restauro di Wyman servono tre Riata. Due sono sotto abitazioni rialzate su isole diverse, il terzo è dietro una stazione di servizio abbandonata.",
+    "answer": "Per il secondo restauro di Wyman servono tre Riata. Due sono sotto abitazioni rialzate su isole diverse, il terzo è dietro una stazione di servizio abbandonata.",
+    "value": "Con le tre posizioni inviate, aspetta che Wyman chieda il compenso. PC Gamer indica 1.500 dollari tramite BuckMe. Il successivo indicatore porta allo sfasciacarrozze dove trovi il Riata ricostruito.",
+    "procedure": {
+      "where": "Key Lento, Southwind e Shoeless Keys",
+      "requirements": "Ultimate Edition, Transgressor completato e messaggio di Wyman per il Riata.",
+      "result": "Gira dietro il fabbricato per inquadrare con WAiNK il terzo telaio.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "Gira dietro il fabbricato per inquadrare con WAiNK il terzo telaio.",
+      "steps": [
+        {
+          "action": "Dal Leonida Key Lento Mini Mart vai a nord fino alla strada che attraversa la parte alta dell’isola.",
+          "check": "Scansiona il relitto sotto la casa marrone su palafitte."
+        },
+        {
+          "action": "A Southwind prendi la strada verso il mare a est della stazione Xero. Guarda a destra prima della costa.",
+          "check": "Il secondo Riata è sotto un’altra casa rialzata, questa volta a Goose Key."
+        },
+        {
+          "action": "Raggiungi Grassrivers Cafe & Deli e controlla la vecchia stazione di servizio a nord del locale.",
+          "check": "Gira dietro il fabbricato per inquadrare con WAiNK il terzo telaio."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "La sosta che è facile confondere",
+        "text": "Il riferimento di Key Lento è un minimarket. Quello di Southwind è la stazione Xero, vicino alla base aerea. Se sei tornato sotto la prima casa, controlla il nome dell’isola prima di cercare un altro accesso."
+      },
+      {
+        "title": "Ritirare il Survivor Riata",
+        "text": "Con le tre posizioni inviate, aspetta che Wyman chieda il compenso. PC Gamer indica 1.500 dollari tramite BuckMe. Il successivo indicatore porta allo sfasciacarrozze dove trovi il Riata ricostruito."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+        "name": "PowerPyx · Gage",
+        "date": "2026-11-30",
+        "evidence": "North of Leonida Key Lento Mini Mart, under a house."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-riata-locations/",
+        "name": "PC Gamer · Sean Martin",
+        "date": "2026-11-22",
+        "evidence": "The junked car is under another brown stilt house"
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/scansionare-veicoli/",
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Casa a nord del minimarket, Palafitta a est di Xero, Retro del distributore.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-riata.jpg",
+      "sha256": "c176b0407a56a7b59dce7c8e6c64e49ea7620cf8dba3a1a338897a932295153c"
+    }
+  },
+  {
+    "id": "wyman-mamba-gt",
+    "topic": "wyman-mamba-gt",
+    "kind": "evergreen",
+    "category": "Missioni",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: le quattro scansioni per la Mamba GT di Wyman",
+    "description": "La terza auto della collezione richiede quattro scansioni. Cerca due relitti al coperto e due in acqua, compreso quello sotto il ponte crollato vicino a Bonanza.",
+    "answer": "La terza auto della collezione richiede quattro scansioni. Cerca due relitti al coperto e due in acqua, compreso quello sotto il ponte crollato vicino a Bonanza.",
+    "value": "Quando Wyman richiama, apri la richiesta di pagamento da 1.500 dollari. Solo dopo il pagamento segui il nuovo indicatore fino allo sfasciacarrozze per ritirare la vettura restaurata.",
+    "procedure": {
+      "where": "Fattoria a nord della prigione, Ambrosia, Mud Club e costa di Bonanza",
+      "requirements": "Ultimate Edition, Riata restaurato e incarico Mamba GT ricevuto.",
+      "result": "Scendi sotto l’impalcato e scansiona il relitto tra i detriti.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "Scendi sotto l’impalcato e scansiona il relitto tra i detriti.",
+      "steps": [
+        {
+          "action": "A nord della prigione segui la strada fino alla fattoria di fronte al fabbricato Gruppe6.",
+          "check": "Il telaio si trova nel garage accanto alla casa."
+        },
+        {
+          "action": "Ad Ambrosia imbocca il vicolo laterale presso la stazione Xero.",
+          "check": "Apri la porta bianca accanto al portone blu e usa WAiNK sulla macchina."
+        },
+        {
+          "action": "Alla pista del Thrillbillies Mud Club raggiungi la pozza vicino al punto di partenza.",
+          "check": "Puoi inquadrare dalla riva la vettura semisommersa."
+        },
+        {
+          "action": "Segui la strada costiera a est di Bonanza fino al ponte di legno interrotto.",
+          "check": "Scendi sotto l’impalcato e scansiona il relitto tra i detriti."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Come organizzare lo spostamento",
+        "text": "Lascia la costa di Bonanza come tappa separata: il ponte è nel Lummox County, mentre le altre ricerche si concentrano intorno a Port Gellhorn. Per la tappa in acqua al circuito puoi restare sulla sponda."
+      },
+      {
+        "title": "Dalla scansione alla Endurance Mamba GT",
+        "text": "Quando Wyman richiama, apri la richiesta di pagamento da 1.500 dollari. Solo dopo il pagamento segui il nuovo indicatore fino allo sfasciacarrozze per ritirare la vettura restaurata."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+        "name": "PowerPyx · Gage",
+        "date": "2026-11-30",
+        "evidence": "This time there are 4 total scans."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mamba-gt-locations/",
+        "name": "PC Gamer · Sean Martin",
+        "date": "2026-11-22",
+        "evidence": "There are four Mambas to scan with the WAiNK It app"
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/scansionare-veicoli/",
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Fattoria e garage di Ambrosia, Pozza del Mud Club, Sotto il ponte crollato.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-mamba-gt.jpg",
+      "sha256": "81ee313f7eb94aba76bd5b667bf1e6a113e99b3c3ab31ffd3fd8641635bbc2cb"
+    }
+  },
+  {
+    "id": "wyman-kit-car",
+    "topic": "wyman-kit-car",
+    "kind": "evergreen",
+    "category": "Missioni",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: i cinque relitti della Reynolds Kit Car e il ritiro della Deviant",
+    "description": "Per finire la raccolta di Wyman cerca cinque Kit Car. Conserva Wild Hog Point per quando hai l’utensile del capitolo 3. La Deviant arriva con una richiesta separata.",
+    "answer": "Per finire la raccolta di Wyman cerca cinque Kit Car. Conserva Wild Hog Point per quando hai l’utensile del capitolo 3. La Deviant arriva con una richiesta separata.",
+    "value": "Il conto per la Reynolds è di 1.500 dollari. Ritirala dallo sfasciacarrozze. In una chiamata successiva Wyman propone la Deviant per altri 1.000 dollari: questa volta puoi accettare e ritirarla senza una nuova serie di scansioni.",
+    "procedure": {
+      "where": "Vice City, Casanova Island, Watson Bay, Capri e Wild Hog Point",
+      "requirements": "Ultimate Edition, incarico Kit Car dopo la Mamba GT. Per il container serve Meet the Heders nel capitolo 3.",
+      "result": "Apri il container giallo del gioco e usa WAiNK sul veicolo all’interno.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "Apri il container giallo del gioco e usa WAiNK sul veicolo all’interno.",
+      "steps": [
+        {
+          "action": "A sud di Vice City raggiungi Willie’s Service Center. Entra al piano terra dal lato delle scale.",
+          "check": "Il primo telaio è nel garage dell’officina."
+        },
+        {
+          "action": "Segui la strada settentrionale di Casanova Island e cerca la villa bianca accanto al terreno vuoto.",
+          "check": "Oltre il cancello del vialetto trovi la macchina da scansionare."
+        },
+        {
+          "action": "A Watson Bay passa sul lato sinistro di Donnie’s Auto Repair, vicino al Pay ’n’ Spray.",
+          "check": "Guarda subito a destra dietro il fabbricato e inquadra la vettura."
+        },
+        {
+          "action": "A Capri percorri la strada a nordovest. Dopo il cantiere e la villa verde segui il vialetto successivo sulla sinistra.",
+          "check": "Cerca il garage sulla destra del vialetto e scansiona il relitto."
+        },
+        {
+          "action": "Con l’utensile di Meet the Heders raggiungi il margine occidentale di Wild Hog Point.",
+          "check": "Apri il container giallo del gioco e usa WAiNK sul veicolo all’interno."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Conviene rimandare il container?",
+        "text": "Puoi riconoscere il punto corretto senza avere ancora l’utensile. Prima di rifare il viaggio fino alla penisola, controlla se hai concluso Meet the Heders: è quel passaggio della storia a rendere accessibile il quinto telaio."
+      },
+      {
+        "title": "Due pagamenti per due auto diverse",
+        "text": "Il conto per la Reynolds è di 1.500 dollari. Ritirala dallo sfasciacarrozze. In una chiamata successiva Wyman propone la Deviant per altri 1.000 dollari: questa volta puoi accettare e ritirarla senza una nuova serie di scansioni."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+        "name": "PowerPyx · Gage",
+        "date": "2026-11-30",
+        "evidence": "Now there are 5 total scans, located in every region of the map."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-kit-car-locations/",
+        "name": "PC Gamer · Sean Martin",
+        "date": "2026-11-23",
+        "evidence": "five whole cars to scan with the WAiNK It app"
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/scansionare-veicoli/",
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Vice City e Casanova, Watson Bay e Capri, Wild Hog Point • capitolo 3.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/wyman-kit-car.jpg",
+      "sha256": "59dd45d9471f0a3a6852021f45e44a55d09ec2e4cb21392d8da37eba3eba7351"
+    }
+  },
+  {
+    "id": "squalo-ultimate-washington-beach",
+    "topic": "squalo-ultimate-washington-beach",
+    "kind": "evergreen",
+    "category": "Veicoli",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: dove ritirare lo Squalo a Washington Beach nel capitolo 4",
+    "description": "La barca della Ultimate Edition si ritira in acqua. Usa il filtro dei mezzi personali per individuare il pontile del canale di Washington Beach nel capitolo 4.",
+    "answer": "La barca della Ultimate Edition si ritira in acqua. Usa il filtro dei mezzi personali per individuare il pontile del canale di Washington Beach nel capitolo 4.",
+    "value": "PC Gamer colloca il ritiro in questo capitolo e PowerPyx indica una disponibilità limitata al capitolo stesso. Per usare la barca, raggiungi il pontile prima di far avanzare la storia. Il recupero dopo il capitolo 4 resta da verificare.",
+    "procedure": {
+      "where": "Canale di Washington Beach",
+      "requirements": "Ultimate Edition e storia al capitolo 4.",
+      "result": "La ricompensa che hai recuperato è una barca utilizzabile sul posto.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "La ricompensa che hai recuperato è una barca utilizzabile sul posto.",
+      "steps": [
+        {
+          "action": "Con la storia al capitolo 4 apri la mappa e seleziona la categoria Personal.",
+          "check": "Controlla i simboli dei mezzi personali nella zona di Washington Beach."
+        },
+        {
+          "action": "Punta al pontile del canale e raggiungi la riva.",
+          "check": "Riconosci lo Squalo dalla livrea rosa e blu con le palme."
+        },
+        {
+          "action": "Dal pontile avvicinati al motoscafo e sali a bordo.",
+          "check": "La ricompensa che hai recuperato è una barca utilizzabile sul posto."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Se il simbolo manca",
+        "text": "Verifica prima edizione e capitolo, poi riapri la categoria Personal. Un giro tra le officine mostrate dal filtro Vehicles non aiuta a individuare questo punto di ritiro sull’acqua."
+      },
+      {
+        "title": "Perché cercarlo durante il capitolo 4",
+        "text": "PC Gamer colloca il ritiro in questo capitolo e PowerPyx indica una disponibilità limitata al capitolo stesso. Per usare la barca, raggiungi il pontile prima di far avanzare la storia. Il recupero dopo il capitolo 4 resta da verificare."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "name": "PowerPyx · redazione",
+        "date": "2026-11-18",
+        "evidence": "Only available during Chapter 4."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "name": "PC Gamer · guida Ultimate Edition",
+        "date": "2026-11-18",
+        "evidence": "Available in Chapter 4 from a Washington Beach Canal dock."
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ultimate-edition-auto-garage/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Capitolo 4, Categoria Personal, Canale di Washington Beach.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/squalo-ultimate-washington-beach.jpg",
+      "sha256": "b7b3a395473508e71882727c0dbbcda3cd1eeb4502b8623d964d47fd975d6ffd"
+    }
+  },
+  {
+    "id": "ultimate-officine-rideout-one-eyed-willie",
+    "topic": "ultimate-officine-rideout-one-eyed-willie",
+    "kind": "evergreen",
+    "category": "Veicoli",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: quale officina scegliere tra Rideout Customs e One-Eyed Willie’s",
+    "description": "Cerchi cerchi e interni oppure modifiche da fuoristrada? Nella Ultimate Edition le due officine si trovano con lo stesso filtro, ma servono progetti diversi.",
+    "answer": "Cerchi cerchi e interni oppure modifiche da fuoristrada? Nella Ultimate Edition le due officine si trovano con lo stesso filtro, ma servono progetti diversi.",
+    "value": "One-Eyed Willie’s concentra nello stesso luogo modifiche orientate al fuoristrada e decorazioni dipinte a mano. Prima di spendere, verifica nel menu se vuoi intervenire sull’allestimento del mezzo o soltanto sulla finitura.",
+    "procedure": {
+      "where": "Indice delle officine sulla mappa di Leonida",
+      "requirements": "Accesso alla Ultimate Edition. Disponibilità e costo dei singoli pezzi dipendono dal veicolo e non sono documentati da questa verifica.",
+      "result": "All’arrivo consulta le opzioni effettivamente offerte per il tuo mezzo.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "All’arrivo consulta le opzioni effettivamente offerte per il tuo mezzo.",
+      "steps": [
+        {
+          "action": "Sulla mappa apri Vehicles e seleziona Mod Shops per consultare i nomi delle officine.",
+          "check": "La categoria scelta elenca le officine per modificare i veicoli."
+        },
+        {
+          "action": "Se il progetto riguarda cerchi in stile donk o interni, seleziona Rideout Customs.",
+          "check": "Controlla il nome della destinazione prima di impostare il percorso."
+        },
+        {
+          "action": "Se cerchi un allestimento off-road o una decorazione dipinta a mano, cerca One-Eyed Willie’s a Lake Leonida.",
+          "check": "All’arrivo consulta le opzioni effettivamente offerte per il tuo mezzo."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Cerchi e abitacolo",
+        "text": "Le immagini ufficiali già raccolte dal sito mostrano i dettagli di Rideout Customs. Per trovare l’officina nella partita usa il nome nell’indice della mappa. Le immagini promozionali da sole non identificano i componenti compatibili con la tua auto."
+      },
+      {
+        "title": "Per chi cerca un fuoristrada",
+        "text": "One-Eyed Willie’s concentra nello stesso luogo modifiche orientate al fuoristrada e decorazioni dipinte a mano. Prima di spendere, verifica nel menu se vuoi intervenire sull’allestimento del mezzo o soltanto sulla finitura."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "name": "PowerPyx · redazione",
+        "date": "2026-11-18",
+        "evidence": "Mod Shop: One-Eyed Willie’s Auto Shop (Off-Road)"
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "name": "PC Gamer · guida Ultimate Edition",
+        "date": "2026-11-18",
+        "evidence": "Find this shop in the Vehicles/Mod Shops section of the map index."
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ultimate-edition-auto-garage/",
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Vehicles → Mod Shops, Cerchi e interni, Fuoristrada a Lake Leonida.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-officine-rideout-one-eyed-willie.jpg",
+      "sha256": "13038c93b9e031d3ea9e131e1945d24ecff02bb296da1d0c6e2ca016f5fd4974"
+    }
+  },
+  {
+    "id": "ultimate-guardaroba-vice-city-style",
+    "topic": "ultimate-guardaroba-vice-city-style",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: quando compaiono Good Time Gear e Vice City Style nel guardaroba",
+    "description": "Nella Ultimate Edition gli outfit arrivano in due momenti della storia. Ecco cosa cercare nel guardaroba di Jason e Lucia nei capitoli 4 e 5.",
+    "answer": "Nella Ultimate Edition gli outfit arrivano in due momenti della storia. Ecco cosa cercare nel guardaroba di Jason e Lucia nei capitoli 4 e 5.",
+    "value": "PC Gamer distingue gli outfit dai tatuaggi Vice City Style, che compaiono nella sezione Special di molti tatuatori, e dalle opzioni per capelli e barba al salone di Sara. È utile controllare il tipo di bonus prima di tornare in un negozio di abbigliamento.",
+    "procedure": {
+      "where": "Guardaroba accessibile al personaggio",
+      "requirements": "Ultimate Edition e accesso al guardaroba del protagonista interessato.",
+      "result": "Jason ha il completo di lino pastello con slip-on; Lucia il miniabito con paillettes e tacchi.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "Jason ha il completo di lino pastello con slip-on; Lucia il miniabito con paillettes e tacchi.",
+      "steps": [
+        {
+          "action": "Nel capitolo 4 controlla il guardaroba di Jason per la selezione Good Time Gear.",
+          "check": "Cerca i capi descritti da PowerPyx: camicia hawaiana, canotta e pantaloni."
+        },
+        {
+          "action": "Con Lucia controlla la stessa collezione nel suo guardaroba.",
+          "check": "Per Lucia i riferimenti sono il coordinato in denim, il bikini e gli stivali."
+        },
+        {
+          "action": "Una volta raggiunto il capitolo 5 torna al guardaroba per Vice City Style.",
+          "check": "Jason ha il completo di lino pastello con slip-on; Lucia il miniabito con paillettes e tacchi."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Perché controllare entrambi i protagonisti",
+        "text": "Il nome della collezione è comune, i capi sono diversi. Se hai trovato il completo di lino con Jason, passa a Lucia prima di cercare il miniabito. Puoi poi preparare un cambio da portare in auto seguendo la guida al guardaroba."
+      },
+      {
+        "title": "Dove cercare gli altri elementi estetici",
+        "text": "PC Gamer distingue gli outfit dai tatuaggi Vice City Style, che compaiono nella sezione Special di molti tatuatori, e dalle opzioni per capelli e barba al salone di Sara. È utile controllare il tipo di bonus prima di tornare in un negozio di abbigliamento."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "name": "PowerPyx · redazione",
+        "date": "2026-11-18",
+        "evidence": "Available at your wardrobe from Chapter 4 onward."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "name": "PC Gamer · guida Ultimate Edition",
+        "date": "2026-11-18",
+        "evidence": "These outfits become available in your wardrobe"
+      }
+    ],
+    "related": [
+      "articoli/vestiti-guardaroba-bagagliaio/",
+      "articoli/stock-305-negozio-ultimate/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Good Time Gear, Vice City Style, Guardaroba del protagonista.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-guardaroba-vice-city-style.jpg",
+      "sha256": "37abadbbf1f3599c1a686881efb05ba8ab5701c6bd32ce8834b2e257e9061182"
+    }
+  },
+  {
+    "id": "ultimate-sara-electric-fang",
+    "topic": "ultimate-sara-electric-fang",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Verificata",
+    "verified": "2026-12-02",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI: dove trovare il salone di Sara e i tatuaggi Electric Fang",
+    "description": "Per cambiare capelli, barba, unghie o tatuaggi nella Ultimate Edition servono due indirizzi e due filtri diversi. Il salone di Hamlet amplia la scelta con la storia.",
+    "answer": "Per cambiare capelli, barba, unghie o tatuaggi nella Ultimate Edition servono due indirizzi e due filtri diversi. Il salone di Hamlet amplia la scelta con la storia.",
+    "value": "Il catalogo Electric Fang comprende oltre cinquanta tatuaggi firmati dal collettivo FAILE. Il salone di Sara è invece la tappa per cambiare l’aspetto del viso e dei capelli. Per una singola acconciatura specifica resta da documentare il momento esatto dello sblocco.",
+    "procedure": {
+      "where": "Hamlet per il salone, Stockyard per il tatuatore",
+      "requirements": "Accesso alla Ultimate Edition. Le opzioni dipendono dal protagonista e dai progressi.",
+      "result": "L’indirizzo è un tatuatore che offre disegni per entrambi i protagonisti.",
+      "warnings": "Guide documentali per console. Build delle prove non indicata; nessun test diretto del progetto.",
+      "done": "L’indirizzo è un tatuatore che offre disegni per entrambi i protagonisti.",
+      "steps": [
+        {
+          "action": "Per il salone apri Style, poi Hair & Beauty, e cerca Sara’s Unisex Salon a Hamlet.",
+          "check": "Con Jason controlla le opzioni per la barba; con Lucia verifica trucco e unghie."
+        },
+        {
+          "action": "Se cerchi i Signature Looks torna al salone nel capitolo 2. Ricontrolla la scelta nel capitolo 4.",
+          "check": "PC Gamer documenta un ampliamento progressivo, senza associare ogni singolo stile a un capitolo."
+        },
+        {
+          "action": "Per i disegni di FAILE apri Style, poi Tattoos, e seleziona Electric Fang a Stockyard.",
+          "check": "L’indirizzo è un tatuatore che offre disegni per entrambi i protagonisti."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Due ricerche diverse a Stockyard",
+        "text": "A Stockyard si trovano sia Electric Fang sia il negozio di vestiti Stock 305. Se la mappa mostra solo abiti casual, torna a Style e passa a Tattoos per individuare il tatuatore."
+      },
+      {
+        "title": "Come scegliere il servizio",
+        "text": "Il catalogo Electric Fang comprende oltre cinquanta tatuaggi firmati dal collettivo FAILE. Il salone di Sara è invece la tappa per cambiare l’aspetto del viso e dei capelli. Per una singola acconciatura specifica resta da documentare il momento esatto dello sblocco."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "name": "PowerPyx · redazione",
+        "date": "2026-11-18",
+        "evidence": "including facial hair for Jason and makeup and nails for Lucia."
+      },
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/",
+        "name": "PC Gamer · guida Ultimate Edition",
+        "date": "2026-11-18",
+        "evidence": "Signature Looks are available in Chapter 2."
+      }
+    ],
+    "related": [
+      "articoli/stock-305-negozio-ultimate/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Schema della guida. Style → Hair & Beauty, Style → Tattoos, Disegni del collettivo FAILE.",
+      "credit": "Infografica originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-16",
+      "rights": "Infografica originale GTA VI Italia. Composizione con geometrie, testo redazionale e caratteri DejaVu Sans. Uso approvato su sito e X per questo articolo.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-sara-electric-fang.jpg",
+      "sha256": "e180710c6344b08349539e0482dc8e0965ff79d25451a6b546394c73080cfcdd"
+    }
   }
 ]
