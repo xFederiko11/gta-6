@@ -58,6 +58,78 @@
       "first_verified_at": "2026-12-02T10:08:17.330853+01:00",
       "source_commit": "3f57a96cf37cf79e8759c1297250024f8281a2ca",
       "state": "PUBLISHED_SITE"
+    },
+    "a5646069e476de5fff5393439554e3b371e8a03f3528e8d58ef00789b7f90f26": {
+      "id": "squalo-ultimate-washington-beach",
+      "revision": "a5646069e476de5fff5393439554e3b371e8a03f3528e8d58ef00789b7f90f26",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/squalo-ultimate-washington-beach/",
+      "cover_sha256": "b7b3a395473508e71882727c0dbbcda3cd1eeb4502b8623d964d47fd975d6ffd",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "b21c5d7d2dad28115f818432564dcb181938dba484c71f9945fbc495e192e8cf": {
+      "id": "ultimate-officine-rideout-one-eyed-willie",
+      "revision": "b21c5d7d2dad28115f818432564dcb181938dba484c71f9945fbc495e192e8cf",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-officine-rideout-one-eyed-willie/",
+      "cover_sha256": "13038c93b9e031d3ea9e131e1945d24ecff02bb296da1d0c6e2ca016f5fd4974",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "74053a5a654d9d5804a389eee5f45fe0511a9cf32a180f4b7c6084a4969276bd": {
+      "id": "wyman-kit-car",
+      "revision": "74053a5a654d9d5804a389eee5f45fe0511a9cf32a180f4b7c6084a4969276bd",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-kit-car/",
+      "cover_sha256": "59dd45d9471f0a3a6852021f45e44a55d09ec2e4cb21392d8da37eba3eba7351",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "e502900c70c8c7eaa9f3be02aa9cf29260ed2b93bfd011f3250ed2914ded033e": {
+      "id": "wyman-mamba-gt",
+      "revision": "e502900c70c8c7eaa9f3be02aa9cf29260ed2b93bfd011f3250ed2914ded033e",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-mamba-gt/",
+      "cover_sha256": "81ee313f7eb94aba76bd5b667bf1e6a113e99b3c3ab31ffd3fd8641635bbc2cb",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "db89df5e6b35d303968797c9a39ad975c9570fe0b2f34d1af179a7975624918b": {
+      "id": "wyman-riata",
+      "revision": "db89df5e6b35d303968797c9a39ad975c9570fe0b2f34d1af179a7975624918b",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-riata/",
+      "cover_sha256": "c176b0407a56a7b59dce7c8e6c64e49ea7620cf8dba3a1a338897a932295153c",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "c1603280c7fe9210940128c615d8cb9bf756893bc899895984b80765050298f2": {
+      "id": "wyman-transgressor",
+      "revision": "c1603280c7fe9210940128c615d8cb9bf756893bc899895984b80765050298f2",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/wyman-transgressor/",
+      "cover_sha256": "924eb5f38abb5edc9d18b60a674434e1c2cae96aa1d9c2fa6a5878bb51ab7794",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "6b8fec059e8c92429445edd93153fa622ad43aa22bd18afb39fa0f542769e328": {
+      "id": "ultimate-guardaroba-vice-city-style",
+      "revision": "6b8fec059e8c92429445edd93153fa622ad43aa22bd18afb39fa0f542769e328",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-guardaroba-vice-city-style/",
+      "cover_sha256": "37abadbbf1f3599c1a686881efb05ba8ab5701c6bd32ce8834b2e257e9061182",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
+    },
+    "7b48b33a230c202dab2950de165b01773bf161c2b5694b2c438f2ca6fec7048b": {
+      "id": "ultimate-sara-electric-fang",
+      "revision": "7b48b33a230c202dab2950de165b01773bf161c2b5694b2c438f2ca6fec7048b",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ultimate-sara-electric-fang/",
+      "cover_sha256": "e180710c6344b08349539e0482dc8e0965ff79d25451a6b546394c73080cfcdd",
+      "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
+      "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
