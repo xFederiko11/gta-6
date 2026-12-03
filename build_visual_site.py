@@ -14,6 +14,7 @@ import build_site as legacy
 import site_info
 import editorial_articles
 import daily_editorial
+import leonida_daily_v1
 import patch_archive_v1
 import cinematic_site
 import garage_guides_v1 as garage_guides
@@ -163,6 +164,9 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={digest}" defer></script></body>',1)
     if path == '':
         css='site-focus-v1.css'
+        js='leonida-daily-v1.js'
+        digest=hashlib.sha256(Path('site/assets',js).read_bytes()).hexdigest()[:12]
+        page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={digest}" defer></script></body>',1)
         version=hashlib.sha256(Path('site/assets',css).read_bytes()).hexdigest()[:12]
         page=page.replace('</head>',
             f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
@@ -464,7 +468,7 @@ def home(guides):
         '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-waink-tutorial"><strong>Scansione WAiNK</strong><small>Video dello scanner veicoli</small></a>'
         '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-meditazione-capitolo-1"><strong>Le 10 meditazioni</strong><small>Luoghi · Maka91Productions</small></a>'
         '</div><a href="'+url(CREATOR_VIDEO_PATH)+'">Tutti i '+str(len(CREATOR_VIDEO_SELECTION))+' video tutorial →</a></section>')
-    return cinematic_site.home(guides,url).replace('<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">','<nav class="focus-choice-grid" data-magazine-photo-nav aria-label="Scegli cosa cercare">',1).replace('<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>','<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p>'+video_links+chronology.render(url)+'</section>',1)
+    return cinematic_site.home(guides,url).replace('<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">','<nav class="focus-choice-grid" data-magazine-photo-nav aria-label="Scegli cosa cercare">',1).replace('<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>','<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p>'+leonida_daily_v1.render(url)+video_links+chronology.render(url)+'</section>',1)
 
 
 def directory(guides,kind='all'):
