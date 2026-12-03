@@ -136,7 +136,7 @@ def home(guides, url):
            '<h1 id="focus-title" class="ci-hero-title">GTA VI,<br><em>passo per passo.</em></h1>'
            '<p class="ci-hero-description">Trova un’auto, completa un trofeo o scopri un posto nuovo. '
            'Le guide sono in italiano, con passaggi e fonti.</p>'
-           '<div class="ci-actions"><a class="ci-button" href="#scegli">Scegli cosa fare</a>'
+           '<div class="ci-actions"><a class="ci-button" href="'+url(first)+'">Come salvare un’auto in GTA 6</a>'
            '<a class="ci-button ci-button-ghost" href="#ultimi-articoli">Leggi le novità</a></div></div>'
            '<div class="ci-hero-bottom"><div class="ci-slideshow-caption"><span data-hero-caption>Port Gellhorn · Il cielo si accende</span>'
            '<small>Immagine ufficiale © Rockstar Games</small></div>'
