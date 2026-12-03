@@ -319,6 +319,7 @@ def validate_painted_home_photos(page, png):
 
 def browser(root=ROOT):
     from playwright.sync_api import sync_playwright
+    from browser_qa_helpers import select_reader_theme
     directory=root.resolve()
     class Handler(SimpleHTTPRequestHandler):
         def translate_path(self,path):
@@ -428,7 +429,7 @@ def browser(root=ROOT):
                     assert page.locator(".sb-taxonomy:not([open])").first.evaluate("e=>e.getBoundingClientRect().height<75")
                     assert page.locator(".sb-profile").get_attribute("href")=="https://x.com/xFederiko11"
                     for theme in ("dark","light"):
-                        page.locator('[data-theme-choice="'+theme+'"]').click()
+                        select_reader_theme(page, theme)
                         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path,theme)
                         bounds=page.locator(".sunset-blog").evaluate("""e=>{const c=e.querySelector(".sunset-content").getBoundingClientRect(),s=e.querySelector(".sb-sidebar").getBoundingClientRect();return [c.x,c.bottom,s.x,s.y,c.right]}""")
                         if width>=1100:assert bounds[2]>bounds[4],(width,path,theme,bounds)

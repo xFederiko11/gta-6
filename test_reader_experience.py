@@ -233,6 +233,7 @@ def browser_qa():
     from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
     from urllib.parse import urlsplit,unquote
     from playwright.sync_api import sync_playwright
+    from browser_qa_helpers import select_reader_theme
     directory=ROOT.resolve();out=Path('reader-qa');out.mkdir(exist_ok=True)
     class Handler(SimpleHTTPRequestHandler):
         def translate_path(self,path):
@@ -273,7 +274,7 @@ def browser_qa():
                     page.goto(origin+path,wait_until='load')
                     if path=='':assert page.locator('html').get_attribute('data-theme')=='dark'
                     for theme in ('light','dark'):
-                        page.locator(f'[data-theme-choice="{theme}"]').click()
+                        select_reader_theme(page, theme)
                         assert page.locator('html').get_attribute('data-theme')==theme
                         expected='rgb(16, 19, 29)' if theme=='dark' else 'rgb(247, 245, 250)'
                         assert page.evaluate('getComputedStyle(document.body).backgroundColor')==expected,(path,theme)
@@ -345,7 +346,7 @@ def browser_qa():
                         page.locator('[data-tag-sort]').select_option('title')
                         assert page.evaluate("""()=>{const t=[...document.querySelectorAll('[data-tag-archive-card]:not([hidden]) .archive-title')].map(e=>e.textContent);return t.every((s,i)=>i===0||t[i-1].localeCompare(s,'it')<=0)}""")
                         for theme in ('light','dark'):
-                            page.locator('[data-theme-choice="'+theme+'"]').click()
+                            select_reader_theme(page, theme)
                             assert page.locator('html').get_attribute('data-theme')==theme
                             check_layout(page,out,width,'articoli/tag/auto-e-veicoli/',theme)
                             assert page.locator('[data-tag-archive-card]:visible').count()==min(25,page.locator('[data-tag-archive-card][data-group="veicoli"]').count())
@@ -627,14 +628,14 @@ def browser_qa():
                             assert diagram and diagram['y']<1250,diagram
                             print('WAINK_INITIAL_VIEWPORT',first['y'],diagram['y'],flush=True)
                             page.screenshot(path=str(out/'waink-mobile-first-screen.png'))
-                            page.locator('[data-theme-choice="light"]').click()
+                            select_reader_theme(page, "light")
                             page.evaluate('window.scrollTo(0,0)')
                             page.wait_for_function('window.scrollY === 0')
                             assert page.locator('html').get_attribute('data-theme')=='light'
                             assert play.is_visible()
                             assert page.locator('#passaggio-1 .waink-instruction-art img').is_visible()
                             page.screenshot(path=str(out/'waink-mobile-first-screen-light.png'))
-                            page.locator('[data-theme-choice="dark"]').click()
+                            select_reader_theme(page, "dark")
                         play.click()
                         assert intro.locator('iframe').get_attribute('src')=='https://www.youtube-nocookie.com/embed/0RBe_fz67gs?start=0&rel=0'
                         play.click()
@@ -969,8 +970,8 @@ def browser_qa():
                         page.get_by_role('tab',name='Vice City',exact=True).click()
                         page.locator('#inizio').scroll_into_view_if_needed()
                         page.screenshot(path=str(out/f'home-dark-{width}.png'))
-                        page.locator('[data-theme-choice="light"]').click();page.screenshot(path=str(out/f'home-light-{width}.png'))
-                        page.locator('[data-theme-choice="dark"]').click()
+                        select_reader_theme(page, "light");page.screenshot(path=str(out/f'home-light-{width}.png'))
+                        select_reader_theme(page, "dark")
                     if path in ('trofei/trofeo-14-una-lunga-strada/',
                                 'trofei/trofeo-17-cecchino/') and width in (390,1440):
                         assert page.locator('[data-trophy-beginner]').count()==1
@@ -1212,7 +1213,7 @@ def browser_qa():
                         assert page.locator('[data-tag-archive-controls]').is_hidden()
                         print('MAGAZINE_TAG_NO_JS_OK',width,flush=True)
                     if blocked:
-                        page.locator('[data-theme-choice="dark"]').click()
+                        select_reader_theme(page, "dark")
                         assert page.locator('html').get_attribute('data-theme')=='dark'
                     context.close()
             browser.close()
