@@ -347,31 +347,43 @@ def build(write, layout, url, crumbs):
         published = escape(row["published"])
         title = escape(row["title"])
         body = (crumbs([("Articoli", "articoli/"), (row["title"], path)])
-                + '<article class="ed-article" data-daily-editorial="' + fingerprint(row) + '">'
+                + '<article class="ed-article ed-daily-reader" data-daily-editorial="' + fingerprint(row) + '">'
                 + '<header class="ed-intro"><h1>' + title + '</h1>'
                 + '<p class="ed-byline"><time datetime="' + published + '">' + published
                 + '</time> · ' + escape(status_label(row)) + ' · ' + escape(row["category"]) + '</p>'
-                + '<p>' + escape(row["answer"]) + '</p></header>')
+                + '<div class="ed-daily-summary"><strong>In breve</strong>'
+                + '<p>' + escape(row["answer"]) + '</p></div></header>')
         if row["kind"] == "evergreen" and row["category"] != "Approfondimenti":
             guide = row["procedure"]
-            body += '<dl class="ed-section">' + "".join(
-                "<dt>" + label + "</dt><dd>" + escape(guide[key]) + "</dd>"
-                for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
-                                   ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
-            body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
-                "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p></li>"
-                for step in guide["steps"]) + "</ol><p>" + escape(guide["done"]) + "</p>"
+            body += ('<section class="ed-daily-panel" aria-labelledby="daily-start-title">'
+                     '<h2 id="daily-start-title">Prima di iniziare</h2><dl class="ed-daily-facts">'
+                     + "".join(
+                         "<div><dt>" + label + "</dt><dd>" + escape(guide[key]) + "</dd></div>"
+                         for label, key in (("Dove", "where"), ("Cosa ti serve", "requirements"),
+                                            ("Cosa ottieni", "result"), ("Fai attenzione", "warnings")))
+                     + '</dl></section>')
+            body += ('<section class="ed-daily-panel" aria-labelledby="daily-steps-title">'
+                     '<h2 id="daily-steps-title">Cosa fare, passo per passo</h2><ol class="ed-daily-steps">'
+                     + "".join(
+                         '<li><div class="ed-daily-step"><strong>' + escape(step["action"])
+                         + '</strong><p><span>Controlla:</span> ' + escape(step["check"]) + '</p></div></li>'
+                         for step in guide["steps"])
+                     + '</ol></section>')
+            body += ('<section class="ed-daily-panel ed-daily-finish" aria-labelledby="daily-finish-title">'
+                     '<h2 id="daily-finish-title">Come capisci se hai finito?</h2>'
+                     '<p>' + escape(guide["done"]) + '</p></section>')
         for section in row["sections"]:
             body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                      + escape(section["text"]) + '</p></section>')
-        body += ('<section class="ed-sources"><h2>Fonti e approfondimenti</h2><ul>'
+        body += ('<nav class="ed-related" aria-label="Articoli correlati">'
+                 + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
+                           + '</a>' for target in row["related"]) + '</nav>'
+                 + '<section class="ed-sources" aria-labelledby="daily-sources-title">'
+                 '<h2 id="daily-sources-title">Fonti</h2><ul>'
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
                              'consultata il ' + escape(row["verified"])) + '</li>'
-                           for source in row["sources"]) + '</ul></section>'
-                 + '<nav class="ed-related" aria-label="Articoli correlati">'
-                 + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
-                           + '</a>' for target in row["related"]) + '</nav></article>')
+                           for source in row["sources"]) + '</ul></section></article>')
         card = url("assets/social-cards/" + cover_name(path))
         schema = {"@context": "https://schema.org", "@type": "NewsArticle" if row["kind"] == "news" else "Article",
                   "headline": row["title"], "description": row["description"], "url": url(path),

@@ -137,5 +137,56 @@ class DailyEditorialTest(unittest.TestCase):
         self.assertEqual(editorial.releases(), [])
 
 
+
+    def render_reader(self, row):
+        def layout(title, description, path, body, section, card, *, structured):
+            self.assertEqual(structured["image"], card)
+            return ('<html><head><link rel="canonical" href="' + editorial.BASE + path + '">'
+                    '<meta property="og:image" content="' + card + '">'
+                    '<meta name="twitter:image" content="' + card + '">'
+                    '<meta name="robots" content="index,follow"></head><body>'
+                    + body + 'datePublished ' + editorial.escape(description) + '</body></html>')
+
+        pages = {}
+        with patch.object(editorial, "releases", return_value=[row]):
+            self.assertEqual(editorial.build(pages.__setitem__, layout,
+                                            lambda path="": editorial.BASE + path, lambda _: ""),
+                             [editorial.path_for(row)])
+        return next(iter(pages.values()))
+
+    def test_mobile_reader_structure_and_single_shared_cover(self):
+        from social_cards_v2 import insert_article_cover
+        row = {**self.row, "published": DAY.isoformat(), "category": "Guide legittime",
+               "procedure": {"where": "Controlla nella Home di PS5.", "requirements": "Una PS5.",
+                             "result": "Trovi la voce corretta.", "warnings": "Non cancellare i dati.",
+                             "steps": [{"action": "Apri Impostazioni.", "check": "Vedi le voci della console."},
+                                       {"action": "Apri Giochi e app.", "check": "Vedi l’elenco dei giochi."}],
+                             "done": "Vedi il gioco nell’elenco."}}
+        path = editorial.path_for(row)
+        cover = editorial.BASE + "assets/social-cards/" + editorial.cover_name(path)
+        page, inserted = insert_article_cover(self.render_reader(row), path, cover, "Schema originale",
+                                               "Illustrazione della redazione", row["cover"]["source"])
+        self.assertTrue(inserted)
+        self.assertIn('</h1><figure class="article-cover" data-article-cover="shared-social">', page)
+        self.assertEqual(page.count('data-article-cover='), 1)
+        self.assertIn('<strong>In breve</strong>', page)
+        self.assertIn('<h2 id="daily-start-title">Prima di iniziare</h2>', page)
+        self.assertIn('<dt>Cosa ti serve</dt><dd>Una PS5.</dd>', page)
+        self.assertEqual(page.count('<li><div class="ed-daily-step">'), 2)
+        self.assertEqual(page.count('<span>Controlla:</span>'), 2)
+        self.assertIn('Come capisci se hai finito?', page)
+        self.assertLess(page.index('aria-label="Articoli correlati"'), page.index('id="daily-sources-title"'))
+        self.assertIn(row["sources"][0]["url"], page)
+        editorial.verify_page(page, row)
+
+    def test_news_keeps_short_answer_and_sources_without_inventing_steps(self):
+        row = {**self.row, "published": DAY.isoformat(), "kind": "news", "category": "News e patch"}
+        page = self.render_reader(row)
+        self.assertIn('<strong>In breve</strong>', page)
+        self.assertIn('<h2 id="daily-sources-title">Fonti</h2>', page)
+        self.assertNotIn('ed-daily-steps', page)
+        self.assertNotIn('daily-start-title', page)
+
+
 if __name__ == "__main__":
     unittest.main()
