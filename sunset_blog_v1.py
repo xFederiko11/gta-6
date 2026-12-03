@@ -85,7 +85,7 @@ def related_links(path,enabled):
 
 def search_panel():
     """Native links remain usable when JS or the public catalog is unavailable."""
-    return ('<section class="sb-panel sb-search" data-magazine-search aria-label="Ricerca articoli">'
+    return ('<section class="sb-panel sb-search" id="cerca-nel-sito" data-magazine-search aria-label="Ricerca articoli">'
             '<p class="sb-kicker">TROVA LA TUA GUIDA</p>'
             '<form class="sb-search-form" role="search" method="get" action="'+BASE+'articoli/" data-search-form>'
             '<label class="sb-heading sb-search-label">Cerca articoli<span class="sb-search-field">'

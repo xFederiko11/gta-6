@@ -20,6 +20,7 @@ import garage_guides_v1 as garage_guides
 import vehicle_progression_guides_v1 as vehicle_progression
 import article_chronology_v1 as chronology
 import strip_club_guide_v1
+import navigation_v3
 from chapter_guide_routes_v1 import render as render_chapter_routes
 from visual_guide_content import enrich
 from operational_brief_v1 import validate as validate_operational_briefs, render as render_operational_brief
@@ -95,34 +96,33 @@ def brand():
 
 
 def header(path):
-    # Three editorial destinations: guide ≠ community report ≠ other tools.
-    primary=[('Home',''),('Guide','guide-e-tutorial/'),('Trofei','trofei/'),('Scoperte','scoperte/')]
-    secondary=[('Soldi facili','soldi-facili/'),('Cerca un veicolo','veicoli/'),
-               ('Salvare auto','salvare-auto/'),('Glitch','glitch/'),('Garage gratuiti',garage_guides.PATH),('Collezionabili','collezionabili/percorsi/'),
-               ('Mappe','mappe-guide/'),('HDR OLED','hdr-oled/'),('Video tutorial','video-tutorial/'),('Articoli','articoli/'),('Patch','patch/'),('Immagini ufficiali','immagini-ufficiali/'),('Fonti e metodo','fonti/')]
-    def link(label,target):
-        current=' aria-current="page"' if path==target else ''
-        return f'<a href="{url(target)}"{current}>{e(label)}</a>'
-    main=''.join(link(*item) for item in primary)
-    more=''.join(link(*item) for item in secondary)
-    x_link=('<a class="v-x-link" href="https://x.com/intent/follow?screen_name=xFederiko11" '
-            'target="_blank" rel="me noopener noreferrer" aria-label="Segui Federiko su X">'
-            '<span aria-hidden="true">𝕏</span><span>Segui</span></a>')
-    return ('<header class="v-header" id="inizio"><div class="wrap v-header-inner">'+brand()+
-            '<nav class="v-nav" aria-label="Navigazione principale">'+main+
-            '<details class="v-more"><summary>Altro</summary><div>'+more+'</div></details></nav>'+
-            x_link+
-            '<details class="v-menu"><summary aria-label="Apri il menu">Menu ☰</summary><nav aria-label="Navigazione mobile">'+main+more+'</nav></details></div></header>'+
-            (('<div class="v-spoilerbar"><div class="wrap v-spoiler-inner">'
-              '<p><strong>⚠️ Attenzione spoiler:</strong> proseguendo potresti leggere dettagli '
-              'di missioni, luoghi e ricompense.</p></div></div>') if path else ''))
+    header_html = navigation_v3.header(url, path)
+    if not path:
+        return header_html
+    return (header_html + '<div class="v-spoilerbar"><div class="wrap v-spoiler-inner">'
+            '<p><strong>⚠️ Attenzione spoiler:</strong> potresti leggere dettagli su missioni, luoghi e premi.</p>'
+            '</div></div>')
+
 
 def footer():
-    links=[('Roadmap platino','trofei/roadmap-platino/'),('Checklist 100%','trofei/100-percento/'),('Percorsi collezionabili','collezionabili/percorsi/'),('Trofei difficili','trofei/trofei-difficili/'),('Invia foto','screenshot-ps5/invia/'),('Mappe e luoghi','mappe-guide/'),('Soldi facili','soldi-facili/'),('Auto speciali','auto-speciali/'),('Salvare le auto','salvare-auto/'),('Garage gratuiti',garage_guides.PATH),('Tutte le guide','guide-e-tutorial/'),('Patch GTA VI','patch/'),('Trofei','trofei/'),('HDR OLED','hdr-oled/'),('Foto della community','screenshot-ps5/'),('Immagini Rockstar','immagini-ufficiali/'),('Video dei creator','video-tutorial/'),('Fonti e metodo','fonti/'),('Privacy e visite','privacy/')]
-    return ('<footer class="v-footer"><div class="wrap"><div class="v-footer-grid"><div>'+brand()+
-            '<p>Guide indipendenti per PS5 e PS5 Pro. Sintesi originali, schermate attribuite e avvisi spoiler. Non affiliato a Rockstar Games.</p></div><nav class="v-footer-links" aria-label="Link utili">'+
-            ''.join(f'<a href="{url(p)}">{e(t)}</a>' for t,p in links)+
-            '</nav></div><div class="v-footer-note"><span>Le guide possono contenere spoiler. Le schermate appartengono ai rispettivi titolari.</span><a href="https://x.com/xFederiko11" target="_blank" rel="me noopener noreferrer">𝕏 @xFederiko11</a></div></div></footer><a class="v-top" href="#inizio" aria-label="Torna all’inizio">↑</a>')
+    groups = (
+        ("Per giocare", (("Tutte le guide", "guide-e-tutorial/"), ("Video dei creator", "video-tutorial/"),
+                         ("Trofei e platino", "trofei/roadmap-platino/"), ("Mappe", "mappe-guide/"))),
+        ("Per esplorare", (("Foto della community", "screenshot-ps5/"), ("Invia una foto", "screenshot-ps5/invia/"),
+                           ("Immagini Rockstar", "immagini-ufficiali/"), ("Note delle patch", "patch/"))),
+        ("Il sito", (("Fonti e metodo", "fonti/"), ("Privacy e visite", "privacy/"))),
+    )
+    panels = "".join(
+        '<section class="ed-footer-section"><h2>' + e(title) + '</h2><ul>' +
+        "".join(f'<li><a href="{url(path)}">{e(label)}</a></li>' for label, path in links)
+        + '</ul></section>' for title, links in groups
+    )
+    return ('<footer class="v-footer ed-footer-v3"><div class="wrap"><div class="ed-footer-grid"><div>' + brand()
+            + '<p>Guide indipendenti di GTA VI in italiano. Non affiliato a Rockstar Games.</p></div>'
+            + '<nav class="ed-footer-links" aria-label="Link utili">' + panels + '</nav></div>'
+            '<div class="v-footer-note"><span>Le immagini sono attribuite ai rispettivi titolari.</span>'
+            '<a href="https://x.com/xFederiko11" target="_blank" rel="me noopener noreferrer">𝕏 @xFederiko11</a></div>'
+            '</div></footer><a class="v-top" href="#inizio" aria-label="Torna all’inizio">↑</a>')
 
 
 def layout(title,desc,path,body,section=None,image=None,robots='index,follow',structured=None):
