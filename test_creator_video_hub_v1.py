@@ -124,3 +124,16 @@ class CreatorVideoHubTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class PublicPaginationRegression(unittest.TestCase):
+    def test_southside_moves_with_archive_boundary_and_retains_link(self):
+        from verify_editorial_release_v1 import BASE, CHECKS, release_checks
+        garage = 'garage-gratuiti/southside-storage/'
+        for preceding, archive in ((24, 'articoli/'), (25, 'articoli/pagina/2/'), (50, 'articoli/pagina/3/')):
+            checks = release_checks([f'articoli/{i}/' for i in range(preceding)] + [garage])
+            marker = f'data-chronology-path="{garage}"'
+            self.assertNotIn(marker, checks[''])
+            self.assertIn(marker, checks[archive])
+            self.assertIn(f'href="{BASE}{garage}"', checks[archive])
+            for path, markers in CHECKS.items():
+                self.assertTrue(set(markers).issubset(checks[path]))

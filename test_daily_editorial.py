@@ -63,6 +63,21 @@ class DailyEditorialTest(unittest.TestCase):
         self.known = {self.row["related"][0]: "Titolo originale già pubblicato"}
         editorial.write_snapshot(editorial.LEDGER, [])
 
+    def test_reviewed_gameplay_video_is_click_to_load_and_bound_to_guide(self):
+        ref = {"id": "E11Ic5s14-0", "creator": "IGN"}
+        row = {"id": "pesca-ps5-canna-levette", "gameplay_video": ref}
+        html = editorial.render_gameplay_video(row)
+        self.assertIn('data-step-video-id="E11Ic5s14-0"', html)
+        self.assertIn('data-step-video-open hidden', html)
+        self.assertIn('https://www.youtube.com/watch?v=E11Ic5s14-0', html)
+        self.assertNotIn('<iframe', html)
+        self.assertNotIn('<img', html)
+        self.assertEqual(editorial.render_gameplay_video({"id": "unrelated"}), "")
+        with self.assertRaisesRegex(ValueError, "Unreviewed"):
+            editorial.render_gameplay_video({**row, "id": "unrelated"})
+        with self.assertRaisesRegex(ValueError, "Unreviewed"):
+            editorial.render_gameplay_video({**row, "gameplay_video": {**ref, "id": "not-approved"}})
+
     def test_tries_next_candidate_and_blocks_duplicate_or_same_day(self):
         expired = deepcopy(self.row)
         expired["id"] = "a-scaduto"
