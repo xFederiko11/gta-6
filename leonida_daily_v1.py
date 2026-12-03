@@ -43,12 +43,10 @@ def render(url, now=None):
             f'<div class="leonida-daily-card" data-leonida-weekday="{index}"{hidden}>'
             f'<span class="leonida-daily-tag">{escape(category)}</span>'
             f'<h3>{escape(title)}</h3><p>{escape(action)}</p>'
-            f'<a class="leonida-daily-cta" href="{href}" data-umami-event="daily-pick-open" '
-            f'data-umami-event-guide="{escape(path, quote=True)}">{escape(cta)} <span aria-hidden="true">→</span></a></div>'
+            f'<a class="leonida-daily-cta" href="{href}" data-leonida-link="pick">{escape(cta)} <span aria-hidden="true">→</span></a></div>'
         )
         choices.append(
-            f'<li><a href="{href}" data-umami-event="daily-archive-open" '
-            f'data-umami-event-guide="{escape(path, quote=True)}">{escape(title)}</a></li>'
+            f'<li><a href="{href}" data-leonida-link="archive">{escape(title)}</a></li>'
         )
     return (
         '<section class="leonida-daily" data-leonida-daily aria-labelledby="leonida-daily-title">'

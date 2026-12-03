@@ -65,6 +65,13 @@ def classify(tag):
         # External map opened, not proof a marker exists or was found.
         if u.hostname=="vice-map.com" and u.path=="/map" or u.hostname=="gta6.city" and u.path=="/":
             return "game-map-external-open"
+    if u.hostname == HOSTNAME and not u.query:
+        daily = re.search(r' data-leonida-link="(pick|archive)"(?=[ >])', tag)
+        path = u.path.removeprefix("/gta-6/")
+        if daily and re.fullmatch(r"/gta-6/(?:[a-z0-9-]+/)+", u.path):
+            from leonida_daily_v1 import PICKS
+            if any(path == candidate[3] for candidate in PICKS):
+                return "daily-" + daily[1] + "-open"
     if u.hostname == "x.com":
         if u.path == "/intent/follow":
             query = parse_qs(u.query)
@@ -103,7 +110,13 @@ def annotate(html):
         if EVENT_ATTR in anchor:
             return anchor
         event = classify(anchor)
-        return anchor[:-1] + ' data-umami-event="'+event+'">' if event else anchor
+        if event is None:
+            return anchor
+        details = ""
+        if event in ("daily-pick-open", "daily-archive-open"):
+            path = urlsplit(unescape(HREF.search(anchor)[1])).path.removeprefix("/gta-6/")
+            details = ' data-umami-event-guide="' + path + '"'
+        return anchor[:-1] + ' data-umami-event="' + event + '"' + details + '>'
     html = ANCHOR.sub(add, html)
     # Original YouTube player loads on an explicit user button press.
     # Measure the intent, not a video view or a completed watch.

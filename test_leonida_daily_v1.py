@@ -4,6 +4,7 @@ import re
 import unittest
 
 from leonida_daily_v1 import PICKS, render
+from growth_tracking_v1 import enhance
 
 
 class DailyPickTests(unittest.TestCase):
@@ -42,8 +43,21 @@ class DailyPickTests(unittest.TestCase):
         self.assertTrue(all(re.fullmatch(r'/gta-6/(?:[a-z0-9-]+/)+', x) for x in parser.hrefs))
         for marker in ('<iframe', '<img', 'data-chronology-path', 'data-daily-editorial'):
             self.assertNotIn(marker, html)
-        self.assertIn('data-umami-event="daily-pick-open"', html)
-        self.assertIn('data-umami-event="daily-archive-open"', html)
+        self.assertNotIn('data-umami-event', html)
+
+    def test_analytics_only_when_configured_and_for_known_public_guides(self):
+        day = datetime(2026, 12, 7, tzinfo=timezone.utc)
+        html = render(lambda s: "https://xfederiko11.github.io/gta-6/" + s, day)
+        html = "<head></head>" + html + (
+            '<a href="https://other.example/gta-6/salvare-auto/" data-leonida-link="pick">Offsite</a>'
+            '<a href="https://xfederiko11.github.io/gta-6/unknown/" data-leonida-link="pick">Unknown</a>'
+        )
+        self.assertEqual(enhance(html, None), html)
+        self.assertNotIn('data-umami-event', html)
+        tracked = enhance(html, "12345678-1234-1234-1234-123456789abc")
+        self.assertEqual(tracked.count('data-umami-event="daily-pick-open"'), 7)
+        self.assertEqual(tracked.count('data-umami-event="daily-archive-open"'), 7)
+        self.assertIn('data-umami-event-guide="salvare-auto/"', tracked)
 
 
 if __name__ == "__main__":
