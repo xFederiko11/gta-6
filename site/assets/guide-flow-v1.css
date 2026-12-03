@@ -2,9 +2,9 @@
 /* Continuous article: every numbered step is visible without scripts. */
 body:has(.v-tutorial) .v-header {border-bottom:1px solid var(--r-line)}
 body:has(.v-tutorial) .v-header-inner {min-height:48px;padding-top:5px;padding-bottom:5px}
-body:has(.v-tutorial) .v-header .v-nav,
-body:has(.v-tutorial) .v-header .v-x-link,
-body:has(.v-tutorial) .v-header .v-menu {display:none!important}
+/* Keep the compact legacy header, but the new disclosure is the only
+   route to the menu and the appearance controls on tutorial pages. */
+body:has(.v-tutorial) .v-header:not(.ed-nav-v3) :is(.v-nav,.v-x-link,.v-menu) {display:none!important}
 body:has(.v-tutorial) .v-brand {gap:7px}
 body:has(.v-tutorial) .v-brand small {display:none}
 body:has(.v-tutorial) .v-brand strong {font-size:.85rem;letter-spacing:.01em}
