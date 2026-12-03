@@ -508,6 +508,7 @@ html[data-theme=dark] .social-comment-card>span{color:#ff9bcd}
 @media(max-width:760px){
  .cinema-home[data-cinematic-home] .focus-hero{height:auto;min-height:min(560px,calc(100svh - 66px))}
  .cinema-home[data-cinematic-home] .focus-hero .ci-hero-inner{height:auto;min-height:inherit;padding-top:1.1rem}
+ .cinema-home[data-cinematic-home] .focus-hero .ci-hero-shade{background:linear-gradient(180deg,#0d0e2180 0%,#0d0e2180 14%,#0e1023ab 29%,#0e1023ab 57%,#090a16e6 100%)}
  .cinema-home[data-cinematic-home] .focus-hero .ci-hero-copy{padding-block:3.2rem 1rem}
  .cinema-home[data-cinematic-home] .focus-hero .ci-hero-title{font-size:clamp(2.4rem,9vw,4rem);margin-bottom:.75rem}
 }
