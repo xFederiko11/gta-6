@@ -245,5 +245,62 @@
       ]
     ],
     "footer": "GTA VI Italia • Ricostruzione editoriale"
+  },
+  "pesca-ps5-canna-levette": {
+    "headline": "Le due levette nella pesca",
+    "subtitle": "Comandi predefiniti su PS5",
+    "rows": [
+      [
+        "Lancio",
+        "Tieni L2, poi rilascia R2"
+      ],
+      [
+        "Abboccata",
+        "Premi R2"
+      ],
+      [
+        "Recupero",
+        "Sinistra opposta, destra ruota"
+      ]
+    ],
+    "footer": "Guida GTA VI Italia • PlayStation 5"
+  },
+  "ps5-salvare-clip-recente-telefono": {
+    "headline": "Dal tasto Crea al telefono",
+    "subtitle": "Percorso di una clip recente",
+    "rows": [
+      [
+        "Console",
+        "Salva azione recente"
+      ],
+      [
+        "Formato",
+        "Sotto 3 minuti, fino a 1080p"
+      ],
+      [
+        "App",
+        "Raccolta → Catture"
+      ]
+    ],
+    "footer": "Guida GTA VI Italia • PlayStation 5"
+  },
+  "ps5-zoom-leggere-mappa-indizi": {
+    "headline": "Leggere un indizio su PS5",
+    "subtitle": "Controlli della lente di sistema",
+    "rows": [
+      [
+        "Apri",
+        "PS + quadrato"
+      ],
+      [
+        "Sposta",
+        "Levetta destra in manuale"
+      ],
+      [
+        "Chiudi",
+        "PS + quadrato, poi cerchio"
+      ]
+    ],
+    "footer": "Guida GTA VI Italia • PlayStation 5"
   }
 }

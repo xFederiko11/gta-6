@@ -361,6 +361,16 @@ def build(write, layout, url, crumbs):
             body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
                 "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p></li>"
                 for step in guide["steps"]) + "</ol><p>" + escape(guide["done"]) + "</p>"
+        if photo := row.get("dualsense_photo"):
+            photo_path = "assets/editorial/dualsense-alex-cochrane.webp"
+            if sha256((Path("site") / photo_path).read_bytes()).hexdigest() != photo["sha256"]:
+                raise ValueError("DualSense photograph differs from the reviewed image")
+            body += ('<figure><img src="' + url(photo_path) + '" width="900" height="796" '
+                     'style="max-width:100%;height:auto" loading="lazy" alt="' + escape(photo["alt"], quote=True)
+                     + '"><figcaption>' + escape(photo["caption"])
+                     + ' Foto di <a href="https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png">'
+                     + 'Alex Cochrane</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
+                     + 'Ridimensionata e convertita in WebP.</figcaption></figure>')
         for section in row["sections"]:
             body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                      + escape(section["text"]) + '</p></section>')
