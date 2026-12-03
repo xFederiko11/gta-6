@@ -30,14 +30,18 @@ CHECKS={
 }
 for key in ("port-gellhorn","thompson-court","ne-15th-street","pegassi-residences"):
     CHECKS["garage-gratuiti/garage-storia/"+key+"/"]=("data-garage-guide","www.gtabase.com/gta-6/properties/")
-def verify():
-    from article_chronology_v1 import PAGE_SIZE, inventory, page_path
-    paths = [row[0] for row in inventory()]
+def release_checks(paths):
+    from article_chronology_v1 import PAGE_SIZE, page_path
     southside = "garage-gratuiti/southside-storage/"
     archive = page_path(page=1 + paths.index(southside) // PAGE_SIZE)
     checks = CHECKS.copy()
     checks[archive] = (*checks.get(archive, ()), f'data-chronology-path="{southside}"', f'href="{BASE}{southside}"')
-    for path,markers in checks.items():
+    return checks
+
+def verify():
+    from article_chronology_v1 import PAGE_SIZE, inventory
+    paths = [row[0] for row in inventory()]
+    for path,markers in release_checks(paths).items():
         for attempt in range(4):
             try:
                 with urlopen(Request(BASE+path,headers={"Cache-Control":"no-cache","User-Agent":"GTA6Italia-ReleaseQA/1.0"}),timeout=15) as response:
