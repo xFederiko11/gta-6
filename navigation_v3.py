@@ -11,6 +11,7 @@ MENU = (
     )),
     ("Auto e garage", (
         ("Trovare un’auto", "veicoli/"),
+        ("Vedere le auto speciali", "auto-speciali/"),
         ("Tenere un’auto", "salvare-auto/"),
         ("Trovare un garage gratis", "garage-gratuiti/"),
     )),
@@ -57,7 +58,7 @@ def menu(url, path):
         + "".join(sections)
         + '<div class="ed-menu-options"><div data-ed-appearance></div>'
         '<a class="v-x-link" href="https://x.com/intent/follow?screen_name=xFederiko11" '
-        'target="_blank" rel="me noopener noreferrer" aria-label="Segui GTA VI Italia su X">'
+        'target="_blank" rel="me noopener noreferrer" aria-label="Segui Federiko su X">'
         '<span aria-hidden="true">𝕏</span><span>Seguici su X</span></a></div></nav></details>'
     )
 
