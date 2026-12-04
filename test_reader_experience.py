@@ -13,6 +13,51 @@ ROOT=Path('_site')
 BASE='https://xfederiko11.github.io/gta-6/'
 
 class ReaderTests(unittest.TestCase):
+    def test_guide_citations_share_one_list_without_losing_links_or_credits(self):
+        from reader_experience import augment_guide
+        common = 'https://www.powerpyx.com/reference?a=1&b=2#step'
+        other_fragment = common.replace('#step', '#map')
+        other_query = common.replace('b=2', 'b=3')
+        media = '<figure><figcaption><a href="'+common.replace('&', '&amp;')+'">Credito foto</a></figcaption></figure>'
+        disclaimer = '<p>Non è un test personale. Controlla la patch; nessuna certificazione di trofei.</p>'
+        def li(ref):
+            return '<li><a href="'+ref.replace('&', '&amp;')+'" target="_blank" rel="noopener noreferrer">Fonte</a></li>'
+        page = ('<head><link rel="canonical" href="https://example.test/guide/"></head><h1>Guida</h1>'
+                '<ol class="v-steps"><li>Azione</li></ol><details id="approfondimenti">'+media+
+                '<section class="v-sources" id="fonti"><h2>Fonti, immagini e verifica</h2><ul>'+
+                li(common)+li(other_fragment)+li(other_query)+'</ul>'+disclaimer+'</section></details>')
+        unique = 'https://www.gtabase.com/extra'
+        entry = {'checked': '4 dicembre 2026',
+                 'tips': [{'kind':'tip', 'title':'Nota', 'text':'Dettagli', 'source':source}
+                          for source in (common, unique, common)]}
+        merged = augment_guide(page, entry)
+        section = merged.split('<section class="v-sources" id="fonti">', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(section.count('<ol>'), 1)
+        self.assertNotIn('<ul>', section)
+        self.assertNotIn('Fonti dei consigli', section)
+        self.assertEqual(merged.count('id="fonti"'), 1)
+        self.assertEqual(merged.count('id="approfondimenti"'), 1)
+        for ref in (common, other_fragment, other_query, unique):
+            self.assertEqual(section.count('href="'+ref.replace('&', '&amp;')+'"'), 1)
+        self.assertIn('id="extra-fonte-1"><a href="'+common.replace('&', '&amp;')+'"', section)
+        self.assertIn('id="extra-fonte-2"><a href="'+unique+'"', section)
+        self.assertEqual(merged.count('href="#extra-fonte-1"'), 2)
+        self.assertEqual(merged.count('href="#extra-fonte-2"'), 1)
+        self.assertEqual(merged.count(disclaimer), 1)
+        self.assertEqual(section.count('Consigli ricontrollati il 4 dicembre 2026.'), 1)
+        self.assertIn(media, merged)
+        self.assertIn('<link rel="canonical" href="https://example.test/guide/">', merged)
+        self.assertLess(merged.index('class="v-steps"'), merged.index('id="fonti"'))
+        self.assertLess(merged.index('id="consigli"'), merged.index('id="fonti"'))
+
+    def test_non_augmented_guide_keeps_its_original_source_section(self):
+        original = ('<section class="v-sources" id="fonti"><h2>Fonti, immagini e verifica</h2>'
+                    '<ul><li><a href="https://example.test/credit">Crediti</a></li></ul></section>')
+        page = '<html lang="it"><head></head><body>'+original+'</body></html>'
+        transformed = transform(page, version='unit')
+        self.assertIn(original, transformed)
+        self.assertNotIn('extra-fonte-', transformed)
+
     def test_search_console_verification_opt_in_without_new_tracking(self):
         homepage='<html lang="it"><head></head><body></body></html>'
         token='verified_public_sample_token_123456'
@@ -226,6 +271,34 @@ def check_layout(page,out,width,path,theme):
         (out/(name+'.json')).write_text(json.dumps(detail,indent=2),encoding='utf-8')
         print('READER_OVERFLOW',width,path,theme,json.dumps(detail),flush=True)
     assert not overflow,(width,path,theme,'overflow')
+
+
+SOURCE_LIST_BROWSER_PATHS = ('guide-e-tutorial/soldi-facili-capitolo-1/',
+                             'guide-e-tutorial/viaggio-rapido-taxi/',
+                             'guide-e-tutorial/studiare-animali/')
+
+
+def assert_guide_sources(page, path):
+    sources = page.locator('section.v-sources#fonti')
+    assert sources.count() == 1 and sources.is_visible(), path
+    if path == 'guide-e-tutorial/studiare-animali/':
+        assert sources.locator(':scope > ul').count() == 1
+        assert sources.locator('[id^="extra-fonte-"]').count() == 0
+        return
+    assert sources.locator(':scope > ol').count() == 1
+    assert sources.locator(':scope > ul').count() == 0
+    links = sources.locator('a[href]').evaluate_all('(links) => links.map(a => a.getAttribute("href"))')
+    assert len(links) == len(set(links)), path
+    refs = page.locator('#consigli a[href^="#extra-fonte-"]')
+    assert refs.count() > 0 and refs.first.is_visible()
+    for ref in refs.all():
+        target = sources.locator(ref.get_attribute('href'))
+        assert target.count() == 1 and target.is_visible(), path
+    destination = refs.first.get_attribute('href')
+    refs.first.click()
+    assert page.evaluate('location.hash') == destination
+    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 1')
+    page.evaluate("history.replaceState(null, '', location.pathname);window.scrollTo(0,0)")
 
 
 def browser_qa():
@@ -846,6 +919,8 @@ def browser_qa():
                             print('LINEAR_ARTICLE_QA',path,count,flush=True)
                         page.locator('details.v-guide-more > summary').click()
                         assert page.locator('details.v-guide-more').evaluate('(el) => el.open')
+                        if width in (320,390) and path in SOURCE_LIST_BROWSER_PATHS:
+                            assert_guide_sources(page, path)
                         if path=='guide-e-tutorial/jack-of-hearts-36-cards/' and width in (390,1440):
                             route=page.locator('#jack-of-hearts-route')
                             assert route.locator('.jack-card-item').count()==36
