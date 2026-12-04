@@ -113,7 +113,7 @@
  position:relative;border:1px solid var(--r-line,#706281);border-radius:.6rem;overflow:hidden;
  background:#163952;
 }
-.vc-article[data-garage-guide] .vc-focused-map-view svg{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.vc-article[data-garage-guide] .vc-focused-map-view svg{display:block;width:100%;height:auto}
 .vc-article[data-garage-guide] .vc-map-place{
  display:flex;gap:.45rem;align-items:center;font-size:.85rem;font-weight:700;
 }

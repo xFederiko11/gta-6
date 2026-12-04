@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import json
 from garage_codes_v1 import code_field
-from interactive_article_maps_v1 import render as render_interactive_map, render_vehicle_map
+from garage_orientation_v1 import MAPS, render as render_orientation
+from interactive_article_maps_v1 import render as render_interactive_map
 
 PATH="garage-gratuiti/"
 SOUTH=PATH+"southside-storage/"
@@ -230,7 +231,7 @@ def domestic_body(base):
         ("PowerPyx · missione Dale Mamba",MAMBA),("PowerPyx · missione Mansion Thrax",THRAX),
         ("PowerPyx · missione Delivery Day",DELIVERY),("PowerPyx · ritiro della Tempesta",COLLECT),
         ("GTABase · scheda e posizione di Domestic Timbers",TEMP_MAP)]
-    body+=render_vehicle_map(DOMESTIC)
+    body+=render_orientation(base,"domestic-timbers")
     body+='<p class="vc-check">Non vendere la variante speciale per sbaglio. Il trofeo arriva con Delivery Day, non con il ritiro successivo. Nessuna soglia di consegne garantita: segui i messaggi di Randy.</p>'+steps_with_sources(DOMESTIC_STEPS,sources)
     body+='<section><h2>Lista auto e Key Cloner</h2><p>'+internal(base,RANDY,"Posizioni delle auto di Randy e consegne →")+' · '+internal(base,"guide-e-tutorial/key-cloner/","Guida Key Cloner in italiano")+'</p></section>'
     return body+end_with_sources(base,sources)
@@ -254,11 +255,13 @@ def story_detail(base,row):
         map_ref="https://github.com/fbritoferreira/gta6"
         capture_ref="https://alcasthq.com/gta-6-garages/#thompson-court-garage"
         walkthrough_ref="https://www.youtube.com/watch?v=jlSCwbYUfpM&t=810s"
+        entrance_ref="https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=704s"
         sources += [("GTABase · passaggi di Company Cars",mission_ref),
                     ("All Things How · messaggio di Valentina e segnaposto del garage",pin_ref),
                     ("Open GTA 6 Maps · progetto e licenza dei dati",map_ref),
                     ("AlcastHQ · schermata del segnaposto nel gioco",capture_ref),
-                    ("SNIR · sblocco del garage, 13:30 (in francese)",walkthrough_ref)]
+                    ("SNIR · sblocco del garage, 13:30 (in francese)",walkthrough_ref),
+                    ("CROWNED · accesso al garage dal vicolo, 11:44",entrance_ref)]
         index=source_index(sources)
         body+='<p class="vc-check"><strong>Sulla mappa:</strong> dopo Company Cars, apri il messaggio di Valentina. Il segnaposto «Thompson Court Garage» indica il garage a Ocean Beach. '+citation(index,pin_ref)+'</p>'
         body+=('<section class="vc-garage-map" data-focused-garage-map="thompson-court" aria-labelledby="thompson-court-map-title">'
@@ -290,7 +293,7 @@ def story_detail(base,row):
                '<p><strong>Per arrivare:</strong> apri il messaggio di Valentina e imposta il percorso sul pin nel gioco. '
                'La mappa indica l’isolato, non la serranda esatta. '+citation(index,pin_ref)+'</p>'
                '<p>'+ref(map_link,"Apri la mappa completa sul sito originale")+' · '+citation(index,capture_ref,"Vedi il segnaposto nel gioco")+' · '+
-               citation(index,walkthrough_ref,"Video in francese: sblocco, 13:30")+'</p>'
+               citation(index,entrance_ref,"Vedi l’ingresso nel gioco, 11:44")+'</p>'
                '<small>Dati di Open GTA 6 Map (fbritoferreira), ritagliati e ridisegnati; '
                '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. '
                +citation(index,map_ref)+'</small></section>')
@@ -300,6 +303,8 @@ def story_detail(base,row):
             ("Segui il segnaposto del garage","Apri il messaggio di Valentina e segui il pin Thompson Court Garage. Il garage è un premio della missione, non devi acquistarlo.",result,pin_ref),
         )
     else:
+        if ident in MAPS:
+            body+=render_orientation(base,ident)
         sources.append(("GTABase · guida allo sblocco dei garage",PROPERTIES))
         index=source_index(sources)
         body+='<p class="vc-check"><strong>Sulla mappa:</strong> a missione conclusa, cerca «'+e(name)+'» tra le proprietà. Per orientarti, confronta la zona con la '+citation(index,map_url,"scheda della posizione")+'.</p>'

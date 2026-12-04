@@ -102,7 +102,8 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn("https://alcasthq.com/gta-6-garages/#thompson-court-garage",refs)
         self.assertIn("https://www.gtabase.com/gta-6/missions/company-cars",refs)
         self.assertIn("watch?v=jlSCwbYUfpM&amp;t=810s",refs)
-        self.assertIn("Video in francese: sblocco, 13:30",top)
+        self.assertIn("Vedi l’ingresso nel gioco, 11:44",top)
+        self.assertIn("watch?v=4Sq6mZ-_zPI&amp;t=704s",refs)
         self.assertNotIn("<iframe",rendered)
         self.assertNotIn("embed=1",rendered)
 
@@ -116,6 +117,27 @@ class GarageGuidesTests(unittest.TestCase):
         for node in svg:
             self.assertIn(node.tag.rsplit('}',1)[-1],{'rect','path'})
             self.assertFalse(any('href' in key for key in node.attrib))
+
+    def test_each_new_garage_map_has_one_sourced_pin_and_a_local_asset(self):
+        import xml.etree.ElementTree as ET
+        from garage_orientation_v1 import MAPS
+        from build_visual_site import url
+        parts={path:body for path,_,_,body,_ in pages(BASE)}
+        for slug,(pin,*_) in MAPS.items():
+            path=DOMESTIC if slug=="domestic-timbers" else STORY+slug+"/"
+            with self.subTest(path=path):
+                source=Path('site/assets/garage-orientation')/(slug+'.svg')
+                self.assertLess(source.stat().st_size,185_000)
+                element=ET.parse(source).getroot()
+                self.assertEqual(element.attrib['viewBox'],'0 0 64 42')
+                self.assertTrue(all(node.tag.rsplit('}',1)[-1] in {'rect','path'} for node in element))
+                page=parts[path]
+                self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',page),[pin])
+                self.assertIn('href="'+url('assets/garage-orientation/'+slug+'.svg')+'"',page)
+                self.assertIn('data-map-view="detail"',page)
+                self.assertIn('non la porta esatta',page)
+                self.assertNotIn('<iframe',page)
+                self.assertNotIn('data-vi-map ',page)
 
     def test_sources_are_single_deduplicated_and_numbered_with_valid_targets(self):
         for path,_,_,body,kind in pages(BASE):

@@ -65,6 +65,24 @@ def related(path):
             (EXAMPLE,"Three Sheets Liquor: fino a circa 2.500 GTA$"),
             ("soldi-facili/","Tutte le guide per guadagnare"),
         ]
+    elif path.startswith("garage-gratuiti/"):
+        choices=[
+            ("garage-gratuiti/","Scegli un garage gratuito"),
+            ("garage-gratuiti/garage-storia/","Garage assegnati dalle missioni"),
+            ("salvare-auto/","Come conservare e registrare un’auto"),
+        ]
+    elif path.startswith(("collezionabili/","guide-e-tutorial/jack-of-hearts")):
+        choices=[
+            ("collezionabili/percorsi/","Scegli la tua raccolta"),
+            ("mappe-guide/","Trova altri posti sulla mappa"),
+            ("trofei/100-percento/","Controlla cosa serve al 100%"),
+        ]
+    elif path.startswith("trofei/"):
+        choices=[
+            ("trofei/roadmap-platino/","Da dove partire per il platino"),
+            ("trofei/100-percento/","Checklist del 100%"),
+            ("trofei/trofei-difficili/","Trofei facili da mancare"),
+        ]
     elif path=="salvare-auto/" or path.startswith(("veicoli/","auto-speciali/")) or any(x in path for x in ("scansionare-veicoli","veicoli-per-moses","sportive-randy")):
         choices=[
             ("salvare-auto/","Come salvare e registrare le auto"),
@@ -98,7 +116,27 @@ def search_panel():
             '<a href="'+BASE+'garage-gratuiti/">Garage</a><a href="'+BASE+'trofei/roadmap-platino/">Platino</a></div>'
             '<noscript><p class="sb-search-help">I suggerimenti richiedono JavaScript. Puoi comunque sfogliare l’archivio e le categorie.</p></noscript></section>')
 
-def sidebar(path="",*,preview=False,guide=False,track=False):
+def section_jumps(inner):
+    """Offer landmarks only when their fragment is present in the rendered page."""
+    ids=set(re.findall(r'(?<![\w-])id="([a-z][a-z0-9-]*)"',inner))
+    if "procedura" not in ids and "thompson-court-map-title" not in ids and not any(
+            x.endswith("-orientation-title") for x in ids):
+        return ()
+    map_title=next((x for x in sorted(ids) if x.endswith("-orientation-title") or
+                    x=="thompson-court-map-title"),None)
+    links=[]
+    if map_title:
+        links.append((map_title,"Dove andare"))
+    if "procedura" in ids:
+        links.append(("procedura","Passaggi"))
+    if "fonti" in ids:
+        links.append(("fonti","Fonti"))
+    elif "approfondimenti" in ids:
+        links.append(("approfondimenti","Approfondimenti"))
+    return tuple(links)
+
+
+def sidebar(path="",*,preview=False,jumps=(),track=False):
     from article_chronology_v1 import tree, inventory, taxonomy
     active_group=""
     if not preview:
@@ -115,9 +153,9 @@ def sidebar(path="",*,preview=False,guide=False,track=False):
         '<details class="sb-taxonomy" data-color="'+esc(g["color"])+'"'+(' open' if g["id"]==active_group else '')+'><summary><span class="sb-taxonomy-label">'+esc(g["label"])+'</span><span class="sb-taxonomy-count">'+str(g["count"])+'</span></summary>'+
         category_link(g["path"],"Tutta la categoria")+''.join(category_link(c["path"],c["label"]) for c in g["children"])+'</details>' for g in tree())
     important="".join('<a href="'+BASE+target+'"'+tracking(track,"important-guide-open",target)+'>'+esc(label)+' <span aria-hidden="true">→</span></a>' for target,label in IMPORTANT if target!=path)
-    jump=('<div class="sb-panel"><p class="sb-kicker">IN QUESTA GUIDA</p><nav class="sb-important" aria-label="Indice della guida">'
-          '<a href="#procedura"'+tracking(track,"tutorial-jump","procedura")+'>Passaggi del tutorial <span aria-hidden="true">↓</span></a>'
-          '<a href="#approfondimenti"'+tracking(track,"tutorial-jump","approfondimenti")+'>Approfondimenti e fonti <span aria-hidden="true">↓</span></a></nav></div>') if guide else ""
+    jump=('<div class="sb-panel"><p class="sb-kicker">IN QUESTA GUIDA</p><nav class="sb-important" aria-label="Indice della guida">'+
+          ''.join('<a href="#'+esc(target)+'"'+tracking(track,"tutorial-jump",target)+'>'+esc(label)+
+                  ' <span aria-hidden="true">↓</span></a>' for target,label in jumps)+'</nav></div>') if jumps else ""
     return ('<aside class="sb-sidebar" aria-label="Categorie e aggiornamenti GTA VI Italia">'+search_panel()+popular_panel()+jump+
             '<div class="sb-panel"><p class="sb-kicker">ESPLORA LEONIDA</p><p class="sb-heading">Categorie</p>'
             '<nav class="sb-categories" aria-label="Categorie del sito">'+categories+'</nav><a class="sb-tag-directory" href="'+BASE+'articoli/tag/"'+tracking(track,"tag-directory-open","articoli/tag/")+'>Esplora tutti i tag →</a></div>'
@@ -149,10 +187,12 @@ def wrap(inner,path="",*,home=False,preview=False,track=False):
         assert inner.count(extra)==1,path
         inner=inner.replace(extra,related_links(path,track)+extra,1)
     return ('<div class="sunset-blog'+(' sunset-home' if home else '')+'" data-sunset-layout="right-blog">'
-            '<div class="sunset-content">'+inner+'</div>'+sidebar(path,preview=preview,guide=guide,track=track)+'</div>')
+            '<div class="sunset-content">'+inner+'</div>'+sidebar(path,preview=preview,jumps=section_jumps(inner),track=track)+'</div>')
 
 def eligible(path,page):
-    return GUIDE_MARKER in page or "data-legit-guide" in page or path in HUBS or path.startswith(("articoli/","patch/","garage-gratuiti/"))
+    return (GUIDE_MARKER in page or "data-legit-guide" in page or "data-vc-detail=" in page
+            or path in HUBS or path in ("mappe-guide/","collezionabili/percorsi/")
+            or path.startswith(("articoli/","patch/","garage-gratuiti/")))
 
 def inject(page,path,digest,catalog=None):
     if 'data-design-version=' not in page or 'name="sunset-blog-version"' in page:

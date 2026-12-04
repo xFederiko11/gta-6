@@ -19,6 +19,22 @@ TYPES={"playlist":"Playlist","cards":"Carte","waink":"Scansioni WAiNK","underwat
 ALLOWED={"www.powerpyx.com","www.pushsquare.com","www.gtabase.com"}
 
 
+PUBLISHERS={"www.powerpyx.com":"PowerPyx","www.pushsquare.com":"Push Square","www.gtabase.com":"GTABase"}
+SOURCE_NAMES={
+    "playlist":"Playlist segrete","ed":"Carte ED Comics Universe","jack":"Carte Jack of Hearts",
+    "right":"Carte Right Wing","los":"Carte Los Santos Panic","pound":"Carte Los Santos Pounders",
+    "liberty":"Carte Liberty City Penetrators","rat":"Carte Legends of Ratface","delights":"Carte Delights",
+    "landmarks":"Scansioni dei luoghi","curios":"Mappa delle curiosità WAiNK",
+    "under":"Scoperte subacquee e tesori Kenton","stunt":"Salti acrobatici",
+    "stuntall":"Checklist del 100%","cardmap":"Mappa delle carte","waink":"Scansioni WAiNK",
+    "allmap":"Mappa generale","corkers":"Carte Los Santos Corkers","ed_push":"Carte ED Comics Universe",
+    "nine":"Carte Nine1Nine","landmark_push":"Luoghi WAiNK","noflusher":"Due punti No Flusher",
+    "sculptures":"Sculture WAiNK","curio_push":"Curiosità WAiNK","key_lento":"Oggetti di Key Lento",
+    "magazines":"Riviste, libri e fumetti","bridges":"Passaggi sotto i ponti",
+    "noflusher_all":"Raccolta No Flusher","playlist_gtabase":"Sblocco delle radio segrete",
+}
+
+
 def e(value):
     return escape(str(value),quote=True)
 
@@ -122,14 +138,27 @@ def render(data,curated_refs=(),photo_evidence=None):
         validate_photo_evidence(photo_evidence,data)
     regions={x["id"]:x for x in data["regions"]}
     counts=Counter(x["type"] for x in data["points"])
+    source_list={}
+    for key,url in data["sources"].items():
+        if url not in source_list:
+            source_list[url]=(len(source_list)+1,PUBLISHERS[urlsplit(url).hostname],
+                              SOURCE_NAMES.get(key,"Guida dei collezionabili"))
+
+    def source_link(key,label=None):
+        number,publisher,name=source_list[data["sources"][key]]
+        text=(label or "Fonte originale")+" ["+str(number)+"]"
+        aria=(label or "Fonte originale")+f"; fonte {number}: {publisher}, {name}"
+        return f'<a href="#cr-source-{number}" data-cr-source-link aria-label="{e(aria)}">{e(text)}</a>'
+
     output=[
         '<section class="cr-root" data-collectible-routes>',
         '<header class="cr-hero"><span class="eyebrow">⌖ GTA VI ITALIA · PS5 / PS5 PRO</span>',
         '<h1>Percorsi collezionabili GTA 6: regioni e checkpoint</h1>',
         '<p><strong>157 posizioni documentate in sette aree</strong>,',
         ' raggruppate per vicinanza editoriale. Non sono tracciati GPS né',
-        ' 157 pin di una mappa verificata; ogni checkpoint rimanda alla',
-        ' fonte originale con screenshot e indicazioni dettagliate.</p>',
+        ' 157 segnaposti verificati.</p>',
+        '<p><strong>Come trovare un oggetto:</strong> <a href="#cr-cerca">cerca il nome</a>, leggi <strong>Dove andare</strong> e <strong>Cosa cercare o fare</strong>. ',
+        'Apri la fonte della scheda se serve un riferimento in più. Spunta <strong>Fatto</strong> solo dopo aver verificato nel gioco.</p>',
         '<div class="cr-stats" role="group" aria-label="Copertura percorsi">',
         '<div><strong>157</strong><small>checkpoint documentati</small></div>',
         '<div><strong>7</strong><small>aree di raccolta</small></div>',
@@ -160,7 +189,7 @@ def render(data,curated_refs=(),photo_evidence=None):
         '<a href="#cr-pt-66">Capitolo 2 · Victor</a> ',
         '<a href="#cr-pt-108">Capitolo 2 · riviste</a> ',
         '<a href="#cr-pt-111">Capitolo 3 · riviste</a></nav>',
-        '<section class="cr-controls" aria-label="Filtri dei percorsi">',
+        '<section class="cr-controls" id="cr-cerca" aria-label="Filtri dei percorsi">',
         '<label class="cr-search">Cerca oggetto o luogo',
         '<input type="search" data-cr-query placeholder="Es. Vicki, Key Lento, poster" autocomplete="off"></label>',
         '<div class="cr-filter-group" aria-label="Raccolta completa documentata">'
@@ -188,21 +217,17 @@ def render(data,curated_refs=(),photo_evidence=None):
         '<p><strong>Prima area utile:</strong> il circuito di Key Lento riunisce curiosità WAiNK,',
         ' carte, veicoli da scansionare e due letture. I veicoli sono conteggiati come',
         ' categoria separata e non vanno scambiati per le scansioni di luoghi WAiNK.',
-        ' <a href="'+e(data["sources"]["key_lento"])+'" target="_blank" rel="noopener noreferrer">',
-        'Apri la guida fotografica Key Lento ↗</a>.</p>',
+        ' '+source_link("key_lento","Guida di Key Lento")+'.</p>',
         '<p><strong>Nuove letture:</strong> 20 riviste e fumetti con luoghi descritti da PowerPyx.',
         ' Le riviste Style non contano nella categoria 30/34; i due tesori Kenton',
         ' aggiunti a Belpoint Strait e Bobcat Dive Site NON contano nel 6/33',
-        ' delle Underwater Discoveries. <a href="'+e(data["sources"]["magazines"])+'"',
-        ' target="_blank" rel="noopener noreferrer">Leggi i dettagli originali ↗</a>.</p>',
+        ' delle Underwater Discoveries. '+source_link("magazines","Dettagli delle riviste")+'.</p>',
         '<p><strong>Copertura parziale:</strong> queste 57 carte sono una selezione delle 480',
         ' e queste 38 scansioni una selezione dei punti WAiNK.',
         ' Per le immersioni, sei luoghi su 33 sono documentati qui: mancano',
         ' ancora 27 posizioni. Anche i 24 salti qui documentati non coprono i 130 totali. Usa la checklist di gioco per il vero 100%.</p>',
-        '<p><a href="'+e(data["sources"]["allmap"])+'" target="_blank" rel="noopener noreferrer">',
-        'Apri mappa generale GTABase ↗</a> · ',
-        '<a href="'+e(data["sources"]["cardmap"])+'" target="_blank" rel="noopener noreferrer">',
-        'Filtro carte GTABase ↗</a>. Questi link esterni mostrano categorie,',
+        '<p>'+source_link("allmap","Mappa generale GTABase")+' · ',
+        source_link("cardmap","Filtro carte GTABase")+'. Queste mappe mostrano categorie,',
         ' non sono link diretti a un pin per ogni checkpoint.</p></section>',
     ])
     for region in REGION_ORDER:
@@ -255,14 +280,13 @@ def render(data,curated_refs=(),photo_evidence=None):
                 '<label class="cr-check"><input type="checkbox" data-cr-done="'+e(item["id"])+'" '
                 'aria-label="Segna '+e(item["name"])+' come trovato"><span>Fatto</span></label></div>'
                 +warning+limited+
-                '<p class="cr-instruction-where"><strong>1 · VAI QUI</strong> '+e(item["place"])+'</p>'
-                '<p class="cr-instruction-do"><strong>2 · FAI QUESTO</strong> '+e(item["hint"])+('<strong> Fonte contestata per Victor: confronta le indicazioni sopra; posizione e mancabilità dopo patch non riconfermate.</strong>' if item['id']=='pt-66' else '')+'</p>'+
+                '<p class="cr-instruction-where"><strong>1 · Dove andare</strong> '+e(item["place"])+'</p>'
+                '<p class="cr-instruction-do"><strong>2 · Cosa cercare o fare</strong> '+e(item["hint"])+('<strong> Fonte contestata per Victor: confronta le indicazioni sopra; posizione e mancabilità dopo patch non riconfermate.</strong>' if item['id']=='pt-66' else '')+'</p>'+
+                '<p class="cr-note-count">'+source_link(item["source"])+'</p>'+
                 (render_photo_evidence(item,photo_evidence,data) if photo_evidence is not None else '')+
-                '<details class="cr-step-extra"><summary>📷 Foto, mappa e fonti (facoltativi)</summary>'
+                '<details class="cr-step-extra"><summary>Foto, video o mappa (se disponibili)</summary>'
                 +contextual_link+
                 render_collectible_video(item)+
-                '<a href="'+e(data["sources"][item["source"]])+'" target="_blank" rel="noopener noreferrer">'
-                'Fonte originale e immagini ↗</a> · '
                 '<button type="button" class="cr-map-find" data-vim-map-search="'+e(item["name"])+'" '
                 'aria-label="Cerca '+e(item["name"])+' nella mappa esterna">🗺️ Cerca nella mappa (nome) ↗</button> · '
                 '<a data-cr-photo-intent="'+e(item["id"])+'" href="'+e(intent)+'" '
@@ -277,8 +301,8 @@ def render(data,curated_refs=(),photo_evidence=None):
         '<ol><li><a href="#cr-pt-09">The Vault</a>: basta il poster del locale. Cerca The Vault nell’elenco Radio.</li>',
         '<li>The Sniper of La Perle: <a href="#cr-pt-01">Aunt Zola</a>, <a href="#cr-pt-02">TWA Ponya</a>, <a href="#cr-pt-03">Drip Drops</a>, <a href="#cr-pt-07">Jack of Hearts</a>. L’ultimo locale richiede avanzamento nel Capitolo 3 secondo GTABase. Cerca la playlist sotto On Demand dopo tutti e quattro i poster.</li></ol>',
         '<p>Controlla Progressi → Collezioni → Esplorazione → Playlist uniche: servono 2 su 2 per il 100%. ',
-        '<a href="'+e(data["sources"]["playlist"])+'" target="_blank" rel="noopener noreferrer">Posizioni PowerPyx ↗</a> · ',
-        '<a href="'+e(data["sources"]["playlist_gtabase"])+'" target="_blank" rel="noopener noreferrer">Conferma e sblocco GTABase ↗</a>.</p></section>',
+        source_link("playlist","Posizioni PowerPyx")+' · ',
+        source_link("playlist_gtabase","Conferma e sblocco GTABase")+'.</p></section>',
         '<section class="cr-remaining"><h2>Acrobazie, veicoli e le categorie non mappate qui</h2>',
         '<p>Per il 100% servono <strong>300 su 397 acrobazie</strong>: 202 sottoponti,',
         ' 130 salti, 40 voli radenti e 25 salti BASE. Non esiste in questo atlante',
@@ -287,23 +311,24 @@ def render(data,curated_refs=(),photo_evidence=None):
         ' ma dipende dal mezzo e dalle condizioni di volo.</p>',
         '<p>Salti acrobatici documentati per contea: ',
         ' · '.join(e(x)+': '+str(n) for x,n in stunts["jump_by_region"])+'. ',
-        '<a href="'+e(data["sources"]["stuntall"])+'" target="_blank" rel="noopener noreferrer">',
-        'Apri la fonte per i requisiti e i contatori ↗</a>.</p>',
+        source_link("stuntall","Requisiti e contatori")+'.</p>',
         '<h3>Sottoponti: come registrarli</h3>',
         '<p>PowerPyx elenca 202 passaggi sotto i ponti. Usa un aereo o un elicottero, allineati all’apertura e attraversala in volo senza toccare acqua o struttura. Controlla Progressi → Attività → Acrobazie e il nome del ponte sulla mappa. ',
-        '<a href="'+e(data["sources"]["bridges"])+'" target="_blank" rel="noopener noreferrer">Elenco per contea e schermate originali ↗</a>.</p>',
+        source_link("bridges","Elenco per contea e schermate originali")+'.</p>',
         '<p>WAiNK: 100 scansioni necessarie per il 100%, ma i murales AHOL',
         ' e 1010 hanno sezioni proprie e non valgono per questo contatore.',
-        ' <a href="'+e(data["sources"]["waink"])+'" target="_blank" rel="noopener noreferrer">',
-        'Approfondisci WAiNK ↗</a>.</p>',
+        ' '+source_link("waink","Approfondisci WAiNK")+'.</p>',
         '<h3>No Flusher Tags</h3><p>Segui i messaggi di Cal, cerca le marcature a terra e scansionale con WAiNK. PowerPyx (26 novembre) elenca 15 tag a Vice-Dale; Push Square documenta due punti su Shore Dr già presenti qui. Verifica il totale in Progressi → Collezioni → WAiNK, perché gli elenchi sono ancora in aggiornamento. ',
-        '<a href="'+e(data["sources"]["noflusher_all"])+'" target="_blank" rel="noopener noreferrer">Repertorio delle 15 marcature ↗</a> · ',
-        '<a href="'+e(data["sources"]["noflusher"])+'" target="_blank" rel="noopener noreferrer">Due luoghi descritti da Push Square ↗</a>.</p>',
+        source_link("noflusher_all","Repertorio delle 15 marcature")+' · ',
+        source_link("noflusher","Due luoghi descritti da Push Square")+'.</p>',
         '<p>Scoperte subacquee: necessari 33 siti su 33, qui ancora solo sei',
         ' posizioni verificabili. Belpoint Strait e Bobcat Dive Site sono',
         ' siti con tesori Kenton, ma non incrementano il contatore 33/33. ',
-        '<a href="'+e(data["sources"]["under"])+'" target="_blank" rel="noopener noreferrer">',
-        'Consulta la guida subacquea originale ↗</a>.</p></section>',
+        source_link("under","Guida subacquea originale")+'.</p></section>',
+        '<section class="cr-remaining" id="cr-fonti"><h2>Fonti dei checkpoint</h2><ol>'+
+        ''.join(f'<li id="cr-source-{number}"><a href="{e(url)}" target="_blank" rel="noopener noreferrer">'
+                f'{e(publisher)} · {e(name)} ↗</a></li>' for url,(number,publisher,name) in source_list.items())+
+        '</ol></section>',
         '<p class="cr-footer-note">Fonti riesaminate il 21 novembre 2026.',
         ' Nessuna coordinata inventata, nessuna mappa ingannevole.',
         ' Le spunte sono promemoria locali e non sbloccano trofei PSN.</p>',

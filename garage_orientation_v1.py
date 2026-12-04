@@ -1,0 +1,52 @@
+"""Reviewed local orientation maps for the other garage guides.
+
+Coordinates are map data, not game-world measurements or verified doors.
+Do not add a location to this registry based on a name match alone.
+"""
+from html import escape
+
+PROVIDER="https://github.com/fbritoferreira/gta6"
+MAPS={
+    "port-gellhorn":("garage-010",304.9,397.8,"Port Gellhorn Station","Port Gellhorn · Kelly County",
+                    "Cerca la stazione ferroviaria di Port Gellhorn: il garage è subito a nord-ovest della stazione, vicino alla torre dell’acqua."),
+    "ne-15th-street":("garage-012",501.5,458.6,"NE 15th Street","Stockyard · Vice City",
+                    "A Stockyard cerca il negozio Stock 305: sulla mappa il garage è poco più a sud. Non confonderlo con gli altri parcheggi della zona."),
+    "pegassi-residences":("garage-013",512.1,543.3,"Pegassi Residences","Tequesta Retreat · Vice City",
+                          "Raggiungi il complesso Pegassi Residences a Tequesta Retreat. Il segnaposto del garage è tra la torre nord e la torre sud."),
+    "domestic-timbers":("garage-018",455.265625,498.190625,"Domestic Timbers","Balsero · Vice City",
+                        "Cerca il lago di Balsero: il riferimento del garage è a sud-est del lago. Nel gioco segui il punto fissato dalla missione di ritiro della Tempesta."),
+}
+
+
+def render(base,slug):
+    ident,_,_,title,district,hint=MAPS[slug]
+    h=lambda s:escape(s,quote=True)
+    mid=h(slug+"-orientation")
+    url="https://fbritoferreira.github.io/gta6/?id="+ident
+    return (
+        '<section class="vc-garage-map" data-focused-garage-map="'+h(slug)+'" aria-labelledby="'+mid+'-title">'
+        '<h2 id="'+mid+'-title">Dove andare: '+h(title)+'</h2>'
+        '<p><strong>'+h(district)+'</strong>. '+h(hint)+'</p>'
+        '<div class="vc-focused-map-view">'
+        '<svg id="'+mid+'" viewBox="0 0 640 420" data-detail-view="128 84 384 252" role="img" '
+        'aria-labelledby="'+mid+'-img '+mid+'-desc">'
+        '<title id="'+mid+'-img">'+h(title+' · '+district)+'</title>'
+        '<desc id="'+mid+'-desc">Mappa della zona con un solo segnaposto. '+h(hint)+'</desc>'
+        '<image width="640" height="420" href="'+h(base+'assets/garage-orientation/'+slug+'.svg')+'"/>'
+        '<g class="vc-map-geography" aria-hidden="true"><path d="M56 100V53M45 67l11-14 11 14" '
+        'fill="none" stroke="#fff" stroke-width="4"/><text x="56" y="40" text-anchor="middle">N</text></g>'
+        '<g data-map-pin="'+h(ident)+'" transform="translate(320 210)" aria-hidden="true">'
+        '<circle r="19" fill="#181925" fill-opacity=".52"/>'
+        '<path d="M0 0c-8-12-19-24-19-37a19 19 0 0 1 38 0C19-24 8-12 0 0Z" '
+        'fill="#ff75bd" stroke="#181925" stroke-width="3"/><circle cy="-36" r="6.5" fill="#181925"/></g></svg>'
+        '</div><p class="vc-map-place"><span aria-hidden="true"></span> '+h(title)+'</p>'
+        '<div class="vc-map-controls" role="group" aria-label="Vista della mappa" data-focus-controls hidden>'
+        '<button type="button" data-map-view="area" aria-controls="'+mid+'" aria-pressed="true">Vista zona</button>'
+        '<button type="button" data-map-view="detail" aria-controls="'+mid+'" aria-pressed="false">Vicino al garage</button></div>'
+        '<p>Il pin della community indica la posizione, non la porta esatta. '
+        '<a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">Apri il punto nella mappa originale</a>.</p>'
+        '<small>Dati di <a href="'+PROVIDER+'" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> '
+        '(fbritoferreira), ritagliati e ridisegnati; '
+        '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</small>'
+        '</section>'
+    )

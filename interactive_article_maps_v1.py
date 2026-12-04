@@ -43,6 +43,14 @@ VEHICLE_MAP_ARTICLES={
    "source":"https://www.gtabase.com/gta-6/properties/domestic-timbers",
    "source_label":"GTABase — scheda del garage con foto e mappa"},
 }
+# Domestic Timbers has moved from nominal search to a local single-pin map.
+# Keep its source record for provenance, without counting it as an external embed.
+LEGACY_MAP_ARTICLES=tuple(path for path in VEHICLE_MAP_ARTICLES if path!="garage-gratuiti/domestic-timbers/")
+from garage_orientation_v1 import MAPS as FOCUSED_GARAGES
+LOCAL_GARAGE_ARTICLES=(
+    "garage-gratuiti/domestic-timbers/",
+    *(f"garage-gratuiti/garage-storia/{slug}/" for slug in ("thompson-court", *FOCUSED_GARAGES) if slug!="domestic-timbers"),
+)
 REGISTRY_SCHEMA="gta6-verified-external-map-references-v1"
 EXTERNAL_ALLOWED={
  "jasons-safehouse":"https://gtamap.io/?m=jasons-safehouse",
@@ -99,10 +107,12 @@ def validate(guides,trophies,locations,collectibles):
                 raise ValueError("Untrusted map provider URL")
     return {"schema":SCHEMA,"reviewed":VERSION,"guide_articles":len(g),
             "trophy_articles":len(t),"collectible_pages":1,"directory_pages":1,
-            "garage_guide_articles_with_map":2,
+            "garage_guide_articles_with_map":1+len(LOCAL_GARAGE_ARTICLES),
+            "local_focused_garage_maps":len(LOCAL_GARAGE_ARTICLES),
+            "pages_with_external_map_panel":len(g)+len(t)+3+len(LEGACY_MAP_ARTICLES),
             "additional_vehicle_guide_articles_with_map":1,
-            "articles_with_map":len(g)+len(t)+1+len(VEHICLE_MAP_ARTICLES),
-            "pages_with_interactive_map":len(g)+len(t)+3+len(VEHICLE_MAP_ARTICLES),
+            "articles_with_map":len(g)+len(t)+1+len(LEGACY_MAP_ARTICLES)+len(LOCAL_GARAGE_ARTICLES),
+            "pages_with_interactive_map":len(g)+len(t)+3+len(LEGACY_MAP_ARTICLES)+len(LOCAL_GARAGE_ARTICLES),
             "guide_location_descriptions":count,
             "collectible_descriptions":len(points),
             "exact_gameplay_coordinate_pairs_verified":0,
@@ -110,7 +120,7 @@ def validate(guides,trophies,locations,collectibles):
             "external_maps_loaded_automatically":False,
             "providers":[{"name":x["name"],"embed":x["embed"],"terms":x["terms"]} for x in PROVIDERS],
             "source":"https://vice-map.com/embed ; https://gta6.city/embed",
-            "policy":"User-activated third-party iframe. Named search only; a label is not a proven marker or coordinate. Unofficial fan-made maps. Embedded maps are externally hosted and must keep original attribution. No paid APIs, map rehosting, PSN tracking or follower assertions."}
+            "policy":"Third-party iframes remain user-activated, with named searches, not exact pins. Local garage maps show a sourced community point, not a confirmed gameplay doorway. Unofficial fan-made maps. Embedded maps are externally hosted and must keep original attribution. No paid APIs, map rehosting, PSN tracking or follower assertions."}
 
 
 def _point(title,subtitle,precision):
@@ -320,7 +330,8 @@ def as_json(data):
         "trophy_articles": 55,
         "collectible_pages": 1,
         "directory_pages": 1,
-        "garage_guide_articles_with_map": 2,
+        "garage_guide_articles_with_map": 1+len(LOCAL_GARAGE_ARTICLES),
+        "local_focused_garage_maps": len(LOCAL_GARAGE_ARTICLES),
         "additional_vehicle_guide_articles_with_map": 1,
         "guide_location_descriptions": 19,
         "collectible_descriptions": 157,
@@ -330,7 +341,8 @@ def as_json(data):
     # sourced vehicle routes. Directory and collectible pages add two panels.
     article_count = (expected_counts["guide_articles"] +
                      expected_counts["trophy_articles"] + 1 +
-                     len(VEHICLE_MAP_ARTICLES))
+                     len(LEGACY_MAP_ARTICLES) + len(LOCAL_GARAGE_ARTICLES))
+    expected_counts["pages_with_external_map_panel"] = article_count - len(LOCAL_GARAGE_ARTICLES) + 2
     expected_counts["articles_with_map"] = article_count
     expected_counts["pages_with_interactive_map"] = (
         article_count + expected_counts["directory_pages"] +

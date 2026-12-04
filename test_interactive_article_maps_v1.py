@@ -1,4 +1,4 @@
-"""No-network verification of 72 consent-first GTA VI embedded map panels."""
+"""No-network verification of consent-first external panels and local garage maps."""
 from __future__ import annotations
 from copy import deepcopy
 import json
@@ -30,9 +30,11 @@ class EmbedMapTests(unittest.TestCase):
         self.assertEqual(report["schema"],SCHEMA)
         self.assertEqual(report["guide_articles"],12)
         self.assertEqual(report["trophy_articles"],55)
-        self.assertEqual(report["garage_guide_articles_with_map"],2)
-        self.assertEqual(report["articles_with_map"],70)
-        self.assertEqual(report["pages_with_interactive_map"],72)
+        self.assertEqual(report["garage_guide_articles_with_map"],6)
+        self.assertEqual(report["local_focused_garage_maps"],5)
+        self.assertEqual(report["pages_with_external_map_panel"],71)
+        self.assertEqual(report["articles_with_map"],74)
+        self.assertEqual(report["pages_with_interactive_map"],76)
         self.assertEqual(report["guide_location_descriptions"],19)
         self.assertEqual(report["collectible_descriptions"],157)
         self.assertEqual(report["exact_gameplay_coordinate_pairs_verified"],0)
@@ -64,7 +66,7 @@ class EmbedMapTests(unittest.TestCase):
     def test_vehicle_locations_preserve_source_and_remain_closed_without_iframes(self):
         from vehicle_progression_guides_v1 import CLONER,cloner_body
         from garage_guides_v1 import DOMESTIC,domestic_body
-        for path,body in ((CLONER,cloner_body(BASE)),(DOMESTIC,domestic_body(BASE))):
+        for path,body in ((CLONER,cloner_body(BASE)),):
             item=VEHICLE_MAP_ARTICLES[path]
             self.assertIn(item["source"],body)
             self.assertIn('data-vim-seek="'+item["point"]["name"]+'"',body)
@@ -74,6 +76,11 @@ class EmbedMapTests(unittest.TestCase):
             self.assertNotIn('<iframe',body)
             self.assertNotIn('data-vim-lat',body)
             self.assertIn('non è un pin esatto verificato',body)
+        domestic=domestic_body(BASE)
+        self.assertIn(VEHICLE_MAP_ARTICLES[DOMESTIC]["source"],domestic)
+        self.assertIn('data-map-pin="garage-018"',domestic)
+        self.assertNotIn('data-vi-map ',domestic)
+        self.assertNotIn('<iframe',domestic)
         with self.assertRaises(KeyError):
             render_vehicle_map('guide-e-tutorial/unverified/')
 
@@ -149,15 +156,16 @@ class EmbedMapTests(unittest.TestCase):
         self.assertNotIn("psn_api",js)
         self.assertNotIn("autoplay",js)
 
-    def test_exported_public_build_contains_72_unique_interactive_map_panels(self):
+    def test_exported_public_build_has_external_and_local_map_panels(self):
         if not (ROOT/"index.html").exists():
             self.skipTest("Production site not built yet")
+        from interactive_article_maps_v1 import LEGACY_MAP_ARTICLES, LOCAL_GARAGE_ARTICLES
         guides,trophies,_,_,_=fixture()
         report=json.loads((ROOT/"map-rollout-v1.json").read_text(encoding="utf-8"))
         self.assertEqual(json.loads(as_json(report)),report)
-        self.assertEqual(report["pages_with_interactive_map"],72)
+        self.assertEqual(report["pages_with_interactive_map"],76)
         g,t=article_paths(guides,trophies)
-        for path in [*g,*t,"collezionabili/percorsi/","mappe-guide/","garage-gratuiti/southside-storage/",*VEHICLE_MAP_ARTICLES]:
+        for path in [*g,*t,"collezionabili/percorsi/","mappe-guide/","garage-gratuiti/southside-storage/",*LEGACY_MAP_ARTICLES]:
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")
             self.assertEqual(html.count("data-vi-map "),1,path)
             self.assertIn("interactive-map-v1.css?v=",html)
@@ -166,6 +174,11 @@ class EmbedMapTests(unittest.TestCase):
             self.assertIn('href="https://vice-map.com/"',html)
             self.assertIn('data-vim-load',html)
             self.assertIn("mappa-interattiva",html)
+        for path in LOCAL_GARAGE_ARTICLES:
+            html=(ROOT/path/"index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count("data-map-pin="),1,path)
+            self.assertNotIn("data-vi-map ",html)
+            self.assertNotIn("<iframe src=",html)
         south=(ROOT/"garage-gratuiti/southside-storage/index.html").read_text(encoding="utf-8")
         self.assertEqual(south.count("data-vi-map "),1)
         self.assertEqual(south.count("data-southside-map-pin="),6)

@@ -86,7 +86,7 @@ document.querySelectorAll('[data-focused-garage-map]').forEach((section)=>{
   const controls=section.querySelector('[data-focus-controls]');
   if(!svg||!controls)return;
   const area=svg.getAttribute('viewBox');
-  const views={area,detail:'226 147 488 325.333'};
+  const views={area,detail:svg.dataset.detailView||'226 147 488 325.333'};
   controls.addEventListener('click',(event)=>{
     const button=event.target.closest('button[data-map-view]');
     if(!button||!controls.contains(button))return;
