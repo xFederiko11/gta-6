@@ -79,3 +79,29 @@
   });
   view();
 })();
+
+// Garage maps are independent of vehicle search and never preload an embed.
+document.querySelectorAll('[data-garage-map-opt-in="thompson-court"]').forEach((section)=>{
+  const button=section.querySelector('[data-garage-map-load]');
+  const slot=section.querySelector('[data-garage-map-slot]');
+  if(!button||!slot)return;
+  button.hidden=false;
+  button.addEventListener('click',()=>{
+    const active=slot.querySelector('iframe');
+    if(active){
+      active.remove();
+      button.textContent='Carica mappa del garage';
+      button.setAttribute('aria-expanded','false');
+      return;
+    }
+    const frame=document.createElement('iframe');
+    frame.className='vc-garage-map-frame';
+    frame.title='Mappa community di Thompson Court Garage, Ocean Beach';
+    frame.referrerPolicy='no-referrer';
+    frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+    frame.src='https://fbritoferreira.github.io/gta6/?embed=1&id=garage-011';
+    slot.append(frame);
+    button.textContent='Chiudi mappa del garage';
+    button.setAttribute('aria-expanded','true');
+  });
+});

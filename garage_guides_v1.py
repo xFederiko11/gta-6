@@ -149,6 +149,34 @@ def end(base,refs,extra=""):
     return ('<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2>'+''.join(ref(u,n) for n,u in refs)+
             '<p>Guide indipendenti, non prova diretta nella nostra partita. Le immagini originali restano presso gli autori; non abbiamo copiato screenshot. Le posizioni sono riferimenti descritti, non coordinate inventate.</p>'+extra+
             '</section><nav class="vc-related" aria-label="Guide correlate"><h2>Continua con</h2>'+internal(base,PATH,"Garage gratuiti")+internal(base,REGISTER,"Registrare e conservare auto")+internal(base,BUY,"Trofeo Little Boxes")+'</nav></article>')
+
+def source_index(refs):
+    return {link:(number,label) for number,(link,label) in
+            enumerate(dict((link,label) for label,link in refs).items(),1)}
+
+
+def citation(index, link, label=None):
+    number,name=index[link]
+    return ('<a class="vc-source-ref" href="#garage-source-'+str(number)+'" aria-label="'+
+            e((label+"; " if label else "")+'Fonte '+str(number)+': '+name)+'">'+
+            (e(label)+' ' if label else '')+'['+str(number)+']</a>')
+
+
+def steps_with_sources(rows,sources):
+    index=source_index(sources)
+    result=['<section class="vc-instructions" id="procedura"><h2>Come sbloccarlo: '+str(len(rows))+' passaggi</h2><ol>']
+    for n,(title,action,check,source) in enumerate(rows,1):
+        source_note=citation(index,source)
+        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span><div><h3>'+e(title)+'</h3><p>'+e(action)+'</p><p><strong>Controllo:</strong> '+e(check)+' '+source_note+'</p></div></li>')
+    return ''.join(result)+'</ol></section>'
+
+
+def end_with_sources(base,refs,extra=""):
+    links=''.join('<li id="garage-source-'+str(number)+'">'+ref(link,label)+'</li>'
+                  for link,(number,label) in source_index(refs).items())
+    return ('<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2><ol class="vc-source-list">'+links+'</ol>'+
+            '<p>Guide indipendenti, non prova diretta nella nostra partita. Immagini e mappe originali restano presso gli autori.</p>'+extra+
+            '</section><nav class="vc-related" aria-label="Guide correlate"><h2>Continua con</h2>'+internal(base,PATH,"Garage gratuiti")+internal(base,REGISTER,"Registrare e conservare auto")+internal(base,BUY,"Trofeo Little Boxes")+'</nav></article>')
 def index_body(base):
     cards=[
         ("Del Rio Boulevard · priorità Capitolo 3",VANESSA,"1 posto + Growler rosa · codice 92665","Recupera prima di The Cartel Heist: le fonti segnalano una finestra mancabile."),
@@ -197,25 +225,67 @@ def south_body(base):
 def domestic_body(base):
     body=start(base,"Domestic Timbers: garage gratuito e Raul’s Tempesta","Avvia la catena di Randy nel Capitolo 3; prosegui fino a Collect the Tempesta. Le fonti divergono sul capitolo di sblocco di Dale Mamba.")
     body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Balsero, Vice City"),("Prerequisito","Delivery Day conclusa, poi messaggio di Randy"),("Capitolo","PowerPyx: 3; non garantito per tutte le progressioni"),("Personaggi","Jason o Lucia"),("Veicolo","Raul’s Tempesta"),("Prezzi indicativi","11.600 GTA$ registrazione; circa 27.150 GTA$ vendita in buone condizioni")])
+    sources=[
+        ("PowerPyx · Key Cloner di Randy",CLONER),("PowerPyx · richieste e consegne di Randy",WISH),
+        ("PowerPyx · missione Dale Mamba",MAMBA),("PowerPyx · missione Mansion Thrax",THRAX),
+        ("PowerPyx · missione Delivery Day",DELIVERY),("PowerPyx · ritiro della Tempesta",COLLECT),
+        ("GTABase · scheda e posizione di Domestic Timbers",TEMP_MAP)]
     body+=render_vehicle_map(DOMESTIC)
-    body+='<p class="vc-check">Non vendere la variante speciale per sbaglio. Il trofeo arriva con Delivery Day, non con il ritiro successivo. Nessuna soglia di consegne garantita: segui i messaggi di Randy.</p>'+steps(DOMESTIC_STEPS)
-    body+='<section><h2>Lista auto e Key Cloner</h2><p>'+internal(base,RANDY,"Posizioni delle auto di Randy e consegne →")+' · '+internal(base,"guide-e-tutorial/key-cloner/","Guida Key Cloner in italiano")+" · "+ref(CLONER,"Fonte PowerPyx ↗")+'</p></section>'
-    return body+end(base,[("PowerPyx — ritiro Tempesta",COLLECT),("GTABase — Domestic Timbers e mappa",TEMP_MAP),("PowerPyx — Delivery Day",DELIVERY),("PowerPyx — lista Randy",WISH)])
+    body+='<p class="vc-check">Non vendere la variante speciale per sbaglio. Il trofeo arriva con Delivery Day, non con il ritiro successivo. Nessuna soglia di consegne garantita: segui i messaggi di Randy.</p>'+steps_with_sources(DOMESTIC_STEPS,sources)
+    body+='<section><h2>Lista auto e Key Cloner</h2><p>'+internal(base,RANDY,"Posizioni delle auto di Randy e consegne →")+' · '+internal(base,"guide-e-tutorial/key-cloner/","Guida Key Cloner in italiano")+'</p></section>'
+    return body+end_with_sources(base,sources)
 def story_body(base):
     body=start(base,"Garage gratuiti della storia: Capitoli 2, 4 e 5","Quattro garage assegnati automaticamente dalle missioni principali, per otto posti complessivi secondo le fonti.")
     for ident,name,chapter,mission,area,spots in STORY_ROWS:
         body+='<section class="vc-instructions" id="'+e(ident)+'" data-story-garage="'+e(ident)+'"><h2>'+internal(base,STORY+ident+"/",name)+'</h2><p><strong>'+e(area)+' · '+str(spots)+' '+('posto' if spots==1 else 'posti')+'</strong></p><ol><li><span aria-hidden="true">1</span><div>Completa '+e(mission)+' nel Capitolo '+e(chapter)+'.</div></li><li><span aria-hidden="true">2</span><div>Controlla la nuova proprietà e gli slot disponibili nel menu garage.</div></li></ol><p class="vc-check">Non acquistarlo: è un premio della storia. Nessuna auto speciale inclusa confermata.</p></section>'
-    return body+end(base,[("PowerPyx — garage storia",GARAGES),("GTABase — proprietà",PROPERTIES)],'<p>Gli otto posti di storia non equivalgono agli otto garage acquistabili del trofeo Little Boxes.</p>')
+    return body+end_with_sources(base,[("PowerPyx — garage storia",GARAGES),("GTABase — proprietà",PROPERTIES)],'<p>Gli otto posti di storia non equivalgono agli otto garage acquistabili del trofeo Little Boxes.</p>')
 def story_detail(base,row):
     ident,name,chapter,mission,area,spots=row
     map_url="https://www.gtabase.com/gta-6/properties/"+ident+("-station-garage" if ident=="port-gellhorn" else "-garage")
     title=name+" Garage: come sbloccarlo in GTA 6"
     body=start(base,title,"Garage gratuito della storia: "+area+", "+str(spots)+(" posto" if spots==1 else " posti")+".")
     body+=facts([("Capitolo",chapter),("Missione",mission),("Zona",area),("Capienza",str(spots)),("Prezzo","Gratuito: premio della storia")])
-    body+='<section class="vc-source"><h2>Foto originale e posizione</h2><p>'+ref(map_url,"Apri la scheda GTABase con foto e mappa ↗")+'</p><p>La mappa originale è consultabile presso la fonte: nessuna coordinata approssimata o screenshot copiato.</p></section>'
-    body+=steps((("Completa la missione","Prosegui la storia fino a "+mission+" nel Capitolo "+chapter+". Completa gli obiettivi indicati dal gioco.","La missione è conclusa.",GARAGES),("Controlla il nuovo garage","Dopo la missione, controlla le proprietà e i posti disponibili. Non acquistare un secondo garage per questo sblocco.","Compare "+name+" con "+str(spots)+(" posto." if spots==1 else " posti."),map_url),("Conserva i veicoli","Prima di lasciare un’auto speciale, verifica che sia registrata e che esista un posto libero.","Il veicolo risulta registrato e il garage utilizzabile.",PROPERTIES)))
+    sources=[("PowerPyx · garage gratuiti della storia",GARAGES),("GTABase · posizione del garage",map_url)]
+    result="Compare "+name+" con "+str(spots)+(" posto." if spots==1 else " posti.")
+    if ident=="thompson-court":
+        mission_ref="https://www.gtabase.com/gta-6/missions/company-cars"
+        pin_ref="https://allthings.how/gta-6-company-cars-walkthrough/#how-you-know-company-cars-is-complete"
+        map_link="https://fbritoferreira.github.io/gta6/?id=garage-011"
+        map_ref="https://github.com/fbritoferreira/gta6"
+        capture_ref="https://alcasthq.com/gta-6-garages/#thompson-court-garage"
+        walkthrough_ref="https://www.youtube.com/watch?v=jlSCwbYUfpM&t=810s"
+        sources += [("GTABase · passaggi di Company Cars",mission_ref),
+                    ("All Things How · messaggio di Valentina e segnaposto del garage",pin_ref),
+                    ("Open GTA 6 Maps · progetto e licenza dei dati",map_ref),
+                    ("AlcastHQ · schermata del segnaposto nel gioco",capture_ref),
+                    ("SNIR · sblocco del garage, 13:30 (in francese)",walkthrough_ref)]
+        index=source_index(sources)
+        body+='<p class="vc-check"><strong>Sulla mappa:</strong> dopo Company Cars, apri il messaggio di Valentina. Il segnaposto «Thompson Court Garage» indica il garage a Ocean Beach. '+citation(index,pin_ref)+'</p>'
+        body+=('<section class="vc-garage-map" data-garage-map-opt-in="thompson-court" aria-labelledby="thompson-court-map-title">'
+               '<h2 id="thompson-court-map-title">Mappa di Thompson Court</h2>'
+               '<p>Il pin community indica la zona del garage, non l’ingresso esatto. Nel gioco segui il segnaposto di Valentina. La mappa esterna si carica solo quando premi il pulsante.</p>'
+               '<button type="button" data-garage-map-load aria-controls="thompson-court-map" aria-expanded="false" hidden>Carica mappa del garage</button>'
+               '<div id="thompson-court-map" data-garage-map-slot></div>'
+               '<p>'+ref(map_link,"Apri la mappa nel sito originale ↗")+' · '+citation(index,capture_ref,"Vedi il segnaposto nel gioco")+' · '+
+               citation(index,walkthrough_ref,"Video in francese: sblocco, 13:30")+'</p>'
+               '<small>Dati community: Open GTA 6 Maps (fbritoferreira), CC BY 4.0. Immagini della mappa © dei rispettivi titolari. '+citation(index,map_ref)+'</small></section>')
+        rows=(
+            ("Inizia al Y Hotel","Quando compare l’obiettivo di parlare al concierge nel Capitolo 4, vai nella hall e parla con Santino.","Parte la missione Company Cars.",mission_ref),
+            ("Scegli le due auto","Da Status Auto Imports scegli un’auto per Lucia e una per Jason. Poi torna al Y Hotel.","La missione si chiude al ritorno in hotel.",mission_ref),
+            ("Segui il segnaposto del garage","Apri il messaggio di Valentina e segui il pin Thompson Court Garage. Il garage è un premio della missione, non devi acquistarlo.",result,pin_ref),
+        )
+    else:
+        sources.append(("GTABase · guida allo sblocco dei garage",PROPERTIES))
+        index=source_index(sources)
+        body+='<p class="vc-check"><strong>Sulla mappa:</strong> a missione conclusa, cerca «'+e(name)+'» tra le proprietà. Per orientarti, confronta la zona con la '+citation(index,map_url,"scheda della posizione")+'.</p>'
+        rows=(
+            ("Completa la missione","Prosegui la storia fino a "+mission+" nel Capitolo "+chapter+". Completa gli obiettivi indicati dal gioco.","La missione è conclusa.",GARAGES),
+            ("Controlla il nuovo garage","Dopo la missione, controlla le proprietà e i posti disponibili. Non acquistare un secondo garage per questo sblocco.",result,map_url),
+            ("Conserva i veicoli","Prima di lasciare un’auto speciale, verifica che sia registrata e che esista un posto libero.","Il veicolo risulta registrato e il garage utilizzabile.",PROPERTIES),
+        )
+    body+=steps_with_sources(rows,sources)
     body+='<p class="vc-check">Questo garage non sostituisce gli otto acquisti del trofeo Little Boxes. Nessun veicolo speciale incluso risulta confermato dalle fonti consultate.</p>'
-    return body+end(base,[("PowerPyx — garage automatici",GARAGES),("GTABase — proprietà e mappa",map_url)],'<p>'+internal(base,STORY,"Tutti i quattro garage della storia")+'</p>')
+    return body+end_with_sources(base,sources,'<p>'+internal(base,STORY,"Tutti i quattro garage della storia")+'</p>')
 def pages(base):
     result=[(PATH,"Garage gratuiti GTA VI: sette sblocchi, codici e ricompense","Guida ai garage gratuiti GTA VI: Southside Storage, Domestic Timbers, Del Rio e ricompense della storia. Distinzione Little Boxes.",index_body(base),"CollectionPage"),
             (SOUTH,"Southside Storage GTA VI: 5 murales e 1010 Cheetah","Sblocca il garage di Salton e la 1010 Cheetah: cinque posizioni, codice 1010 e registrazione del veicolo.",south_body(base),"Article"),
