@@ -1,6 +1,6 @@
 """Reproduce the cropped Ocean Beach basemap from licensed community vector data.
 
-Usage: python scripts/build_thompson_map.py /path/to/open-gta-map/public/data
+Usage: python scripts/build_thompson_map.py /path/to/open-gta-map/public/data [--garage-batch]
 Provenance: https://github.com/fbritoferreira/gta6 (CC BY 4.0).
 Reviewed source revision: b57d65c20db2596eb33043724b7246745adc1aa3.
 We crop, restyle and omit POIs, raster tiles, game art, and third-party imagery.
@@ -33,13 +33,13 @@ def clip(points, left, top, right, bottom):
     return points
 
 
-def render(data):
+def render(data, *, ident="garage-011", expected=("Thompson Court Garage",564.1,498.2), width=W, height=H, offset=(47,31), compact=False):
     def read(name):
         return json.loads((data / (name+".json")).read_text(encoding="utf-8"))
-    pin, = (l for l in read("locations") if l["id"]=="garage-011")
-    assert pin["name"]=="Thompson Court Garage" and [pin["x"],pin["y"]]==[564.1,498.2]
-    x, y = pin["x"]-47, pin["y"]-31
-    bounds = (x,y,x+W,y+H)
+    pin, = (l for l in read("locations") if l["id"]==ident)
+    assert (pin["name"],pin["x"],pin["y"])==expected
+    x, y = pin["x"]-offset[0], pin["y"]-offset[1]
+    bounds = (x,y,x+width,y+height)
 
     def path(line, closed=False):
         if not line:
@@ -62,8 +62,8 @@ def render(data):
         # Keep local segments (not all disconnected geometry of the city).
         parts=[]
         for a,b in zip(points,points[1:]):
-            if (max(a[0],b[0])<x or min(a[0],b[0])>x+W
-                    or max(a[1],b[1])<y or min(a[1],b[1])>y+H):
+            if (max(a[0],b[0])<x or min(a[0],b[0])>x+width
+                    or max(a[1],b[1])<y or min(a[1],b[1])>y+height):
                 continue
             if parts and parts[-1][-1]==a:
                 parts[-1].append(b)
@@ -72,23 +72,40 @@ def render(data):
         return "".join(path(part) for part in parts)
 
     features=read("roads")["features"]
+    road_styles=(("minor","#45576b",".08"),("street","#aebfcb",".14"),
+                 ("main","#dce4e8",".26"),("highway","#e8e9de",".31"))
+    def road_paths(kind):
+        return (d for f in features if f["properties"]["kind"]==kind and
+                f["geometry"]["type"]=="LineString" and (d:=roads(f["geometry"]["coordinates"])))
+    def road_style(color, stroke_width, paths):
+        return "".join(f'<path fill="none" stroke="{color}" stroke-width="{stroke_width}" stroke-linecap="round" d="{d}"/>\n'
+                       for d in paths if d)
+    road_markup="".join(road_style(color,stroke_width,
+                          ("".join(road_paths(kind)),) if compact else road_paths(kind))
+                          for kind,color,stroke_width in road_styles)
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 52">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">\n'
         '<!-- Adapted geometry: Open GTA 6 Map, fbritoferreira; CC BY 4.0. '
         'Cropped and restyled for GTA VI Italia. https://github.com/fbritoferreira/gta6 -->\n'
-        '<rect width="78" height="52" fill="#235976"/>\n'
+        f'<rect width="{width}" height="{height}" fill="#235976"/>\n'
         +fill(read("land"),"#536779")+"\n"
         +fill(surfaces("park"),"#47917e")+"\n"
         +fill(surfaces("sand"),"#dcc383")+"\n"
-        +''.join(
-            f'<path fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" d="{d}"/>\n'
-            for kind,color,width in (("minor","#45576b",".08"),("street","#aebfcb",".14"),
-                                     ("main","#dce4e8",".26"),("highway","#e8e9de",".31"))
-            for f in features if f["properties"]["kind"]==kind and
-            f["geometry"]["type"]=="LineString" and (d:=roads(f["geometry"]["coordinates"])))
+        +road_markup
         +'</svg>\n'
     )
 
 
 if __name__=="__main__":
-    OUTPUT.write_text(render(Path(sys.argv[1])), encoding="utf-8")
+    data=Path(sys.argv[1])
+    if '--garage-batch' not in sys.argv[2:]:
+        OUTPUT.write_text(render(data), encoding="utf-8")
+    else:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from garage_orientation_v1 import MAPS
+        directory=Path('site/assets/garage-orientation')
+        directory.mkdir(parents=True,exist_ok=True)
+        for slug,(ident,x,y,title,_,_) in MAPS.items():
+            name=title if slug=='domestic-timbers' else title+' Garage'
+            svg=render(data,ident=ident,expected=(name,x,y),width=64,height=42,offset=(32,21),compact=True)
+            (directory/(slug+'.svg')).write_text(svg,encoding='utf-8')

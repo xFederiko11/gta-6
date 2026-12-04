@@ -55,6 +55,18 @@ class SimpleHomeTests(unittest.TestCase):
         index = (SITE / "articoli/index.html").read_text(encoding="utf-8")
         self.assertEqual(index.count('id="cerca-nel-sito"'), 1)
 
+    def test_context_index_only_links_to_existing_sections(self):
+        from sunset_blog_v1 import section_jumps
+        self.assertEqual(section_jumps('<section data-id="procedura"></section>'),())
+        html='<h2 id="port-gellhorn-orientation-title"></h2><section id="procedura"></section><section id="fonti"></section>'
+        self.assertEqual(section_jumps(html),(("port-gellhorn-orientation-title","Dove andare"),("procedura","Passaggi"),("fonti","Fonti")))
+        for route in ("garage-gratuiti/garage-storia/port-gellhorn/","garage-gratuiti/domestic-timbers/","veicoli/pfister-vanessas-growler/"):
+            page=(SITE/route/"index.html").read_text(encoding="utf-8")
+            self.assertIn('aria-label="Indice della guida"',page)
+            nav=page.split('aria-label="Indice della guida">',1)[1].split('</nav>',1)[0]
+            for ref in re.findall(r'href="#([^"]+)"',nav):
+                self.assertEqual(page.count('id="'+ref+'"'),1,(route,ref))
+
     def test_chronology_and_strict_glitch_archive(self):
         from article_chronology_v1 import inventory,GLITCH,PAGE_SIZE,specs,tree,taxonomy,BASE,CATALOG
         rows=inventory()

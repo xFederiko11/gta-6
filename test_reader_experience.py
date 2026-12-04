@@ -1160,7 +1160,7 @@ def browser_qa():
                         play.click()
                         assert frame.count()==0
                         print('KEY_CLONER_ORIGINAL_VIDEO_OPT_IN_OK',width,flush=True)
-                    if path in ('guide-e-tutorial/key-cloner/','garage-gratuiti/domestic-timbers/') and width in (390,768,1440):
+                    if path=='guide-e-tutorial/key-cloner/' and width in (390,768,1440):
                         disclosure=page.locator('[data-vehicle-map-disclosure]')
                         viewer=disclosure.locator('[data-vi-map]')
                         assert not disclosure.evaluate('(el)=>el.open')
@@ -1182,6 +1182,21 @@ def browser_qa():
                         viewer.screenshot(path=str(out/(key+'-map-expanded-'+str(width)+'.png')))
                         disclosure.locator(':scope > summary').click()
                         print('VEHICLE_GUIDE_MAP_BROWSER_OK',width,path,flush=True)
+                    focused=page.locator('[data-focused-garage-map]')
+                    if path.startswith('garage-gratuiti/') and focused.count() and width in (320,390,1440):
+                        assert focused.is_visible() and focused.locator('[data-map-pin]').count()==1
+                        assert focused.locator('iframe').count()==0
+                        svg=focused.locator('svg')
+                        area=svg.get_attribute('viewBox')
+                        button=focused.get_by_role('button',name='Vicino al garage')
+                        button.focus()
+                        button.press('Enter')
+                        assert button.get_attribute('aria-pressed')=='true'
+                        assert svg.get_attribute('viewBox')!=area
+                        focused.get_by_role('button',name='Vista zona').click()
+                        assert svg.get_attribute('viewBox')==area
+                        assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1')
+                        print('FOCUSED_GARAGE_MAP_BROWSER_OK',width,path,flush=True)
                     if path=='collezionabili/percorsi/' and width==390:
                         map_details=page.locator('details.cr-map-extra')
                         assert map_details.count()==1

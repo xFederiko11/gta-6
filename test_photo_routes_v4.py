@@ -1,6 +1,7 @@
 """Regression: seven sourced regional routes + consent-first PS5 intake, no fake uploads."""
 from __future__ import annotations
 import json
+import re
 import unittest
 from copy import deepcopy
 from pathlib import Path
@@ -89,7 +90,7 @@ class RegionalRouteTests(unittest.TestCase):
             if p["type"]=="kenton":self.assertIs(p["counts_underwater"],False)
 
         self.assertIn("mancano",markup)
-        self.assertIn("Fonte originale e immagini",markup)
+        self.assertIn("Fonti dei checkpoint",markup)
         self.assertNotIn("<img",markup)
         self.assertNotIn("<iframe",markup)
         self.assertNotIn("data-map-lat=",markup)
@@ -113,6 +114,26 @@ class RegionalRouteTests(unittest.TestCase):
         original["points"][121]["counts_underwater"]=True
         with self.assertRaises(ValueError):validate_routes(original)
 
+
+    def test_source_reference_is_visible_once_per_checkpoint_and_resolves(self):
+        routes,*_=data()
+        body=render_routes(routes)
+        footer=body.split('id="cr-fonti"',1)[1]
+        self.assertEqual(len(re.findall(r'id="cr-source-\d+"',footer)),len(set(routes["sources"].values())))
+        self.assertIn("Come trovare un oggetto",body.split('data-cr-query')[0])
+        self.assertIn('href="#cr-cerca"',body.split('data-cr-query')[0])
+        self.assertEqual(body.count('id="cr-cerca"'),1)
+        for url in set(routes["sources"].values()):
+            self.assertEqual(footer.count(f'href="{url}"'),1)
+        for point in routes["points"]:
+            with self.subTest(point=point["id"]):
+                item=body.split(f'id="cr-{point["id"]}"',1)[1].split('</li>',1)[0]
+                visible=item.split('<details')[0]
+                self.assertIn("1 · Dove andare",visible)
+                self.assertIn("2 · Cosa cercare o fare",visible)
+                number=re.search(r'href="#cr-source-(\d+)" data-cr-source-link',visible)[1]
+                target=footer.split(f'id="cr-source-{number}"',1)[1].split('</li>',1)[0]
+                self.assertIn(f'href="{routes["sources"][point["source"]]}"',target)
 
     def test_stunt_recommendations_do_not_fake_300_map_pins(self):
         routes,*_=data()

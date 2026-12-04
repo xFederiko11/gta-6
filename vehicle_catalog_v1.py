@@ -21,6 +21,14 @@ FIELDS={"name","slug","kind","category","area","where","visual","unlock","steps"
         "status","source_url","additional_source","spoiler","note"}
 SOURCE_LABELS={"www.powerpyx.com":"PowerPyx","www.gtabase.com":"GTABase","gta6gps.com":"GTA6GPS","www.pushsquare.com":"Push Square","www.gtaboom.com":"GTA BOOM","solucemode.com":"Soluce Mode","gta6-japan.com":"GTA VI Cheats & Guides","getvicekeys.com":"Vice Keys","gta6.house":"GTA6.house","gtami.com":"GTAMI","www.gtabites.com":"GTA Bites"}
 SOURCE_DOMAINS=set(SOURCE_LABELS)
+VANESSA_SLUG="pfister-vanessas-growler"
+VANESSA_SCREENSHOT_SOURCE=(
+    "https://alcasthq.com/gta-6-vanessas-growler/"
+    "#:~:text=Auntie%E2%80%99s%20Place%20Garage%20Code%20and%20Location"
+)
+
+
+VANESSA_VIDEO_SOURCE="https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=628s"
 
 def e(v):return escape(str(v),quote=True)
 def href_safe(value):
@@ -165,12 +173,43 @@ def article_body(car,base,all_cars):
            "Una consegna a Moses o Randy non implica che il veicolo diventi di tua proprietà.")
     if car["kind"]=="Esplorazione":
         intro="Cerca questa variante nel mondo libero e confronta il riferimento visivo con la fonte. La posizione è documentata da guide esterne, non verificata da noi direttamente nel gioco."
-    steps="".join(
-        f'<li><span aria-hidden="true">{n:02d}</span><p>{e(step)}</p></li>'
-        for n,step in enumerate(car["steps"],1)
-    )
+    vanessa=slug==VANESSA_SLUG
     original=SOURCE_LABELS[urlsplit(car["source_url"]).hostname]
     second=SOURCE_LABELS[urlsplit(car["additional_source"]).hostname]
+    source_rows=[(car["source_url"],"Fonte della procedura: "+original),
+                 (car["additional_source"],"Verifica o mappa: "+second)]
+    map_url=car.get("map_url")
+    if map_url:
+        source_rows.append((map_url,"Riferimento mappa: GTABase"))
+    if vanessa:
+        source_rows.extend([
+            (VANESSA_SCREENSHOT_SOURCE,"AlcastHQ: schermata dell’ingresso e del tastierino"),
+            (VANESSA_VIDEO_SOURCE,"CROWNED: ingresso del garage, dal minuto 10:28"),
+        ])
+    source_list={}
+    for url,label in source_rows:
+        if url not in source_list:
+            source_list[url]=(len(source_list)+1,label)
+
+    def cite(url,label=""):
+        number,source_label=source_list[url]
+        title=(label+"; " if label else "")+f"Fonte {number}: {source_label}"
+        return (f'<a href="#fonte-veicolo-{number}" aria-label="{e(title)}">'
+                f'{e(label+" " if label else "")}[{number}]</a>')
+
+    def step_content(n,step):
+        if not (vanessa and n==4):
+            return f'<li><span aria-hidden="true">{n:02d}</span><p>{e(step)}</p></li>'
+        step="A La Perle cerca l’insegna Auntie’s Place. Alla sua destra trovi una serranda grigia con un fiocco rosa. Il tastierino è accanto alla serranda: inserisci 92665."
+        note=(cite(VANESSA_SCREENSHOT_SOURCE,"Schermata della serranda e del tastierino")+' · '+
+              cite(VANESSA_VIDEO_SOURCE,"Video dell’ingresso, 10:28"))
+        return f'<li><span aria-hidden="true">{n:02d}</span><div><p>{e(step)}</p><p>{note}</p></div></li>'
+
+    steps="".join(step_content(n,step) for n,step in enumerate(car["steps"],1))
+    sources="".join(
+        f'<li id="fonte-veicolo-{number}"><a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a></li>'
+        for url,(number,label) in source_list.items()
+    )
     related=[x for x in all_cars if x["slug"]!=slug and x["kind"]==car["kind"]][:4]
     related_html="".join(
         f'<a href="{e(base+PATH+x["slug"]+"/")}">{e(x["name"])} →</a>'
@@ -225,31 +264,28 @@ def article_body(car,base,all_cars):
         f'<div><dt>Zona</dt><dd>{e(car["area"])}</dd></div>',
         f'<div><dt>Dove cercare</dt><dd>{e(car["where"])}</dd></div>',
         f'<div><dt>Quando</dt><dd>{e(car["unlock"])}</dd></div>',
+        f'<div><dt>Cosa cercare</dt><dd>{e(car["visual"])} {cite(car["source_url"])}</dd></div>',
         reward,
         '</dl>',
         code_field(CODES[slug],"Codice garage") if slug in CODES else "",
-        (f'<p class="vc-map"><a href="{e(car["map_url"])}" target="_blank" rel="noopener noreferrer">Apri riferimento mappa GTABase ↗</a></p>' if car.get("map_url") else ''),
+        (f'<p class="vc-map">{cite(map_url,"Riferimento mappa GTABase")}</p>' if map_url else ''),
         '<p class="vc-safety"><strong>Attenzione:</strong> ',
         e(warning if car["kind"]!="Esplorazione" else "Posizione documentata, non spawn garantito. Controlla disponibilità e requisiti nel gioco."),'</p></section>',
         '<section class="vc-instructions" id="procedura">',
         f'<h2>Come ottenerla: {len(car["steps"])} passaggi</h2><ol>',
         steps,'</ol><p class="vc-check"><strong>✓ Controllo finale:</strong> ',
         e(car["check"]),'</p></section>',
-        '<section class="vc-context"><h2>Come riconoscerla e conservarla</h2>',
-        '<p><strong>Indizio visivo:</strong> ',e(car["visual"]),'</p>',
-        '<p>',e(car.get("tracker") or "Scansiona con WAiNK prima di tentare il furto."),'</p>',
+        '<section class="vc-context"><h2>Come conservarla</h2>',
+        (f'<p>{e(car.get("tracker") or "Scansiona con WAiNK prima di tentare il furto.")}</p>'
+         if not vanessa or car.get("tracker") else ""),
         '<p>',e(car["note"]),'</p>',
         '<p>Vuoi tenerla invece di consegnarla? Verifica prima ',
         f'<a href="{e(base+"salvare-auto/")}">come registrare un’auto personale</a>. ',
         'Controlla tracker, garage e limiti nel gioco: non tutte le auto ',
         'si possono registrare nello stesso momento della storia.</p></section>',
-        '<section class="vc-source"><h2>Fonti e posizione sulla mappa</h2>',
-        '<p>I punti geografici sono quelli descritti dagli autori delle guide; ',
-        'non abbiamo inventato coordinate o screenshot di gioco.</p>',
-        f'<a href="{e(car["source_url"])}" target="_blank" rel="noopener noreferrer">'
-        f'Fonte della procedura: {original} ↗</a>',
-        f'<a href="{e(car["additional_source"])}" target="_blank" rel="noopener noreferrer">'
-        f'Verifica o mappa: {second} ↗</a>',
+        '<section class="vc-source" id="fonti-veicolo"><h2>Fonti e posizione sulla mappa</h2>',
+        '<ol>',sources,'</ol>',
+        '<p>La fonte descrive un luogo: non tutte le schede corrispondono a un segnaposto preciso.</p>',
         video,'</section>',share,
         '<nav class="vc-related" aria-label="Altri veicoli da cercare">',
         '<h2>Altre schede</h2>',related_html,'</nav></article>'

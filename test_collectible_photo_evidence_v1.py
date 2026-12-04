@@ -81,9 +81,9 @@ class CollectiblePhotoProofTests(unittest.TestCase):
             with self.subTest(id=ident):
                 section = page.split('id="cr-'+ident+'"',1)[1].split("</li>",1)[0]
                 self.assertIn('data-cr-photo-checkpoint="'+ident+'"',section)
-                self.assertLess(section.index("1 · VAI QUI"),
-                                section.index("2 · FAI QUESTO"))
-                self.assertLess(section.index("2 · FAI QUESTO"),
+                self.assertLess(section.index("1 · Dove andare"),
+                                section.index("2 · Cosa cercare o fare"))
+                self.assertLess(section.index("2 · Cosa cercare o fare"),
                                 section.index('data-cr-photo-checkpoint='))
                 self.assertLess(section.index('data-cr-photo-checkpoint='),
                                 section.index('class="cr-step-extra"'))

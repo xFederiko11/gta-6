@@ -48,6 +48,36 @@ class VehicleCatalogTests(unittest.TestCase):
         self.assertIn("Invetero Coquette D10",names)
         self.assertIn("Nessuna associazione",doc["origin_lead"]["status"])
 
+    def test_vanessa_door_screenshot_is_step_specific_and_link_only(self):
+        car=next(x for x in ITEMS if x["slug"]=="pfister-vanessas-growler")
+        body=article_body(car,BASE,ITEMS)
+        procedure=body.split('id="procedura"')[1].split("Controllo finale")[0]
+        self.assertIn('href="#fonte-veicolo-4"',procedure)
+        self.assertIn('href="#fonte-veicolo-5"',procedure)
+        self.assertIn("Alla sua destra trovi una serranda grigia con un fiocco rosa",procedure)
+        self.assertIn("92665",procedure)
+        end=body.split("Fonti e posizione sulla mappa")[1]
+        self.assertIn('id="fonte-veicolo-4"',end)
+        self.assertEqual(body.count("https://alcasthq.com/"),1)
+        self.assertIn('https://www.youtube.com/watch?v=4Sq6mZ-_zPI&amp;t=628s',end)
+        self.assertNotIn("prima di tentare il furto",body)
+        self.assertNotIn("<img",body)
+        self.assertNotIn("<iframe",body)
+        other=next(x for x in ITEMS if x["slug"]=="pfister-growler")
+        self.assertNotIn("4Sq6mZ-_zPI",article_body(other,BASE,ITEMS))
+
+    def test_orientation_before_steps_and_one_link_per_source(self):
+        for car in ITEMS:
+            with self.subTest(slug=car["slug"]):
+                body=article_body(car,BASE,ITEMS)
+                start=body.split('id="procedura"')[0]
+                self.assertIn("<dt>Cosa cercare</dt>",start)
+                self.assertIn('href="#fonte-veicolo-1"',start)
+                self.assertIn('<li id="fonte-veicolo-1">',body)
+                urls={car["source_url"],car["additional_source"],car.get("map_url")}-{None}
+                for url in urls:
+                    self.assertEqual(body.count('href="'+url.replace("&","&amp;")+'"'),1)
+
     def test_vehicle_progression_articles_are_distinct_and_sourced(self):
         from vehicle_progression_guides_v1 import pages,CLONER,SELL
         from article_chronology_v1 import inventory, PAGE_SIZE, page_path
