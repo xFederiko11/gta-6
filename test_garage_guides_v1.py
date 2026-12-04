@@ -19,7 +19,7 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn('data-youtube-start="294"',result[SOUTH])
         self.assertIn('data-youtube-start="255"',result[SOUTH])
         self.assertIn('data-youtube-start="323"',result[SOUTH])
-        self.assertIn("Capitolo minimo",result[SOUTH])
+        self.assertIn("Prima di scattare",result[SOUTH])
         self.assertIn("non concordano",result[SOUTH])
         self.assertEqual(MEDIA_REGISTRY["schema"],"gta6-editorial-media-rights-v1")
         self.assertEqual(SOUTH_MEDIA["southside-powerpyx-video"]["rights_status"],"youtube_platform_embed_only")
@@ -42,6 +42,18 @@ class GarageGuidesTests(unittest.TestCase):
             self.assertNotIn("<img",body)
             self.assertNotIn("<iframe",body)
             self.assertNotIn("data-pin-lat",body)
+    def test_southside_post_is_required_before_any_photo(self):
+        from garage_guides_v1 import MURALS
+        rendered=next(body for path,_,_,body,_ in pages(BASE) if path==SOUTH)
+        immediate=rendered.split('<h2>Risposta immediata</h2>',1)[1].split('</section>',1)[0]
+        first=rendered.split('<li data-garage-step="1">',1)[1].split('</li>',1)[0]
+        self.assertIn("Secondo PowerPyx",immediate)
+        self.assertIn("all’inizio del Capitolo 3",immediate)
+        self.assertIn("apri il post 1010 su snapmatic",first.casefold())
+        self.assertIn("senza indicare il momento esatto",first)
+        self.assertIn("Le foto scattate prima di aprirlo non contano.",first)
+        self.assertIn('href="'+MURALS+'"',first)
+        self.assertNotIn("prova un primo scatto",rendered)
     def test_codes_preserve_digits_and_work_without_javascript(self):
         from garage_codes_v1 import CODES, code_field
         result={path:body for path,_,_,body,_ in pages(BASE)}
@@ -64,6 +76,10 @@ class GarageGuidesTests(unittest.TestCase):
             self.assertEqual(html.count('<h1'),1)
             self.assertIn('vehicle-finder-v1.css?v=',html)
             self.assertIn('data-sunset-layout="right-blog"',html)
+            if path==SOUTH:
+                self.assertIn("Apri il post 1010 su Snapmatic",html)
+                self.assertIn("Le foto scattate prima di aprirlo non contano.",html)
+                self.assertNotIn("prova un primo scatto",html)
             if kind=="Article":
                 self.assertIn('data-article-cover="shared-social"',html)
         for path,code in ((VANESSA,"92665"),("veicoli/declasse-applesauce-bobcat/","360782"),("veicoli/invetero-spiderweb-coquette/","092319")):

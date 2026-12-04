@@ -528,7 +528,7 @@ def privacy_page():
         body = body.replace(
             "Non utilizziamo GoatCounter né altri strumenti aggiuntivi di analytics o profilazione.",
             "Non utilizziamo GoatCounter. Umami Cloud è attivo per contare visite "
-            "aggregate e clic sui collegamenti X/YouTube, senza account obbligatori "
+            "aggregate e clic sui collegamenti X/YouTube e della Dritta del giorno, senza account obbligatori "
             "o cookie impostati dal nostro codice. Il gestore di Umami può ricevere "
             "dati tecnici delle richieste; il tracciamento rispetta il segnale "
             "Do Not Track quando disponibile. Il servizio è di un soggetto terzo: "
@@ -541,6 +541,9 @@ def privacy_page():
             "x-screenshot-intent (soltanto apertura della bozza su X, NON invio "
             "o licenza dell’immagine) e youtube-player-open "
             "(apertura del player, non visione completa). "
+            "Per la Dritta del giorno, <code>daily-pick-open</code> indica un clic dalla scheda e "
+            "<code>daily-archive-open</code> un clic dall’archivio. Per entrambi si registra "
+            "anche il percorso della guida aperta. "
             "Un clic per seguire il profilo NON prova che un follower sia stato "
             "acquisito. Non registriamo identità PSN o account X, non "
             "colleghiamo visitatori individuali ai follower e non inventiamo "

@@ -64,3 +64,23 @@
  .v-header:has(.focus-theme) .v-mark{font-size:1.45rem}
  .v-header:has(.focus-theme) .v-header-inner{gap:6px}
 }
+
+/* Home-only daily mission, with no external media or layout dependency. */
+.leonida-daily{isolation:isolate;position:relative;overflow:hidden;padding:clamp(1.05rem,3.8vw,2.4rem);margin-block:2rem;color:#fff4fb;border:1px solid #995788;border-radius:1.55rem;background:radial-gradient(ellipse at 100% 0%,#57314e 0%,transparent 55%),linear-gradient(130deg,#171125,#272045 68%,#233847)}
+.leonida-daily::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.19;background:repeating-linear-gradient(130deg,transparent 0 42px,#f2a4d0 43px 44px,transparent 45px 60px);mask-image:linear-gradient(100deg,transparent 43%,#000)}
+.leonida-daily-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem;margin-bottom:1.1rem}
+.leonida-daily .leonida-daily-kicker{font-size:.72rem;letter-spacing:.13em;font-weight:800;margin:0 0 .45rem;color:#f8bcdf}
+.leonida-daily h2,.leonida-daily h3,html[data-theme=dark] .leonida-daily h2,html[data-theme=dark] .leonida-daily h3{margin:0;color:#ffeff8;overflow-wrap:anywhere;line-height:1.13}
+.leonida-daily h2{font-size:clamp(1.32rem,3.4vw,2.15rem)}
+.leonida-daily h3{font-size:clamp(1.55rem,4.7vw,2.8rem);margin:.35rem 0 .55rem}
+.leonida-daily-badge,.leonida-daily-tag{display:inline-block;font-size:.73rem;font-weight:750;color:#ffe0ef;background:#4b274d;border:1px solid #b976a3;border-radius:999px;padding:.3rem .66rem;line-height:1.3}
+.leonida-daily-card{padding:clamp(.85rem,2.5vw,1.45rem);border:1px solid #82688e;border-radius:1.15rem;background:#1a1329df;max-width:48rem}
+.leonida-daily-card[hidden]{display:none}
+.leonida-daily-card p{color:#f3ddf0;max-width:56ch;margin:0 0 1rem;line-height:1.6}
+.leonida-daily a.leonida-daily-cta,html[data-theme=dark] .leonida-daily a.leonida-daily-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;max-width:100%;padding:.46rem .85rem;border-radius:.72rem;color:#241128;background:#ffc6e0;font-weight:800;text-decoration:none}
+.leonida-daily a.leonida-daily-cta:hover{background:#ffdeed}
+.leonida-daily a:focus-visible,.leonida-daily summary:focus-visible{outline:2px solid #9df9e7;outline-offset:3px}
+.leonida-daily-library,.leonida-daily details.leonida-daily-library{border:0;background:transparent;color:#fff1f8;margin:.45rem 0 0;padding:0}
+.leonida-daily-library summary{display:list-item;cursor:pointer;width:fit-content;padding:.63rem 0;min-height:44px;font-weight:700}
+.leonida-daily-library ul{padding-left:1.3rem;margin:.1rem 0 .35rem}
+.leonida-daily-library a,html[data-theme=dark] .leonida-daily-library a{display:inline-flex;align-items:center;min-height:44px;color:#ffd2e7;text-decoration:underline}
