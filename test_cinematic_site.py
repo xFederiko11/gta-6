@@ -20,10 +20,15 @@ class CinematicTests(unittest.TestCase):
     def test_home_photos_are_light_local_attributed_and_distinct(self):
         root=Path('_site');page=(root/'index.html').read_text(encoding='utf-8')
         parser=Images();parser.feed(page)
-        self.assertEqual(len(parser.images),15)
+        self.assertEqual(len(parser.images),16)
         self.assertGreaterEqual(len({i['src'] for i in parser.images}),12)
         self.assertEqual(sum(i['loading']=='eager' for i in parser.images),1)
         self.assertEqual(parser.images[0]['fetchpriority'],'high')
+        self.assertIn(c.media_name('Vice_City_27.jpg',960),parser.images[0]['src'])
+        self.assertIn('Immagine promozionale: © Rockstar Games / Take-Two Interactive',page)
+        self.assertIn(c.MAGAZINE_SOURCE,parser.anchors)
+        self.assertLess(page.index('data-magazine-hero'),page.index('data-hero-slideshow'))
+        self.assertIn('data-hero-manual',page)
         for image in parser.images:
             self.assertIn('Rockstar Games',image['alt'])
             self.assertIn('srcset',image)
@@ -62,6 +67,18 @@ class CinematicTests(unittest.TestCase):
         self.assertNotIn('name="robots" content="noindex',body)
         sitemap=ET.parse(root/'sitemap.xml')
         self.assertIn(target,[x.text for x in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')])
+
+    def test_mobile_routes_and_home_assets_are_scoped(self):
+        page=Path('_site/index.html').read_text(encoding='utf-8')
+        routes=page.split('class="mag-routes"',1)[1].split('</nav>',1)[0]
+        self.assertEqual(routes.count('<a '),4)
+        for label,target,_ in c.TASKS:
+            self.assertIn(c.BASE+target,routes,label)
+        self.assertIn('home-magazine-v1.css?v=',page)
+        self.assertNotIn('home-magazine-v1.css?v=',(Path('_site')/'salvare-auto/index.html').read_text())
+        self.assertIn('data-magazine-photo-nav',page)
+        self.assertIn('data-magazine-search',page)
+        self.assertIn('id="ultimi-articoli"',page)
 
     def test_landing_pages_have_contextual_covers(self):
         for path in c.COVERS:

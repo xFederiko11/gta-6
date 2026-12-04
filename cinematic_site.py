@@ -121,47 +121,84 @@ def slideshow_data(url):
     return json.dumps(slides,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 
 
+# Existing responsive Rockstar original, not a purported gameplay screenshot.
+MAGAZINE_HERO = 'Vice_City_27.jpg'
+MAGAZINE_SOURCE = 'https://www.rockstargames.com/VI/media'
+
+TASKS = (
+    ('Guide','guide-e-tutorial/','M3 5.5C6 4 9 4.4 12 6v14c-3-1.6-6-2-9-.5z M21 5.5C18 4 15 4.4 12 6v14c3-1.6 6-2 9-.5z'),
+    ('Garage','garage-gratuiti/','M3 10l9-6 9 6v10H3z M6 20v-7h12v7 M6 16h12'),
+    ('Collezionabili','collezionabili/percorsi/','M12 3l2.4 5.8 6.3.6-4.8 4.1 1.5 6.2L12 16.4l-5.4 3.3 1.5-6.2-4.8-4.1 6.3-.6z'),
+    ('Trofei','trofei/','M8 3h8v6a4 4 0 0 1-8 0z M8 5H4v2a4 4 0 0 0 4 4 M16 5h4v2a4 4 0 0 1-4 4 M12 13v5 M8 21h8 M9 18h6'),
+)
+
+
+def magazine_hero(url, first_guide):
+    route_links = ''.join(
+        '<a href="'+escape(url(path),quote=True)+'"><svg aria-hidden="true" focusable="false" '
+        'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+        'stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg>'
+        '<span>'+label+'</span><span class="mag-route-arrow" aria-hidden="true">↗</span></a>'
+        for label,path,icon in TASKS)
+    return (
+        '<section class="mag-landing" data-magazine-hero aria-labelledby="mag-title">'
+        '<div class="mag-frame">'
+        '<figure class="mag-cover">'+image(MAGAZINE_HERO,url,eager=True,css='mag-cover-image',
+                                           sizes='(max-width: 720px) 100vw, 65vw')+
+        '<figcaption><strong>Vice City dopo il tramonto</strong>'
+        '<a href="'+MAGAZINE_SOURCE+'" rel="noopener noreferrer">Immagine promozionale: © Rockstar Games / Take-Two Interactive</a>'
+        '</figcaption></figure>'
+        '<div class="mag-intro"><p class="mag-kicker"><span></span> GUIDE INDIPENDENTI <b>·</b> PS5</p>'
+        '<h1 id="mag-title">GTA VI Italia <span>Gioca a modo tuo.</span></h1>'
+        '<p>Trova quello che ti serve per la prossima partita: guide semplici, passaggi chiari e fonti da controllare.</p>'
+        '<a class="mag-latest" href="#ultimi-articoli">Leggi le novità <span aria-hidden="true">↓</span></a>'
+        '</div></div></section>'
+        '<section class="mag-start ci-shell" aria-label="Vai dritto al punto">'
+        '<p>VAI DRITTO AL PUNTO</p><nav class="mag-routes" aria-label="Scorciatoie per giocare">'
+        +route_links+'</nav><div class="mag-first-guide">Una delle guide più utili: '
+        '<a href="'+url(first_guide)+'">Come salvare un’auto in GTA 6</a></div></section>')
+
+
+def photo_gallery(url):
+    initial=next(slide for slide in HERO_SLIDES if slide[0] == HERO)
+    return (
+        '<section class="mag-gallery ci-shell" aria-labelledby="mag-gallery-title"><div class="ci-heading">'
+        '<div><span class="ci-eyebrow">DENTRO LEONIDA</span><h2 id="mag-gallery-title">L’album di Rockstar</h2></div>'
+        '<a href="'+url('immagini-ufficiali/')+'">Sfoglia tutte le immagini ufficiali</a></div>'
+        '<div class="focus-hero" data-hero-slideshow data-hero-manual data-hero-initial="'+HERO+'" '
+        'role="group" aria-labelledby="mag-gallery-title" aria-roledescription="carosello fotografico">'+
+        image(HERO,url,css='ci-hero-image',sizes='(max-width: 700px) 100vw, 80vw')
+          .replace('data-promotional-media=', 'data-hero-active="true" data-promotional-media=')+
+        '<script type="application/json" id="hero-slides">'+slideshow_data(url)+'</script>'+
+        '<div class="ci-hero-shade"></div><div class="mag-gallery-caption ci-hero-bottom">'
+        '<div class="ci-slideshow-caption"><span data-hero-caption>'+escape(initial[1])+'</span>'
+        '<small>Immagini promozionali © Rockstar Games / Take-Two Interactive</small></div>'
+        '<div class="ci-slide-controls" data-hero-controls hidden aria-label="Comandi della presentazione">'
+        '<button type="button" data-hero-prev aria-label="Foto precedente">Indietro</button>'
+        '<span class="ci-slide-count" data-hero-count aria-live="off">'+str(HERO_SLIDES.index(initial)+1)+' / '+str(len(HERO_SLIDES))+'</span>'
+        '<button type="button" data-hero-next aria-label="Foto successiva">Avanti</button>'
+        '<button type="button" data-hero-toggle aria-label="Avvia la presentazione" aria-pressed="true">Avvia</button>'
+        '</div></div></div></section>')
+
+
 def home(guides, url):
-    count=len(json.loads(Path('data/trofei.json').read_text(encoding='utf-8'))['trophies'])
     by={g['id']:g for g in guides}
     first=by['registrare-auto-personale']['canonical_path']
     cash=by['soldi-facili-capitolo-1']['canonical_path']
-    out = ('<div class="cinema-home" data-cinematic-home><section class="focus-hero" aria-labelledby="focus-title" '
-           'data-hero-slideshow aria-roledescription="carosello fotografico">'+
-           image(HERO,url,eager=True,css='ci-hero-image',sizes='(max-width: 700px) 1300px, 100vw').replace('data-promotional-media=', 'data-hero-active="true" data-promotional-media=')+
-           '<script type="application/json" id="hero-slides">'+slideshow_data(url)+'</script>'+
-           '<div class="ci-hero-shade"></div><div class="ci-hero-inner ci-shell">'
-           '<span class="ci-eyebrow ci-hero-eyebrow">GTA VI ITALIA <span>PS5 · PS5 PRO</span></span>'
-           '<div class="ci-hero-copy"><p class="ci-overline">LA TUA GUIDA INDIPENDENTE</p>'
-           '<h1 id="focus-title" class="ci-hero-title">GTA VI,<br><em>passo per passo.</em></h1>'
-           '<p class="ci-hero-description">Trova un’auto, completa un trofeo o scopri un posto nuovo. '
-           'Le guide sono in italiano, con passaggi e fonti.</p>'
-           '<div class="ci-actions"><a class="ci-button" href="'+url(first)+'">Come salvare un’auto in GTA 6</a>'
-           '<a class="ci-button ci-button-ghost" href="#ultimi-articoli">Leggi le novità</a></div></div>'
-           '<div class="ci-hero-bottom"><div class="ci-slideshow-caption"><span data-hero-caption>Port Gellhorn · Il cielo si accende</span>'
-           '<small>Immagine ufficiale © Rockstar Games</small></div>'
-           '<div class="ci-slide-controls" data-hero-controls hidden aria-label="Comandi della presentazione">'
-           '<button type="button" data-hero-prev aria-label="Foto precedente">Indietro</button>'
-           '<span class="ci-slide-count" data-hero-count aria-live="off">1 / 20</span>'
-           '<button type="button" data-hero-next aria-label="Foto successiva">Avanti</button>'
-           '<button type="button" data-hero-toggle aria-label="Metti in pausa la presentazione" aria-pressed="false">Pausa</button>'
-           '</div></div></div></section>'
-           '<div class="ci-ticker"><div class="ci-shell"><span>Guide in italiano</span><i></i>'
-           f'<span>{count} trofei da scoprire</span><i></i><span>Immagini ufficiali Rockstar</span>'
-           '<a href="'+url('immagini-ufficiali/')+'">Sfoglia la raccolta</a></div></div>'
+    out = ('<div class="cinema-home" data-cinematic-home>'+magazine_hero(url,first)+
            '<section class="ci-section ci-shell" id="scegli"><div class="ci-heading">'
            '<div><span class="ci-eyebrow">SCEGLI LA TUA DIREZIONE</span><h2>Cosa vuoi fare in GTA VI?</h2></div>'
-           '<p>Scegli un obiettivo e apri la guida.</p></div>'
+           '<p>Tre modi per iniziare la prossima partita.</p></div>'
            '<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">')
     for tag,title,desc,path,name in [
-        ('GIOCARE','Guide pratiche','Soldi, auto e missioni spiegati passo per passo.', 'guide-e-tutorial/','Jason_and_Lucia_11.jpg'),
-        ('COMPLETARE','Trofei e platino','Checklist e requisiti per arrivare al platino.', 'trofei/','Jason_and_Lucia_09.jpg'),
+        ('CON FONTI','Non perdere la tua auto','Come capire se puoi tenerla e dove parcheggiarla.', 'salvare-auto/','Vice_City_24.jpg'),
+        ('VIDEO ORIGINALI','Segui un tutorial','Guarda i passaggi nel video originale del creator.', 'video-tutorial/','Jason_and_Lucia_09.jpg'),
         ('ESPLORARE','Scoperte community','Scopri cosa hanno trovato altri giocatori e quali prove ci sono.', 'scoperte/','Vice_City_06.jpg')]:
         out+=('<a class="focus-choice" href="'+url(path)+'"><div class="ci-choice-image">'+image(name,url)+
               '</div><div class="ci-choice-copy"><small>'+tag+'</small><strong>'+title+'</strong><span>'+desc+'</span></div></a>')
     out+=('</nav><p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>'
           '<section class="ci-feature ci-shell" aria-labelledby="ci-feature-title"><a class="ci-feature-art" href="'+url(ARTICLE)+'">'+
-          image('Vice_City_27.jpg',url)+'<span class="ci-photo-label">VIAGGIO FOTOGRAFICO · ROCKSTAR GAMES</span></a>'
+          image('Leonida_Keys_01.jpg',url)+'<span class="ci-photo-label">VIAGGIO FOTOGRAFICO · ROCKSTAR GAMES</span></a>'
           '<div class="ci-feature-copy"><span class="ci-eyebrow">DENTRO LEONIDA</span>'
           '<h2 id="ci-feature-title">VICE CITY È<br>SOLO L’INIZIO.</h2>'
           '<p>Dalle luci della città ai ponti delle Keys, fino alla vegetazione di Grassrivers. '
@@ -194,7 +231,7 @@ def home(guides, url):
               '<div class="ci-place-shade"></div><div class="ci-place-copy"><span>'+escape(kicker)+'</span><h3>'+title+'</h3>'
               '<p>'+escape(desc)+'</p><a class="ci-button ci-button-ghost" href="'+url(ARTICLE)+'#'+slug+'">Scopri '+title+'</a></div>'
               '<small class="ci-photo-label">Immagine ufficiale © Rockstar Games</small></section>')
-    out+=('</div></div></section><section class="ci-follow ci-shell">'+image('Jason_and_Lucia_16.jpg',url)+
+    out+=('</div></div></section>'+photo_gallery(url)+'<section class="ci-follow ci-shell">'+image('Jason_and_Lucia_16.jpg',url)+
           '<div class="ci-follow-shade"></div><div class="focus-x"><span class="ci-eyebrow">IL VIAGGIO CONTINUA</span>'
           '<h2>Una scoperta tira l’altra.</h2><p>Nuove guide, percorsi da provare e dettagli da condividere. '
           'Ritroviamoci anche su X.</p><a class="ci-button" href="https://x.com/xFederiko11" target="_blank" rel="noopener noreferrer">'
@@ -212,7 +249,9 @@ def enhance(page, path):
     page=page.replace('</head>',css+'</head>',1)
     if path == '':
         slide_version=hashlib.sha256(Path('site/assets/hero-slideshow.js').read_bytes()+Path('site/assets/hero-slideshow.css').read_bytes()).hexdigest()[:12]
-        page=page.replace('</head>',f'<link rel="stylesheet" href="{BASE}assets/hero-slideshow.css?v={slide_version}"></head>',1)
+        magazine=hashlib.sha256(Path('site/assets/home-magazine-v1.css').read_bytes()).hexdigest()[:12]
+        page=page.replace('</head>',f'<link rel="stylesheet" href="{BASE}assets/hero-slideshow.css?v={slide_version}">'
+                          f'<link rel="stylesheet" href="{BASE}assets/home-magazine-v1.css?v={magazine}"></head>',1)
         page=page.replace('</body>',f'<script src="{BASE}assets/cinematic-v3.js?v={digest}" defer></script>'
                           f'<script src="{BASE}assets/hero-slideshow.js?v={slide_version}" defer></script></body>',1)
     elif path in COVERS:

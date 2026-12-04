@@ -1,0 +1,58 @@
+/* GTA VI Italia / magazine home. No article styles or article media. */
+html[data-theme] body:has([data-magazine-hero]) .ed-nav-shortcuts{display:none}
+html[data-theme] body:has([data-magazine-hero]) .ed-nav-v3{border-bottom-color:#594260;background:#12101ff5}
+.mag-landing{width:min(94%,1400px);margin:clamp(.65rem,2.4vw,2.1rem) auto 0}
+.mag-frame{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);min-height:clamp(340px,34vw,520px);overflow:hidden;border:1px solid #67466e;border-radius:clamp(.75rem,2vw,1.5rem);isolation:isolate;background:#151123}
+.mag-intro{grid-area:1/1;position:relative;z-index:2;align-self:center;min-width:0;padding:clamp(1.35rem,4vw,4.2rem);color:#fff3fc}
+.mag-intro::before{content:"";position:absolute;z-index:-1;inset:-8% -10% -8% 0;background:radial-gradient(ellipse at 30% 67%,#50264655,transparent 71%);pointer-events:none}
+.mag-kicker{display:flex;align-items:center;gap:.45rem;margin:0 0 .82rem;color:#ffe1ed;font-size:clamp(.62rem,1.2vw,.78rem);font-weight:780;letter-spacing:.13em}
+.mag-kicker>span{display:inline-block;width:1.55rem;height:2px;background:#ff9bd1}
+.mag-kicker b{color:#f5aed6}
+.mag-intro h1,html[data-theme] .mag-intro h1{font-size:clamp(2.35rem,5.1vw,5.4rem);line-height:.98;font-weight:840;letter-spacing:-.06em;color:#fff4fb;margin:0 0 .65rem;text-wrap:balance}
+.mag-intro h1 span{display:block;color:#ffb6db;font-size:.57em;line-height:1.05;letter-spacing:-.03em;margin-top:.24em}
+.mag-intro>p:not(.mag-kicker){color:#f5e8f4;font-size:clamp(.94rem,1.4vw,1.1rem);line-height:1.55;max-width:36ch;margin:.5rem 0 .85rem}
+.mag-intro a.mag-latest,html[data-theme] .mag-intro a.mag-latest{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;color:#b9f4e3;font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+.mag-cover{grid-area:1/2;position:relative;min-width:0;margin:0;align-self:stretch}
+.mag-cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 43%}
+.mag-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#151123 0%,#15112364 12%,transparent 34%),linear-gradient(0deg,#100b1df2 0%,#100b1d0a 28%,transparent 53%)}
+.mag-cover figcaption{position:absolute;z-index:1;right:clamp(.95rem,2.8vw,2.8rem);left:clamp(1.3rem,9vw,9rem);bottom:clamp(.55rem,1.8vw,1.6rem);display:grid;gap:.16rem;line-height:1.25;text-shadow:0 2px 6px #000;color:#fff1fc;text-align:right}
+.mag-cover figcaption strong{font-size:clamp(.76rem,1.45vw,1rem);font-weight:780}
+.mag-cover figcaption a,html[data-theme] .mag-cover figcaption a{color:#f6deef;font-size:.72rem;text-decoration:underline;text-underline-offset:.18em}
+.mag-start{width:min(91%,1320px);margin:clamp(1rem,2.25vw,1.75rem) auto 0}
+.mag-start>p{margin:0 0 .45rem;color:var(--r-muted);font-size:.72rem;font-weight:840;letter-spacing:.13em}
+.mag-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.42rem,1.15vw,.85rem)}
+.mag-routes a,html[data-theme] .mag-routes a{display:flex;align-items:center;min-width:0;min-height:53px;gap:clamp(.32rem,1.2vw,.7rem);padding:.6rem clamp(.54rem,1.26vw,1rem);border:1px solid var(--r-line);border-radius:.7rem;background:var(--r-surface);color:var(--r-text);font-size:clamp(.85rem,1.4vw,1rem);font-weight:760;text-decoration:none}
+.mag-routes a:hover{border-color:var(--r-pink);background:var(--r-soft)}
+.mag-routes svg{width:1.26rem;height:1.26rem;flex:none;color:var(--r-pink)}
+.mag-route-arrow{display:inline-block;flex:0 0 .45rem;width:.45rem;height:.45rem;margin-left:auto;margin-right:.17rem;color:var(--r-muted);font-size:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.mag-first-guide{font-size:.84rem;line-height:1.38;color:var(--r-muted);margin:.42rem 0 0}
+.mag-first-guide a{display:inline-flex;align-items:center;min-height:44px;color:var(--r-pink);font-weight:760;text-underline-offset:.18em}
+html[data-theme] .mag-landing a:focus-visible,html[data-theme] .mag-start a:focus-visible{outline:2px solid #86eace;outline-offset:3px}
+.mag-gallery{margin-block:clamp(2rem,4vw,4rem)}
+.mag-gallery .ci-heading{margin-bottom:1rem}
+.cinema-home[data-cinematic-home] .focus-hero[data-hero-manual]{position:relative;display:block;height:clamp(224px,43vw,485px);min-height:0;border:1px solid var(--r-line);border-radius:.95rem;background:#120d20;isolation:isolate;overflow:hidden}
+.cinema-home[data-cinematic-home] .focus-hero[data-hero-manual] .ci-hero-shade{background:linear-gradient(0deg,#130d20fb,transparent 63%)}
+.mag-gallery-caption.ci-hero-bottom{position:absolute;bottom:0;left:0;padding:13px clamp(.7rem,2.5vw,1.5rem);box-sizing:border-box;min-height:0;background:#100b1d78}
+.cinema-home .ci-choice-copy>small,.cinema-home .archive-badge{align-self:start;width:fit-content;padding:.23rem .55rem;border:1px solid var(--r-line);border-radius:999px;color:var(--r-pink);background:var(--r-soft);font-weight:800;line-height:1.35}
+@media (max-width:720px){
+ .mag-frame{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(142px,43vw,245px) auto}
+ .mag-cover{grid-area:1/1}.mag-intro{grid-area:2/1;padding:.9rem 1rem .55rem}
+ .mag-cover-image{object-position:43% 46%}
+ .mag-cover::after{background:linear-gradient(0deg,#171222f8 0%,#15112340 44%,transparent 78%)}
+ .mag-cover figcaption{left:.75rem;right:.75rem;text-align:left}.mag-cover figcaption a{font-size:.66rem}
+ .mag-kicker{margin:0 0 .42rem}
+ .mag-intro h1,html[data-theme] .mag-intro h1{margin:0 0 .46rem}
+ .mag-intro>p:not(.mag-kicker){margin:.3rem 0 0}
+ .mag-routes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mag-routes a,html[data-theme] .mag-routes a{min-height:47px}
+ .mag-gallery .ci-heading{display:grid;gap:.35rem}
+ .mag-gallery-caption.ci-hero-bottom{display:grid;gap:.36rem}
+}
+@media (max-width:420px){
+ html[data-theme] body:has([data-magazine-hero]) .ed-nav-search span{display:inline}
+ html[data-theme] body:has([data-magazine-hero]) .ed-nav-search,
+ html[data-theme] body:has([data-magazine-hero]) .ed-nav-v3 .v-menu>summary{gap:.3rem;padding-inline:.46rem;font-size:.79rem}
+ html[data-theme] body:has([data-magazine-hero]) .ed-nav-v3 .v-brand strong{font-size:.76rem;white-space:normal;line-height:1.12}
+ .mag-routes svg{width:1rem;height:1rem}
+}
+@media (prefers-reduced-motion:reduce){.mag-landing *,.mag-start *{animation:none!important;transition:none!important}}

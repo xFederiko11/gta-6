@@ -6,13 +6,19 @@ import unittest
 SITE=Path("_site")
 
 class SimpleHomeTests(unittest.TestCase):
-    def test_three_immediate_destinations_without_public_operations(self):
+    def test_four_immediate_destinations_without_public_operations(self):
         page=(SITE/"index.html").read_text(encoding="utf-8")
-        self.assertIn('id="focus-title"',page)
+        self.assertIn('id="mag-title"',page)
+        self.assertIn('data-magazine-hero',page)
         self.assertEqual(len(re.findall(r"<h1(?:\s|>)",page)),1)
         self.assertEqual(page.count('class="focus-choice"'),3)
-        self.assertIn("Guide pratiche",page)
-        self.assertIn("Trofei e platino",page)
+        routes=page.split('class="mag-routes"',1)[1].split('</nav>',1)[0]
+        self.assertEqual(routes.count('<a '),4)
+        for label,target in (("Guide","guide-e-tutorial/"),("Garage","garage-gratuiti/"),
+                             ("Collezionabili","collezionabili/percorsi/"),("Trofei","trofei/")):
+            self.assertIn(">"+label+"</span>",routes)
+            self.assertIn('/gta-6/'+target,routes)
+        self.assertIn("data-hero-manual",page)
         self.assertIn("Scoperte community",page)
         self.assertIn("/gta-6/guide-e-tutorial/",page)
         self.assertIn("/gta-6/trofei/",page)
