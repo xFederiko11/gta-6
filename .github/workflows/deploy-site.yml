@@ -730,8 +730,11 @@ jobs:
                       if attempt==5: raise
                       time.sleep(10)
           homepage=fetch('')
-          assert 'id="focus-title"' in homepage
+          assert 'data-magazine-hero' in homepage and 'id="mag-title"' in homepage
+          assert 'home-magazine-v1.css?v=' in homepage and 'class="mag-routes"' in homepage
+          assert homepage.count('class="mag-route-arrow"')==4
           assert homepage.count('class="focus-choice"')==3
+          assert 'data-hero-manual' in homepage and 'id="mag-gallery-title"' in homepage
           assert 'site-focus-v1.css?v=' in homepage
           assert 'class="social-home-rail"' not in homepage
           assert 'class="v-photo-hub-invite"' not in homepage
