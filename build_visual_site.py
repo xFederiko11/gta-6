@@ -950,7 +950,7 @@ def main():
     original_patch_sources=site_info.sources_for
     site_info.sources_for=lambda path: original_patch_sources(path)+(('patch_archive_v1.py','patch_observations_v1.py','data/patches_v1.json','site/assets/editorial-articles.css') if path.startswith('patch/') else ())
     original_garage_sources=site_info.sources_for
-    site_info.sources_for=lambda path: original_garage_sources(path)+(('garage_guides_v1.py','site/assets/vehicle-finder-v1.css') if path.startswith(garage_guides.PATH) else ())
+    site_info.sources_for=lambda path: original_garage_sources(path)+(('garage_guides_v1.py','site/assets/vehicle-finder-v1.css') if path.startswith(garage_guides.PATH) else ()) + (('site/assets/thompson-ocean-beach-map.svg','site/assets/vehicle-finder-v1.js') if path==garage_guides.STORY+'thompson-court/' else ())
     site_info.last_modified_at.cache_clear()
     legacy.layout=layout
     from community_discovery_v2 import render as community_render

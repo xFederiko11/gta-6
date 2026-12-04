@@ -261,14 +261,28 @@ def story_detail(base,row):
                     ("SNIR · sblocco del garage, 13:30 (in francese)",walkthrough_ref)]
         index=source_index(sources)
         body+='<p class="vc-check"><strong>Sulla mappa:</strong> dopo Company Cars, apri il messaggio di Valentina. Il segnaposto «Thompson Court Garage» indica il garage a Ocean Beach. '+citation(index,pin_ref)+'</p>'
-        body+=('<section class="vc-garage-map" data-garage-map-opt-in="thompson-court" aria-labelledby="thompson-court-map-title">'
-               '<h2 id="thompson-court-map-title">Mappa di Thompson Court</h2>'
-               '<p>Il pin community indica la zona del garage, non l’ingresso esatto. Nel gioco segui il segnaposto di Valentina. La mappa esterna si carica solo quando premi il pulsante.</p>'
-               '<button type="button" data-garage-map-load aria-controls="thompson-court-map" aria-expanded="false" hidden>Carica mappa del garage</button>'
-               '<div id="thompson-court-map" data-garage-map-slot></div>'
-               '<p>'+ref(map_link,"Apri la mappa nel sito originale ↗")+' · '+citation(index,capture_ref,"Vedi il segnaposto nel gioco")+' · '+
+        body+=('<section class="vc-garage-map" data-focused-garage-map="thompson-court" aria-labelledby="thompson-court-map-title">'
+               '<h2 id="thompson-court-map-title">Dov’è Thompson Court</h2>'
+               '<p>Un solo pin, a Ocean Beach. Indica il garage, non la serranda esatta: nel gioco segui il segnaposto di Valentina.</p>'
+               '<div class="vc-focused-map-view">'
+               '<svg id="thompson-court-map" viewBox="0 0 680 400" role="img" aria-labelledby="thompson-map-label thompson-map-desc">'
+               '<title id="thompson-map-label">Thompson Court Garage, Ocean Beach</title>'
+               '<desc id="thompson-map-desc">Mappa locale. Il solo pin rosa segna il garage, nell’isolato a ovest della costa.</desc>'
+               '<image width="680" height="400" href="'+e(base+'assets/thompson-ocean-beach-map.svg')+'"/>'
+               '<g data-map-pin="garage-011" transform="translate(340 200)" aria-hidden="true">'
+               '<path d="M0 0c-8-12-19-24-19-37a19 19 0 0 1 38 0C19-24 8-12 0 0Z" fill="#ed5ead" stroke="#181925" stroke-width="3"/>'
+               '<circle cy="-36" r="6.5" fill="#181925"/></g></svg>'
+               '<span class="vc-map-place">Ocean Beach · Vice Beach</span></div>'
+               '<div class="vc-map-controls" role="group" aria-label="Zoom mappa Thompson Court" data-focus-controls hidden>'
+               '<button type="button" data-focus-zoom="out" aria-controls="thompson-court-map">− <span>Riduci</span></button>'
+               '<button type="button" data-focus-zoom="in" aria-controls="thompson-court-map">+ <span>Ingrandisci</span></button>'
+               '<button type="button" data-focus-zoom="reset" aria-controls="thompson-court-map">Ripristina</button>'
+               '<output class="vc-map-level" data-focus-level aria-live="polite">Zoom 1×</output></div>'
+               '<p>'+ref(map_link,"Apri la mappa completa sul sito originale")+' · '+citation(index,capture_ref,"Vedi il segnaposto nel gioco")+' · '+
                citation(index,walkthrough_ref,"Video in francese: sblocco, 13:30")+'</p>'
-               '<small>Dati community: Open GTA 6 Maps (fbritoferreira), CC BY 4.0. Immagini della mappa © dei rispettivi titolari. '+citation(index,map_ref)+'</small></section>')
+               '<small>Dati di Open GTA 6 Map (fbritoferreira), ritagliati e ridisegnati; '
+               '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. '
+               +citation(index,map_ref)+'</small></section>')
         rows=(
             ("Inizia al Y Hotel","Quando compare l’obiettivo di parlare al concierge nel Capitolo 4, vai nella hall e parla con Santino.","Parte la missione Company Cars.",mission_ref),
             ("Scegli le due auto","Da Status Auto Imports scegli un’auto per Lucia e una per Jason. Poi torna al Y Hotel.","La missione si chiude al ritorno in hotel.",mission_ref),
