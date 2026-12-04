@@ -1,4 +1,5 @@
 """Check source-only garage content and canonical production output."""
+import re
 import unittest
 from pathlib import Path
 from garage_guides_v1 import PATH,SOUTH,DOMESTIC,STORY,VANESSA,BUY,pages,SOUTH_MEDIA,MEDIA_REGISTRY
@@ -70,4 +71,51 @@ class GarageGuidesTests(unittest.TestCase):
             self.assertIn('value="'+code+'"',(ROOT/path/"index.html").read_text())
         for path in ("salvare-auto/","guide-e-tutorial/","auto-speciali/","veicoli/",VANESSA,BUY):
             self.assertIn(BASE+PATH,(ROOT/path/"index.html").read_text())
+    def test_thompson_visual_uses_reviewed_pin_with_click_only_map(self):
+        path=STORY+"thompson-court/"
+        rendered=next(body for page,_,_,body,_ in pages(BASE) if page==path)
+        top=rendered.split('id="procedura"',1)[0]
+        self.assertIn("Ocean Beach, Vice Beach",top)
+        self.assertIn("messaggio di Valentina",top)
+        self.assertIn("Thompson Court Garage»",top)
+        self.assertIn('data-garage-map-opt-in="thompson-court"',top)
+        self.assertIn('aria-controls="thompson-court-map" aria-expanded="false" hidden',top)
+        self.assertIn('id="thompson-court-map" data-garage-map-slot',top)
+        self.assertIn("CC BY 4.0",top)
+        self.assertIn("non l’ingresso esatto",top)
+        self.assertNotIn("Foto originale",rendered)
+        self.assertNotIn('data-vc-code-value',rendered)
+        self.assertIn("Status Auto Imports",rendered)
+        self.assertIn("Santino",rendered)
+        refs=rendered.split('id="fonti"',1)[1]
+        self.assertIn("https://fbritoferreira.github.io/gta6/?id=garage-011",top)
+        self.assertIn("https://github.com/fbritoferreira/gta6",refs)
+        self.assertIn("La mappa esterna si carica solo quando premi il pulsante.",top)
+        self.assertIn("https://alcasthq.com/gta-6-garages/#thompson-court-garage",refs)
+        self.assertIn("https://www.gtabase.com/gta-6/missions/company-cars",refs)
+        self.assertIn("watch?v=jlSCwbYUfpM&amp;t=810s",refs)
+        self.assertIn("Video in francese: sblocco, 13:30",top)
+        self.assertNotIn("<iframe",rendered)
+        self.assertNotIn("embed=1",rendered)
+
+    def test_sources_are_single_deduplicated_and_numbered_with_valid_targets(self):
+        for path,_,_,body,kind in pages(BASE):
+            if path==SOUTH or kind!="Article":
+                continue
+            with self.subTest(path=path):
+                self.assertEqual(body.count('id="fonti"'),1)
+                content,sources=body.split('id="fonti"',1)
+                self.assertNotIn("Fonte e dettagli originali",content)
+                self.assertEqual(sources.count('class="vc-source-list"'),1)
+                urls=re.findall(r'<li id="garage-source-[0-9]+"><a href="([^"]+)',sources)
+                self.assertEqual(len(urls),len(set(urls)))
+                for ref in re.findall(r'href="#(garage-source-[0-9]+)"',content):
+                    self.assertEqual(sources.count('id="'+ref+'"'),1)
+        south=next(body for path,_,_,body,_ in pages(BASE) if path==SOUTH)
+        for key,row in SOUTH_MEDIA.items():
+            if row["kind"]=="community_map_location_link":
+                self.assertIn('data-southside-map-pin="'+key+'"',south)
+                self.assertIn('href="'+row["source_url"]+'"',south)
+        self.assertEqual(set(re.findall(r'data-youtube-start="([0-9]+)"',south)),{"6","70","172","294","255","323"})
+
 if __name__=="__main__":unittest.main()
