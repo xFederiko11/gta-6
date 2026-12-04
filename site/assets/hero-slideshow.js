@@ -47,7 +47,8 @@ if (typeof document !== 'undefined') (() => {
   let position = -1;
   let active = 0;
   let busy = false;
-  let paused = reducedMotion.matches;
+  const manualStart = hero.hasAttribute('data-hero-manual');
+  let paused = manualStart || reducedMotion.matches;
   let hovered = false;
   let focused = false;
   let rotationRequested = false;
@@ -67,12 +68,16 @@ if (typeof document !== 'undefined') (() => {
     hero.dataset.heroPlaying = String(canPlay());
   }
   function updateToggle() {
-    toggle.textContent = paused ? 'Riprendi' : 'Pausa';
+    toggle.textContent = paused ? (manualStart ? 'Avvia' : 'Riprendi') : 'Pausa';
     toggle.setAttribute('aria-pressed', String(paused));
     toggle.setAttribute('aria-label', paused ? 'Avvia la presentazione' : 'Metti in pausa la presentazione');
   }
   function upcoming() {
-    if (position + 1 >= history.length) history.push(nextInDeck());
+    if (position + 1 >= history.length) {
+      let candidate = nextInDeck();
+      if (candidate === history[position]) candidate = nextInDeck();
+      history.push(candidate);
+    }
     return history[position + 1];
   }
   function preload() {
@@ -181,5 +186,17 @@ if (typeof document !== 'undefined') (() => {
   }
   controls.hidden = false;
   updateToggle();
-  go(1);
+  if (manualStart) {
+    // The magazine cover is fixed. This lower photo album starts only on request.
+    const index = slides.findIndex(slide => slide.name === hero.dataset.heroInitial);
+    if (index >= 0) {
+      history.push(index);
+      position = 0;
+      hero.dataset.heroIndex = String(index);
+      hero.dataset.heroName = slides[index].name;
+      first.style.setProperty('--hero-position', slides[index].position);
+    }
+    prev.disabled = true;
+    schedule();
+  } else go(1);
 })();

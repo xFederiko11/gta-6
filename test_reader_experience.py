@@ -379,25 +379,29 @@ def browser_qa():
                             assert heading and cover and cover['y'] >= heading['y']+heading['height']-1
                         if width in (390,1440):
                             page.screenshot(path=str(out/('patch-'+path.strip('/').replace('/','-')+'-'+str(width)+'.png')),full_page=True,animations='disabled')
-                    if path=='' and width==1440:
-                        # The actual desktop hero must be centered, without the
-                        # old 13% horizontal shift, and advance automatically.
-                        hero=page.locator('[data-hero-slideshow]')
-                        page.wait_for_function(
-                            "() => !!document.querySelector('[data-hero-slideshow]')?.dataset.heroIndex",
-                            timeout=10000)
-                        position=page.locator('.ci-hero-image[data-hero-active="true"]').evaluate(
-                            "(img) => getComputedStyle(img).objectPosition")
-                        self_center=position in ('50% 50%', 'center center')
-                        assert self_center,(position,'desktop photo not centered')
-                        translation=page.locator('.ci-hero-image[data-hero-active="true"]').evaluate(
-                            "(img) => getComputedStyle(img).transform")
-                        assert translation=='none',(translation,'desktop photo shifted')
-                        old_index=hero.get_attribute('data-hero-index')
-                        page.mouse.move(0,0)
-                        page.wait_for_function(
-                            "old => document.querySelector('[data-hero-slideshow]')?.dataset.heroIndex !== old",
-                            arg=old_index,timeout=6000)
+                    if path=='' and width in (320,390,1440):
+                        # The cover is a single credited picture; the lower album is manual.
+                        cover=page.locator('[data-magazine-hero] img.mag-cover-image')
+                        assert cover.count()==1 and cover.is_visible()
+                        assert 'f0725fd61298ccfe7de3' in cover.get_attribute('src')
+                        assert cover.evaluate('(img) => getComputedStyle(img).objectPosition')==(
+                            '50% 43%' if width==1440 else '43% 46%')
+                        assert cover.evaluate('(img) => getComputedStyle(img).transform')=='none'
+                        route=page.locator('.mag-routes > a')
+                        assert route.count()==4 and all(l.bounding_box()['height']>=44 for l in route.all())
+                        for label in ('Guide','Garage','Collezionabili','Trofei'):
+                            assert page.locator('.mag-routes').get_by_role('link',name=label,exact=True).is_visible()
+                        search=page.get_by_role('link',name='Cerca una guida')
+                        assert search.is_visible() and search.bounding_box()['height']>=44
+                        menu=page.locator('header .v-menu > summary')
+                        assert menu.is_visible()
+                        menu.focus(); page.keyboard.press('Enter')
+                        assert page.get_by_role('navigation',name='Tutte le sezioni').is_visible()
+                        page.keyboard.press('Enter')
+                        assert not page.get_by_role('navigation',name='Tutte le sezioni').is_visible()
+                        gallery=page.locator('[data-hero-slideshow]')
+                        assert gallery.get_attribute('data-hero-playing')=='false'
+                        assert gallery.bounding_box()['y']>cover.bounding_box()['y']+cover.bounding_box()['height']
                     if path=='hdr-oled/lg-oled-c4/':
                         assert page.locator('[data-hdr-tv-reference="lg-oled-c4"]').count()==1
                         assert page.locator('.hdr-tv-settings-table tbody tr').count()==11
@@ -949,11 +953,10 @@ def browser_qa():
                         print('HERO_CROSSFADE_OK',width,flush=True)
                         page.get_by_role('button',name='Foto precedente',exact=True).click()
                         page.wait_for_function("name => document.querySelector('[data-hero-slideshow]').dataset.heroName === name",arg=original)
-                        page.locator('[data-hero-toggle]').click()
                         assert page.locator('[data-hero-toggle]').get_attribute('aria-pressed')=='true'
                         assert page.locator('[data-hero-slideshow]').get_attribute('data-hero-playing')=='false'
                         page.locator('[data-hero-toggle]').click()
-                        assert page.locator('[data-hero-slideshow]').get_attribute('data-hero-playing')=='true'
+                        page.wait_for_function("document.querySelector('[data-hero-slideshow]').dataset.heroPlaying === 'true'")
                         if width==1440:
                             page.wait_for_function("name => document.querySelector('[data-hero-slideshow]').dataset.heroName !== name",arg=original,timeout=14000)
                             page.emulate_media(reduced_motion='reduce')
