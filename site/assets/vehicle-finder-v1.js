@@ -80,34 +80,22 @@
   view();
 })();
 
-// Thompson Court: display the local map even without scripts, then enhance zoom.
+// Keep geographic context on first paint; offer a closer view of the same pin.
 document.querySelectorAll('[data-focused-garage-map]').forEach((section)=>{
   const svg=section.querySelector('svg');
   const controls=section.querySelector('[data-focus-controls]');
   if(!svg||!controls)return;
-  const levels=[1,1.35,1.8];
-  const buttons={};
-  controls.querySelectorAll('[data-focus-zoom]').forEach((button)=>{
-    buttons[button.dataset.focusZoom]=button;
-  });
-  const output=controls.querySelector('[data-focus-level]');
-  let level=0;
-  function render(){
-    const z=levels[level], w=680/z, h=400/z;
-    svg.setAttribute('viewBox',[(680-w)/2,(400-h)/2,w,h].join(' '));
-    buttons.out.setAttribute('aria-disabled',String(level===0));
-    buttons.in.setAttribute('aria-disabled',String(level===levels.length-1));
-    buttons.reset.setAttribute('aria-disabled',String(level===0));
-    output.textContent='Zoom '+new Intl.NumberFormat('it').format(z)+'×';
-  }
+  const area=svg.getAttribute('viewBox');
+  const views={area,detail:'226 147 488 325.333'};
   controls.addEventListener('click',(event)=>{
-    const button=event.target.closest('[data-focus-zoom]');
-    if(!button||button.getAttribute('aria-disabled')==='true')return;
-    if(button.dataset.focusZoom==='in')level+=1;
-    else if(button.dataset.focusZoom==='out')level-=1;
-    else level=0;
-    render();
+    const button=event.target.closest('button[data-map-view]');
+    if(!button||!controls.contains(button))return;
+    const view=views[button.dataset.mapView];
+    if(!view)return;
+    svg.setAttribute('viewBox',view);
+    for(const choice of controls.querySelectorAll('button[data-map-view]')){
+      choice.setAttribute('aria-pressed',String(choice===button));
+    }
   });
-  render();
   controls.hidden=false;
 });
