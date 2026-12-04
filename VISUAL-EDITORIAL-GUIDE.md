@@ -28,6 +28,12 @@ Ogni immagine deve aiutare a riconoscere una posizione, un menu, un oggetto o un
 
 Il testo resta leggibile senza JavaScript e gli spoiler rimangono apribili con i controlli nativi. Le immagini sotto la prima schermata sono caricate in modo differito. Le mappe vanno raggruppate vicino alle istruzioni di posizione, con didascalie e apertura ingrandita; evitare duplicati decorativi.
 
+## Mappa e immagine di apertura delle guide di posizione
+
+- Mostrare subito una mappa centrata sulla destinazione, con un solo segnaposto della guida. Nessuna icona estranea. Zoom e ripristino non spostano il punto; indicare quando il segnaposto non identifica la porta o l'ingresso preciso.
+- Per la copertina, cercare prima una schermata autentica e utilizzabile dello stesso garage, veicolo o luogo della guida. Verificare che il soggetto sia riconoscibile e registrare origine e autorizzazione; credito e link non sostituiscono il permesso. Non usare foto di altri luoghi, fotogrammi non autorizzati o immagini IA al loro posto.
+- Se la cattura manca, segnare la copertina come incompleta: la mappa, una schermata di un sito o un artwork promozionale non contano come foto del soggetto. All'approvazione della cattura usare lo stesso asset per la pagina e le sue anteprime di condivisione.
+
 ## Standard fotografico: cinque immagini contestuali quando disponibili
 
 L'obiettivo di qualita' e' **almeno cinque immagini uniche, pertinenti e verificabili per guida**, senza duplicati decorativi. L'ordine consigliato per un tutorial con posizione e' (1) mappa autentica del punto, (2) ingresso o riferimento in gioco, (3) azione/controllo o menu, (4) risultato o bottino, (5) conferma finale/salvataggio. Per le altre guide adattare il percorso visuale all'azione reale, senza inventare mappe o screenshot.

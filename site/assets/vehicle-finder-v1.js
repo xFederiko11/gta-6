@@ -80,28 +80,34 @@
   view();
 })();
 
-// Garage maps are independent of vehicle search and never preload an embed.
-document.querySelectorAll('[data-garage-map-opt-in="thompson-court"]').forEach((section)=>{
-  const button=section.querySelector('[data-garage-map-load]');
-  const slot=section.querySelector('[data-garage-map-slot]');
-  if(!button||!slot)return;
-  button.hidden=false;
-  button.addEventListener('click',()=>{
-    const active=slot.querySelector('iframe');
-    if(active){
-      active.remove();
-      button.textContent='Carica mappa del garage';
-      button.setAttribute('aria-expanded','false');
-      return;
-    }
-    const frame=document.createElement('iframe');
-    frame.className='vc-garage-map-frame';
-    frame.title='Mappa community di Thompson Court Garage, Ocean Beach';
-    frame.referrerPolicy='no-referrer';
-    frame.setAttribute('sandbox','allow-scripts allow-same-origin');
-    frame.src='https://fbritoferreira.github.io/gta6/?embed=1&id=garage-011';
-    slot.append(frame);
-    button.textContent='Chiudi mappa del garage';
-    button.setAttribute('aria-expanded','true');
+// Thompson Court: display the local map even without scripts, then enhance zoom.
+document.querySelectorAll('[data-focused-garage-map]').forEach((section)=>{
+  const svg=section.querySelector('svg');
+  const controls=section.querySelector('[data-focus-controls]');
+  if(!svg||!controls)return;
+  const levels=[1,1.35,1.8];
+  const buttons={};
+  controls.querySelectorAll('[data-focus-zoom]').forEach((button)=>{
+    buttons[button.dataset.focusZoom]=button;
   });
+  const output=controls.querySelector('[data-focus-level]');
+  let level=0;
+  function render(){
+    const z=levels[level], w=680/z, h=400/z;
+    svg.setAttribute('viewBox',[(680-w)/2,(400-h)/2,w,h].join(' '));
+    buttons.out.setAttribute('aria-disabled',String(level===0));
+    buttons.in.setAttribute('aria-disabled',String(level===levels.length-1));
+    buttons.reset.setAttribute('aria-disabled',String(level===0));
+    output.textContent='Zoom '+new Intl.NumberFormat('it').format(z)+'×';
+  }
+  controls.addEventListener('click',(event)=>{
+    const button=event.target.closest('[data-focus-zoom]');
+    if(!button||button.getAttribute('aria-disabled')==='true')return;
+    if(button.dataset.focusZoom==='in')level+=1;
+    else if(button.dataset.focusZoom==='out')level-=1;
+    else level=0;
+    render();
+  });
+  render();
+  controls.hidden=false;
 });
