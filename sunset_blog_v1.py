@@ -167,7 +167,7 @@ def inject(page,path,digest,catalog=None):
     if path=="":
         start=page.index(HOME_START)
         stop=page.rindex('</div>',start,page.index('</main>',start))
-        # Preserve the full-width photographic hero and ticker unchanged.
+        # Keep the static cover and task shortcuts full-width, before the sidebar.
         return page[:start]+wrap(page[start:stop],path,home=True,track=track)+page[stop:]
     if eligible(path,page):
         start=page.index(MAIN)+len(MAIN)
@@ -233,7 +233,9 @@ def apply(root=ROOT):
 
 def verify(root=ROOT):
     home=(root/"index.html").read_text(encoding="utf-8")
-    assert home.index('data-hero-slideshow')<home.index('data-sunset-layout')<home.index('id="scegli"')
+    assert (home.index('data-magazine-hero')<home.index('class="mag-routes"')<
+            home.index('data-sunset-layout')<home.index('id="scegli"')<home.index('data-hero-slideshow'))
+    assert 'data-hero-manual' in home
     guides=json.loads(Path("data/guide.json").read_text(encoding="utf-8"))["guides"]
     guides+=json.loads(Path("data/visual_guides.json").read_text(encoding="utf-8"))["guides"]
     paths=[g.get("canonical_path") or "guide-e-tutorial/"+g["id"]+"/" for g in guides]
