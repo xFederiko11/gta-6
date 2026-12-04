@@ -24,7 +24,7 @@ html[data-theme] body:has([data-magazine-hero]) .ed-nav-v3{border-bottom-color:#
 .mag-routes a,html[data-theme] .mag-routes a{display:flex;align-items:center;min-width:0;min-height:53px;gap:clamp(.32rem,1.2vw,.7rem);padding:.6rem clamp(.54rem,1.26vw,1rem);border:1px solid var(--r-line);border-radius:.7rem;background:var(--r-surface);color:var(--r-text);font-size:clamp(.85rem,1.4vw,1rem);font-weight:760;text-decoration:none}
 .mag-routes a:hover{border-color:var(--r-pink);background:var(--r-soft)}
 .mag-routes svg{width:1.26rem;height:1.26rem;flex:none;color:var(--r-pink)}
-.mag-route-arrow{font-size:.82rem;margin-left:auto;color:var(--r-muted)}
+.mag-route-arrow{display:inline-block;flex:0 0 .45rem;width:.45rem;height:.45rem;margin-left:auto;margin-right:.17rem;color:var(--r-muted);font-size:0;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
 .mag-first-guide{font-size:.84rem;line-height:1.38;color:var(--r-muted);margin:.42rem 0 0}
 .mag-first-guide a{display:inline-flex;align-items:center;min-height:44px;color:var(--r-pink);font-weight:760;text-underline-offset:.18em}
 html[data-theme] .mag-landing a:focus-visible,html[data-theme] .mag-start a:focus-visible{outline:2px solid #86eace;outline-offset:3px}
