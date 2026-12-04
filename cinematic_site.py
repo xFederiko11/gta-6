@@ -132,12 +132,12 @@ def home(guides, url):
            '<script type="application/json" id="hero-slides">'+slideshow_data(url)+'</script>'+
            '<div class="ci-hero-shade"></div><div class="ci-hero-inner ci-shell">'
            '<span class="ci-eyebrow ci-hero-eyebrow">GTA VI ITALIA <span>PS5 · PS5 PRO</span></span>'
-           '<div class="ci-hero-copy"><p class="ci-overline">OGNI STRADA, UNA POSSIBILITÀ.</p>'
-           '<h1 id="focus-title" class="ci-hero-title">LEONIDA.<br><em>A MODO TUO.</em></h1>'
-           '<p class="ci-hero-description">La prossima auto. Il prossimo obiettivo. La prossima scoperta.<br>'
-           'Trova la tua strada in GTA VI, una guida alla volta.</p>'
+           '<div class="ci-hero-copy"><p class="ci-overline">LA TUA GUIDA INDIPENDENTE</p>'
+           '<h1 id="focus-title" class="ci-hero-title">GTA VI,<br><em>passo per passo.</em></h1>'
+           '<p class="ci-hero-description">Trova un’auto, completa un trofeo o scopri un posto nuovo. '
+           'Le guide sono in italiano, con passaggi e fonti.</p>'
            '<div class="ci-actions"><a class="ci-button" href="'+url(first)+'">Come salvare un’auto in GTA 6</a>'
-           '<a class="ci-button ci-button-ghost" href="#esplora">Esplora Leonida</a></div></div>'
+           '<a class="ci-button ci-button-ghost" href="#ultimi-articoli">Leggi le novità</a></div></div>'
            '<div class="ci-hero-bottom"><div class="ci-slideshow-caption"><span data-hero-caption>Port Gellhorn · Il cielo si accende</span>'
            '<small>Immagine ufficiale © Rockstar Games</small></div>'
            '<div class="ci-slide-controls" data-hero-controls hidden aria-label="Comandi della presentazione">'
@@ -151,12 +151,12 @@ def home(guides, url):
            '<a href="'+url('immagini-ufficiali/')+'">Sfoglia la raccolta</a></div></div>'
            '<section class="ci-section ci-shell" id="scegli"><div class="ci-heading">'
            '<div><span class="ci-eyebrow">SCEGLI LA TUA DIREZIONE</span><h2>Cosa vuoi fare in GTA VI?</h2></div>'
-           '<p>Un obiettivo preciso o la voglia di lasciarti sorprendere.<br>Parti da qui.</p></div>'
+           '<p>Scegli un obiettivo e apri la guida.</p></div>'
            '<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">')
     for tag,title,desc,path,name in [
-        ('PASSA ALL’AZIONE','Guide pratiche','Soldi, auto e missioni. Trova il prossimo passo.', 'guide-e-tutorial/','Jason_and_Lucia_11.jpg'),
-        ('PUNTA PIÙ IN ALTO','Trofei e platino','La tua roadmap, i requisiti e le checklist.', 'trofei/','Jason_and_Lucia_09.jpg'),
-        ('SEGUI LA CURIOSITÀ','Scoperte community','Idee e segnalazioni dei giocatori, con fonte e stato della verifica.', 'scoperte/','Vice_City_06.jpg')]:
+        ('GIOCARE','Guide pratiche','Soldi, auto e missioni spiegati passo per passo.', 'guide-e-tutorial/','Jason_and_Lucia_11.jpg'),
+        ('COMPLETARE','Trofei e platino','Checklist e requisiti per arrivare al platino.', 'trofei/','Jason_and_Lucia_09.jpg'),
+        ('ESPLORARE','Scoperte community','Scopri cosa hanno trovato altri giocatori e quali prove ci sono.', 'scoperte/','Vice_City_06.jpg')]:
         out+=('<a class="focus-choice" href="'+url(path)+'"><div class="ci-choice-image">'+image(name,url)+
               '</div><div class="ci-choice-copy"><small>'+tag+'</small><strong>'+title+'</strong><span>'+desc+'</span></div></a>')
     out+=('</nav><p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>'

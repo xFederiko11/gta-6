@@ -1,7 +1,6 @@
 /* Un solo obiettivo chiaro su ogni pagina trofeo. No falsi screenshot. */
-body:has(.trophy-guide-flow) .v-nav,
-body:has(.trophy-guide-flow) .v-menu,
-body:has(.trophy-guide-flow) .v-x-link,
+/* Keep the new site menu available on individual trophy pages. */
+body:has(.trophy-guide-flow) .v-header:not(.ed-nav-v3) :is(.v-nav,.v-menu,.v-x-link),
 body:has(.trophy-guide-flow) .v-spoiler-inner>p,
 body:has(.trophy-guide-flow) .breadcrumbs,
 body:has(.trophy-guide-flow) .page-meta {display:none!important}

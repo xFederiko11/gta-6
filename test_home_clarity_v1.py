@@ -32,6 +32,23 @@ class SimpleHomeTests(unittest.TestCase):
         self.assertNotIn("data-admin",page)
         self.assertIn("rel=\"canonical\"",page)
 
+    def test_task_navigation_and_search_on_home_and_articles(self):
+        from navigation_v3 import MENU, SEARCH
+        for path in ("index.html", "articoli/index.html", "guide-e-tutorial/index.html"):
+            page = (SITE / path).read_text(encoding="utf-8")
+            self.assertEqual(page.count('id="ed-site-menu"'), 1)
+            self.assertIn(f'href="https://xfederiko11.github.io/gta-6/{SEARCH}"', page)
+            self.assertIn('aria-label="Cerca una guida"', page)
+            self.assertIn('class="r-theme-control"', page)
+            self.assertNotIn('data-ed-appearance', page)
+            self.assertNotIn('aria-label="Navigazione mobile"', page)
+            for title, items in MENU:
+                self.assertIn(title, page)
+                for _, target in items:
+                    self.assertIn(f'href="https://xfederiko11.github.io/gta-6/{target}"', page)
+        index = (SITE / "articoli/index.html").read_text(encoding="utf-8")
+        self.assertEqual(index.count('id="cerca-nel-sito"'), 1)
+
     def test_chronology_and_strict_glitch_archive(self):
         from article_chronology_v1 import inventory,GLITCH,PAGE_SIZE,specs,tree,taxonomy,BASE,CATALOG
         rows=inventory()

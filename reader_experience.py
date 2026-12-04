@@ -197,7 +197,9 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
     page = page.replace('<html lang="it">', '<html lang="it" data-theme="auto">', 1)
     page = page.replace('<head>', '<head>'+BOOT+gsc_verification_meta(gsc_token), 1)
     page = page.replace('</head>', f'<meta name="reader-version" content="{VERSION}"><link rel="stylesheet" href="{BASE}assets/reader-theme.css?v={version}"></head>', 1)
-    if '<div class="wrap v-spoiler-inner">' in page:
+    if '<div data-ed-appearance></div>' in page:
+        page = page.replace('<div data-ed-appearance></div>', CONTROLS, 1)
+    elif '<div class="wrap v-spoiler-inner">' in page:
         page = page.replace('<div class="wrap v-spoiler-inner">',
                             '<div class="wrap v-spoiler-inner">'+CONTROLS,1)
     elif 'class="focus-hero"' in page:

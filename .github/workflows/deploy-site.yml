@@ -28,7 +28,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Bound the Chromium host environment instead of inheriting runner rollouts.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     timeout-minutes: 12
@@ -196,7 +197,14 @@ jobs:
         if: github.event_name == 'pull_request' || steps.daily_reader_qa.outputs.enabled == 'true'
         run: |
           python -m pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
+          # The hosted image normally includes the required libraries.
+          # Only install OS packages if the real browser cannot start.
+          smoke='from playwright.sync_api import sync_playwright; p = sync_playwright().start(); b = p.chromium.launch(); b.close(); p.stop()'
+          if ! python -c "$smoke"; then
+            python -m playwright install-deps chromium
+            python -c "$smoke"
+          fi
           python test_reader_experience.py --browser
           python cloux_preview_v1.py browser
           python sunset_blog_v1.py browser
