@@ -9,8 +9,8 @@ from pathlib import Path
 import json
 import sys
 
-W, H = 34, 20
-OUTPUT = Path("site/assets/thompson-ocean-beach-map.svg")
+W, H = 78, 52
+OUTPUT = Path("site/assets/thompson-ocean-beach-context.svg")
 
 
 def clip(points, left, top, right, bottom):
@@ -38,7 +38,7 @@ def render(data):
         return json.loads((data / (name+".json")).read_text(encoding="utf-8"))
     pin, = (l for l in read("locations") if l["id"]=="garage-011")
     assert pin["name"]=="Thompson Court Garage" and [pin["x"],pin["y"]]==[564.1,498.2]
-    x, y = pin["x"]-W/2, pin["y"]-H/2
+    x, y = pin["x"]-47, pin["y"]-31
     bounds = (x,y,x+W,y+H)
 
     def path(line, closed=False):
@@ -73,17 +73,17 @@ def render(data):
 
     features=read("roads")["features"]
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 20">\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 52">\n'
         '<!-- Adapted geometry: Open GTA 6 Map, fbritoferreira; CC BY 4.0. '
         'Cropped and restyled for GTA VI Italia. https://github.com/fbritoferreira/gta6 -->\n'
-        '<rect width="34" height="20" fill="#163952"/>\n'
-        +fill(read("land"),"#2b3b4e")+"\n"
-        +fill(surfaces("park"),"#377065")+"\n"
-        +fill(surfaces("sand"),"#b49b69")+"\n"
+        '<rect width="78" height="52" fill="#235976"/>\n'
+        +fill(read("land"),"#536779")+"\n"
+        +fill(surfaces("park"),"#47917e")+"\n"
+        +fill(surfaces("sand"),"#dcc383")+"\n"
         +''.join(
             f'<path fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" d="{d}"/>\n'
-            for kind,color,width in (("minor","#45576b",".08"),("street","#70859d",".14"),
-                                     ("main","#acc4d7",".21"),("highway","#acc4d7",".24"))
+            for kind,color,width in (("minor","#45576b",".08"),("street","#aebfcb",".14"),
+                                     ("main","#dce4e8",".26"),("highway","#e8e9de",".31"))
             for f in features if f["properties"]["kind"]==kind and
             f["geometry"]["type"]=="LineString" and (d:=roads(f["geometry"]["coordinates"])))
         +'</svg>\n'

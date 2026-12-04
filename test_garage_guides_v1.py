@@ -79,11 +79,15 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn("messaggio di Valentina",top)
         self.assertIn("Thompson Court Garage»",top)
         self.assertIn('data-focused-garage-map="thompson-court"',top)
-        self.assertIn('id="thompson-court-map" viewBox="0 0 680 400"',top)
-        self.assertIn('href="'+BASE+'assets/thompson-ocean-beach-map.svg"',top)
+        self.assertIn('id="thompson-court-map" viewBox="0 0 780 520"',top)
+        self.assertIn('href="'+BASE+'assets/thompson-ocean-beach-context.svg"',top)
         self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',top),['garage-011'])
         self.assertIn('data-focus-controls hidden',top)
-        self.assertIn('data-focus-zoom="in"',top)
+        self.assertIn('data-map-view="area"',top)
+        self.assertIn('Atlantico',top)
+        self.assertIn('Ocean Beach Liquor',top)
+        self.assertIn('translate(470 310)',top)
+        self.assertIn('data-map-view="detail"',top)
         self.assertIn("CC BY 4.0",top)
         self.assertIn("non la serranda esatta",top)
         self.assertIn("ritagliati e ridisegnati",top)
@@ -104,10 +108,10 @@ class GarageGuidesTests(unittest.TestCase):
 
     def test_thompson_basemap_has_no_external_resources_or_points_of_interest(self):
         import xml.etree.ElementTree as ET
-        source=Path('site/assets/thompson-ocean-beach-map.svg')
-        self.assertLess(source.stat().st_size,40_000)
+        source=Path('site/assets/thompson-ocean-beach-context.svg')
+        self.assertLess(source.stat().st_size,240_000)
         svg=ET.parse(source).getroot()
-        self.assertEqual(svg.attrib['viewBox'],'0 0 34 20')
+        self.assertEqual(svg.attrib['viewBox'],'0 0 78 52')
         self.assertGreater(len(list(svg)),10)
         for node in svg:
             self.assertIn(node.tag.rsplit('}',1)[-1],{'rect','path'})
