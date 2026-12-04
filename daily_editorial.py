@@ -340,6 +340,32 @@ def persist(candidate, published, expected, slot=""):
     write_snapshot(LEDGER, [*history, row])
 
 
+REVIEWED_GAMEPLAY_VIDEOS = {
+    "pesca-ps5-canna-levette": ("E11Ic5s14-0", "IGN"),
+}
+
+
+def render_gameplay_video(row):
+    """Render a reviewed platform player without loading third-party media on arrival."""
+    ref = row.get("gameplay_video")
+    if ref is None:
+        return ""
+    expected = REVIEWED_GAMEPLAY_VIDEOS.get(row.get("id"))
+    if not isinstance(ref, dict) or not expected or ref != dict(zip(("id", "creator"), expected)):
+        raise ValueError("Unreviewed daily editorial gameplay video")
+    ident, creator = expected
+    return (
+        '<aside class="v-step-video" data-step-video-id="' + ident + '" data-step-video-seconds="0">'
+        '<button type="button" class="v-step-video-open" data-step-video-open hidden>'
+        '<span class="v-step-video-play" aria-hidden="true">▶</span>'
+        '<span><strong>Guarda la pesca nel gioco</strong><small>' + creator + ' · Gameplay originale</small></span>'
+        '</button><div class="v-step-video-slot" data-step-video-slot aria-live="polite"></div>'
+        '<p class="v-step-video-note"><a href="https://www.youtube.com/watch?v=' + ident + '" '
+        'target="_blank" rel="noopener noreferrer">Apri il video originale di ' + creator + ' ↗</a>'
+        '<br>Il player si carica solo quando scegli di riprodurlo.</p></aside>'
+    )
+
+
 def build(write, layout, url, crumbs):
     paths = []
     for row in releases():
@@ -361,6 +387,17 @@ def build(write, layout, url, crumbs):
             body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
                 "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p></li>"
                 for step in guide["steps"]) + "</ol><p>" + escape(guide["done"]) + "</p>"
+        body += render_gameplay_video(row)
+        if photo := row.get("dualsense_photo"):
+            photo_path = "assets/editorial/dualsense-alex-cochrane.webp"
+            if sha256((Path("site") / photo_path).read_bytes()).hexdigest() != photo["sha256"]:
+                raise ValueError("DualSense photograph differs from the reviewed image")
+            body += ('<figure><img src="' + url(photo_path) + '" width="900" height="796" '
+                     'style="max-width:100%;height:auto" loading="lazy" alt="' + escape(photo["alt"], quote=True)
+                     + '"><figcaption>' + escape(photo["caption"])
+                     + ' Foto di <a href="https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png">'
+                     + 'Alex Cochrane</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
+                     + 'Ridimensionata e convertita in WebP.</figcaption></figure>')
         for section in row["sections"]:
             body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                      + escape(section["text"]) + '</p></section>')

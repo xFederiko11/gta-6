@@ -128,6 +128,33 @@
       "platform": "PS5 e Xbox Series, senza comandi specifici.",
       "game_version": "Build non dichiarata dalle fonti.",
       "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "pesca-ps5-canna-levette": {
+      "fingerprint": "1b673a55ad38d3a510540b4f12c7ff8a6eb693bf7d302a33f478ea1d2514249a",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Procedura originale organizzata per comando, risultato e diagnosi.",
+      "value_added": "Dal pontile di Jason al primo pesce: quando usare i grilletti e come coordinare le due levette del DualSense mentre il pesce cambia direzione.",
+      "platform": "Console PlayStation 5 con DualSense standard.",
+      "game_version": "Build non dichiarata.",
+      "verification_method": "Confronto con i passaggi delle fonti dirette e controllo dei riferimenti ai comandi fisici. Nessun test personale di gameplay."
+    },
+    "ps5-salvare-clip-recente-telefono": {
+      "fingerprint": "630f1a0db0945f3f5d88e7307767c4ed409bfe95052a1a1686592a475e281d85",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Procedura originale organizzata per comando, risultato e diagnosi.",
+      "value_added": "Hai appena concluso una missione? Recupera gli ultimi secondi con il tasto Crea e controlla formato, caricamento e scadenza della clip in PlayStation App.",
+      "platform": "Console PlayStation 5 con DualSense standard.",
+      "game_version": "Build non dichiarata.",
+      "verification_method": "Confronto con i passaggi delle fonti dirette e controllo dei riferimenti ai comandi fisici. Nessun test personale di gameplay."
+    },
+    "ps5-zoom-leggere-mappa-indizi": {
+      "fingerprint": "e572851d05a4bc028bd40b95d138aa0572fa7dcd19877d82bd0cc9d3b5d5806c",
+      "reviewer": "GTA VI Italia · CODEX01",
+      "independent_structure": "Procedura originale organizzata per comando, risultato e diagnosi.",
+      "value_added": "Usa lo zoom di sistema della PS5 per leggere un dettaglio. Come scegliere l’area, confermare l’ingrandimento e tornare alla visualizzazione normale.",
+      "platform": "Console PlayStation 5 con DualSense standard.",
+      "game_version": "Build non dichiarata.",
+      "verification_method": "Confronto con i passaggi delle fonti dirette e controllo dei riferimenti ai comandi fisici. Nessun test personale di gameplay."
     }
   }
 }

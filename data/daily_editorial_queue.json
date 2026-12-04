@@ -1214,5 +1214,240 @@
       "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ultimate-sara-electric-fang.jpg",
       "sha256": "e180710c6344b08349539e0482dc8e0965ff79d25451a6b546394c73080cfcdd"
     }
+  },
+  {
+    "id": "pesca-ps5-canna-levette",
+    "gameplay_video": {"id": "E11Ic5s14-0", "creator": "IGN"},
+    "topic": "pesca-ps5-canna-levette",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Verificata",
+    "verified": "2026-12-03",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "Come pescare in GTA VI su PS5: lancio, abboccata e recupero",
+    "description": "Dal pontile di Jason al primo pesce: quando usare i grilletti e come coordinare le due levette del DualSense mentre il pesce cambia direzione.",
+    "answer": "La levetta sinistra contrasta la fuga, la destra recupera la lenza. Prima occorre agganciare il pesce nel momento in cui abbocca.",
+    "value": "Dal pontile di Jason al primo pesce: quando usare i grilletti e come coordinare le due levette del DualSense mentre il pesce cambia direzione.",
+    "procedure": {
+      "where": "Pontile a ovest di casa di Jason, a Key Lento.",
+      "requirements": "Una canna da pesca e i comandi predefiniti PS5.",
+      "result": "Segui il pesce con la sinistra e ruota la destra per recuperare la lenza fino alla cattura.",
+      "warnings": "PS5 con comandi standard. La build non è indicata dalle fonti. Verifica documentale.",
+      "done": "Segui il pesce con la sinistra e ruota la destra per recuperare la lenza fino alla cattura.",
+      "steps": [
+        {
+          "action": "Al pontile raccogli una canna. Tieni premuto L1 e selezionala tra gli strumenti della ruota.",
+          "check": "Con la canna in mano scegli un punto dal quale puoi lanciare in acqua."
+        },
+        {
+          "action": "Tieni L2, poi premi e rilascia R2 per lanciare. Ruota lentamente la levetta destra.",
+          "check": "La durata della pressione su R2 regola la distanza; attendi che il pesce abbocchi."
+        },
+        {
+          "action": "All’abboccata premi R2. Se il pesce scappa a destra, spingi la levetta sinistra a sinistra; inverti quando cambia verso.",
+          "check": "Segui il pesce con la sinistra e ruota la destra per recuperare la lenza fino alla cattura."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Se il pesce non abbocca",
+        "text": "Ritira e prova un altro lancio. GTABase distingue le esche per acqua dolce da quelle per acqua salata: al mare controlla prima il tipo di esca. Puoi provare dal pontile senza aspettare la missione Recalibration."
+      },
+      {
+        "title": "Allenarsi per la sfida di Cal",
+        "text": "La pesca libera ti permette di imparare il movimento delle levette. Il trofeo Esca preparata richiede invece di superare Cal nella sua sfida: una cattura qualsiasi al pontile non basta per ottenerlo."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/articles/how-to-fish-in-gta-6",
+        "name": "Alan Sahbegovic · GTABase",
+        "date": "2026-11-20",
+        "evidence": "Move the left stick in the opposite direction to the fish to tire it out"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
+        "name": "PowerPyx · Recalibration",
+        "date": "2026-11-18",
+        "evidence": "quickly rotate the right stick to reel it in"
+      }
+    ],
+    "related": [
+      "trofei/trofeo-20-esca-preparata/",
+      "guide-e-tutorial/comandi-nascosti-ps5/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Le due levette nella pesca. Comandi predefiniti su PS5.",
+      "credit": "Schema editoriale originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-17",
+      "rights": "Schema originale GTA VI Italia, approvato come copertina sito e allegato X. Testi e geometrie originali, font DejaVu Sans. La foto hardware interna ha credito e licenza separati.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/pesca-ps5-canna-levette.jpg",
+      "sha256": "50f289614d26cc3e36aed2bb129e80cda1a42b560b89d291f82d08dbfed85e17"
+    },
+    "dualsense_photo": {
+      "sha256": "6ec209c3b9d9d5b59be7c594a86baaa495137b23dc01de907070c22362f93a01",
+      "alt": "Fotografia del DualSense bianco visto dal davanti, con touch pad, levette e tasti fisici.",
+      "caption": "Il DualSense visto dal davanti. Nella pesca la levetta sinistra contrasta il pesce e la destra recupera la lenza."
+    }
+  },
+  {
+    "id": "ps5-salvare-clip-recente-telefono",
+    "topic": "ps5-salvare-clip-recente-telefono",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-12-03",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI su PS5: salvare una scena appena conclusa e ritrovarla sul telefono",
+    "description": "Hai appena concluso una missione? Recupera gli ultimi secondi con il tasto Crea e controlla formato, caricamento e scadenza della clip in PlayStation App.",
+    "answer": "Puoi conservare una scena appena conclusa anche se non avevi avviato una registrazione. Scegli il gioco recente e verifica il file prima di cercarlo sul telefono.",
+    "value": "Hai appena concluso una missione? Recupera gli ultimi secondi con il tasto Crea e controlla formato, caricamento e scadenza della clip in PlayStation App.",
+    "procedure": {
+      "where": "Menu Crea della PS5 e Raccolta di PlayStation App.",
+      "requirements": "Console collegata a PlayStation App; per il caricamento automatico attiva Catture sulla console e nell’app.",
+      "result": "Apri la copia sul telefono prima della scadenza dei 14 giorni dalla creazione sulla console.",
+      "warnings": "PS5 con comandi standard. La build non è indicata dalle fonti. Verifica documentale.",
+      "done": "Apri la copia sul telefono prima della scadenza dei 14 giorni dalla creazione sulla console.",
+      "steps": [
+        {
+          "action": "Premi Crea sul DualSense e seleziona Salva azione di gioco recente. Scegli un intervallo che includa la scena.",
+          "check": "Apri la miniatura in Creati di recente e controlla inizio e fine. Le scene bloccate possono mancare."
+        },
+        {
+          "action": "Per le prossime clip attiva Caricamento automatico in Impostazioni → Catture e trasmissioni → Catture.",
+          "check": "Per un trasferimento automatico scegli una clip sotto i tre minuti e fino a 1080p."
+        },
+        {
+          "action": "In PlayStation App apri Raccolta → Catture, seleziona la clip e tocca Scarica.",
+          "check": "Apri la copia sul telefono prima della scadenza dei 14 giorni dalla creazione sulla console."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Se il video è rimasto sulla console",
+        "text": "Controlla la Galleria multimediale. Per una cattura compatibile già salvata, evidenziala, premi Opzioni e scegli Carica in PlayStation App. L’attivazione del caricamento automatico riguarda le nuove catture."
+      },
+      {
+        "title": "Se ti serve documentare un passaggio",
+        "text": "Conserva anche i secondi prima dell’azione: il nome della missione, un menu o il punto di partenza aiutano a capire cosa è successo. Prima di condividere il file ascolta l’audio: le opzioni di cattura possono includere il microfono e la chat del gruppo."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/games/capture-ps5-gameplay-screenshots/",
+        "name": "Assistenza PlayStation · acquisizione",
+        "date": null,
+        "evidence": "Alcune scene sono bloccate e non saranno incluse nelle tue clip video."
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/games/ps5-game-captures-ps-app/",
+        "name": "Assistenza PlayStation · catture su telefono",
+        "date": null,
+        "evidence": "Video di gioco di durata inferiore a 3 minuti non in 4K."
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ps5-remote-play-smartphone/",
+      "articoli/spazio-gta-vi-ps5-usb-dati-salvati/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Dal tasto Crea al telefono. Percorso di una clip recente.",
+      "credit": "Schema editoriale originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-17",
+      "rights": "Schema originale GTA VI Italia, approvato come copertina sito e allegato X. Testi e geometrie originali, font DejaVu Sans. La foto hardware interna ha credito e licenza separati.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ps5-salvare-clip-recente-telefono.jpg",
+      "sha256": "b6ceadd382fb89fae22d5f535568796b7e9628b671ab8586f5a19fb964ed87e3"
+    },
+    "dualsense_photo": {
+      "sha256": "6ec209c3b9d9d5b59be7c594a86baaa495137b23dc01de907070c22362f93a01",
+      "alt": "Fotografia del DualSense bianco visto dal davanti, con touch pad, levette e tasti fisici.",
+      "caption": "Il tasto Crea si trova sul lato sinistro del touch pad. Apre il menu da cui si salva il gioco recente."
+    }
+  },
+  {
+    "id": "ps5-zoom-leggere-mappa-indizi",
+    "topic": "ps5-zoom-leggere-mappa-indizi",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Ufficiale",
+    "verified": "2026-12-03",
+    "reviewer": "GTA VI Italia · CODEX01",
+    "title": "GTA VI su PS5: come ingrandire un indizio o una scritta sulla mappa",
+    "description": "Usa lo zoom di sistema della PS5 per leggere un dettaglio. Come scegliere l’area, confermare l’ingrandimento e tornare alla visualizzazione normale.",
+    "answer": "Per leggere una scritta piccola puoi ingrandire la schermata dalla console. Scegli l’area mentre hai ancora davanti l’indizio o la porzione di mappa che ti interessa.",
+    "value": "Usa lo zoom di sistema della PS5 per leggere un dettaglio. Come scegliere l’area, confermare l’ingrandimento e tornare alla visualizzazione normale.",
+    "procedure": {
+      "where": "Impostazioni di accessibilità della PS5 e schermata da ingrandire.",
+      "requirements": "DualSense e uso locale della console.",
+      "result": "La schermata torna all’inquadratura completa e puoi riprendere la lettura della mappa.",
+      "warnings": "PS5 con comandi standard. La build non è indicata dalle fonti. Verifica documentale.",
+      "done": "La schermata torna all’inquadratura completa e puoi riprendere la lettura della mappa.",
+      "steps": [
+        {
+          "action": "Nella home della console apri Impostazioni → Accessibilità → Visualizzazione e audio → Zoom. Attiva Abilita zoom.",
+          "check": "Se vuoi posizionare manualmente la lente, disattiva la regolazione dell’area in base al movimento."
+        },
+        {
+          "action": "Torna alla schermata da leggere. Premi insieme PS e quadrato; ripeti la combinazione per cambiare ingrandimento.",
+          "check": "Con la regolazione manuale usa la levetta destra per portare la scritta al centro."
+        },
+        {
+          "action": "Premi croce per fissare l’area. Per uscire, premi ancora PS e quadrato, quindi cerchio.",
+          "check": "La schermata torna all’inquadratura completa e puoi riprendere la lettura della mappa."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Quando serve la regolazione manuale",
+        "text": "Se ingrandisci una scritta ai margini, aumentare ancora lo zoom può spingerla fuori campo. Prima sposta l’area con la levetta destra, poi confermala. Sony segnala che in alcuni giochi l’area può restare ferma anche con il movimento automatico attivo."
+      },
+      {
+        "title": "Se la combinazione non apre la lente",
+        "text": "Verifica se stai giocando in Riproduzione remota, trasmettendo o usando Condividi schermo o Share Play. Sony esclude lo zoom in questi casi e durante l’uscita 8K di PS5 Pro. Per leggere un punto della mappa con questa funzione, torna alla sessione locale."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/ps5-accessibility-settings/",
+        "name": "Assistenza PlayStation · accessibilità",
+        "date": null,
+        "evidence": "Premi il tasto cerchio per chiudere lo zoom."
+      }
+    ],
+    "related": [
+      "collezionabili/percorsi/",
+      "articoli/gta-vi-ps5-remote-play-smartphone/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "cover": {
+      "alt": "Leggere un indizio su PS5. Controlli della lente di sistema.",
+      "credit": "Schema editoriale originale GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2026-12-17",
+      "rights": "Schema originale GTA VI Italia, approvato come copertina sito e allegato X. Testi e geometrie originali, font DejaVu Sans. La foto hardware interna ha credito e licenza separati.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ps5-zoom-leggere-mappa-indizi.jpg",
+      "sha256": "7e824c202b4a6e63788080f6d6062ef9ef9cd296eac8dc7f59398dc48c83cc93"
+    },
+    "dualsense_photo": {
+      "sha256": "6ec209c3b9d9d5b59be7c594a86baaa495137b23dc01de907070c22362f93a01",
+      "alt": "Fotografia del DualSense bianco visto dal davanti, con touch pad, levette e tasti fisici.",
+      "caption": "Sul DualSense il tasto PS è al centro. Il quadrato è a sinistra nel gruppo dei quattro tasti frontali."
+    }
   }
 ]

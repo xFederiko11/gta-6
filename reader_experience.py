@@ -266,6 +266,7 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
                                 'guide-e-tutorial/meditazione-capitolo-1/',
                                 'guide-e-tutorial/veicoli-per-moses/',
                                 'collezionabili/percorsi/',
+                                'articoli/pesca-ps5-canna-levette/',
                                 'guide-e-tutorial/key-cloner/')
         if is_jack:
             validate_jack_step_videos(page)
