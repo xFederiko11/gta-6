@@ -139,6 +139,11 @@
     update(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') document.querySelectorAll('.v-menu[open],.v-more[open]').forEach(menu => { menu.open = false; });
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.v-menu[open],.v-more[open]').forEach(menu => {
+      const wasFocused = menu.contains(document.activeElement);
+      menu.open = false;
+      if (wasFocused) menu.querySelector('summary')?.focus();
+    });
   });
 })();
