@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 import re
 import unittest
+from unittest.mock import patch
 
 from leonida_daily_v1 import PICKS, render
 from growth_tracking_v1 import enhance
@@ -21,6 +22,32 @@ class DailyPickTests(unittest.TestCase):
             identities.append(PICKS[offset][3])
             self.assertEqual(html.count('<summary>'), 1)
         self.assertEqual(len(set(identities)), 7)
+
+    def test_thursday_and_archive_point_to_southside_with_the_trigger(self):
+        html = self.html_at(datetime(2026, 12, 10, 12, tzinfo=timezone.utc))
+        card = html.split('data-leonida-weekday="3">', 1)[1].split('</div>', 1)[0]
+        archive = html.split('<details class="leonida-daily-library">', 1)[1]
+        self.assertIn("apri il post 1010 su Snapmatic prima di fotografare", card)
+        for surface in (card, archive):
+            self.assertIn("Apri il post 1010 per Southside", surface)
+            self.assertIn('href="/gta-6/garage-gratuiti/southside-storage/"', surface)
+
+    def test_privacy_discloses_daily_click_types_and_path_only_with_umami(self):
+        import build_site
+        for config in ("", "12345678-1234-1234-1234-123456789abc"):
+            with (patch.dict("os.environ", {"UMAMI_WEBSITE_ID": config}),
+                  patch.object(build_site, "crumbs", return_value=""),
+                  patch.object(build_site, "layout", side_effect=lambda title, desc, path, body, **kwargs: body),
+                  patch.object(build_site, "write") as write):
+                build_site.privacy_page()
+            name, page = write.call_args.args
+            self.assertEqual(name, "privacy/index.html")
+            for marker in ('<code>daily-pick-open</code>', '<code>daily-archive-open</code>',
+                           'anche il percorso della guida aperta'):
+                if config:
+                    self.assertIn(marker, page)
+                else:
+                    self.assertNotIn(marker, page)
 
     def test_rolls_over_at_rome_midnight_in_winter_and_summer(self):
         for old, new in ((datetime(2026, 12, 6, 22, 59, tzinfo=timezone.utc),
@@ -58,6 +85,8 @@ class DailyPickTests(unittest.TestCase):
         self.assertEqual(tracked.count('data-umami-event="daily-pick-open"'), 7)
         self.assertEqual(tracked.count('data-umami-event="daily-archive-open"'), 7)
         self.assertIn('data-umami-event-guide="salvare-auto/"', tracked)
+        for event in ("daily-pick-open", "daily-archive-open"):
+            self.assertIn(f'data-umami-event="{event}" data-umami-event-guide="garage-gratuiti/southside-storage/"', tracked)
 
 
 if __name__ == "__main__":

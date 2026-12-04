@@ -18,7 +18,7 @@ RANDY="guide-e-tutorial/sportive-randy-posizioni/"
 REGISTER="salvare-auto/"
 GARAGES="https://www.powerpyx.com/gta-6-all-garage-locations/"
 PROPERTIES="https://www.gtabase.com/gta-6/articles/how-to-unlock-garages-in-gta-6"
-MURALS="https://www.powerpyx.com/gta-6-all-1010-mural-locations"
+MURALS="https://www.powerpyx.com/gta-6-all-1010-mural-locations/"
 MURALS_ALT="https://www.gta-companion.com/guides/1010-murals"
 SOUTH_MAP="https://www.gtabase.com/gta-6/properties/southside-storage"
 COLLECT="https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/"
@@ -38,7 +38,7 @@ STORY_ROWS=(
  ("pegassi-residences","Pegassi Residences","5","Operation Savage Glory","Tequesta Retreat, Vice City",3),
 )
 SOUTH_STEPS=(
- ("Controlla requisito e registro","Il capitolo minimo non è documentato. Le fonti descrivono il challenge Snapmatic 1010 come open world. Apri Progressi → Collezioni; se 1010 Murals non compare, prova un primo scatto valido con la fotocamera del telefono (non WAiNK), poi riapri il registro.","Il registro 1010 Murals compare e mostra i soggetti acquisiti. I cinque murales non contano nel 100% né nelle 100 scansioni WAiNK.",MURALS),
+ ("Apri il post 1010 su Snapmatic","All’inizio del Capitolo 3, cerca e apri il post 1010 su Snapmatic. PowerPyx segnala che più avanti nella storia il post può sparire, senza indicare il momento esatto. Le foto scattate prima di aprirlo non contano.","Dopo aver aperto il post, usa la fotocamera del telefono, non WAiNK. La voce 1010 Murals compare in Progressi → Collezioni dopo il primo murale registrato.",MURALS),
  ("Rockridge — Loophole Architecture","Il murale è sul tetto del Rockridge Blood Center. Raggiungi il tetto di fronte, indicato come Parlor Apartments; cerca il cerchio 1010, fermati sul segno, guarda la grafica circolare sul tetto opposto e scatta con la fotocamera del telefono.","La voce Loophole Architecture risulta acquisita nel registro 1010 Murals.",MURALS),
  ("Downtown — Compliance Theater","Raggiungi il grattacielo vicino a SE 2nd Ave. Sali sul tetto con ascensore e scala di manutenzione; raggiungi l’antenna del palazzo accanto. Cerca il cerchio 1010 e, dal segno, inquadra il tetto dipinto sottostante.","La voce Compliance Theater è registrata. Usa il segno sul tetto come punto di scatto, non il tetto dipinto come punto di partenza.",MURALS),
  ("Downtown — Extraction Service","Vai al tetto dell’edificio residenziale vicino al parco, in zona SE 1st Ave. Il punto di scatto è sul tetto adiacente: cerca il cerchio 1010 presso l’angolo nord-ovest e guarda verso la grafica sul tetto della torre accanto.","La voce Extraction Service compare nel registro. La mappa esterna marca il murale; il punto di scatto è sul tetto vicino.",MURALS),
@@ -163,8 +163,8 @@ def index_body(base):
     body+='<section><h2>Platino: otto acquisti separati</h2><p>Little Boxes richiede tutti gli otto garage acquistabili tramite Vice City Real Estate. I bonus gratuiti, di storia o di edizione non li sostituiscono. Non sommare varianti di cataloghi discordanti come totale definitivo dei garage.</p>'+internal(base,BUY,"Requisito del trofeo →")+'</section>'
     return body+end(base,[("PowerPyx — garage",GARAGES),("GTABase — sblocco garage",PROPERTIES),("GTABase — Southside",SOUTH_MAP),("GTABase — Domestic Timbers",TEMP_MAP),("PowerPyx — Tempesta",COLLECT),("VICE — Del Rio mancabile",MISSED),("GTA Companion — codici",CODES)])
 def south_body(base):
-    body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni tappa distingue posizione del murale, punto di scatto e verifica.")
-    body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Salton, a nord di Slator Towing"),("Codice tastierino","1010"),("Auto","’95 Grotti Cheetah: registrazione separata"),("Capitolo minimo","Non documentato dalle fonti; il challenge è descritto come open world")])
+    body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Apri prima il post 1010 su Snapmatic. Poi fotografa i cinque murales e segui l’indizio per il garage e la ’95 Grotti Cheetah.")
+    body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Salton, a nord di Slator Towing"),("Codice tastierino","1010"),("Auto","’95 Grotti Cheetah: registrazione separata"),("Prima di scattare","Secondo PowerPyx, il post 1010 compare su Snapmatic all’inizio del Capitolo 3. Aprilo subito: più avanti può sparire. Le foto scattate prima di aprirlo non contano.")])
     map_points=[]
     for ident in ("southside-map-loophole","southside-map-compliance","southside-map-extraction","southside-map-privatized","southside-map-terms","southside-map-garage"):
         row=SOUTH_MEDIA[ident]
@@ -172,7 +172,7 @@ def south_body(base):
     body+=render_interactive_map("Southside Storage e i cinque murales 1010",map_points,
         id_suffix="southside-storage",page_label="guida")
     body+=code_field("1010","Codice Southside Storage")
-    body+='<p class="vc-check">Ordine e verifica: usa la fotocamera del telefono, non WAiNK; riapri Progressi → Collezioni dopo ogni foto. Il completamento dei cinque murales dà l’indizio del garage, ma non è richiesto per il 100%.</p>'
+    body+='<p class="vc-check">Ordine e verifica: apri prima il post 1010 su Snapmatic, poi usa la fotocamera del telefono, non WAiNK. Riapri Progressi → Collezioni dopo ogni foto. I cinque murales danno l’indizio del garage, ma non contano per il 100% né per le 100 scansioni WAiNK.</p>'
     body+=steps(SOUTH_STEPS,
         {2:(6,"https://gtatown.com/locations/1010-mural-1-loophole-architecture-rockridge"),
          3:(70,"https://gtatown.com/locations/1010-mural-2-compliance-theater-downtown"),
