@@ -82,27 +82,55 @@ def render_extras(entry):
                 +esc(item['label'])+' — apri la fonte originale ↗</a></li>'
             )
         gallery += '</ul></section>'
-    source_html = '<h3>Fonti dei consigli</h3><ol>'
-    for n, source in enumerate(refs, 1):
-        name = urlsplit(source).hostname.removeprefix('www.')
-        source_html += f'<li id="extra-fonte-{n}"><a href="{esc(source,quote=True)}" target="_blank" rel="noopener noreferrer">{esc(name)} &mdash; approfondimento {n}</a></li>'
-    source_html += '</ol><p>Consigli ricontrollati il '+esc(entry['checked'])+'. Sintesi delle fonti, non test personali; nessuna certificazione di exploit o trofei.</p>'
-    return gallery, tips, source_html
+    return gallery, tips, refs
+
+
+def merge_guide_sources(section, tip_sources, checked):
+    """Combine the base guide's generated citation list and numbered tips, not media credits."""
+    heading, marker, remainder = section.partition('<ul>')
+    original, closing, disclosures = remainder.partition('</ul>')
+    if not marker or not closing:
+        raise ValueError('Guide source list missing')
+
+    # Match the flat list emitted by build_visual_site.sources. Refuse to
+    # discard unexpected markup or disclosures if that template changes.
+    rows = list(re.finditer(r'<li><a href="([^"]+)"[^>]*>[^<]*</a></li>', original))
+    if not rows or ''.join(row[0] for row in rows) != original:
+        raise ValueError('Unexpected guide source list')
+    by_url = {}
+    for row in rows:
+        url = html.unescape(row[1])
+        if by_url.setdefault(url, row[0]) != row[0]:
+            raise ValueError('Conflicting attributions for guide source')
+    merged = []
+    for number, source in enumerate(tip_sources, 1):
+        anchor = f'<li id="extra-fonte-{number}">'
+        existing = by_url.pop(source, None)
+        if existing:
+            merged.append(anchor + existing.removeprefix('<li>'))
+        else:
+            name = urlsplit(source).hostname.removeprefix('www.')
+            merged.append(anchor + f'<a href="{html.escape(source, quote=True)}" target="_blank" '
+                          f'rel="noopener noreferrer">{html.escape(name)} — apri il riferimento ↗</a></li>')
+    merged.extend(by_url.values())
+    return (heading + '<ol>' + ''.join(merged) + '</ol><p>Consigli ricontrollati il '
+            + html.escape(checked) + '.</p>' + disclosures)
 
 
 def augment_guide(page, entry):
     """Place maps and sourced advice directly in the readable article flow."""
-    gallery,tips,refs = render_extras(entry)
+    gallery, tips, refs = render_extras(entry)
     source_marker = '<section class="v-sources" id="fonti">'
-    if source_marker not in page:
+    start = page.find(source_marker)
+    end = page.find('</section>', start)
+    if start < 0 or end < 0:
         raise ValueError('Guide source section missing')
     # Steps must be the FIRST substantial content; never place a gallery
     # before step one. Genuine in-step screenshots remain next to their action.
     if '<ol class="v-steps">' not in page:
         raise ValueError('Guide steps missing')
-    page=page.replace(source_marker,gallery+tips+source_marker,1)
-    page=page.replace('<h2>Fonti, immagini e verifica</h2>',
-                      '<h2>Fonti, immagini e verifica</h2>'+refs,1)
+    section = merge_guide_sources(page[start:end], refs, entry['checked'])
+    page = page[:start] + gallery + tips + section + page[end:]
     page=page.replace('<a href="#fonti">Fonti e immagini</a>',
                       '<a href="#consigli" data-reader-anchor>Consigli e curiosità</a><a href="#fonti">Fonti e immagini</a>',1)
     if gallery:
