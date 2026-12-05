@@ -4,13 +4,14 @@ import unittest
 import article_tags_v1 as tags
 import daily_editorial as daily
 import editorial_photo_links_v1 as photos
+import wyman_reader_v1 as wyman
 
 
 class EditorialPhotoLinksTests(unittest.TestCase):
     def test_exact_step_links_keep_promo_separate_from_gameplay(self):
-        sections = photos.load(daily.releases())
-        self.assertEqual(len(sections), 9)
-        self.assertEqual(sum(map(len, sections.values())), 13)
+        sections = photos.load([wyman.enrich(row) for row in daily.releases()])
+        self.assertEqual(len(sections), 10)
+        self.assertEqual(sum(map(len, sections.values())), 16)
         row = sections["squalo-ultimate-washington-beach"]
         self.assertEqual(set(row), {3})
         self.assertEqual(row[3][0], "previews/26eb04acf6d23a1f1067-480.webp")
@@ -28,7 +29,7 @@ class EditorialPhotoLinksTests(unittest.TestCase):
         targets = {
             "wyman-transgressor": ("Quando arriva la richiesta di pagamento", "a4d092758e2da4e95ef9"),
             "wyman-riata": ("Ritirare il Survivor Riata", "dc4fc4dd9d041d8ce426"),
-            "wyman-kit-car": ("Due pagamenti per due auto diverse", "ed2935572d9f00711e82"),
+            "wyman-kit-car": (wyman.DEVIANT, "ed2935572d9f00711e82"),
         }
         for slug, (title, asset_id) in targets.items():
             page = pages[f"articoli/{slug}/index.html"]
@@ -53,7 +54,7 @@ class EditorialPhotoLinksTests(unittest.TestCase):
                 else:
                     row["sections"].append(deepcopy(section))
                 with self.assertRaisesRegex(ValueError, "unique step or section"):
-                    photos.load(rows)
+                    photos.load([wyman.enrich(row) for row in rows])
 
     def test_topic_tags_only_on_explicit_article_signals(self):
         title = "Dove trovare lo Squalo della Ultimate Edition a Washington Beach nel Capitolo 4"
@@ -64,3 +65,53 @@ class EditorialPhotoLinksTests(unittest.TestCase):
         self.assertEqual({tag["id"] for tag in enriched["tags"]},
                          (expected - {"auto-e-veicoli"}) | {"gta-vi"})
         self.assertFalse(expected.intersection(tags.tag_ids_for({"title": "Una guida a Leonida"})))
+
+
+class WymanReaderTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = {row["id"]: row for row in daily.releases()}
+        self.pages = {}
+        daily.build(self.pages.__setitem__, lambda title, summary, path, body, *args, **kw: body,
+                    lambda path="": "/gta-6/" + path, lambda _: "")
+
+    def page(self, slug):
+        return self.pages[f"articoli/{slug}/index.html"]
+
+    def section(self, slug, heading):
+        return self.page(slug).split(f"<h2>{heading}</h2>", 1)[1].split("</section>", 1)[0]
+
+    def test_buggy_is_before_scans_and_sourced(self):
+        slug = "wyman-transgressor"
+        page = self.page(slug)
+        self.assertLess(page.index(wyman.START), page.index("<h2>Passaggi</h2>"))
+        section = self.section(slug, wyman.START)
+        for text in ("Thrillbillies", "WhatUp", "Mappa → Esplorazione", "Paradise Garage", "922b73fa87411ed0e0c4"):
+            self.assertIn(text, section)
+        self.assertIn("https://www.powerpyx.com/gta-6-all-garage-locations/", page)
+
+    def test_photos_and_prices_are_not_mixed(self):
+        self.assertIn("e25367246ca5d2957173", self.section("wyman-mamba-gt", "Dalla scansione alla Endurance Mamba GT"))
+        reynolds = self.section("wyman-kit-car", wyman.REYNOLDS)
+        deviant = self.section("wyman-kit-car", wyman.DEVIANT)
+        self.assertIn("26c92c849d6a4d2090d9", reynolds)
+        self.assertIn("1.500 dollari", reynolds)
+        self.assertNotIn("ed2935572d9f00711e82", reynolds)
+        self.assertIn("ed2935572d9f00711e82", deviant)
+        self.assertIn("1.000 dollari", deviant)
+        self.assertNotIn("26c92c849d6a4d2090d9", deviant)
+
+    def test_navigation_connects_canonical_pages_without_rewriting_history(self):
+        for slug, _ in wyman.SERIES:
+            with self.subTest(slug=slug):
+                row = self.rows[slug]
+                original = deepcopy(row)
+                wyman.enrich(row)
+                self.assertEqual(row, original)
+                page = self.page(slug)
+                nav = page.split('aria-label="Percorso Wyman">', 1)[1].split("</nav>", 1)[0]
+                self.assertEqual(nav.count('aria-current="page"'), 1)
+                for target, _ in wyman.SERIES:
+                    self.assertEqual(f"/gta-6/articoli/{target}/" in nav, slug != target)
+                self.assertIn(f'data-daily-editorial="{daily.fingerprint(original)}"', page)
+
+        self.assertNotIn('aria-label="Percorso Wyman"', self.page("squalo-ultimate-washington-beach"))
