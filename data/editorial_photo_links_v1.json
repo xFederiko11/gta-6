@@ -22,12 +22,17 @@
     [3, "7527e2e576849c80d2e1", "Guarda i due revolver Morgan affiancati.", "La foto non mostra dove ritirarli."]
   ],
   "wyman-transgressor": [
+    ["Prima dei relitti: ritira il Dominator Buggy", "922b73fa87411ed0e0c4", "Riconosci il Dominator Buggy blu e giallo.", "La foto non mostra il garage dove ritirarlo."],
     ["Quando arriva la richiesta di pagamento", "a4d092758e2da4e95ef9", "Riconosci il Transgressor restaurato dal colore turchese e dalla scritta Sirius.", "Qui vedi l’auto finita, non uno dei relitti."]
   ],
   "wyman-riata": [
     ["Ritirare il Survivor Riata", "dc4fc4dd9d041d8ce426", "Guarda il Survivor Riata restaurato: cerca la carrozzeria beige a strisce.", "Qui vedi l’auto finita, non uno dei relitti."]
   ],
+  "wyman-mamba-gt": [
+    ["Dalla scansione alla Endurance Mamba GT", "e25367246ca5d2957173", "Guarda la Mamba GT rossa con il numero 36.", "La foto mostra l’auto restaurata, non uno dei relitti."]
+  ],
   "wyman-kit-car": [
-    ["Due pagamenti per due auto diverse", "ed2935572d9f00711e82", "Riconosci la Deviant dalla livrea a stelle e strisce.", "È l’auto che Wyman propone dopo la Reynolds, non il relitto nel container."]
+    ["Ritirare la Reynolds Kit Car", "26c92c849d6a4d2090d9", "Guarda la Reynolds verde chiaro con il distintivo R.", "La foto non mostra il relitto nel container."],
+    ["La proposta per la Deviant", "ed2935572d9f00711e82", "Riconosci la Deviant dalla livrea a stelle e strisce.", "È l’auto che Wyman propone dopo la Reynolds, non il relitto nel container."]
   ]
 }

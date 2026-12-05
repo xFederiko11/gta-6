@@ -343,20 +343,31 @@ def persist(candidate, published, expected, slot=""):
 def build(write, layout, url, crumbs):
     from article_tags_v1 import with_visual_topics
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
+    from wyman_reader_v1 import START, enrich, navigation
     paths = []
     history = releases()
-    references = photo_links(history)
-    for row in history:
+    presented = [enrich(row) for row in history]
+    references = photo_links(presented)
+    for released, row in zip(history, presented, strict=True):
         path = path_for(row)
         published = escape(row["published"])
         title = escape(row["title"])
         visuals = references.get(row["id"], {})
         body = (crumbs([("Articoli", "articoli/"), (row["title"], path)])
-                + '<article class="ed-article" data-daily-editorial="' + fingerprint(row) + '">'
+                + '<article class="ed-article" data-daily-editorial="' + fingerprint(released) + '">'
                 + '<header class="ed-intro"><h1>' + title + '</h1>'
                 + '<p class="ed-byline"><time datetime="' + published + '">' + published
                 + '</time> · ' + escape(status_label(row)) + ' · ' + escape(row["category"]) + '</p>'
                 + '<p>' + escape(row["answer"]) + '</p></header>')
+        def render_section(section):
+            return ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
+                    + escape(section["text"]) + '</p>'
+                    + photo_link(visuals.get(section["title"]), url) + '</section>')
+
+        sections = row["sections"]
+        if row["id"] == "wyman-transgressor" and sections[0]["title"] == START:
+            body += render_section(sections[0])
+            sections = sections[1:]
         if row["kind"] == "evergreen" and row["category"] != "Approfondimenti":
             guide = row["procedure"]
             body += '<dl class="ed-section">' + "".join(
@@ -367,10 +378,8 @@ def build(write, layout, url, crumbs):
                 "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p>"
                 + photo_link(visuals.get(i), url) + "</li>"
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
-        for section in row["sections"]:
-            body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
-                     + escape(section["text"]) + '</p>'
-                     + photo_link(visuals.get(section["title"]), url) + '</section>')
+        body += "".join(render_section(section) for section in sections)
+        body += navigation(row["id"], url)
         body += ('<section class="ed-sources"><h2>Fonti e approfondimenti</h2><ul>'
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
