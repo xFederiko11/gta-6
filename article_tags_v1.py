@@ -16,6 +16,9 @@ import xml.etree.ElementTree as ET
 TAG_DEFINITIONS = {
     "gta-vi": {"label": "GTA VI", "intro": "GTA 6 e GTA VI sono nomi equivalenti. Il tag viene normalizzato e non crea un archivio generico duplicato.", "aliases": ("GTA 6", "GTA6", "Grand Theft Auto VI")},
     "capitolo-1": {"label": "Capitolo 1", "intro": "Guide che citano esplicitamente il Capitolo 1. Il tag non prova da solo prerequisiti o disponibilità minima.", "aliases": ("Cap. 1", "Chapter 1", "Chapter One")},
+    "capitolo-4": {"label": "Capitolo 4", "intro": "Guide che citano esplicitamente il Capitolo 4.", "aliases": ("Cap. 4", "Chapter 4", "Chapter Four")},
+    "ultimate-edition": {"label": "Ultimate Edition", "intro": "Guide per trovare i bonus della Ultimate Edition di GTA VI.", "aliases": ("bonus ultimate edition",)},
+    "washington-beach": {"label": "Washington Beach", "intro": "Guide ambientate a Washington Beach.", "aliases": ()},
     "garage-gratuiti": {"label": "Garage gratuiti", "intro": "Guide sui garage gratuiti e sui relativi sblocchi documentati.", "aliases": ("garage gratis", "free garages")},
     "auto-e-veicoli": {"label": "Auto e veicoli", "intro": "Guide dedicate ai veicoli, alla registrazione, alla ricerca e alla vendita.", "aliases": ("auto", "macchine", "automobili", "cars")},
     "codici-ps5": {"label": "Codici PS5", "intro": "Codici e trucchi PS5, separati dalle guide legittime e dai glitch.", "aliases": ("trucchi", "cheat", "cheat codes")},
@@ -89,6 +92,12 @@ def tag_ids_for(item: dict) -> list[str]:
     chapter = chapter_order(item)
     if chapter == 1:
         add("capitolo-1")
+    if chapter == 4:
+        add("capitolo-4")
+    if re.search(r"\bultimate edition\b", text):
+        add("ultimate-edition")
+    if re.search(r"\bwashington beach\b", text):
+        add("washington-beach")
     if group == "veicoli" or (group == "soldi" and sub == "vendita"):
         add("auto-e-veicoli")
     if path == "garage-gratuiti/southside-storage/" or "1010 murals" in text:
@@ -134,9 +143,18 @@ def tag_ids_for(item: dict) -> list[str]:
         add("trofei-bronzo")
     return found[:8]
 
+VISUAL_GUIDE_TOPIC_TAGS = ("ultimate-edition", "washington-beach", "capitolo-4")
+
+
+def with_visual_topics(item, existing):
+    """Preserve approved tags and add only explicitly named pilot topics."""
+    return list(dict.fromkeys([*existing, *(tag for tag in tag_ids_for(item)
+                                         if tag in VISUAL_GUIDE_TOPIC_TAGS)]))[:8]
+
+
 def enrich_item(item: dict, *, tag_ids=None) -> dict:
     result = dict(item)
-    ids = tag_ids_for(result) if tag_ids is None else tag_ids
+    ids = tag_ids_for(result) if tag_ids is None else with_visual_topics(result, tag_ids)
     result["tags"] = [{"id": tag_id, "label": TAG_DEFINITIONS[tag_id]["label"], "path": tag_path(tag_id), "aliases": list(TAG_DEFINITIONS[tag_id]["aliases"])} for tag_id in ids]
     result["chapter_order"] = chapter_order(result)
     return result
