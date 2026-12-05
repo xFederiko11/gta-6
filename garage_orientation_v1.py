@@ -18,8 +18,18 @@ MAPS={
 }
 
 
-def render(base,slug):
-    ident,_,_,title,district,hint=MAPS[slug]
+STOCK_305_PATH = "articoli/stock-305-negozio-ultimate/"
+STOCK_305 = ("clothing-001", 501.5, 456.8, "Stock 305", "Stockyard · Vice City",
+             "Parti dal garage di NE 15th Street: sulla mappa il negozio è subito a nord. Cerca l’insegna STOCK 305.")
+
+def render(base, slug):
+    return _render(base, slug, MAPS[slug], "Vicino al garage")
+
+def render_stock_305(base):
+    return _render(base, "stock-305", STOCK_305, "Vicino al negozio")
+
+def _render(base, slug, entry, detail_label):
+    ident,_,_,title,district,hint=entry
     h=lambda s:escape(s,quote=True)
     mid=h(slug+"-orientation")
     url="https://fbritoferreira.github.io/gta6/?id="+ident
@@ -42,7 +52,7 @@ def render(base,slug):
         '</div><p class="vc-map-place"><span aria-hidden="true"></span> '+h(title)+'</p>'
         '<div class="vc-map-controls" role="group" aria-label="Vista della mappa" data-focus-controls hidden>'
         '<button type="button" data-map-view="area" aria-controls="'+mid+'" aria-pressed="true">Vista zona</button>'
-        '<button type="button" data-map-view="detail" aria-controls="'+mid+'" aria-pressed="false">Vicino al garage</button></div>'
+        '<button type="button" data-map-view="detail" aria-controls="'+mid+'" aria-pressed="false">'+h(detail_label)+'</button></div>'
         '<p>Il pin della community indica la posizione, non la porta esatta. '
         '<a href="'+h(url)+'" target="_blank" rel="noopener noreferrer">Apri il punto nella mappa originale</a>.</p>'
         '<small>Dati di <a href="'+PROVIDER+'" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> '

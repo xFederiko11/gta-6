@@ -3,6 +3,7 @@ import re
 import unittest
 from pathlib import Path
 from garage_guides_v1 import PATH,SOUTH,DOMESTIC,STORY,VANESSA,BUY,pages,SOUTH_MEDIA,MEDIA_REGISTRY
+from garage_orientation_v1 import STOCK_305_PATH, render_stock_305
 BASE="https://xfederiko11.github.io/gta-6/"
 ROOT=Path("_site")
 class GarageGuidesTests(unittest.TestCase):
@@ -158,5 +159,39 @@ class GarageGuidesTests(unittest.TestCase):
                 self.assertIn('data-southside-map-pin="'+key+'"',south)
                 self.assertIn('href="'+row["source_url"]+'"',south)
         self.assertEqual(set(re.findall(r'data-youtube-start="([0-9]+)"',south)),{"6","70","172","294","255","323"})
+
+class Stock305OrientationTests(unittest.TestCase):
+    def test_map_starts_wide_and_has_only_the_store_pin(self):
+        html = render_stock_305("/gta-6/")
+        self.assertIn('viewBox="0 0 640 420"', html)
+        self.assertIn('data-detail-view="128 84 384 252"', html)
+        self.assertEqual(html.count('data-map-pin='), 1)
+        self.assertIn('data-map-pin="clothing-001"', html)
+        self.assertIn("NE 15th Street", html)
+        self.assertIn("Vicino al negozio", html)
+        self.assertIn("https://fbritoferreira.github.io/gta6/?id=clothing-001", html)
+        self.assertIn("CC BY 4.0", html)
+        self.assertNotIn("<iframe", html)
+
+    def test_map_asset_contains_no_proprietary_tiles_or_own_markers(self):
+        raw = Path("site/assets/garage-orientation/stock-305.svg").read_text()
+        self.assertIn("Open GTA 6 Map", raw)
+        self.assertIn('viewBox="0 0 64 42"', raw)
+        self.assertNotIn("<image", raw)
+        self.assertNotIn("<circle", raw)
+
+    def test_only_stock_page_has_storefront_widget_in_build(self):
+        root = Path("_site")
+        path = root / STOCK_305_PATH / "index.html"
+        if not path.exists():
+            self.skipTest("build not generated")
+        html = path.read_text()
+        self.assertIn('data-map-pin="clothing-001"', html)
+        self.assertLess(html.index('data-map-pin="clothing-001"'), html.index('<h2>Passaggi</h2>'))
+        self.assertIn('vehicle-finder-v1.js', html)
+        self.assertIn('vehicle-finder-v1.css', html)
+        self.assertIn('class="ed-photo-link"', html)
+        self.assertNotIn('clothing-001', (root/"articoli/squalo-ultimate-washington-beach/index.html").read_text())
+
 
 if __name__=="__main__":unittest.main()

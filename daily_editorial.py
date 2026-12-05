@@ -343,6 +343,7 @@ def persist(candidate, published, expected, slot=""):
 def build(write, layout, url, crumbs):
     from article_tags_v1 import with_visual_topics
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
+    from garage_orientation_v1 import STOCK_305_PATH, render_stock_305
     from wyman_reader_v1 import START, enrich, navigation
     paths = []
     history = releases()
@@ -374,6 +375,8 @@ def build(write, layout, url, crumbs):
                 "<dt>" + label + "</dt><dd>" + escape(guide[key]) + "</dd>"
                 for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
                                    ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
+            if path == STOCK_305_PATH:
+                body += render_stock_305(url())
             body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
                 "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p>"
                 + photo_link(visuals.get(i), url) + "</li>"
