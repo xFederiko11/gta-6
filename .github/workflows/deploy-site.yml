@@ -146,7 +146,7 @@ jobs:
           node test_hero_slideshow.js
           python -m unittest -q test_editorial_articles.py test_cinematic_site.py
       - name: Verify editorial release selection and page contracts
-        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py test_editorial_originality_v1.py test_publishing_batch_v1.py test_public_http_probe_v1.py test_public_release_gate.py test_public_private_paths_live_v1.py
+        run: python -m unittest -q test_daily_editorial.py test_editorial_slots_v1.py test_editorial_originality_v1.py test_editorial_photo_links_v1.py test_publishing_batch_v1.py test_public_http_probe_v1.py test_public_release_gate.py test_public_private_paths_live_v1.py
       - name: Verify source-rated TV picture values and original reference artwork
         run: |
           python -m py_compile hdr_tv_picture_v1.py test_hdr_tv_picture_v1.py

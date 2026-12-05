@@ -341,11 +341,16 @@ def persist(candidate, published, expected, slot=""):
 
 
 def build(write, layout, url, crumbs):
+    from article_tags_v1 import with_visual_topics
+    from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
     paths = []
-    for row in releases():
+    history = releases()
+    references = photo_links(history)
+    for row in history:
         path = path_for(row)
         published = escape(row["published"])
         title = escape(row["title"])
+        visuals = references.get(row["id"], {})
         body = (crumbs([("Articoli", "articoli/"), (row["title"], path)])
                 + '<article class="ed-article" data-daily-editorial="' + fingerprint(row) + '">'
                 + '<header class="ed-intro"><h1>' + title + '</h1>'
@@ -359,8 +364,9 @@ def build(write, layout, url, crumbs):
                 for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
                                    ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
             body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
-                "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p></li>"
-                for step in guide["steps"]) + "</ol><p>" + escape(guide["done"]) + "</p>"
+                "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p>"
+                + photo_link(visuals.get(i), url) + "</li>"
+                for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         for section in row["sections"]:
             body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                      + escape(section["text"]) + '</p></section>')
@@ -368,14 +374,16 @@ def build(write, layout, url, crumbs):
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
                              'consultata il ' + escape(row["verified"])) + '</li>'
-                           for source in row["sources"]) + '</ul></section>'
+                           for source in row["sources"]) + (photo_source(url) if visuals else "") + '</ul></section>'
                  + '<nav class="ed-related" aria-label="Articoli correlati">'
                  + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
                            + '</a>' for target in row["related"]) + '</nav></article>')
         card = url("assets/social-cards/" + cover_name(path))
         schema = {"@context": "https://schema.org", "@type": "NewsArticle" if row["kind"] == "news" else "Article",
                   "headline": row["title"], "description": row["description"], "url": url(path),
-                  "datePublished": published, "inLanguage": "it-IT", "image": card, "keywords": row["tags"],
+                  "datePublished": published, "inLanguage": "it-IT", "image": card, "keywords": with_visual_topics({
+                      "title": row["title"], "summary": row["description"], "path": path
+                  }, row["tags"]),
                   "author": {"@type": "Organization", "name": "GTA VI Italia", "url": url()},
                   "citation": [source["url"] for source in row["sources"]]}
         page = layout(row["title"], row["description"], path, body, "articles", card, structured=schema)
