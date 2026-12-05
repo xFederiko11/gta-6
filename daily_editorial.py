@@ -369,7 +369,8 @@ def build(write, layout, url, crumbs):
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         for section in row["sections"]:
             body += ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
-                     + escape(section["text"]) + '</p></section>')
+                     + escape(section["text"]) + '</p>'
+                     + photo_link(visuals.get(section["title"]), url) + '</section>')
         body += ('<section class="ed-sources"><h2>Fonti e approfondimenti</h2><ul>'
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
