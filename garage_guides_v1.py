@@ -11,6 +11,18 @@ PATH="garage-gratuiti/"
 SOUTH=PATH+"southside-storage/"
 DOMESTIC=PATH+"domestic-timbers/"
 STORY=PATH+"garage-storia/"
+STORE="articoli/store-n-bolt-garage-extra/"
+STORE_TITLE="Store n’ Bolt in GTA 6: il garage EXTRA di Ambrosia"
+STORE_DESC="Dove trovare Store n’ Bolt, quando appare nell’app, quanto costa e perché serve per il trofeo Posto riservato."
+STORE_VIDEO="https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=671s"
+STORE_PIN="https://fbritoferreira.github.io/gta6/?id=garage-009"
+STORE_DATA="https://github.com/fbritoferreira/gta6/blob/b57d65c20db2596eb33043724b7246745adc1aa3/public/data/locations.json"
+STORE_MISSION="https://www.powerpyx.com/gta-6-dubious-provenance-visit-the-antique-store-walkthrough/"
+STORE_PRICES="https://leonidamotorclub.com/gta-6/cars/how-to-get-more-garages/"
+STORE_TRIGGER="https://www.truetrophies.com/t1155356/little-boxes-trophy"
+SCUTTLEBUTT_VIDEO="https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=13s"
+MCCLANE_VIDEO="https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=832s"
+DIABLO_ART="https://www.powerpyx.com/gta-6-all-ahol-street-art-locations-geographies-of-trash/"
 VANESSA="veicoli/pfister-vanessas-growler/"
 BOBCAT="veicoli/declasse-applesauce-bobcat/"
 COQUETTE="veicoli/invetero-spiderweb-coquette/"
@@ -186,6 +198,70 @@ def end_with_sources(base,refs,extra=""):
     return ('<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2><ol class="vc-source-list">'+links+'</ol>'+
             '<p>Guide indipendenti, non prova diretta nella nostra partita. Immagini e mappe originali restano presso gli autori.</p>'+extra+
             '</section><nav class="vc-related" aria-label="Guide correlate"><h2>Continua con</h2>'+internal(base,PATH,"Garage gratuiti")+internal(base,REGISTER,"Registrare e conservare auto")+internal(base,BUY,"Trofeo Little Boxes")+'</nav></article>')
+def garage_extras(base):
+    return (
+        '<section class="vc-instructions" id="altri-garage-extra"><h2>Altri Garage EXTRA</h2><ul>'
+        '<li><strong>Scuttlebutt Drive, Key Lento:</strong> ricompensa delle sfide di pesca di Cal con Jason. '
+        'La scheda in gioco mostra un posto, occupato dalla ’77 Phoenix. '+ref(SCUTTLEBUTT_VIDEO,"Scheda nel gameplay originale (0:13)")+'.</li>'
+        '<li><strong>McClane, Hamlet:</strong> il garage è mostrato dopo il finale. PowerPyx indica che la serranda '
+        'si può aprire già nel Capitolo 2; non dare per scontato che l’apertura anticipata assegni anche il posto. '
+        +ref(MCCLANE_VIDEO,"Scheda nel gameplay originale (13:52)")+'.</li>'
+        '<li><strong>Diablo Roofing, Vice City:</strong> PowerPyx lo indica come premio per aver scansionato tutta '
+        'la street art di Ahol. Il posto di proprietà non è verificato direttamente qui. '
+        +ref(DIABLO_ART,"Percorso della raccolta Ahol")+'.</li>'
+        '</ul><p>Già sul sito: '+internal(base,VANESSA,"Del Rio Boulevard e la Growler rosa")+' · '
+        +internal(base,SOUTH,"Southside Storage e la 1010 Cheetah")+' · '+internal(base,DOMESTIC,"Domestic Timbers e la Tempesta")+
+        '.</p><p>Un garage che contiene un’auto rara non è per forza tuo: '
+        'controlla che il gioco mostri un posto di proprietà prima di lasciarci un’altra auto.</p></section>'
+    )
+
+
+def store_body(base):
+    sources=[
+        ("PowerPyx · missione del Capitolo 3",STORE_MISSION),
+        ("Guida trofeo · sblocco dopo Dubious Provenance",STORE_TRIGGER),
+        ("Leonida Motor Club · confronto prezzi e listino BuckMe Gold",STORE_PRICES),
+        ("CROWNED · mappa nel gameplay (11:11)",STORE_VIDEO),
+        ("Open GTA 6 Map · dati originali dei tre riferimenti (CC BY 4.0)",STORE_DATA),
+        ("PowerPyx · garage acquistabili e requisito trofeo",GARAGES),
+    ]
+    body=('<article class="vc-article garage-guide" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'
+          +internal(base,PATH,"Garage gratuiti e segreti")+' › <span>Garage EXTRA</span></nav>'
+          '<header class="vc-article-hero"><span class="vc-eyebrow">GTA VI · GARAGE EXTRA</span><h1>'+e(STORE_TITLE)+'</h1>'
+          '<p>Se vedi 0 proprietà disponibili ma non hai ancora <strong>Posto riservato</strong>, potresti avere '
+          'comprato tutto ciò che è in vendita in quel momento. Store n’ Bolt è l’acquisto di Ambrosia da ricontrollare nel Capitolo 3.</p></header>')
+    body+=facts([("Zona","Ambrosia nord, Kelly County"),("Tipo","Acquistabile, non gratuito"),("Capienza","1 posto auto"),
+                 ("Prezzo","21.000 GTA$ a listino; 16.800 GTA$ con BuckMe Gold"),("Trofeo","Conta per Posto riservato (Little Boxes)")])
+    body+=(
+        '<section class="vc-garage-map" id="mappa" aria-labelledby="store-map-title"><h2 id="store-map-title">Dove andare: Ambrosia nord</h2>'
+        '<p>Cerca l’insegna Store n’ Bolt sopra le serrande. Sulla mappa il deposito è a ovest della centrale di polizia e a nord-ovest di Wyatt Motors. Seleziona la scheda del garage per impostare il percorso.</p>'
+        '<div class="vc-focused-map-view"><svg viewBox="0 0 640 330" role="img" aria-labelledby="store-plot-title store-plot-desc">'
+        '<title id="store-plot-title">Store n’ Bolt a nord-ovest di Wyatt Motors</title>'
+        '<desc id="store-plot-desc">Schema di orientamento: un pin sul garage e due riferimenti, la centrale e Wyatt Motors. Il nord è in alto.</desc>'
+        '<rect width="640" height="330" rx="18" fill="#222b3c"/>'
+        '<path d="M56 100V53M45 67l11-14 11 14" fill="none" stroke="#fff" stroke-width="4"/>'
+        '<g fill="#fff" font-family="system-ui,sans-serif" font-weight="600"><text x="56" y="40" font-size="26" text-anchor="middle">N</text>'
+        '<path d="M195 130L281 76M195 130L461 284" stroke="#a8bacd" fill="none" stroke-width="2" stroke-dasharray="6 8"/>'
+        '<path d="M274 70h14v14h-14zM454 277h14v14h-14z" fill="#a8bacd"/>'
+        '<text x="298" y="68" font-size="27">Centrale di polizia</text>'
+        '<text x="478" y="293" font-size="24">Wyatt Motors</text>'
+        '<g data-map-pin="garage-009" transform="translate(195 130)">'
+        '<path d="M0 0c-8-12-19-24-19-37a19 19 0 0 1 38 0C19-24 8-12 0 0Z" fill="#ff75bd" stroke="#181925" stroke-width="3"/>'
+        '<circle cy="-36" r="6.5" fill="#181925"/></g><text x="134" y="161" font-size="30">Store n’ Bolt</text></g></svg></div>'
+        '<p>'+ref(STORE_PIN,"Apri la mappa interattiva sul garage ↗")+' · '+ref(STORE_VIDEO,"Guarda il punto nel gioco (CROWNED, 11:11) ↗")+'</p>'
+        '<small>Schema di orientamento, non percorso stradale. Dati: '+ref(STORE_DATA,"Open GTA 6 Map (CC BY 4.0)")+
+        '. Le linee collegano i riferimenti in linea d’aria.</small></section>')
+    body+=steps_with_sources((
+        ("Apri l’app immobiliare","Completa Daily Driver per Moses nel Capitolo 2. Quando compare Vice City Real Estate sul telefono di gioco, aprila. Se non trovi subito Store n’ Bolt, non cercare un codice: è un garage da acquistare.","L’app immobiliare è disponibile sul telefono.",GARAGES),
+        ("Finisci Dubious Provenance","Nel Capitolo 3 completa la storia di Halifax fino all’ultima parte, non solo il primo incontro al negozio di antiquariato. Poi riapri l’app e cerca la scheda di Ambrosia.","La scheda Store n’ Bolt mostra il prezzo e 1 posto auto.",STORE_TRIGGER),
+        ("Compra e controlla i due risultati","Acquista Store n’ Bolt nell’app. Per usarlo, controlla il posto disponibile e registra separatamente il veicolo che vuoi conservare.","La scheda mostra «Posseduta». Se era l’ultimo degli otto acquisti, scatta «Posto riservato». I garage premio non contano.",GARAGES),
+    ),sources)
+    body+=garage_extras(base)
+    return body+end_with_sources(base,sources,
+        '<p>Le guide generali parlano del Capitolo 2 per l’app; la verifica specifica di Store n’ Bolt indica il Capitolo 3. '
+        'Il prezzo da pagare è quello che vedi sulla scheda prima di confermare.</p>')
+
+
 def index_body(base):
     cards=[
         ("Del Rio Boulevard · priorità Capitolo 3",VANESSA,"1 posto + Growler rosa · codice 92665","Recupera prima di The Cartel Heist: le fonti segnalano una finestra mancabile."),
@@ -197,7 +273,7 @@ def index_body(base):
     for name,target,reward,desc in cards:
         body+='<div class="vc-card" data-garage-entry><h3>'+internal(base,target,name)+'</h3><p><strong>'+e(reward)+'</strong></p><p>'+e(desc)+'</p></div>'
     body+='</div></section><section><h2>Codici dei garage</h2>'+code_field("1010","Southside Storage")+code_field("92665","Del Rio Boulevard")+'</section><section><h2>Garage con auto, proprietà non confermata</h2><p>'+internal(base,BOBCAT,"Red Apple Orchard — 360782, Applesauce Bobcat")+' · '+internal(base,COQUETTE,"Party House — 092319, Spiderweb Coquette")+'</p><p>Il recupero dell’auto non conferma uno slot di proprietà. Controlla il menu garage e la registrazione.</p></section>'
-    body+='<section><h2>Platino: otto acquisti separati</h2><p>Little Boxes richiede tutti gli otto garage acquistabili tramite Vice City Real Estate. I bonus gratuiti, di storia o di edizione non li sostituiscono. Non sommare varianti di cataloghi discordanti come totale definitivo dei garage.</p>'+internal(base,BUY,"Requisito del trofeo →")+'</section>'
+    body+='<section><h2>Platino: otto acquisti separati</h2><p>Little Boxes richiede tutti gli otto garage acquistabili tramite Vice City Real Estate. I bonus gratuiti, di storia o di edizione non li sostituiscono. Non sommare varianti di cataloghi discordanti come totale definitivo dei garage.</p>'+internal(base,BUY,"Requisito del trofeo →")+' · '+internal(base,STORE,"Garage EXTRA: Store n’ Bolt ad Ambrosia →")+'</section>'
     return body+end(base,[("PowerPyx — garage",GARAGES),("GTABase — sblocco garage",PROPERTIES),("GTABase — Southside",SOUTH_MAP),("GTABase — Domestic Timbers",TEMP_MAP),("PowerPyx — Tempesta",COLLECT),("VICE — Del Rio mancabile",MISSED),("GTA Companion — codici",CODES)])
 def south_body(base):
     body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni tappa distingue posizione del murale, punto di scatto e verifica.")
@@ -367,6 +443,7 @@ def pages(base):
             (SOUTH,"Southside Storage GTA VI: 5 murales e 1010 Cheetah","Sblocca il garage di Salton e la 1010 Cheetah: cinque posizioni, codice 1010 e registrazione del veicolo.",south_body(base),"Article"),
             (DOMESTIC,"Domestic Timbers GTA VI: garage e Tempesta di Randy","Catena di Randy dal Key Cloner a Collect the Tempesta: garage gratuito, trofeo e costi indicativi.",domestic_body(base),"Article"),
             (STORY,"Garage gratuiti GTA VI: tutti gli sblocchi della storia","Port Gellhorn, Thompson Court, NE 15th Street e Pegassi Residences: missioni di sblocco e posti.",story_body(base),"Article")]
+    result.append((STORE,STORE_TITLE,STORE_DESC,store_body(base),"Article"))
     for row in STORY_ROWS:
         ident,name,chapter,mission,area,spots=row
         result.append((STORY+ident+"/",name+" Garage GTA 6: posizione e sblocco","Garage gratuito in "+area+": completa "+mission+" nel Capitolo "+chapter+". Capienza: "+str(spots)+".",story_detail(base,row),"Article"))
