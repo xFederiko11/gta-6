@@ -89,6 +89,28 @@ class WymanReaderTests(unittest.TestCase):
             self.assertIn(text, section)
         self.assertIn("https://www.powerpyx.com/gta-6-all-garage-locations/", page)
 
+    def test_transgressor_screenshots_are_click_only_and_in_site_route_order(self):
+        slug = "wyman-transgressor"
+        page = self.page(slug)
+        steps_html = page.split("<h2>Passaggi</h2>", 1)[1].split("</ol>", 1)[0]
+        self.assertNotIn("<img", steps_html)
+        steps = steps_html.split("</li>")[:-1]
+        screenshots = ("XUyCcyRm6PYEdUdXtspuPC", "Z8WCKeKwe36ZhYDxLD2cJC", "5fkNUt7TRE8gGpLKDFVW3C")
+        self.assertEqual(len(steps), 3)
+        for step, asset in zip(steps, screenshots, strict=True):
+            with self.subTest(asset=asset):
+                self.assertIn(f'href="https://cdn.mos.cms.futurecdn.net/{asset}.jpg"', step)
+                self.assertEqual(step.count("cdn.mos.cms.futurecdn.net"), 1)
+                self.assertEqual(page.count(asset), 1)
+        self.assertEqual(page.count(wyman.TRANS_SOURCE["url"]), 1)
+        self.assertIn(wyman.TRANS_SOURCE["url"], page.split('class="ed-sources"', 1)[1])
+        self.assertIn("a4d092758e2da4e95ef9", self.section(slug, "Quando arriva la richiesta di pagamento"))
+        self.assertNotIn("cdn.mos.cms.futurecdn.net", self.page("wyman-riata"))
+        row = deepcopy(self.rows[slug])
+        row["procedure"]["steps"][0]["action"] = "Una tappa diversa"
+        self.assertTrue(all("wyman_screenshot" not in step for step in wyman.enrich(row)["procedure"]["steps"]))
+        self.assertNotIn(wyman.TRANS_SOURCE, wyman.enrich(row)["sources"])
+
     def test_photos_and_prices_are_not_mixed(self):
         self.assertIn("e25367246ca5d2957173", self.section("wyman-mamba-gt", "Dalla scansione alla Endurance Mamba GT"))
         reynolds = self.section("wyman-kit-car", wyman.REYNOLDS)
