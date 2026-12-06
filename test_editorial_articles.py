@@ -113,9 +113,11 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('non significa «un livello in più» né «tutto al massimo»',hub)
         self.assertIn('Rumba per Jason',hub)
         self.assertIn('livello 5 di Forza per Lucia',hub)
+        self.assertIn('fino a VCIA Takedown',hub)
+        self.assertIn('livello Fitness può non cambiare',hub)
         self.assertEqual(hub.count('<strong>Chi può farla:</strong>'),8)
         self.assertEqual(hub.count('<strong>Chi riceve il bonus:</strong>'),8)
-        self.assertIn('per entrambi con Jason e Lucia presenti al finale',hub)
+        self.assertIn('Il bonus al compagno presente è riportato da alcune guide, ma non è garantito.',hub)
         self.assertIn('a chi mangia la fragola offerta da Kyle',hub)
         for live_path in ('guide-e-tutorial/poligoni-concentrazione/',
                           'guide-e-tutorial/meditazione-capitolo-1/'):
@@ -138,7 +140,9 @@ class EditorialTests(unittest.TestCase):
                 self.assertIn('/gta-6/guide-e-tutorial/#strategia-jason-lucia"',article)
                 if row['id']=='quest-alieni-ufo':
                     self.assertIn('riunisci Jason e Lucia',procedure)
-                    self.assertIn('una barra piena o un trofeo non provano',procedure)
+                    self.assertIn('Una barra piena o un trofeo non provano',procedure)
+                    self.assertIn('tacca verticale',procedure)
+                    self.assertIn('non è garantito',procedure)
                 sources=article.split('class="ed-sources"',1)[1].split('</section>',1)[0]
                 self.assertEqual(sources.count('<li>'),len(row['sources']))
                 self.assertIn('/gta-6/'+path+'"',hub)

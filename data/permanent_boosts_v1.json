@@ -603,8 +603,8 @@
       "published": "2026-12-06",
       "when": "Dal Capitolo 2. Inizia di notte, con Jason o Lucia in solitaria; l’incontro non è garantito a un orario esatto.",
       "where": "Strade sterrate attorno allo Starlet Motel, a est di Port Gellhorn. Il laboratorio è un luogo diverso, nella zona di Pelican Valley.",
-      "benefit": "Il salvataggio finale aumenta salute, resistenza e concentrazione. Porta entrambi al laboratorio: è l’opzione documentata per far ricevere il bonus a Jason e Lucia. Non porta da solo le statistiche al massimo.",
-      "finish": "Aspetta la scena all’esterno. Passa da Jason a Lucia e controlla ciascuno: il bonus aumenta le barre massime, ma una barra piena o un trofeo non provano che il livello Fitness sia al massimo.",
+      "benefit": "Salute, resistenza e concentrazione aumentano per chi guida il salvataggio. Alcune guide riscontrano il premio anche per chi accompagna; altre no. Fai il finale in coppia se puoi, ma non contare sul secondo bonus.",
+      "finish": "Prima del finale salva manualmente, se puoi, e fai una schermata delle barre di entrambi in esplorazione libera. Dopo la scena confronta ciascun personaggio nelle stesse condizioni: guarda il tratto fino alla tacca verticale, anche se il livello nell’app Fitness non cambia. Una barra piena o un trofeo non provano che il livello Fitness sia al massimo.",
       "caution": "Non copiare il codice da un video: cambia da una partita all’altra. Il trofeo ottenuto al primo incontro non dimostra che la missione sia conclusa.",
       "sources": [
         {
@@ -642,6 +642,14 @@
         {
           "title": "Into Indie Games · foto di Notes al tastierino",
           "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f3084d782-screenshotUrl.jpg?resize=800%2C450&ssl=1"
+        },
+        {
+          "title": "GTA Boss · confronto prima/dopo e premio non condiviso nel suo riscontro",
+          "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-ufo-abduction"
+        },
+        {
+          "title": "KeenGamer · confronto delle barre e riscontri discordanti sul compagno",
+          "url": "https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/"
         }
       ],
       "steps": [
@@ -687,9 +695,9 @@
         }
       ],
       "players": {
-        "who": "Jason o Lucia da solo al primo incontro; entrambi al laboratorio finale.",
-        "recipient": "Salute, resistenza e concentrazione per entrambi con Jason e Lucia presenti al finale.",
-        "repeat": "Non serve ripetere il finale se hai visto il beneficio su entrambi. Se hai concluso in solitaria, non dare per scontato che l’altro abbia ricevuto il bonus: controllalo."
+        "who": "Jason o Lucia da solo al primo incontro; puoi portarli insieme al laboratorio finale.",
+        "recipient": "Chi guida il salvataggio. Il bonus al compagno presente è riportato da alcune guide, ma non è garantito.",
+        "repeat": "Guida con chi ha più bisogno dei tre bonus. Se migliora solo lui o lei, dai all’altro le attività mirate o l’allenamento: non contare su un secondo finale."
       }
     }
   ]
