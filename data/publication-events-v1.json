@@ -130,6 +130,15 @@
       "first_verified_at": "2026-12-03T23:24:19.257792+01:00",
       "source_commit": "d5f62153b4f3a4874713b3e2a4b3ad009a324491",
       "state": "PUBLISHED_SITE"
+    },
+    "bed84f872573e1396e9a468a1f7b95d80e0eb14c740ddc0f869c96f21ea3dabb": {
+      "id": "ps5-aggiornamento-26-08-14-40-00",
+      "revision": "bed84f872573e1396e9a468a1f7b95d80e0eb14c740ddc0f869c96f21ea3dabb",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/ps5-aggiornamento-26-08-14-40-00/",
+      "cover_sha256": "8a1b7c79501babb2076fd0fc50953661f29f57c32863848f39e9ca6b29fc38bd",
+      "first_verified_at": "2026-12-06T18:46:31.548411+01:00",
+      "source_commit": "7b0592f481fb4e63bd6e46e5475b7b64035fb941",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
