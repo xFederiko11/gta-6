@@ -10,7 +10,7 @@ ROOT=Path("_site")
 class GarageGuidesTests(unittest.TestCase):
     def test_source_only_and_distinct_unlocks(self):
         result={path:body for path,_,_,body,_ in pages(BASE)}
-        self.assertEqual(len(result),9)
+        self.assertEqual(len(result),11)
         from garage_guides_v1 import STORY_ROWS
         for ident,*_ in STORY_ROWS:
             self.assertIn('https://www.gtabase.com/gta-6/properties/',result[STORY+ident+'/'])
@@ -128,6 +128,22 @@ class GarageGuidesTests(unittest.TestCase):
         refs=story.split('id="fonti"',1)[1]
         self.assertEqual(len(re.findall(r'id="garage-source-\d+"',refs)),6)
         self.assertIn(BASE+STORE,result[PATH])
+
+    def test_hidden_routes_distinguish_ownership_and_destinations(self):
+        from garage_extra_routes_v1 import SCUTTLE,MCCLANE
+        result={path:body for path,_,_,body,_ in pages(BASE)}
+        for path,pin in ((SCUTTLE,"garage-015"),(MCCLANE,"garage-021")):
+            page=result[path]
+            self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',page),[pin])
+            self.assertEqual(page.count('data-garage-step='),3)
+            self.assertNotIn("<iframe",page)
+            self.assertIn(BASE+path,result[PATH])
+        self.assertIn("Coastal Auto Care",result[SCUTTLE])
+        self.assertIn("?id=vehicle-mod-shop-006",result[SCUTTLE])
+        self.assertIn("t=148s",result[SCUTTLE])
+        self.assertIn("t=832s",result[MCCLANE])
+        self.assertIn('<details class="vc-source" id="scelta-finale">',result[MCCLANE])
+        self.assertIn("Non è chiaro se l’altra scelta",result[MCCLANE])
 
     def test_thompson_map_starts_visible_with_only_one_pin(self):
         path=STORY+"thompson-court/"
