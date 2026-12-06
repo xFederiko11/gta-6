@@ -139,7 +139,7 @@
       "description": "L’ingresso di Mushroom Trip è in un container aperto. Per finire devi trovare l’uscita del labirinto, poi immergerti quando finisci in acqua.",
       "published": "2026-12-06",
       "when": "Quando puoi esplorare liberamente con Jason o Lucia. Le fonti non concordano sul primo capitolo, quindi non serve fissarne uno.",
-      "where": "Piccolo cantiere sulla sponda sud-est del lago Tallaloko, a nord di Millport.",
+      "where": "Sponda sud-est del lago Tallaloko, a nord di Millport. Il campo è appena a nord di un anello sterrato; riconosci la curva lungo la riva.",
       "benefit": "Aumento della resistenza massima per il personaggio che completa il percorso.",
       "finish": "Quando ti risvegli nel container, controlla il messaggio di aumento della resistenza massima.",
       "caution": "Non fare affidamento sull’icona sulla mappa o sul solo colore del container. Cerca il campo e il prompt sul banco. Il tatuaggio diventa acquistabile, non viene applicato automaticamente.",
@@ -155,20 +155,52 @@
         {
           "title": "Postmode · video originale",
           "url": "https://www.youtube.com/watch?v=rhwfYZfsmFc"
+        },
+        {
+          "title": "GTA Boss · guida originale di Francis Sinclair",
+          "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-mushroom-trip"
+        },
+        {
+          "title": "GTA Boss · mappa del campo",
+          "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-location-map-close.webp"
+        },
+        {
+          "title": "GTA Boss · foto del container",
+          "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-hero-camp.webp"
+        },
+        {
+          "title": "GTA Boss · foto della leva",
+          "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-wall-lever.webp"
+        },
+        {
+          "title": "GTA Boss · foto della porta EXIT",
+          "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-exit-sign.webp"
         }
       ],
       "steps": [
         {
-          "title": "Trova il cantiere e il container giusto",
-          "text": "Cerca un barbecue e un tavolo da picnic vicino ai container. Quello giusto è aperto; dentro, sul banco, compare un’interazione con tre punti interrogativi.",
+          "title": "Trova il campo sulla riva",
+          "text": "Dall’anello sterrato sulla sponda sud-est vai verso nord. Cerca il piccolo campo tra la riva e la strada: non aspettare un’icona sulla mappa del gioco.",
           "visual": {
-            "label": "Apri le immagini del punto di partenza",
-            "url": "https://www.gtabase.com/gta-6/strangers/mushroom-trip"
+            "label": "Guarda il campo sulla mappa, appena sopra l’anello sterrato",
+            "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-location-map-close.webp"
+          }
+        },
+        {
+          "title": "Entra nel container aperto al centro",
+          "text": "Cerca tre container dietro il tavolo da picnic e il barbecue. Apri l’interazione con i tre punti interrogativi sul banco all’interno di quello centrale.",
+          "visual": {
+            "label": "Riconosci il container aperto al centro",
+            "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-hero-camp.webp"
           }
         },
         {
           "title": "Abbassa la leva e torna indietro",
-          "text": "Segui il corridoio grigio fino alla leva a muro. Usala, poi torna indietro: se continui a girare senza toccarla, non avanzi."
+          "text": "Segui il corridoio grigio fino alla leva a muro. Usala, poi torna indietro: se continui a girare senza toccarla, non avanzi.",
+          "visual": {
+            "label": "Guarda la leva in fondo al corridoio",
+            "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-wall-lever.webp"
+          }
         },
         {
           "title": "Segui le luci verso la porta socchiusa",
@@ -176,7 +208,11 @@
         },
         {
           "title": "Sali sui container fino a EXIT",
-          "text": "Nella sala grande usa container e oggetti sospesi per raggiungere il varco con luce blu. Se ritorni nella sala, non è un errore: risali e cerca il passaggio a sinistra indicato da EXIT."
+          "text": "Nella sala grande usa container e oggetti sospesi per raggiungere il varco con luce blu. Se ritorni nella sala, non è un errore: risali e cerca il passaggio a sinistra indicato da EXIT.",
+          "visual": {
+            "label": "Guarda la porta rossa con la scritta EXIT",
+            "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-exit-sign.webp"
+          }
         },
         {
           "title": "Quando cadi in acqua, immergiti",
