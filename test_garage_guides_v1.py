@@ -80,6 +80,21 @@ class GarageGuidesTests(unittest.TestCase):
         with Image.open(root/asset["preview"]) as image:
             self.assertEqual(image.size,(480,270))
 
+    def test_full_atlas_counts_only_usable_or_identified_garages(self):
+        import garage_atlas_v1 as atlas
+        html=atlas.render(BASE,{atlas.STORY[0][5],atlas.EXTRAS[0][5]})
+        expected={"acquisto":8,"storia":4,"extra":5,"bonus":3}
+        for kind,n in expected.items():
+            self.assertEqual(html.count('data-atlas-kind="'+kind+'"'),n)
+        self.assertEqual(len(set(re.findall(r"gta6/\?id=garage-(\d+)",html))),20)
+        self.assertIn("Diablo Roofing",html.split('id="da-verificare"')[1])
+        self.assertNotIn("?id=garage-020",html)
+        self.assertEqual(sum(r[3] for r in atlas.BUY),200000)
+        self.assertEqual(sum(r[4] for r in atlas.BUY),160000)
+        self.assertIn('href="'+BASE+atlas.EXTRAS[0][5]+'"',html)
+        self.assertNotIn('href="'+BASE+atlas.EXTRAS[-1][5]+'"',html)
+        self.assertNotIn("<iframe",html)
+
     def test_codes_preserve_digits_and_work_without_javascript(self):
         from garage_codes_v1 import CODES, code_field
         result={path:body for path,_,_,body,_ in pages(BASE)}
