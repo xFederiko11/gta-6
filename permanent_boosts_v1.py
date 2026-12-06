@@ -29,6 +29,10 @@ def read():
         for key in ("title", "description", "when", "where", "benefit", "finish", "caution"):
             if not row[key].strip():
                 raise ValueError(f"Missing reader field {key}: {ident}")
+        players = row["players"]
+        if set(players) != {"who", "recipient", "repeat"} or not all(
+                isinstance(value, str) and value.strip() for value in players.values()):
+            raise ValueError(f"Missing player or reward information: {ident}")
         urls = set()
         for source in row["sources"]:
             loc = urlsplit(source["url"])
@@ -119,18 +123,25 @@ def feature(url, *, index=False):
     groups = []
     for kind, label in BOOSTS.items():
         links = "".join('<li><a href="' + e(url(path(row))) + '">' + e(row["label"]) +
-                        '</a> <span>· ' + e(row["teaser"]) + '</span></li>'
+                        '</a> <span>· ' + e(row["teaser"]) + '</span>'
+                        '<div><strong>Chi può farla:</strong> ' + e(row["players"]["who"]) +
+                        '<br><strong>Chi riceve il bonus:</strong> ' + e(row["players"]["recipient"]) +
+                        '</div></li>'
                         for row in rows if row["boost"] == kind)
         if links:
             groups.append("<div><h3>" + label + "</h3><ul>" + links + "</ul></div>")
     return ('<section class="v-chapter-routes" id="potenziamenti-permanenti" aria-labelledby="boost-title">'
             '<h2 id="boost-title">Potenziamenti permanenti</h2><p>Una guida per missione. '
-            'L’indice non svela gli enigmi; trovi le soluzioni dentro ogni articolo.</p>' +
+            '«Jason o Lucia» indica chi può giocarla, non chi riceve il premio. '
+            'Apri ogni guida per sapere se contare o no su un secondo bonus.</p>' +
             strategy(url) + "".join(groups) + "</section>")
 
 
 def procedure(row):
-    fields = (("Bonus", row["benefit"]), ("Quando", row["when"]), ("Dove", row["where"]))
+    players = row["players"]
+    fields = (("Bonus", row["benefit"]), ("Quando", row["when"]), ("Dove", row["where"]),
+              ("Chi può farla", players["who"]), ("Chi riceve il bonus", players["recipient"]),
+              ("E per l’altro personaggio?", players["repeat"]))
     steps = []
     for i, step in enumerate(row["steps"]):
         visual = step.get("visual") if i else None

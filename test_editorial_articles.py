@@ -113,6 +113,10 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('non significa «un livello in più» né «tutto al massimo»',hub)
         self.assertIn('Rumba per Jason',hub)
         self.assertIn('livello 5 di Forza per Lucia',hub)
+        self.assertEqual(hub.count('<strong>Chi può farla:</strong>'),8)
+        self.assertEqual(hub.count('<strong>Chi riceve il bonus:</strong>'),8)
+        self.assertIn('per entrambi con Jason e Lucia presenti al finale',hub)
+        self.assertIn('a chi mangia la fragola offerta da Kyle',hub)
         for live_path in ('guide-e-tutorial/poligoni-concentrazione/',
                           'guide-e-tutorial/meditazione-capitolo-1/'):
             self.assertIn('/gta-6/'+live_path+'"',hub)
@@ -127,6 +131,10 @@ class EditorialTests(unittest.TestCase):
                 procedure=article.split('id="procedura"',1)[1].split('</section>',1)[0]
                 self.assertEqual(procedure.count('<li><h3>'),len(row['steps']))
                 self.assertIn('<details><summary>',procedure)
+                from html import escape
+                for field in ('who','recipient','repeat'):
+                    self.assertIn(escape(row['players'][field]),procedure)
+                self.assertLess(procedure.index('Chi riceve il bonus'),procedure.index('<details>'))
                 self.assertIn('/gta-6/guide-e-tutorial/#strategia-jason-lucia"',article)
                 if row['id']=='quest-alieni-ufo':
                     self.assertIn('riunisci Jason e Lucia',procedure)
