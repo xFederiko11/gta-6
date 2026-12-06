@@ -126,7 +126,15 @@ def area_map_links():
     return ('<section class="g-map-card" aria-labelledby="mappe-della-zona">'
             '<h2 id="mappe-della-zona">Mappe della zona</h2>'
             '<p>Apri la guida direttamente sulla mappa. Vedrai un solo punto e i riferimenti per orientarti.</p>'
-            '<ul class="g-loc-list">'+rows+'</ul></section>')
+            '<ul class="g-loc-list">'+rows+'</ul></section>'
+            '<section class="g-map-card" aria-labelledby="mappa-leonida-stampabile">'
+            '<h2 id="mappa-leonida-stampabile">Mappa ufficiale di Leonida da stampare</h2>'
+            '<p>La versione digitale è gratuita. Usala per orientarti tra le zone; '
+            'per trovare un punto preciso, usa le mappe delle guide qui sopra.</p>'
+            '<p>Su Rockstar, nel riquadro <strong>Leonida Map &amp; Cover Art Poster</strong>, '
+            'seleziona <strong>View Options</strong> e poi <strong>Leonida Map - Printable</strong>.</p>'
+            '<p><a href="https://www.rockstargames.com/VI/media">Apri la pagina Media di Rockstar →</a></p>'
+            '</section>')
 
 
 def render_hub(guides, data, media, extras, get_local, approved=(), *, directory_map=""):
