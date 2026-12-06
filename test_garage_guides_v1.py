@@ -10,7 +10,7 @@ ROOT=Path("_site")
 class GarageGuidesTests(unittest.TestCase):
     def test_source_only_and_distinct_unlocks(self):
         result={path:body for path,_,_,body,_ in pages(BASE)}
-        self.assertEqual(len(result),8)
+        self.assertEqual(len(result),9)
         from garage_guides_v1 import STORY_ROWS
         for ident,*_ in STORY_ROWS:
             self.assertIn('https://www.gtabase.com/gta-6/properties/',result[STORY+ident+'/'])
@@ -108,6 +108,27 @@ class GarageGuidesTests(unittest.TestCase):
             self.assertIn('value="'+code+'"',(ROOT/path/"index.html").read_text())
         for path in ("salvare-auto/","guide-e-tutorial/","auto-speciali/","veicoli/",VANESSA,BUY):
             self.assertIn(BASE+PATH,(ROOT/path/"index.html").read_text())
+    def test_store_n_bolt_is_paid_and_has_one_contextual_pin(self):
+        from garage_guides_v1 import STORE, STORE_PIN, STORE_VIDEO
+        result={path:body for path,_,_,body,_ in pages(BASE)}
+        story=result[STORE]
+        lead=story.split('id="procedura"',1)[0]
+        self.assertIn("21.000 GTA$",lead)
+        self.assertIn("16.800 GTA$ con BuckMe Gold",lead)
+        self.assertIn("Acquistabile, non gratuito",lead)
+        self.assertIn("0 proprietà disponibili",lead)
+        self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',lead),["garage-009"])
+        for text in ("Centrale di polizia","Wyatt Motors",STORE_PIN,STORE_VIDEO.replace("&","&amp;")):
+            self.assertIn(text,lead)
+        self.assertNotIn("<iframe",story)
+        self.assertNotIn("<img",story)
+        self.assertEqual(story.count('data-garage-step='),3)
+        for text in ("Daily Driver","Dubious Provenance","Posseduta","ultimo degli otto","Scuttlebutt","McClane","Diablo Roofing","non è verificato direttamente"):
+            self.assertIn(text,story)
+        refs=story.split('id="fonti"',1)[1]
+        self.assertEqual(len(re.findall(r'id="garage-source-\d+"',refs)),6)
+        self.assertIn(BASE+STORE,result[PATH])
+
     def test_thompson_map_starts_visible_with_only_one_pin(self):
         path=STORY+"thompson-court/"
         rendered=next(body for page,_,_,body,_ in pages(BASE) if page==path)

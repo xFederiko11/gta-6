@@ -140,6 +140,8 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
               curated_refs=external_refs_for(EXTERNAL_MAP_REFS,trophy=number))
     if path in ('salvare-auto/','veicoli/','guide-e-tutorial/','auto-speciali/','guide-e-tutorial/sportive-randy-posizioni/',garage_guides.BUY,garage_guides.VANESSA,garage_guides.BOBCAT,garage_guides.COQUETTE):
         body+=garage_guides.banner(BASE+'/')
+    if path == garage_guides.BUY:
+        body+='<p class="v-guide-video-crosslink">'+garage_guides.internal(BASE+'/',garage_guides.STORE,"Ti manca Store n’ Bolt? Vedi la guida del garage EXTRA ad Ambrosia →")+'</p>'
     page=ORIGINAL_LAYOUT(title,desc,path,body,section,image,robots,structured)
     page=re.sub(r'<header class="site-header">.*?</header>',lambda _:header(path),page,count=1,flags=re.S)
     page=re.sub(r'<footer class="footer">.*?</footer>',lambda _:footer(),page,count=1,flags=re.S)
@@ -177,7 +179,7 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
         page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={version}" defer></script></body>',1)
     from garage_orientation_v1 import STOCK_305_PATH, STYLE_PLACES_PATH
-    if path==VEHICLE_PATH or path.startswith((VEHICLE_PATH,garage_guides.PATH)) or path in (vehicle_progression.CLONER,vehicle_progression.SELL,STOCK_305_PATH,STYLE_PLACES_PATH):
+    if path==VEHICLE_PATH or path.startswith((VEHICLE_PATH,garage_guides.PATH)) or path in (vehicle_progression.CLONER,vehicle_progression.SELL,STOCK_305_PATH,STYLE_PLACES_PATH,garage_guides.STORE):
         css,js='vehicle-finder-v1.css','vehicle-finder-v1.js'
         version=hashlib.sha256(
             Path('site/assets',css).read_bytes()+Path('site/assets',js).read_bytes()).hexdigest()[:12]
@@ -953,7 +955,7 @@ def main():
     original_patch_sources=site_info.sources_for
     site_info.sources_for=lambda path: original_patch_sources(path)+(('patch_archive_v1.py','patch_observations_v1.py','data/patches_v1.json','site/assets/editorial-articles.css') if path.startswith('patch/') else ())
     original_garage_sources=site_info.sources_for
-    site_info.sources_for=lambda path: original_garage_sources(path)+(('garage_guides_v1.py','site/assets/vehicle-finder-v1.css') if path.startswith(garage_guides.PATH) else ()) + (('site/assets/thompson-ocean-beach-context.svg','site/assets/vehicle-finder-v1.js') if path==garage_guides.STORY+'thompson-court/' else ()) + (('garage_orientation_v1.py','site/assets/vehicle-finder-v1.js') if path.startswith(garage_guides.PATH) else ())
+    site_info.sources_for=lambda path: original_garage_sources(path)+(('garage_guides_v1.py','site/assets/vehicle-finder-v1.css') if path.startswith(garage_guides.PATH) or path==garage_guides.STORE else ()) + (('site/assets/thompson-ocean-beach-context.svg','site/assets/vehicle-finder-v1.js') if path==garage_guides.STORY+'thompson-court/' else ()) + (('garage_orientation_v1.py','site/assets/vehicle-finder-v1.js') if path.startswith(garage_guides.PATH) else ())
     site_info.last_modified_at.cache_clear()
     legacy.layout=layout
     from community_discovery_v2 import render as community_render
