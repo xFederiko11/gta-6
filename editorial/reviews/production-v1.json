@@ -128,6 +128,15 @@
       "platform": "PS5 e Xbox Series, senza comandi specifici.",
       "game_version": "Build non dichiarata dalle fonti.",
       "verification_method": "Confronto documentale dei passaggi e delle condizioni tra le due fonti firmate. Nessun test personale."
+    },
+    "ps5-aggiornamento-26-08-14-40-00": {
+      "fingerprint": "5a50f1fb8e68ddd57bb47ebf5b907739542b0064f9f6e9e59e7bdb765c4c93a4",
+      "reviewer": "GTA VI Italia, revisione del 6 dicembre 2026",
+      "independent_structure": "Nota ufficiale, impatto per GTA VI, verifica locale e installazione manuale; testo indipendente.",
+      "value_added": "Distingue firmware e patch del gioco e mostra come controllare il numero dal menu.",
+      "platform": "PlayStation 5 e PlayStation 5 Pro",
+      "game_version": "Software di sistema PS5 26.08-14.40.00; nessuna versione GTA VI attribuita.",
+      "verification_method": "Confronto con note Sony Italia e guida ufficiale all’aggiornamento; controllo diretto delle fonti e della copertina JPEG."
     }
   }
 }
