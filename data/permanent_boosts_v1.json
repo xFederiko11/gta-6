@@ -443,6 +443,10 @@
         {
           "title": "Beebom · schermate della simulazione",
           "url": "https://beebom.com/gta-6-project-rumba-brainwashing-side-mission/"
+        },
+        {
+          "title": "Beebom · foto dell’orologio, gameplay originale di MrDalekJD",
+          "url": "https://static.beebom.com/wp-content/uploads/2026/11/Changing-Time-with-the-Clock-in-GTA-6.jpeg?w=1024"
         }
       ],
       "steps": [
@@ -476,7 +480,11 @@
         },
         {
           "title": "Usa i telefoni e l’orologio",
-          "text": "Rispondi ai telefoni quando suonano. L’orologio della reception, mirato con L2 su PS5 quando disponibile, alterna le due versioni del bunker. In quella in rovina controlla i letti e la finestra rotta. In quella intatta, inserisci 090607 nel tastierino a destra della reception. Al terminale usa President Russo 0612, poi apri gli occhi e cerca la fonte: non spezzare ancora il ciclo."
+          "text": "Rispondi ai telefoni quando suonano. L’orologio della reception, mirato con L2 su PS5 quando disponibile, alterna le due versioni del bunker. In quella in rovina controlla i letti e la finestra rotta. In quella intatta, inserisci 090607 nel tastierino a destra della reception. Al terminale usa President Russo 0612, poi apri gli occhi e cerca la fonte: non spezzare ancora il ciclo.",
+          "visual": {
+            "label": "Riconosci l’orologio della reception e il simbolo L2",
+            "url": "https://static.beebom.com/wp-content/uploads/2026/11/Changing-Time-with-the-Clock-in-GTA-6.jpeg?w=1024"
+          }
         },
         {
           "title": "Recupera l’oggetto della foto e apri le porte rosse",
@@ -519,6 +527,22 @@
         {
           "title": "AlcastHQ · confronto delle ricompense",
           "url": "https://alcasthq.com/gta-6-permanent-upgrades/"
+        },
+        {
+          "title": "Space4Games · come recuperare il codice dalle Note",
+          "url": "https://space4games.com/en/games-en/gta-6-ufo-mission-dream-code-alien-lab-guide/"
+        },
+        {
+          "title": "Into Indie Games · verifica del codice al laboratorio",
+          "url": "https://intoindiegames.com/walkthroughs/tips-tricks/grand-theft-auto-6-secret-ufo-alien-facility-abduction-easter-egg/"
+        },
+        {
+          "title": "Into Indie Games · foto dei quattro gruppi di linee",
+          "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f30129f94-screenshotUrl.jpg?resize=800%2C450&ssl=1"
+        },
+        {
+          "title": "Into Indie Games · foto di Notes al tastierino",
+          "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f3084d782-screenshotUrl.jpg?resize=800%2C450&ssl=1"
         }
       ],
       "steps": [
@@ -538,8 +562,8 @@
           "title": "Nel sogno leggi il tuo codice",
           "text": "Passa accucciato tra le uova verso la luce gialla. Osserva la Terra e memorizza la torre accanto all’edificio. Annota il numero di linee nei quattro gruppi, da sinistra a destra: sono le cifre da usare nella tua partita.",
           "visual": {
-            "label": "Guarda dove leggere il codice, non copiarlo",
-            "url": "https://www.youtube.com/watch?v=o70uJn_jK1c"
+            "label": "Guarda i quattro gruppi di linee: non copiare il codice della foto",
+            "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f30129f94-screenshotUrl.jpg?resize=800%2C450&ssl=1"
           }
         },
         {
@@ -552,7 +576,11 @@
         },
         {
           "title": "A Pelican Valley cerca la torre e la recinzione",
-          "text": "A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Usa il tuo codice e scendi con l’ascensore."
+          "text": "A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Al tastierino usa il codice del sogno. Se non lo ricordi, apri le Note del telefono: il gioco l’ha salvato. Davanti al tastierino può comparire anche sotto «Notes», in basso a destra. Usa il numero della tua partita, poi scendi con l’ascensore.",
+          "visual": {
+            "label": "Guarda dove compare Notes accanto al tastierino",
+            "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f3084d782-screenshotUrl.jpg?resize=800%2C450&ssl=1"
+          }
         },
         {
           "title": "Riporta l’alieno all’ascensore",
