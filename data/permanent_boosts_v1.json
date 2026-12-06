@@ -35,6 +35,10 @@
         {
           "title": "GamesRadar+ / Rockstar Games · notifica della resistenza massima",
           "url": "https://cdn.mos.cms.futurecdn.net/LhiM3cHAkNP4jtcCsnBUMV.jpg"
+        },
+        {
+          "title": "Reddit · testimonianza non verificata sul secondo bonus",
+          "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1y2kb3w/stamina_upgrade/"
         }
       ],
       "steps": [
@@ -70,7 +74,12 @@
             "url": "https://cdn.mos.cms.futurecdn.net/LhiM3cHAkNP4jtcCsnBUMV.jpg"
           }
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia, in solitaria.",
+        "recipient": "Resistenza al personaggio che completa il finale.",
+        "repeat": "Un secondo bonus nello stesso salvataggio è segnalato da giocatori, ma non verificato in modo indipendente. Per l’altro, pianifica Tallaloko o Kyle."
+      }
     },
     {
       "id": "kyle-mckittrick-fragola",
@@ -119,6 +128,10 @@
         {
           "title": "GTA Boss / Rockstar Games · foto del vassoio",
           "url": "https://img.gtaboss.gg/articles/gta-6-mutated-strawberries-tray.webp"
+        },
+        {
+          "title": "ConquestCapped · chi può ricevere la prima fragola",
+          "url": "https://conquestcapped.com/guides/gta-6/red-hulk/"
         }
       ],
       "steps": [
@@ -166,7 +179,12 @@
             "url": "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/"
           }
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia, se la missione è disponibile per quel personaggio.",
+        "recipient": "Resistenza a chi mangia la fragola offerta da Kyle.",
+        "repeat": "Non fare affidamento sulle fragole rimaste per ottenere un secondo bonus permanente. Per l’altro, scegli Tallaloko o The Final Flush."
+      }
     },
     {
       "id": "mushroom-trip-lago-tallaloko",
@@ -215,6 +233,10 @@
         {
           "title": "GTA Boss · foto della porta EXIT",
           "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-exit-sign.webp"
+        },
+        {
+          "title": "GTABase · ricompensa al protagonista attivo",
+          "url": "https://www.gtabase.com/gta-6/articles/all-permanent-stat-boost-missions-in-gta-6"
         }
       ],
       "steps": [
@@ -266,7 +288,12 @@
           "title": "Salta solo al traguardo",
           "text": "Supera le ultime stanze e salta dal bordo quando il percorso ti porta sopra il container. Non usare l’opzione per abbandonare se vuoi il premio."
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia, uno alla volta.",
+        "recipient": "Resistenza a chi completa il percorso.",
+        "repeat": "Il premio all’altro personaggio nello stesso salvataggio non è confermato. Usa un’altra missione oppure fai cardio."
+      }
     },
     {
       "id": "mill-station-radar-base",
@@ -299,6 +326,10 @@
         {
           "title": "Insider Gaming · preparato e ricompensa",
           "url": "https://insider-gaming.com/gta-6-permanent-stat-boost/"
+        },
+        {
+          "title": "GTA VI Cheats & Guides · uso del preparato e secondo bonus incerto",
+          "url": "https://gta6-japan.com/en/discoveries/hidden-lab-syringe-permanent-health-report/?lang=en"
         }
       ],
       "steps": [
@@ -326,7 +357,12 @@
           "title": "Cerca la poltrona nella stanza accanto al laboratorio",
           "text": "Passa nella stanza dei trattamenti. Il preparato è su un vassoio vicino alla poltrona: interagisci con quello, poi controlla la notifica."
         }
-      ]
+      ],
+      "players": {
+        "who": "Non risulta un protagonista obbligatorio per prendere il preparato.",
+        "recipient": "Salute al personaggio che usa il preparato.",
+        "repeat": "Non è confermato che il preparato sia disponibile una seconda volta. Se l’altro resta indietro, scegli Circles of Hell o i pesi."
+      }
     },
     {
       "id": "circles-of-hell",
@@ -359,6 +395,14 @@
         {
           "title": "Push Square · come iniziare e vincere la prova",
           "url": "https://www.pushsquare.com/guides/gta-6-satan-walkthrough"
+        },
+        {
+          "title": "GTA Boss · accesso in solitaria e bonus salute non confermato per entrambi",
+          "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-circles-of-hell"
+        },
+        {
+          "title": "Beebom · maglietta condivisa distinta dal bonus salute",
+          "url": "https://beebom.com/gta-6-defeat-satan-circles-of-hell-side-mission/"
         }
       ],
       "steps": [
@@ -394,7 +438,12 @@
           "title": "Raccogli ciò che resta al falò",
           "text": "Al rientro, controlla il premio vicino al trono e poi il messaggio della salute. Tatuaggio e maglia sono distinti dal potenziamento."
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia, in solitaria.",
+        "recipient": "Salute documentata per chi conclude. Il bonus salute per l’altro non è confermato, anche se la maglietta può sbloccarsi per entrambi.",
+        "repeat": "Consideralo un solo tentativo utile per i premi; per l’altro usa Mill Station o i pesi."
+      }
     },
     {
       "id": "sfida-iguane-port-gellhorn",
@@ -450,7 +499,12 @@
           "title": "Torna a parlare con chi organizza",
           "text": "Non lasciare l’area non appena finisce il tempo. Se hai vinto, torna dal gruppo per confermare il risultato e verificare la ricompensa."
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia, se l’incontro casuale si attiva.",
+        "recipient": "Concentrazione documentata per chi conclude la sfida; premio condiviso non confermato.",
+        "repeat": "Non contare su un secondo incontro con premio. Per l’altro, usa Project Rumba, poligoni o meditazione."
+      }
     },
     {
       "id": "president-russo-project-rumba",
@@ -530,7 +584,12 @@
           "title": "Recupera l’oggetto della foto e apri le porte rosse",
           "text": "Rispondi al telefono nel laboratorio. Nella versione in rovina inquadra la foto finché puoi prendere l’oggetto sotto di essa. Torna nella versione intatta e scegli Break the Cycle al terminale. Passa dalle porte rosse, completa l’obiettivo e controlla il premio al risveglio."
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia, se la missione è disponibile.",
+        "recipient": "Concentrazione documentata per chi conclude Project Rumba.",
+        "repeat": "Nessun secondo bonus verificato nello stesso salvataggio. Per l’altro, prova le iguane oppure fai poligoni o meditazione."
+      }
     },
     {
       "id": "quest-alieni-ufo",
@@ -544,8 +603,8 @@
       "published": "2026-12-06",
       "when": "Dal Capitolo 2. Inizia di notte, con Jason o Lucia in solitaria; l’incontro non è garantito a un orario esatto.",
       "where": "Strade sterrate attorno allo Starlet Motel, a est di Port Gellhorn. Il laboratorio è un luogo diverso, nella zona di Pelican Valley.",
-      "benefit": "Il salvataggio finale può aumentare salute, resistenza e concentrazione. Le fonti divergono su quando il bonus raggiunge anche l’altro protagonista.",
-      "finish": "Aspetta la scena all’esterno. Se hai portato l’altro protagonista al laboratorio, verifica le statistiche separatamente per ciascuno.",
+      "benefit": "Salute, resistenza e concentrazione aumentano per chi guida il salvataggio. Alcune guide riscontrano il premio anche per chi accompagna; altre no. Fai il finale in coppia se puoi, ma non contare sul secondo bonus.",
+      "finish": "Prima del finale salva manualmente, se puoi, e fai una schermata delle barre di entrambi in esplorazione libera. Dopo la scena confronta ciascun personaggio nelle stesse condizioni: guarda il tratto fino alla tacca verticale, anche se il livello nell’app Fitness non cambia. Una barra piena o un trofeo non provano che il livello Fitness sia al massimo.",
       "caution": "Non copiare il codice da un video: cambia da una partita all’altra. Il trofeo ottenuto al primo incontro non dimostra che la missione sia conclusa.",
       "sources": [
         {
@@ -583,6 +642,14 @@
         {
           "title": "Into Indie Games · foto di Notes al tastierino",
           "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f3084d782-screenshotUrl.jpg?resize=800%2C450&ssl=1"
+        },
+        {
+          "title": "GTA Boss · confronto prima/dopo e premio non condiviso nel suo riscontro",
+          "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-ufo-abduction"
+        },
+        {
+          "title": "KeenGamer · confronto delle barre e riscontri discordanti sul compagno",
+          "url": "https://www.keengamer.com/articles/guides/gta-6-alien-dreams-walkthrough-ufo-abduction/"
         }
       ],
       "steps": [
@@ -616,7 +683,7 @@
         },
         {
           "title": "A Pelican Valley cerca la torre e la recinzione",
-          "text": "A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Al tastierino usa il codice del sogno. Se non lo ricordi, apri le Note del telefono: il gioco l’ha salvato. Davanti al tastierino può comparire anche sotto «Notes», in basso a destra. Usa il numero della tua partita, poi scendi con l’ascensore.",
+          "text": "Prima di andare al laboratorio, riunisci Jason e Lucia, se la storia te lo permette. A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Al tastierino usa il codice del sogno. Se non lo ricordi, apri le Note del telefono: il gioco l’ha salvato. Davanti al tastierino può comparire anche sotto «Notes», in basso a destra. Usa il numero della tua partita, poi scendi con l’ascensore.",
           "visual": {
             "label": "Guarda dove compare Notes accanto al tastierino",
             "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f3084d782-screenshotUrl.jpg?resize=800%2C450&ssl=1"
@@ -626,7 +693,12 @@
           "title": "Riporta l’alieno all’ascensore",
           "text": "Ripeti la sequenza di spie e latte, poi prendi l’alieno quando compare l’interazione. Torna all’ascensore e aspetta la conclusione all’aperto."
         }
-      ]
+      ],
+      "players": {
+        "who": "Jason o Lucia da solo al primo incontro; puoi portarli insieme al laboratorio finale.",
+        "recipient": "Chi guida il salvataggio. Il bonus al compagno presente è riportato da alcune guide, ma non è garantito.",
+        "repeat": "Guida con chi ha più bisogno dei tre bonus. Se migliora solo lui o lei, dai all’altro le attività mirate o l’allenamento: non contare su un secondo finale."
+      }
     }
   ]
 }

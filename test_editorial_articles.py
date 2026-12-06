@@ -108,6 +108,21 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('guide-e-tutorial/#potenziamenti-permanenti"',page(''))
         hub=page('guide-e-tutorial').split('id="potenziamenti-permanenti"',1)[1].split('</section>',1)[0]
         self.assertEqual(hub.count('<li><a href='),8)
+        self.assertIn('id="strategia-jason-lucia"',hub)
+        self.assertIn('Primo incontro da solo, finale in due',hub)
+        self.assertIn('non significa «un livello in più» né «tutto al massimo»',hub)
+        self.assertIn('Rumba per Jason',hub)
+        self.assertIn('livello 5 di Forza per Lucia',hub)
+        self.assertIn('fino a VCIA Takedown',hub)
+        self.assertIn('livello Fitness può non cambiare',hub)
+        self.assertEqual(hub.count('<strong>Chi può farla:</strong>'),8)
+        self.assertEqual(hub.count('<strong>Chi riceve il bonus:</strong>'),8)
+        self.assertIn('Il bonus al compagno presente è riportato da alcune guide, ma non è garantito.',hub)
+        self.assertIn('a chi mangia la fragola offerta da Kyle',hub)
+        for live_path in ('guide-e-tutorial/poligoni-concentrazione/',
+                          'guide-e-tutorial/meditazione-capitolo-1/'):
+            self.assertIn('/gta-6/'+live_path+'"',hub)
+            self.assertTrue((root/live_path/'index.html').is_file())
         sitemap=(root/'sitemap.xml').read_text(encoding='utf-8')
         for row in rows:
             path=boosts.path(row)
@@ -118,6 +133,16 @@ class EditorialTests(unittest.TestCase):
                 procedure=article.split('id="procedura"',1)[1].split('</section>',1)[0]
                 self.assertEqual(procedure.count('<li><h3>'),len(row['steps']))
                 self.assertIn('<details><summary>',procedure)
+                from html import escape
+                for field in ('who','recipient','repeat'):
+                    self.assertIn(escape(row['players'][field]),procedure)
+                self.assertLess(procedure.index('Chi riceve il bonus'),procedure.index('<details>'))
+                self.assertIn('/gta-6/guide-e-tutorial/#strategia-jason-lucia"',article)
+                if row['id']=='quest-alieni-ufo':
+                    self.assertIn('riunisci Jason e Lucia',procedure)
+                    self.assertIn('Una barra piena o un trofeo non provano',procedure)
+                    self.assertIn('tacca verticale',procedure)
+                    self.assertIn('non è garantito',procedure)
                 sources=article.split('class="ed-sources"',1)[1].split('</section>',1)[0]
                 self.assertEqual(sources.count('<li>'),len(row['sources']))
                 self.assertIn('/gta-6/'+path+'"',hub)
