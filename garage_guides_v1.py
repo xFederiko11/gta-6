@@ -12,6 +12,7 @@ SOUTH=PATH+"southside-storage/"
 DOMESTIC=PATH+"domestic-timbers/"
 STORY=PATH+"garage-storia/"
 STORE="articoli/store-n-bolt-garage-extra/"
+STORE_PUBLISHED="2026-12-06"
 STORE_TITLE="Store n’ Bolt in GTA 6: il garage EXTRA di Ambrosia"
 STORE_DESC="Dove trovare Store n’ Bolt, quando appare nell’app, quanto costa e perché serve per il trofeo Posto riservato."
 STORE_VIDEO="https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=671s"
@@ -202,7 +203,9 @@ def garage_extras(base):
     return (
         '<section class="vc-instructions" id="altri-garage-extra"><h2>Altri Garage EXTRA</h2><ul>'
         '<li><strong>Scuttlebutt Drive, Key Lento:</strong> ricompensa delle sfide di pesca di Cal con Jason. '
-        'La scheda in gioco mostra un posto, occupato dalla ’77 Phoenix. '+ref(SCUTTLEBUTT_VIDEO,"Scheda nel gameplay originale (0:13)")+'.</li>'
+        'Ritira prima la ’77 Phoenix da Joey a Coastal Auto Care; quando riparti, Cal ti manda l’indirizzo del garage. '
+        +ref("https://www.youtube.com/watch?v=f7z7Vet_j3A&t=148s","Messaggio di Cal nel gameplay originale (2:28)")+'. '
+        'La scheda mostra un posto, occupato se ci lasci la Phoenix. '+ref(SCUTTLEBUTT_VIDEO,"Scheda nel gameplay originale (0:13)")+'.</li>'
         '<li><strong>McClane, Hamlet:</strong> il garage è mostrato dopo il finale. PowerPyx indica che la serranda '
         'si può aprire già nel Capitolo 2; non dare per scontato che l’apertura anticipata assegni anche il posto. '
         +ref(MCCLANE_VIDEO,"Scheda nel gameplay originale (13:52)")+'.</li>'
