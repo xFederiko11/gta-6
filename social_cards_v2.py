@@ -482,6 +482,7 @@ def insert_article_cover(html,relative,link,alt,credit,source_url=None):
 # Explicit editorial matches reviewed against the official Rockstar gallery.
 # Promotional context only: never proof of a menu, a mission or a spawn.
 GUIDE_PHOTOS = {
+    "articoli/mcclane-garage-extra/": ("ULTIMATE_EDITION_VAPID_GANADO_RETRO_BUILD_01.jpg", "Vapid Ganado con kit Retro Build, non la serranda di McClane"),
     "salvare-auto/": (
         "ULTIMATE_EDITION_RIDEOUT_CUSTOMS_03.jpg",
         "Auto gialla in officina Rideout Customs (materiale Ultimate Edition)"),
