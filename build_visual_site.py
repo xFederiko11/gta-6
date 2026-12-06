@@ -973,18 +973,19 @@ def main():
     title='GTA 6 Italia: guide PS5, auto, soldi e platino'
     desc='Guide GTA 6 in italiano: come salvare e registrare auto, trovare soldi, sbloccare garage e ottenere il platino. News, patch e HDR OLED per PS5.'
     legacy.write('index.html',layout(title,desc,'',home(guides),'home',structured={'@context':'https://schema.org','@type':'WebSite','name':'GTA 6 Italia','url':url(),'inLanguage':'it-IT'}))
-    map_title='Mappe GTA 6 PS5: 11 guide con posizioni documentate'
-    map_desc=('Mappe GTA VI in italiano: 11 guide con riferimenti alle posizioni, '
+    map_title='Mappe GTA 6 PS5: garage, negozi e luoghi delle guide'
+    map_desc=('Mappe GTA VI in italiano: garage, negozi e guide con riferimenti alle posizioni, '
               '10 luoghi di meditazione e collegamenti alle fonti originali.')
-    map_body=render_interactive_map('I luoghi delle nostre guide',
+    directory_map=render_interactive_map('I luoghi delle nostre guide',
         interactive_collectible_points(COLLECTIBLE_ROUTES),id_suffix='directory',
-        page_label='raccolta',curated_refs=EXTERNAL_MAP_REFS['items'])+render_map_hub(
+        page_label='raccolta',curated_refs=EXTERNAL_MAP_REFS['items'])
+    map_body=render_map_hub(
         guides, LOCATION_REFS, MEDIA,
         json.loads(Path('data/guide_extras.json').read_text(encoding='utf-8'))['guides'], media_src,
-        APPROVED_PHOTOS['photos'])
+        APPROVED_PHOTOS['photos'], directory_map=directory_map)
     map_schema={'@context':'https://schema.org','@type':'CollectionPage',
                 'name':map_title,'description':map_desc,
-                'url':url(MAP_HUB_PATH),'inLanguage':'it-IT','numberOfItems':len(guides)}
+                'url':url(MAP_HUB_PATH),'inLanguage':'it-IT'}
     legacy.write(MAP_HUB_PATH+'index.html',layout(
         map_title,map_desc,MAP_HUB_PATH,map_body,'guide',structured=map_schema))
     for path,title,description,body,page_type in (

@@ -107,7 +107,29 @@ def render_guide(g, data, meditations):
             '<h2>Dove andare: luoghi e mappe</h2>'+inner+'</section>')
 
 
-def render_hub(guides, data, media, extras, get_local, approved=()):
+# Only already published, purpose-built orientation targets.
+AREA_MAPS = (
+    ("Thompson Court", "Ocean Beach", "garage-gratuiti/garage-storia/thompson-court/#thompson-court-map-title"),
+    ("Port Gellhorn Station", "Kelly County", "garage-gratuiti/garage-storia/port-gellhorn/#port-gellhorn-orientation-title"),
+    ("Garage NE 15th Street", "Stockyard", "garage-gratuiti/garage-storia/ne-15th-street/#ne-15th-street-orientation-title"),
+    ("Pegassi Residences", "Tequesta Retreat", "garage-gratuiti/garage-storia/pegassi-residences/#pegassi-residences-orientation-title"),
+    ("Domestic Timbers", "Balsero", "garage-gratuiti/domestic-timbers/#domestic-timbers-orientation-title"),
+    ("Negozio Stock 305", "Stockyard", "articoli/stock-305-negozio-ultimate/#stock-305-orientation-title"),
+)
+
+
+def area_map_links():
+    rows = ''.join(
+        '<li><a href="'+e(BASE+target)+'">'+e(name)+'</a> · '+e(area)+'</li>'
+        for name, area, target in AREA_MAPS
+    )
+    return ('<section class="g-map-card" aria-labelledby="mappe-della-zona">'
+            '<h2 id="mappe-della-zona">Mappe della zona</h2>'
+            '<p>Apri la guida direttamente sulla mappa. Vedrai un solo punto e i riferimenti per orientarti.</p>'
+            '<ul class="g-loc-list">'+rows+'</ul></section>')
+
+
+def render_hub(guides, data, media, extras, get_local, approved=(), *, directory_map=""):
     # The hub lists only guides with documented geographic references.
     guides=[g for g in guides if not g.get("commands")]
     cards=[]
@@ -165,5 +187,6 @@ def render_hub(guides, data, media, extras, get_local, approved=()):
         '<a class="v-button" href="'+BASE+'screenshot-ps5/">Contribuisci con screenshot PS5 →</a>'
         '<a class="v-button secondary" href="'+BASE+'trofei/roadmap-platino/#guida-55-trofei">'
         'Roadmap di tutti i 55 trofei →</a><a class="v-button secondary" href="'+BASE+'collezionabili/percorsi/">Percorsi collezionabili per area →</a></nav>'
-        '</header><div class="g-map-cards">'+''.join(cards)+'</div></section>'
+        '</header>'+area_map_links()+directory_map+
+        '<div class="g-map-cards">'+''.join(cards)+'</div></section>'
     )
