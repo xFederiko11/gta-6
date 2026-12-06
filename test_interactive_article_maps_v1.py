@@ -24,6 +24,24 @@ def fixture():
 
 
 class EmbedMapTests(unittest.TestCase):
+    def test_directory_has_six_local_map_shortcuts_and_preserves_legacy_references(self):
+        from guide_location_atlas_v2 import AREA_MAPS
+        directory = ROOT / "mappe-guide/index.html"
+        if not directory.is_file():
+            self.skipTest("Generated site not available")
+        page = directory.read_text(encoding="utf-8")
+        section = page.split('aria-labelledby="mappe-della-zona"', 1)[1].split('</section>', 1)[0]
+        self.assertEqual(len(AREA_MAPS), 6)
+        self.assertEqual(section.count('<li>'), 6)
+        self.assertNotIn('<iframe', section)
+        self.assertNotIn('<img', section)
+        self.assertEqual(page.count('data-location-guide='), 12)
+        for _, _, link in AREA_MAPS:
+            path, anchor = link.split('#')
+            self.assertEqual(section.count('href="'+BASE+link+'"'), 1)
+            target = (ROOT / path / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(target.count('id="'+anchor+'"'), 1)
+
     def test_12_guides_55_trophies_157_checkpoints_counted_without_fake_pins(self):
         guides,trophies,loc,points,med=fixture()
         report=validate(guides,trophies,loc,points)

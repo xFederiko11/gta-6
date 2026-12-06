@@ -1,9 +1,11 @@
+import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from article_tags_v1 import build_archives, canonical_tag_id, chapter_order, enrich_item, tag_ids_for, validate_item_tags
+from article_tags_v1 import build_archives, canonical_tag_id, chapter_order, enrich_item, tag_ids_for, validate_item_tags, with_visual_topics, ULTIMATE_REQUIREMENT_PATHS
 
 BASE = "https://example.test/"
 
@@ -49,6 +51,34 @@ class ArticleTagsTests(unittest.TestCase):
             self.assertEqual(tag_ids_for(row), [expected])
             self.assertTrue(validate_item_tags(row))
         self.assertIn("automobili", item("veicoli/example/","Auto", "veicoli","posizioni")["tags"][0]["aliases"])
+
+    def test_curated_edition_topics_match_reviewed_entitlement_without_mutation(self):
+        from daily_editorial import path_for, releases
+        rows = {path_for(row): row for row in releases()}
+        self.assertEqual(len(ULTIMATE_REQUIREMENT_PATHS), 5)
+        for path in ULTIMATE_REQUIREMENT_PATHS:
+            row = rows[path]
+            self.assertRegex(row["procedure"]["requirements"], r"^Ultimate Edition(?:[, ]|$)")
+            approved = list(row["tags"])
+            presentation = {"path": path, "title": row["title"], "summary": row["description"]}
+            self.assertIn("ultimate-edition", with_visual_topics(presentation, row["tags"]))
+            self.assertEqual(approved, row["tags"])
+            self.assertNotIn("ultimate-edition", with_visual_topics({**presentation, "path": "articoli/unrelated/"}, approved))
+
+    def test_ultimate_archive_and_article_keywords_include_five_reviewed_guides(self):
+        root = Path("_site")
+        archive = root / "articoli/tag/ultimate-edition/index.html"
+        if not archive.is_file():
+            self.skipTest("Generated site not available")
+        html = archive.read_text(encoding="utf-8")
+        for path in ULTIMATE_REQUIREMENT_PATHS:
+            self.assertEqual(html.count(f'data-chronology-path="{path}"'), 1)
+            page = (root / path / "index.html").read_text(encoding="utf-8")
+            schemas = [json.loads(s) for s in re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.DOTALL)]
+            self.assertTrue(any("ultimate-edition" in s.get("keywords", ()) for s in schemas), path)
+        self.assertIn('data-chronology-path="articoli/squalo-ultimate-washington-beach/"', html)
+        self.assertIn("articoli/tag/ultimate-edition/", (root / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_summary_does_not_infer_unlock_chapter(self):
         row = item("guide-e-tutorial/garage/", "Garage: requisiti", summary="Disponibile dopo il Capitolo 3")

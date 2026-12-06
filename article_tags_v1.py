@@ -45,6 +45,17 @@ TAG_DEFINITIONS = {
     "cento-percento": {"label": "Completamento 100%", "intro": "Checklist e guide che citano esplicitamente il completamento al 100%.", "aliases": ("100%", "100 percento", "completamento al 100%")},
 }
 
+# These reviewed releases require Ultimate Edition in their published procedure
+# but do not say "Ultimate Edition" in their short title or excerpt. Keep the
+# override presentation-only: the approval and delivery records are immutable.
+ULTIMATE_REQUIREMENT_PATHS = frozenset({
+    "articoli/ultimate-varianti-armi-armadietto/",
+    "articoli/wyman-transgressor/",
+    "articoli/wyman-riata/",
+    "articoli/wyman-mamba-gt/",
+    "articoli/wyman-kit-car/",
+})
+
 def _words(value: object) -> str:
     value = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode("ascii").casefold()
     value = re.sub(r"\bgta\s*6\b|\bgta\s+vi\b|grand theft auto\s+(?:6|vi)\b", "gta vi", value)
@@ -94,7 +105,7 @@ def tag_ids_for(item: dict) -> list[str]:
         add("capitolo-1")
     if chapter == 4:
         add("capitolo-4")
-    if re.search(r"\bultimate edition\b", text):
+    if path in ULTIMATE_REQUIREMENT_PATHS or re.search(r"\bultimate edition\b", text):
         add("ultimate-edition")
     if re.search(r"\bwashington beach\b", text):
         add("washington-beach")
