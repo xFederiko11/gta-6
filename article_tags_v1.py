@@ -12,8 +12,10 @@ import json
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
+from permanent_boosts_v1 import archive_rows as boost_rows
 
 TAG_DEFINITIONS = {
+    "potenziamenti": {"label": "Potenziamenti permanenti", "intro": "Missioni della storia che migliorano il massimo di salute, resistenza e concentrazione.", "aliases": ("bonus permanenti", "statistiche massime", "stat boost")},
     "gta-vi": {"label": "GTA VI", "intro": "GTA 6 e GTA VI sono nomi equivalenti. Il tag viene normalizzato e non crea un archivio generico duplicato.", "aliases": ("GTA 6", "GTA6", "Grand Theft Auto VI")},
     "capitolo-1": {"label": "Capitolo 1", "intro": "Guide che citano esplicitamente il Capitolo 1. Il tag non prova da solo prerequisiti o disponibilità minima.", "aliases": ("Cap. 1", "Chapter 1", "Chapter One")},
     "capitolo-4": {"label": "Capitolo 4", "intro": "Guide che citano esplicitamente il Capitolo 4.", "aliases": ("Cap. 4", "Chapter 4", "Chapter Four")},
@@ -48,6 +50,8 @@ TAG_DEFINITIONS = {
 # These reviewed releases require Ultimate Edition in their published procedure
 # but do not say "Ultimate Edition" in their short title or excerpt. Keep the
 # override presentation-only: the approval and delivery records are immutable.
+BOOST_PATHS = frozenset(row[0] for row in boost_rows())
+
 ULTIMATE_REQUIREMENT_PATHS = frozenset({
     "articoli/ultimate-varianti-armi-armadietto/",
     "articoli/wyman-transgressor/",
@@ -100,6 +104,8 @@ def tag_ids_for(item: dict) -> list[str]:
     def add(tag_id: str) -> None:
         if tag_id not in found:
             found.append(tag_id)
+    if path in BOOST_PATHS:
+        add("potenziamenti")
     chapter = chapter_order(item)
     if chapter == 1:
         add("capitolo-1")

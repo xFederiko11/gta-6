@@ -93,6 +93,36 @@ class EditorialTests(unittest.TestCase):
                         with Image.open(derivative) as photo:
                             self.assertEqual(photo.width,int(width.removesuffix('w')))
 
+    def test_eight_distinct_boost_guides_and_hub(self):
+        import permanent_boosts_v1 as boosts
+        from collections import Counter
+        import re
+        rows=boosts.read()
+        self.assertEqual(Counter(row['boost'] for row in rows),
+                         dict(resistenza=3,salute=2,concentrazione=2,tutte=1))
+        self.assertEqual(len({row['hero'] for row in rows}),8)
+        root=Path('_site')
+        if not (root/'sitemap.xml').exists():
+            self.skipTest('Generated site not available')
+        page=lambda path: (root/path/'index.html').read_text(encoding='utf-8')
+        self.assertIn('guide-e-tutorial/#potenziamenti-permanenti"',page(''))
+        hub=page('guide-e-tutorial').split('id="potenziamenti-permanenti"',1)[1].split('</section>',1)[0]
+        self.assertEqual(hub.count('<li><a href='),8)
+        sitemap=(root/'sitemap.xml').read_text(encoding='utf-8')
+        for row in rows:
+            path=boosts.path(row)
+            with self.subTest(path=path):
+                article=page(path)
+                self.assertEqual(article.count('<h1'),1)
+                self.assertRegex(article,r'<link rel="canonical" href="[^"]*'+re.escape(path)+r'"')
+                procedure=article.split('id="procedura"',1)[1].split('</section>',1)[0]
+                self.assertEqual(procedure.count('<li><h3>'),len(row['steps']))
+                self.assertIn('<details><summary>',procedure)
+                sources=article.split('class="ed-sources"',1)[1].split('</section>',1)[0]
+                self.assertEqual(sources.count('<li>'),len(row['sources']))
+                self.assertIn('/gta-6/'+path+'"',hub)
+                self.assertIn(path,sitemap)
+
     def test_key_lento_uses_existing_preview_assets_not_step_evidence(self):
         root=Path('_site')
         if not (root/'articoli').is_dir():

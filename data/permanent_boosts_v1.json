@@ -1,0 +1,528 @@
+{
+  "articles": [
+    {
+      "id": "the-final-flush-resistenza",
+      "label": "The Final Flush",
+      "title": "GTA VI: The Final Flush: la missione del poster e il bonus resistenza",
+      "boost": "resistenza",
+      "teaser": "Dal Capitolo 1, con WAiNK",
+      "hero": "Leonida_Keys_03.jpg",
+      "hero_alt": "Scorcio di Leonida Keys dall’archivio ufficiale Rockstar Games.",
+      "description": "Scansiona il poster con WAiNK e rispondi TRUTH al messaggio: senza quella risposta non compare l’incontro a Frank’s Waffles.",
+      "published": "2026-12-06",
+      "when": "Dal Capitolo 1, quando puoi esplorare e usare WAiNK; con Jason o Lucia in solitaria.",
+      "where": "Un punto documentato è il bagno pubblico all’estremità nord di Corsair Key, a nord-est di Key Lento.",
+      "benefit": "Aumento della resistenza massima del personaggio usato.",
+      "finish": "Dopo il ritorno a casa, cerca la notifica di aumento della resistenza massima. Non aspettartela al ristorante.",
+      "caution": "Basta un poster. Non sono necessarie tutte le scritte NOFLUSHERS della mappa.",
+      "sources": [
+        {
+          "title": "GamesRadar+ · mappe e schermate del poster e del ristorante",
+          "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-final-flush-increase-maximum-stamina/"
+        },
+        {
+          "title": "PowerPyx · percorso e comandi del depuratore",
+          "url": "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/"
+        },
+        {
+          "title": "GTABase · scheda missione",
+          "url": "https://www.gtabase.com/gta-6/strangers/the-final-flush"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Trova il poster nel bagno pubblico",
+          "text": "Costeggia la punta nord di Corsair Key. Entra nel bagno e cerca il manifesto che avverte di non tirare lo sciacquone. Usa WAiNK sul QR del poster, non sulla scritta che potresti trovare all’esterno.",
+          "visual": {
+            "label": "Vedi le schermate del bagno e del poster",
+            "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-final-flush-increase-maximum-stamina/"
+          }
+        },
+        {
+          "title": "Rispondi TRUTH",
+          "text": "Apri il messaggio che arriva dopo la scansione e seleziona TRUTH. Controlla che la mappa ora mostri Frank’s Waffles a Tequesta."
+        },
+        {
+          "title": "Vai al ristorante di notte",
+          "text": "Se il punto d’incontro ha il lucchetto, riprova dopo il tramonto. Cerca Merle vicino ai bagni; il codice documentato per il dialogo è 00-00-02. Sali con lui sul furgone e segui le indicazioni vocali verso Gloriana Key."
+        },
+        {
+          "title": "Sblocca il passaggio nel depuratore",
+          "text": "Raggiungi il luogo indicato dalla missione. Raggiungi il quadro sulla passerella metallica. Alla console usa i comandi a sinistra per lasciare tutti gli indicatori verdi, quindi aziona la leva a destra: si apre la via al piano inferiore.",
+          "visual": {
+            "label": "Guarda come è fatta la console nella guida originale",
+            "url": "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/"
+          }
+        },
+        {
+          "title": "Completa la sequenza finale",
+          "text": "Davanti alla camera, usa il pulsante esterno per mandare prima Merle. Entra tu quando tocca al tuo personaggio e aspetta il ritorno a casa."
+        }
+      ]
+    },
+    {
+      "id": "kyle-mckittrick-fragola",
+      "label": "Kyle McKittrick",
+      "title": "GTA VI: Kyle McKittrick e la fragola che aumenta la resistenza",
+      "boost": "resistenza",
+      "teaser": "Volantino da pilota, Capitolo 2",
+      "hero": "Ambrosia_04.jpg",
+      "hero_alt": "Scorcio di Ambrosia dall’archivio ufficiale Rockstar Games.",
+      "description": "Il bonus di resistenza non arriva dopo il volo: devi consegnare a Kyle il furgone dei prodotti e accettare la fragola quando te la offre.",
+      "published": "2026-12-06",
+      "when": "La catena può iniziare nel Capitolo 2. Usa il personaggio a cui vuoi dare il bonus, se puoi scegliere.",
+      "where": "Starlet Motel, Kelly County. Cerca il volantino da pilota sul muro fuori dalla reception.",
+      "benefit": "La fragola della missione aumenta la resistenza massima; non confonderla con eventuali oggetti che compaiono più tardi al fienile.",
+      "finish": "Dopo aver mangiato la fragola, aspetta la notifica relativa alla resistenza massima prima di lasciare il fienile.",
+      "caution": "Il terzo incarico prosegue la storia di Kyle, ma il bonus della fragola arriva già al secondo.",
+      "sources": [
+        {
+          "title": "Push Square · volantino e giro in aereo",
+          "url": "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough"
+        },
+        {
+          "title": "Push Square · furgone e consegna",
+          "url": "https://www.pushsquare.com/guides/gta-6-collect-chemicals-for-kyle-walkthrough"
+        },
+        {
+          "title": "Insider Gaming · scelta della fragola e bonus",
+          "url": "https://insider-gaming.com/gta-6-permanent-stat-boost/"
+        },
+        {
+          "title": "PowerPyx · ultimo incontro con Kyle",
+          "url": "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Leggi il volantino allo Starlet Motel",
+          "text": "Fermati davanti alla reception, cerca il manifesto per un lavoro da pilota e interagisci. Sulla mappa compare il nuovo punto di Kyle, poco a est del motel.",
+          "visual": {
+            "label": "Guarda la posizione del volantino",
+            "url": "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough"
+          }
+        },
+        {
+          "title": "Completa il lavoro in aereo",
+          "text": "Alla pista aspetta che Kyle sia a terra, poi accetta il lavoro. Sorvola i campi segnati e usa il comando di spruzzatura indicato. Se manchi un campo, fai un giro largo e riprova. Atterra e torna a parlare con Kyle."
+        },
+        {
+          "title": "Aspetta il messaggio e vai a Belville",
+          "text": "Continua la storia o fai altro finché Kyle ti scrive. Il nuovo incarico porta a Belville, Leonard County. Parla con la persona all’ingresso e individua il furgone bianco in fondo all’area.",
+          "visual": {
+            "label": "Apri la mappa di Belville e la guida originale",
+            "url": "https://www.pushsquare.com/guides/gta-6-collect-chemicals-for-kyle-walkthrough"
+          }
+        },
+        {
+          "title": "Consegna il furgone e scegli di mangiare",
+          "text": "Riporta il furgone al fienile. Alla fine della conversazione, quando Kyle ti porge la fragola mutata, scegli di mangiarla subito."
+        },
+        {
+          "title": "Se vuoi finire la catena, attendi il nuovo invito",
+          "text": "Buddy? si avvia dopo un messaggio successivo di Kyle. Cerca un nuovo indicatore alla fattoria: il momento esatto varia con la progressione. La catena non richiede un ritorno continuo al fienile.",
+          "visual": {
+            "label": "Apri la guida dell’ultimo incarico (spoiler)",
+            "url": "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mushroom-trip-lago-tallaloko",
+      "label": "Il container del lago Tallaloko",
+      "title": "GTA VI: Il container del lago Tallaloko e il bonus resistenza",
+      "boost": "resistenza",
+      "teaser": "Sponda sud-est, a nord di Millport",
+      "hero": "Mount_Kalaga_National_Park_06.jpg",
+      "hero_alt": "Scorcio di Mount Kalaga e dintorni dall’archivio ufficiale Rockstar Games.",
+      "description": "L’ingresso di Mushroom Trip è in un container aperto. Per finire devi trovare l’uscita del labirinto, poi immergerti quando finisci in acqua.",
+      "published": "2026-12-06",
+      "when": "Quando puoi esplorare liberamente con Jason o Lucia. Le fonti non concordano sul primo capitolo, quindi non serve fissarne uno.",
+      "where": "Piccolo cantiere sulla sponda sud-est del lago Tallaloko, a nord di Millport.",
+      "benefit": "Aumento della resistenza massima per il personaggio che completa il percorso.",
+      "finish": "Quando ti risvegli nel container, controlla il messaggio di aumento della resistenza massima.",
+      "caution": "Non fare affidamento sull’icona sulla mappa o sul solo colore del container. Cerca il campo e il prompt sul banco. Il tatuaggio diventa acquistabile, non viene applicato automaticamente.",
+      "sources": [
+        {
+          "title": "GTABase · percorso e riferimento visivo",
+          "url": "https://www.gtabase.com/gta-6/strangers/mushroom-trip"
+        },
+        {
+          "title": "PowerPyx · ingresso, luoghi e premi",
+          "url": "https://www.powerpyx.com/gta-6-mushroom-easter-egg/"
+        },
+        {
+          "title": "Postmode · video originale",
+          "url": "https://www.youtube.com/watch?v=rhwfYZfsmFc"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Trova il cantiere e il container giusto",
+          "text": "Cerca un barbecue e un tavolo da picnic vicino ai container. Quello giusto è aperto; dentro, sul banco, compare un’interazione con tre punti interrogativi.",
+          "visual": {
+            "label": "Apri le immagini del punto di partenza",
+            "url": "https://www.gtabase.com/gta-6/strangers/mushroom-trip"
+          }
+        },
+        {
+          "title": "Abbassa la leva e torna indietro",
+          "text": "Segui il corridoio grigio fino alla leva a muro. Usala, poi torna indietro: se continui a girare senza toccarla, non avanzi."
+        },
+        {
+          "title": "Segui le luci verso la porta socchiusa",
+          "text": "Supera i tronchi sospesi e gira verso il corridoio rosa. Cerca la porta socchiusa nel tratto illuminato di rosso anziché addentrarti nel buio."
+        },
+        {
+          "title": "Sali sui container fino a EXIT",
+          "text": "Nella sala grande usa container e oggetti sospesi per raggiungere il varco con luce blu. Se ritorni nella sala, non è un errore: risali e cerca il passaggio a sinistra indicato da EXIT."
+        },
+        {
+          "title": "Quando cadi in acqua, immergiti",
+          "text": "Segui le luci nel tunnel sott’acqua. Riporta il personaggio in superficie dove lampeggiano le luci rossa e verde.",
+          "visual": {
+            "label": "Controlla il passaggio subacqueo nella guida originale",
+            "url": "https://www.gtabase.com/gta-6/strangers/mushroom-trip"
+          }
+        },
+        {
+          "title": "Salta solo al traguardo",
+          "text": "Supera le ultime stanze e salta dal bordo quando il percorso ti porta sopra il container. Non usare l’opzione per abbandonare se vuoi il premio."
+        }
+      ]
+    },
+    {
+      "id": "mill-station-radar-base",
+      "label": "Mill Station Radar Base",
+      "title": "GTA VI: Mill Station Radar Base: come trovare il bonus salute",
+      "boost": "salute",
+      "teaser": "A nord di Watson Bay",
+      "hero": "Grassrivers_04.jpg",
+      "hero_alt": "Scorcio di Grassrivers dall’archivio ufficiale Rockstar Games.",
+      "description": "La salute massima aumenta con il preparato sul vassoio nella stanza dei trattamenti. Non è lo stesso premio della cassaforte o dell’arma del deposito.",
+      "published": "2026-12-06",
+      "when": "In esplorazione libera. Non è verificato un capitolo minimo o un personaggio obbligatorio per il preparato.",
+      "where": "Grassrivers, a nord di Watson Bay e a est dell’aeroporto Henry J Edwards.",
+      "benefit": "Aumento della salute massima dopo l’uso del preparato sperimentale.",
+      "finish": "Controlla la notifica relativa alla salute massima. Per completare il colpo, verifica separatamente cassaforte e ricompensa del deposito.",
+      "caution": "Se vuoi scegliere chi prende il bonus, salva prima di usare il preparato: il recupero con entrambi i protagonisti non è confermato.",
+      "sources": [
+        {
+          "title": "AlcastHQ · pin della base vicino a Watson Bay",
+          "url": "https://alcasthq.com/gta-6-map/?poi=a359297a-d9ee-4396-9389-92458bc2fc78"
+        },
+        {
+          "title": "The Based Otaku · percorso e schermate",
+          "url": "https://thebasedotaku.com/guides/gta-6-mill-station-radar-base-walkthrough/"
+        },
+        {
+          "title": "PowerPyx · operazione n. 28",
+          "url": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations"
+        },
+        {
+          "title": "Insider Gaming · preparato e ricompensa",
+          "url": "https://insider-gaming.com/gta-6-permanent-stat-boost/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Segui la strada verso nord",
+          "text": "Dal lato nord di Watson Bay cerca il complesso grigio a ovest della strada. Il gabbiotto danneggiato e un cassonetto aiutano a riconoscere il lato d’accesso.",
+          "visual": {
+            "label": "Apri il pin con i dintorni di Watson Bay",
+            "url": "https://alcasthq.com/gta-6-map/?poi=a359297a-d9ee-4396-9389-92458bc2fc78"
+          }
+        },
+        {
+          "title": "Sali al tetto e trova la botola",
+          "text": "Dentro il perimetro cerca il buggy nero e la scala dietro al veicolo. Sali e rientra dalla botola. Il segnalino può non comparire finché sei fuori dall’edificio.",
+          "visual": {
+            "label": "Guarda gli accessi nelle immagini originali",
+            "url": "https://thebasedotaku.com/guides/gta-6-mill-station-radar-base-walkthrough/"
+          }
+        },
+        {
+          "title": "Distingui i due obiettivi del colpo",
+          "text": "Nel deposito c’è una custodia sullo scaffale. Oltre le doppie porte, nell’ufficio, cerca la cassaforte. Questi sono gli obiettivi del colpo, non il bonus salute."
+        },
+        {
+          "title": "Cerca la poltrona nella stanza accanto al laboratorio",
+          "text": "Passa nella stanza dei trattamenti. Il preparato è su un vassoio vicino alla poltrona: interagisci con quello, poi controlla la notifica."
+        }
+      ]
+    },
+    {
+      "id": "circles-of-hell",
+      "label": "Circles of Hell",
+      "title": "GTA VI: Circles of Hell: il garage rosso e il bonus salute",
+      "boost": "salute",
+      "teaser": "Dal Capitolo 2, di notte a Port Gellhorn",
+      "hero": "Port_Gellhorn_04.jpg",
+      "hero_alt": "Scorcio di Port Gellhorn dall’archivio ufficiale Rockstar Games.",
+      "description": "Per iniziare Circles of Hell cerca un garage aperto con luce rossa. La ricompensa arriva solo dopo aver completato la prova e fatto ritorno al falò.",
+      "published": "2026-12-06",
+      "when": "Dal Capitolo 2, di notte, con Jason o Lucia in solitaria. L’evento contiene scene horror.",
+      "where": "Casa d’angolo su Gellhorn Avenue, a nord di Port Gellhorn. Cerca il deposito Kolt & Associates e la torre dell’acqua: la casa è a sud della torre.",
+      "benefit": "Aumento della salute massima alla conclusione di Circles of Hell; ci sono anche premi cosmetici.",
+      "finish": "Al ritorno al falò, controlla il messaggio sulla salute massima e raccogli l’eventuale premio vicino al trono prima di andare via.",
+      "caution": "L’orario esatto non è garantito. Se il garage è chiuso non forzare l’ingresso: ripassa un’altra notte.",
+      "sources": [
+        {
+          "title": "AlcastHQ · pin della casa e strade vicine",
+          "url": "https://alcasthq.com/gta-6-map/?poi=a3592967-8b2f-4dcd-abaf-4c715bd9f73a"
+        },
+        {
+          "title": "GTA BOOM · posizione e sequenza con immagini",
+          "url": "https://www.gtaboom.com/how-to-find-and-beat-satan-in-gta-6-for-the-hellspawn-shotgun-98d3/"
+        },
+        {
+          "title": "FP Good Game · ripresa originale del garage",
+          "url": "https://www.youtube.com/watch?v=hFyY5FSCG4g&t=25s"
+        },
+        {
+          "title": "Push Square · come iniziare e vincere la prova",
+          "url": "https://www.pushsquare.com/guides/gta-6-satan-walkthrough"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Entra solo se riconosci il garage",
+          "text": "Cerca la luce rossa, la scritta di benvenuto e due uomini sul divano. Queste sono le conferme che la scena è disponibile.",
+          "visual": {
+            "label": "Apri il pin con la zona circostante",
+            "url": "https://alcasthq.com/gta-6-map/?poi=a3592967-8b2f-4dcd-abaf-4c715bd9f73a"
+          }
+        },
+        {
+          "title": "Parla con Dave e Beelzebub",
+          "text": "Ascoltali e aspetta il furgone decorato. Avvicinati al retro e usa il comando per salire quando appare.",
+          "visual": {
+            "label": "Guarda l’inizio della scena nel filmato originale",
+            "url": "https://www.youtube.com/watch?v=hFyY5FSCG4g&t=25s"
+          }
+        },
+        {
+          "title": "Al campo cerca il falò",
+          "text": "Entra nella prova seguendo l’indicazione del fuoco o l’interazione al trono. I passaggi successivi fanno parte della scena horror."
+        },
+        {
+          "title": "Aspetta che la barra diventi rossa",
+          "text": "Segui i portali fino alla sfida finale. La barra rossa indica quando il Pretender può subire danni. Se devi riprovare, torna al trono e scegli di mangiare anziché abbandonare il campo.",
+          "visual": {
+            "label": "Consulta il percorso originale della sfida",
+            "url": "https://www.gtaboom.com/how-to-find-and-beat-satan-in-gta-6-for-the-hellspawn-shotgun-98d3/"
+          }
+        },
+        {
+          "title": "Raccogli ciò che resta al falò",
+          "text": "Al rientro, controlla il premio vicino al trono e poi il messaggio della salute. Tatuaggio e maglia sono distinti dal potenziamento."
+        }
+      ]
+    },
+    {
+      "id": "sfida-iguane-port-gellhorn",
+      "label": "Sfida delle iguane",
+      "title": "GTA VI: Sfida delle iguane: dove trovarla e come vincere il bonus Focus",
+      "boost": "concentrazione",
+      "teaser": "Incontro occasionale vicino al cantiere",
+      "hero": "Leonida_Keys_06.jpg",
+      "hero_alt": "Scorcio di Leonida Keys (iguana) dall’archivio ufficiale Rockstar Games.",
+      "description": "A est di Port Gellhorn c’è una gara senza icona sulla mappa. Cerca il gruppo vicino al cantiere e vinci la seconda prova, quella a punti.",
+      "published": "2026-12-06",
+      "when": "C’è una registrazione nel Capitolo 2; non è accertato che sia il primo capitolo possibile. Jason o Lucia.",
+      "where": "Bosco a est di Port Gellhorn, in Kelly County, vicino ai lavori sulla strada.",
+      "benefit": "Aumento della concentrazione massima (Focus) per il personaggio che completa la gara.",
+      "finish": "Dopo la gara torna dall’organizzatore, chiudi il dialogo e controlla la notifica relativa al Focus.",
+      "caution": "Il gruppo non compare a ogni passaggio. Le fonti divergono sull’importo: leggi la cifra sullo schermo.",
+      "sources": [
+        {
+          "title": "Beebom · mappa e schermate della prova",
+          "url": "https://beebom.com/gta-6-iguana-shooting-challenge/"
+        },
+        {
+          "title": "Jason’s Video Games Source · incontro nel Capitolo 2",
+          "url": "https://open.video/@jasonsvideogamessource-com/v/grand-theft-auto-6-chapter-2-random-encounter-shoot-the-iguanas-with-the-ecologists"
+        },
+        {
+          "title": "Dexerto · scheda dell’incontro",
+          "url": "https://www.dexerto.com/wikis/gta-6/npc-encounters/animal-encounters/iguana-shooting-contest/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Parti dal cantiere stradale",
+          "text": "Dalla città vai verso est. Controlla il bosco accanto ai lavori: nel gioco puoi riconoscere il punto da voci, spari, bersagli improvvisati e una gabbia.",
+          "visual": {
+            "label": "Apri la mappa nell’articolo originale",
+            "url": "https://beebom.com/gta-6-iguana-shooting-challenge/"
+          }
+        },
+        {
+          "title": "Fai il riscaldamento",
+          "text": "Parla al gruppo e completa prima la prova sui bersagli fermi. Se ti manca l’equipaggiamento che il gioco mette a disposizione, cerca il bidone rosso vicino alla linea di tiro.",
+          "visual": {
+            "label": "Guarda la prova originale dal minuto 1:33",
+            "url": "https://open.video/@jasonsvideogamessource-com/v/grand-theft-auto-6-chapter-2-random-encounter-shoot-the-iguanas-with-the-ecologists"
+          }
+        },
+        {
+          "title": "Affronta la gara a punti",
+          "text": "Dopo il riscaldamento accetta la seconda prova solo dopo aver letto l’importo. Aspetta il via e l’apertura della gabbia: puoi usare Focus quando i bersagli cominciano a muoversi."
+        },
+        {
+          "title": "Torna a parlare con chi organizza",
+          "text": "Non lasciare l’area non appena finisce il tempo. Se hai vinto, torna dal gruppo per confermare il risultato e verificare la ricompensa."
+        }
+      ]
+    },
+    {
+      "id": "president-russo-project-rumba",
+      "label": "President Russo e Project Rumba",
+      "title": "GTA VI: I bunker di President Russo e il bonus Focus di Project Rumba",
+      "boost": "concentrazione",
+      "teaser": "Dal Capitolo 3, due bunker e un enigma",
+      "hero": "Vice_City_10.jpg",
+      "hero_alt": "Scorcio di Vice City dall’archivio ufficiale Rockstar Games.",
+      "description": "Parla con Jose Bermudez al memoriale Friends of Freedom. I due bunker aprono Project Rumba: è questa missione finale a dare il bonus Focus.",
+      "published": "2026-12-06",
+      "when": "Dal Capitolo 3 secondo GTABase. Puoi provare con Jason o Lucia.",
+      "where": "Memoriale Friends of Freedom, a est di Downtown, vicino alla fermata Catalan Blvd – F.",
+      "benefit": "Aumento permanente della concentrazione massima (Focus). Non è un bonus resistenza.",
+      "finish": "Completa l’ultimo obiettivo della simulazione e controlla il Focus del personaggio usato al risveglio.",
+      "caution": "Aprire l’hangar termina la prima parte, non il potenziamento. Non aspettare un’icona al memoriale: cerca Jose vicino al muro e avvia il dialogo.",
+      "sources": [
+        {
+          "title": "GTABase · memoriale e bunker",
+          "url": "https://www.gtabase.com/gta-6/strangers/president-russos-bunkers"
+        },
+        {
+          "title": "GTABase · Project Rumba e ricompense",
+          "url": "https://www.gtabase.com/gta-6/strangers/project-rumba-brainwashing"
+        },
+        {
+          "title": "VGC · foto della botola e passaggi dei bunker",
+          "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/"
+        },
+        {
+          "title": "Beebom · schermate della simulazione",
+          "url": "https://beebom.com/gta-6-project-rumba-brainwashing-side-mission/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Dal memoriale a Little Cuba",
+          "text": "Se Jose non c’è, prova a ripassare di giorno. Dopo avergli parlato cerca l’edificio color salmone con bandiere cubane in NW 4th Avenue. Nell’appartamento esamina progetto e foto; la data nella registrazione dà 010317 nell’ordine mese, giorno, anno.",
+          "visual": {
+            "label": "Controlla i riferimenti dei primi luoghi",
+            "url": "https://www.gtabase.com/gta-6/strangers/president-russos-bunkers"
+          }
+        },
+        {
+          "title": "Apri il bunker di Sharktooth Island",
+          "text": "Raggiungi l’isola a nord di Waning Sands via acqua. Usa 010317 all’edificio senza insegne, poi riattiva la corrente a destra. Nel locale con scrivania e telefono rosso, ascolta la radio. Il protocollo ordina le cifre per posizione: la cassaforte si apre con 2975. Gira la foto trovata all’interno."
+        },
+        {
+          "title": "A Big Pine cerca una botola, non un edificio",
+          "text": "Vai nel bosco verso Tola Bay, a sud del negozio lungo la strada principale. Sul tastierino fissato all’albero digita 085355, mantenendo lo zero. Scendi, riaccendi la corrente, controlla il dossier e le registrazioni, poi apri l’hangar dal locale comandi.",
+          "visual": {
+            "label": "Guarda la foto originale della botola",
+            "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/"
+          }
+        },
+        {
+          "title": "Torna a Big Pine per iniziare Project Rumba",
+          "text": "Ascolta la nuova registrazione. Usa il secondo pulsante nel locale comandi; verso l’ingresso cerca la porta sbloccata e il monitor con la spirale. Siediti e accetta l’interazione quando appare.",
+          "visual": {
+            "label": "Riconosci la stanza nelle schermate originali",
+            "url": "https://beebom.com/gta-6-project-rumba-brainwashing-side-mission/"
+          }
+        },
+        {
+          "title": "Usa i telefoni e l’orologio",
+          "text": "Rispondi ai telefoni quando suonano. L’orologio della reception, mirato con L2 su PS5 quando disponibile, alterna le due versioni del bunker. In quella in rovina controlla i letti e la finestra rotta. In quella intatta, inserisci 090607 nel tastierino a destra della reception. Al terminale usa President Russo 0612, poi apri gli occhi e cerca la fonte: non spezzare ancora il ciclo."
+        },
+        {
+          "title": "Recupera l’oggetto della foto e apri le porte rosse",
+          "text": "Rispondi al telefono nel laboratorio. Nella versione in rovina inquadra la foto finché puoi prendere l’oggetto sotto di essa. Torna nella versione intatta e scegli Break the Cycle al terminale. Passa dalle porte rosse, completa l’obiettivo e controlla il premio al risveglio."
+        }
+      ]
+    },
+    {
+      "id": "quest-alieni-ufo",
+      "label": "Missione degli alieni",
+      "title": "GTA VI: Missione UFO: come trovare il bunker e aumentare tutte e tre le statistiche",
+      "boost": "tutte",
+      "teaser": "Dal Capitolo 2, di notte allo Starlet Motel",
+      "hero": "Port_Gellhorn_01.jpg",
+      "hero_alt": "Scorcio di Port Gellhorn dall’archivio ufficiale Rockstar Games.",
+      "description": "L’UFO è solo la prima tappa. Per trovare il laboratorio devi dormire con lo stesso personaggio e leggere il codice che appare nel tuo sogno.",
+      "published": "2026-12-06",
+      "when": "Dal Capitolo 2. Inizia di notte, con Jason o Lucia in solitaria; l’incontro non è garantito a un orario esatto.",
+      "where": "Strade sterrate attorno allo Starlet Motel, a est di Port Gellhorn. Il laboratorio è un luogo diverso, nella zona di Pelican Valley.",
+      "benefit": "Il salvataggio finale può aumentare salute, resistenza e concentrazione. Le fonti divergono su quando il bonus raggiunge anche l’altro protagonista.",
+      "finish": "Aspetta la scena all’esterno. Se hai portato l’altro protagonista al laboratorio, verifica le statistiche separatamente per ciascuno.",
+      "caution": "Non copiare il codice da un video: cambia da una partita all’altra. Il trofeo ottenuto al primo incontro non dimostra che la missione sia conclusa.",
+      "sources": [
+        {
+          "title": "AlcastHQ · zona in cui cercare il primo incontro",
+          "url": "https://alcasthq.com/gta-6-map/?poi=a35a0ade-00cf-48aa-9022-fe69ac4c535d"
+        },
+        {
+          "title": "Push Square · percorso e schermate",
+          "url": "https://www.pushsquare.com/guides/gta-6-ufo-walkthrough"
+        },
+        {
+          "title": "VGC · guida alle tre fasi",
+          "url": "https://www.videogameschronicle.com/guide/gta-6-full-alien-ufo-questline-walkthrough/"
+        },
+        {
+          "title": "edepot · ingresso e lettura del codice, gameplay originale",
+          "url": "https://www.youtube.com/watch?v=o70uJn_jK1c"
+        },
+        {
+          "title": "AlcastHQ · confronto delle ricompense",
+          "url": "https://alcasthq.com/gta-6-permanent-upgrades/"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Gira attorno allo Starlet Motel di notte",
+          "text": "Cerca un’auto ferma con luci accese e portiere aperte sugli sterrati. Se la radio si interrompe, rallenta e guarda intorno. Le 02:00 sono un tentativo, non una scadenza. Se incontri Bud puoi parlargli; non è confermato che sia obbligatorio.",
+          "visual": {
+            "label": "Apri la zona indicativa vicino al motel",
+            "url": "https://alcasthq.com/gta-6-map/?poi=a35a0ade-00cf-48aa-9022-fe69ac4c535d"
+          }
+        },
+        {
+          "title": "Segui gli indizi e poi torna a dormire",
+          "text": "Segui gli abiti a terra, parla con la persona vicino alla luce e torna alla sua auto. Al rifugio dormi con lo stesso protagonista. Se il sogno non appare, continua a giocare e riprova le notti successive."
+        },
+        {
+          "title": "Nel sogno leggi il tuo codice",
+          "text": "Passa accucciato tra le uova verso la luce gialla. Osserva la Terra e memorizza la torre accanto all’edificio. Annota il numero di linee nei quattro gruppi, da sinistra a destra: sono le cifre da usare nella tua partita.",
+          "visual": {
+            "label": "Guarda dove leggere il codice, non copiarlo",
+            "url": "https://www.youtube.com/watch?v=o70uJn_jK1c"
+          }
+        },
+        {
+          "title": "Ricorda l’ordine del pannello",
+          "text": "Porta a blu tutte e quattro le spie e tira la leva. Prendi il latte dalla porta a sinistra e portalo alla macchina dietro quella a destra, senza passare dalla porta centrale.",
+          "visual": {
+            "label": "Apri la sequenza con le schermate originali",
+            "url": "https://www.pushsquare.com/guides/gta-6-ufo-walkthrough"
+          }
+        },
+        {
+          "title": "A Pelican Valley cerca la torre e la recinzione",
+          "text": "A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Usa il tuo codice e scendi con l’ascensore."
+        },
+        {
+          "title": "Riporta l’alieno all’ascensore",
+          "text": "Ripeti la sequenza di spie e latte, poi prendi l’alieno quando compare l’interazione. Torna all’ascensore e aspetta la conclusione all’aperto."
+        }
+      ]
+    }
+  ]
+}
