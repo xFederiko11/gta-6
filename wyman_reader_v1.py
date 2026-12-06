@@ -19,6 +19,41 @@ START_SOURCES = (
 )
 
 
+TRANS_SOURCE = {
+    "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-transgressor-locations-wyman/",
+    "name": "GamesRadar+ · schermate dei tre relitti (© Rockstar Games)",
+    "date": "consultata il 2026-12-06",
+}
+# Site route is south to north; the source guide numbers the same stops in reverse.
+TRANS_REFS = (
+    ("Dirt Merchants", "XUyCcyRm6PYEdUdXtspuPC", "Vedi il relitto accanto alla recinzione"),
+    ("Sarena’s Bargain Store", "Z8WCKeKwe36ZhYDxLD2cJC", "Vedi il relitto sulla piazzola tra le roulotte"),
+    ("Kolt & Associates", "5fkNUt7TRE8gGpLKDFVW3C", "Vedi il relitto nel garage aperto"),
+)
+
+
+def with_transgressor_references(row):
+    procedure = row["procedure"]
+    steps = procedure["steps"]
+    refs = {landmark: (asset, label) for landmark, asset, label in TRANS_REFS}
+    matched = [[landmark for landmark in refs if landmark in step["action"]] for step in steps]
+    if len(matched) != len(refs) or any(len(m) != 1 for m in matched) or {m[0] for m in matched} != refs.keys():
+        return row
+    return {**row, "procedure": {**procedure, "steps": [
+        {**step, "wyman_screenshot": refs[m[0]]} for step, m in zip(steps, matched, strict=True)
+    ]}, "sources": [*row["sources"], TRANS_SOURCE]}
+
+
+def render_step_reference(step):
+    reference = step.get("wyman_screenshot")
+    if reference is None:
+        return ""
+    asset, label = reference
+    link = "https://cdn.mos.cms.futurecdn.net/" + asset + ".jpg"
+    return ('<p class="ed-photo-link"><a href="' + escape(link, quote=True) + '">'
+            + escape(label) + ' ↗</a><br><small>Schermata di gioco · GamesRadar+</small></p>')
+
+
 def enrich(row):
     slug = row["id"]
     if slug == "wyman-transgressor":
@@ -29,7 +64,8 @@ def enrich(row):
                      "al Paradise Garage, vicino al Paradise RV Park a est di Watson Bay. Ritira il buggy e aspetta "
                      "il messaggio di Wyman prima di cercare i relitti."),
         }
-        return {**row, "sections": [intro, *row["sections"]], "sources": [*row["sources"], *START_SOURCES]}
+        return with_transgressor_references({**row, "sections": [intro, *row["sections"]],
+                                            "sources": [*row["sources"], *START_SOURCES]})
     if slug == "wyman-kit-car":
         shared = "Due pagamenti per due auto diverse"
         if sum(s["title"] == shared for s in row["sections"]) != 1:
