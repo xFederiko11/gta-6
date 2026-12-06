@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 import build_site as legacy
 import site_info
 import editorial_articles
+import permanent_boosts_v1 as boosts
 import daily_editorial
 import patch_archive_v1
 import cinematic_site
@@ -465,7 +466,7 @@ def home(guides):
         '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-waink-tutorial"><strong>Scansione WAiNK</strong><small>Video dello scanner veicoli</small></a>'
         '<a href="'+url(CREATOR_VIDEO_PATH)+'#video-meditazione-capitolo-1"><strong>Le 10 meditazioni</strong><small>Luoghi · Maka91Productions</small></a>'
         '</div><a href="'+url(CREATOR_VIDEO_PATH)+'">Tutti i '+str(len(CREATOR_VIDEO_SELECTION))+' video tutorial →</a></section>')
-    return cinematic_site.home(guides,url).replace('<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">','<nav class="focus-choice-grid" data-magazine-photo-nav aria-label="Scegli cosa cercare">',1).replace('<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>','<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p>'+video_links+chronology.render(url)+'</section>',1)
+    return cinematic_site.home(guides,url).replace('<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">','<nav class="focus-choice-grid" data-magazine-photo-nav aria-label="Scegli cosa cercare">',1).replace('<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>','<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p>'+boosts.feature(url)+video_links+chronology.render(url)+'</section>',1)
 
 
 def directory(guides,kind='all'):
@@ -478,7 +479,7 @@ def directory(guides,kind='all'):
     selected=guides if kind=='all' else [g for g in guides if g['category']==kind or (kind=='auto' and g['category']=='garage')]
     body=legacy.crumbs([(title,path)])+f'<section class="v-directory-head"><span class="eyebrow">GTA 6 · GUIDE OPERATIVE</span><h1>{e(title)}</h1><p>{e(desc)}</p></section>'
     if kind=='all':
-        body+=render_chapter_routes(url)
+        body+=boosts.feature(url,index=True)+render_chapter_routes(url)
         body+=('<p class="v-guide-video-crosslink" data-editorial-route="salvare-auto">Vuoi conservare una macchina? '
                '<a href="'+url('salvare-auto/')+'">Come salvare e registrare un’auto in GTA 6 →</a> · '
                '<a href="'+url('articoli/categoria/veicoli/')+'">Tutte le guide su veicoli e garage</a></p>')

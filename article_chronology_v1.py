@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 import json,re
+from permanent_boosts_v1 import archive_rows as boost_rows
 from daily_editorial import releases, path_for, release_at, status_label
 from vehicle_progression_guides_v1 import ARTICLES as VEHICLE_PROGRESSION
 from garage_guides_v1 import STORY_ROWS,STORY
@@ -38,6 +39,7 @@ def ordered(rows):
 def inventory():
     dates=read("data/publication_dates_v1.json")["published"]
     rows=[(a["path"],a["title"],"Approfondimenti",a["published"]) for a in read("data/articles.json")["articles"]]
+    rows += boost_rows()
     rows += [(path_for(a),a["title"],a["category"],a["published"]) for a in releases()]
     rows += [("patch/"+p["date"]+"/","GTA VI: patch del "+p["date"],"News e patch",p["published"]) for p in read("data/patches_v1.json")["records"]]
     for filename in ("data/guide.json","data/visual_guides.json"):

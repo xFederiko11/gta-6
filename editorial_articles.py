@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import quote
 import json
 import re
+import permanent_boosts_v1 as boosts
 
 LIBRARY = Path('site/assets/rockstar/gta-vi')
 LIBRARY_PATH = 'assets/rockstar/gta-vi/'
@@ -15,7 +16,7 @@ INDEX_PATH = 'articoli/'
 
 def load():
     library = json.loads((LIBRARY/'manifest.json').read_text(encoding='utf-8'))
-    articles = json.loads(Path('data/articles.json').read_text(encoding='utf-8'))['articles']
+    articles = json.loads(Path('data/articles.json').read_text(encoding='utf-8'))['articles'] + boosts.editorial_rows()
     if library['asset_count'] != len(library['assets']) or len(library['assets']) != 189:
         raise ValueError('Incomplete owner-supplied Rockstar library')
     images = {Path(row['file']).name: row for row in library['assets']}
@@ -165,11 +166,14 @@ def build(write, layout, url, crumbs):
         toc = ''.join('<a href="#'+s['id']+'">'+escape(s['title'].split(':')[0])+'</a>'
                       for s in article['sections'])
         guide = article.get('field_guide')
+        if 'boost' in article:
+            toc = '<a href="#procedura">Passaggi</a>' + toc
         if guide:
             toc = '<a href="#'+escape(guide['id'], quote=True)+'">'+escape(guide['label'])+'</a>'+toc
         body = (crumbs([('Articoli', INDEX_PATH), (article['title'], path)])+
                 '<article class="ed-article"><header class="ed-intro"><span class="ed-kicker">'
-                'GTA VI · ARTICOLO ILLUSTRATO</span><h1>'+escape(article['title'])+'</h1>'
+                + ('GTA VI · MISSIONE E POTENZIAMENTO' if 'boost' in article else 'GTA VI · ARTICOLO ILLUSTRATO')
+                + '</span><h1>'+escape(article['title'])+'</h1>'
                 '<p class="ed-byline">GTA 6 Italia · <time datetime="'+article['published']+'">'+
                 article['published']+'</time> · Immagini Rockstar Games</p>'+intro+'</header>'
                 '<nav class="ed-toc" aria-label="Sezioni dell’articolo">'+toc+'</nav>')
@@ -177,11 +181,15 @@ def build(write, layout, url, crumbs):
             body += ('<section class="ed-section" id="'+section['id']+'"><h2>'+
                      escape(section['title'])+'</h2>'+figure(section, images[section['image']], url, eager=i==0)+
                      ''.join('<p>'+escape(p)+'</p>' for p in section['paragraphs'])+'</section>')
+        if 'boost' in article:
+            body += boosts.procedure(article)
         if guide:
             body += field_guide(guide, images, url)
         related=article.get('related', [{'path':'mappe-guide/','label':'Mappe delle guide'},
                                       {'path':'collezionabili/percorsi/','label':'Percorsi collezionabili'}])
         related_html=''.join('<a href="'+url(r['path'])+'">'+escape(r['label'])+' →</a>' for r in related)
+        if 'boost' in article:
+            related_html = '<a href="'+escape(url("guide-e-tutorial/")+"#potenziamenti-permanenti",quote=True)+'">Tutte le missioni per i potenziamenti →</a>'
         body += ('<p>'+escape(article['closing'])+'</p><nav class="ed-related" aria-label="Continua a esplorare">'
                  +related_html+
                  '<a href="'+url(GALLERY_PATH)+'">Tutte le 189 immagini Rockstar →</a></nav>'
