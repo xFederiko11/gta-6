@@ -9,6 +9,7 @@ DATA = Path("data/permanent_boosts_v1.json")
 BOOSTS = {"resistenza": "Resistenza", "salute": "Salute",
           "concentrazione": "Concentrazione", "tutte": "Tutte e tre"}
 HUB = "guide-e-tutorial/#potenziamenti-permanenti"
+STRATEGY = "strategia-jason-lucia"
 
 
 def e(value):
@@ -61,13 +62,59 @@ def editorial_rows():
             for row in read()]
 
 
+def strategy(url):
+    """One spoiler-light route; the existing eight articles retain their URLs."""
+    def link(route, label):
+        return '<a href="' + e(url(route)) + '">' + e(label) + '</a>'
+
+    return (
+        '<div class="ed-section" id="' + STRATEGY + '">'
+        '<h3>Strategia: come portare al massimo Jason e Lucia</h3>'
+        '<p><strong>Fai il finale UFO in coppia, poi colma le lacune di ciascuno.</strong> '
+        'Il bonus UFO aumenta tutte e tre le barre: non significa «un livello in più» né «tutto al massimo».</p>'
+        '<ol>'
+        '<li><strong>Prima dell’UFO: guarda entrambi.</strong> Apri Fitness sul telefono di Jason, poi su quello di Lucia. '
+        'Annota Forza (salute), Cardio (resistenza) e Concentrazione. '
+        'Se incontri prima un bonus che rischi di perdere, assegnalo a chi è più indietro in quella statistica, '
+        'se puoi scegliere il personaggio. Non rifiutare quello di Kyle solo per aspettare l’UFO.</li>'
+        '<li><strong>Primo incontro da solo, finale in due.</strong> Dal Capitolo 2 avvia la '
+        + link("articoli/quest-alieni-ufo/", "missione UFO") +
+        ' con chi preferisci. Dormi con lo stesso protagonista, ma porta Jason e Lucia insieme al bunker finale. '
+        'Se la storia li tiene separati, aspetta di poterli riunire. Dopo la scena controllali uno alla volta.</li>'
+        '<li><strong>Usa le altre missioni dove servono.</strong> Salute: Mill Station o Circles of Hell. '
+        'Resistenza: Tallaloko, The Final Flush o Kyle. Concentrazione: iguane o Project Rumba. '
+        'Per esempio, se Lucia è indietro in Cardio e Jason in Concentrazione, '
+        'prova Tallaloko con Lucia e tieni Rumba per Jason, se disponibili. '
+        'Non dare per scontato che l’altro riceva il bonus o che la missione sia ripetibile.</li>'
+        '<li><strong>Completa e mantieni i livelli.</strong> Fai pesi e cardio in palestra insieme quando puoi. '
+        'Segui le finestre di allenamento nell’app per non perdere Forza o Cardio. '
+        'Per la Concentrazione, completa i '
+        + link("guide-e-tutorial/poligoni-concentrazione/", "poligoni") + ' o prova le '
+        + link("guide-e-tutorial/meditazione-capitolo-1/", "meditazioni") +
+        ' con il personaggio che ne ha bisogno. Il controllo finale è il livello più alto mostrato in Fitness '
+        'per ciascuna delle tre voci, su entrambi i telefoni. '
+        'Le ricompense permanenti delle missioni sono un controllo a parte: il livello massimo non prova di averle tutte.</li>'
+        '</ol>'
+        '<details><summary>Eccezione per Lucia (spoiler leggero del Capitolo 4)</summary>'
+        '<p>La scelta in Making Gainz può sbloccare il livello 5 di Forza per Lucia. '
+        'Non cambia il tetto di Cardio o Concentrazione e non è una condizione del bonus UFO.</p></details>'
+        '<p><strong>Fonti della strategia:</strong> '
+        '<a href="https://www.pushsquare.com/guides/gta-6-ufo-walkthrough">Push Square: finale UFO</a> · '
+        '<a href="https://www.pushsquare.com/guides/gta-6-workouts-explained-and-why-to-do-them">Push Square: app Fitness</a> · '
+        '<a href="https://www.powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus/">PowerPyx: allenamento</a> · '
+        '<a href="https://alcasthq.com/gta-6-permanent-upgrades/">AlcastHQ: destinatari e livelli</a> · '
+        '<a href="https://insider-gaming.com/gta-6-permanent-stat-boost/">Insider Gaming: ricompense delle missioni</a></p>'
+        '</div>'
+    )
+
+
 def feature(url, *, index=False):
     if not index:
         return ('<section class="cv-home-link" aria-labelledby="boost-home-title">'
                 '<h2 id="boost-home-title">Potenziamenti permanenti di GTA VI</h2>'
-                '<p>Più salute, resistenza e concentrazione. Scegli il bonus e apri la guida della missione.</p>'
+                '<p>Più salute, resistenza e concentrazione. Scopri cosa fare in coppia e quali missioni assegnare a Jason o Lucia.</p>'
                 '<a href="' + e(url("guide-e-tutorial/") + "#potenziamenti-permanenti") +
-                '">Trova il tuo potenziamento →</a></section>')
+                '">Strategia e otto guide →</a></section>')
     rows = read()
     groups = []
     for kind, label in BOOSTS.items():
@@ -79,7 +126,7 @@ def feature(url, *, index=False):
     return ('<section class="v-chapter-routes" id="potenziamenti-permanenti" aria-labelledby="boost-title">'
             '<h2 id="boost-title">Potenziamenti permanenti</h2><p>Una guida per missione. '
             'L’indice non svela gli enigmi; trovi le soluzioni dentro ogni articolo.</p>' +
-            "".join(groups) + "</section>")
+            strategy(url) + "".join(groups) + "</section>")
 
 
 def procedure(row):

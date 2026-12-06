@@ -544,8 +544,8 @@
       "published": "2026-12-06",
       "when": "Dal Capitolo 2. Inizia di notte, con Jason o Lucia in solitaria; l’incontro non è garantito a un orario esatto.",
       "where": "Strade sterrate attorno allo Starlet Motel, a est di Port Gellhorn. Il laboratorio è un luogo diverso, nella zona di Pelican Valley.",
-      "benefit": "Il salvataggio finale può aumentare salute, resistenza e concentrazione. Le fonti divergono su quando il bonus raggiunge anche l’altro protagonista.",
-      "finish": "Aspetta la scena all’esterno. Se hai portato l’altro protagonista al laboratorio, verifica le statistiche separatamente per ciascuno.",
+      "benefit": "Il salvataggio finale aumenta salute, resistenza e concentrazione. Porta entrambi al laboratorio: è l’opzione documentata per far ricevere il bonus a Jason e Lucia. Non porta da solo le statistiche al massimo.",
+      "finish": "Aspetta la scena all’esterno. Passa da Jason a Lucia e controlla ciascuno: il bonus aumenta le barre massime, ma una barra piena o un trofeo non provano che il livello Fitness sia al massimo.",
       "caution": "Non copiare il codice da un video: cambia da una partita all’altra. Il trofeo ottenuto al primo incontro non dimostra che la missione sia conclusa.",
       "sources": [
         {
@@ -616,7 +616,7 @@
         },
         {
           "title": "A Pelican Valley cerca la torre e la recinzione",
-          "text": "A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Al tastierino usa il codice del sogno. Se non lo ricordi, apri le Note del telefono: il gioco l’ha salvato. Davanti al tastierino può comparire anche sotto «Notes», in basso a destra. Usa il numero della tua partita, poi scendi con l’ascensore.",
+          "text": "Prima di andare al laboratorio, riunisci Jason e Lucia, se la storia te lo permette. A sud di Hamlet, a nord-est di Cottonmouth Lake, cerca l’edificio recintato con la torre vista nel sogno. Entra dal cancello, se accessibile; una volta nel recinto sali al tetto e scendi dalla botola. Al tastierino usa il codice del sogno. Se non lo ricordi, apri le Note del telefono: il gioco l’ha salvato. Davanti al tastierino può comparire anche sotto «Notes», in basso a destra. Usa il numero della tua partita, poi scendi con l’ascensore.",
           "visual": {
             "label": "Guarda dove compare Notes accanto al tastierino",
             "url": "https://i0.wp.com/intoindiegames.com/wp-content/uploads/1a20f3084d782-screenshotUrl.jpg?resize=800%2C450&ssl=1"

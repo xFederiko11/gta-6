@@ -189,7 +189,10 @@ def build(write, layout, url, crumbs):
                                       {'path':'collezionabili/percorsi/','label':'Percorsi collezionabili'}])
         related_html=''.join('<a href="'+url(r['path'])+'">'+escape(r['label'])+' →</a>' for r in related)
         if 'boost' in article:
-            related_html = '<a href="'+escape(url("guide-e-tutorial/")+"#potenziamenti-permanenti",quote=True)+'">Tutte le missioni per i potenziamenti →</a>'
+            related_html = ('<a href="'+escape(url("guide-e-tutorial/")+"#"+boosts.STRATEGY,quote=True)
+                            +'">Strategia per Jason e Lucia →</a><a href="'
+                            +escape(url("guide-e-tutorial/")+"#potenziamenti-permanenti",quote=True)
+                            +'">Tutte le missioni per i potenziamenti →</a>')
         body += ('<p>'+escape(article['closing'])+'</p><nav class="ed-related" aria-label="Continua a esplorare">'
                  +related_html+
                  '<a href="'+url(GALLERY_PATH)+'">Tutte le 189 immagini Rockstar →</a></nav>'
