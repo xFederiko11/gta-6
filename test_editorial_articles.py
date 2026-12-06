@@ -68,7 +68,8 @@ class EditorialTests(unittest.TestCase):
             with self.subTest(path=article['path']):
                 page=(root/article['path']/'index.html').read_text(encoding='utf-8')
                 parser=Images();parser.feed(page)
-                photos=[im for im in parser.images if '/assets/rockstar/' in im.get('src','')]
+                photos=[im for im in parser.images if '/assets/rockstar/' in im.get('src','') and
+                        im.get('data-promotional-media') != 'rockstar']
                 self.assertEqual(len(photos),len(article['sections']))
                 self.assertEqual(len({im['src'] for im in photos}),len(photos))
                 self.assertTrue(any(article['path'] in html for html in archive.values()),article['path'])
@@ -91,6 +92,37 @@ class EditorialTests(unittest.TestCase):
                         self.assertTrue(derivative.is_file())
                         with Image.open(derivative) as photo:
                             self.assertEqual(photo.width,int(width.removesuffix('w')))
+
+    def test_key_lento_uses_existing_preview_assets_not_step_evidence(self):
+        root=Path('_site')
+        if not (root/'articoli').is_dir():
+            self.skipTest('Generated site not available')
+        path='articoli/gta-vi-ultimate-edition-auto-garage/'
+        page=(root/path/'index.html').read_text(encoding='utf-8')
+        self.assertIn('href="#key-lento-capitolo-1"',page)
+        self.assertEqual(page.count('id="key-lento-capitolo-1"'),1)
+        self.assertLess(page.index('A casa di Jason, dopo la prima missione'),
+                        page.index('Da Joey con il Ganado, durante Just a Scratch'))
+        self.assertIn('Pro Builds → Full Kits → Retro Build – Ultimate Edition',page)
+        self.assertIn('https://fbritoferreira.github.io/gta6/?id=safehouse-001',page)
+        self.assertIn('https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-006',page)
+        self.assertIn('non verificano il punto sulla mappa',page)
+        parser=Images();parser.feed(page)
+        photos=[im for im in parser.images if im.get('data-promotional-media')=='rockstar']
+        self.assertEqual(len(photos),3)
+        self.assertEqual({im['src'].rsplit('/',1)[1] for im in photos}, {
+            'b51017c4fd8cb6045f91-480.webp','757f16540da983d22da4-480.webp','00af6e58787bb545029f-480.webp',
+        })
+        for im in photos:
+            self.assertIn('Rockstar Games',im['alt'])
+            self.assertNotIn('srcset',im)
+            self.assertTrue((root/urlsplit(im['src']).path.removeprefix('/gta-6/')).is_file())
+        self.assertEqual(page.count('Immagine promozionale: © Rockstar Games'),3)
+        self.assertIn('rel="canonical" href="https://xfederiko11.github.io/gta-6/'+path+'"',page)
+        self.assertIn('<meta property="og:image" content="https://xfederiko11.github.io/gta-6/'
+                      'assets/social-cards/171022947079bb0c.jpg">',page)
+        self.assertIn('<meta name="gta6:share-summary" content="Rideout Customs, interni, collezione Wyman '
+                      'e veicoli del rifugio: quattro immagini ufficiali. Non sono istruzioni di sblocco.">',page)
 
     def test_x_draft_uses_four_distinct_originals_and_stays_a_draft(self):
         draft=json.loads(Path('editorial/x/gta-vi-leonida-sei-luoghi.json').read_text(encoding='utf-8'))

@@ -1,6 +1,6 @@
 """Reproduce the cropped Ocean Beach basemap from licensed community vector data.
 
-Usage: python scripts/build_thompson_map.py /path/to/open-gta-map/public/data [--garage-batch | --stock-305]
+Usage: python scripts/build_thompson_map.py /path/to/open-gta-map/public/data [--garage-batch | --stock-305 | --style-places]
 Provenance: https://github.com/fbritoferreira/gta6 (CC BY 4.0).
 Reviewed source revision: b57d65c20db2596eb33043724b7246745adc1aa3.
 We crop, restyle and omit POIs, raster tiles, game art, and third-party imagery.
@@ -98,7 +98,15 @@ def render(data, *, ident="garage-011", expected=("Thompson Court Garage",564.1,
 
 if __name__=="__main__":
     data=Path(sys.argv[1])
-    if '--stock-305' in sys.argv[2:]:
+    if '--style-places' in sys.argv[2:]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from garage_orientation_v1 import STYLE_PLACES
+        directory=Path('site/assets/garage-orientation')
+        for slug,(ident,x,y,title,_,_),_ in STYLE_PLACES.values():
+            name="Sara's Unisex Salon" if ident=="haircut-001" else "Electric Fang Tattoo"
+            svg=render(data,ident=ident,expected=(name,x,y),width=64,height=42,offset=(32,21),compact=True)
+            (directory/(slug+'.svg')).write_text(svg,encoding="utf-8")
+    elif '--stock-305' in sys.argv[2:]:
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
         from garage_orientation_v1 import STOCK_305
         ident,x,y,name,_,_=STOCK_305

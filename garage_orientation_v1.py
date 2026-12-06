@@ -19,6 +19,19 @@ MAPS={
 
 
 STOCK_305_PATH = "articoli/stock-305-negozio-ultimate/"
+STYLE_PLACES_PATH = "articoli/ultimate-sara-electric-fang/"
+STYLE_PLACES = {
+    1: ("saras-unisex-salon",
+        ("haircut-001",431.9,618.3,"Sara’s Unisex Salon","Hamlet",
+         "Nel gioco apri Style → Hair & Beauty e cerca il nome del salone. Usa il pin per orientarti nel quartiere."),
+        "Vicino al salone"),
+    3: ("electric-fang",
+        ("tattoo-001",500.2,454.5,"Electric Fang","Stockyard · Vice City",
+         "Sulla mappa il tatuatore è a nord-ovest di Stock 305. Nel gioco usa il filtro Style → Tattoos, non quello per i vestiti."),
+        "Vicino al tatuatore"),
+}
+MAP_DATA = PROVIDER + "/blob/b57d65c20db2596eb33043724b7246745adc1aa3/public/data/locations.json"
+
 STOCK_305 = ("clothing-001", 501.5, 456.8, "Stock 305", "Stockyard · Vice City",
              "Parti dal garage di NE 15th Street: sulla mappa il negozio è subito a nord. Cerca l’insegna STOCK 305.")
 
@@ -28,14 +41,36 @@ def render(base, slug):
 def render_stock_305(base):
     return _render(base, "stock-305", STOCK_305, "Vicino al negozio")
 
-def _render(base, slug, entry, detail_label):
+def stock_305_style_link(base):
+    return ('<p><strong>Cerchi i tatuaggi, non i vestiti?</strong> '
+            '<a href="'+escape(base+STYLE_PLACES_PATH+'#electric-fang-orientation-title',quote=True)+
+            '">Vai alla mappa di Electric Fang</a>.</p>')
+
+
+def render_style_step(base, n):
+    if n not in STYLE_PLACES:
+        return ""
+    slug, entry, label = STYLE_PLACES[n]
+    related = ('<p>Se cerchi i vestiti, <a href="'+
+               escape(base+STOCK_305_PATH+'#stock-305-orientation-title',quote=True)+
+               '">apri la mappa di Stock 305</a>.</p>') if n == 3 else ""
+    return _render(base, slug, entry, label, step_panel=True, related=related)
+
+
+def style_map_source():
+    return ('<li><a href="'+MAP_DATA+'">Open GTA 6 Map · dati dei segnaposti di Hamlet e Stockyard</a>'
+            ' · CC BY 4.0, ritaglio redazionale. Pin della community, non indirizzi d’ingresso verificati.</li>')
+
+
+def _render(base, slug, entry, detail_label, *, step_panel=False, related=""):
+    heading = "h3" if step_panel else "h2"
     ident,_,_,title,district,hint=entry
     h=lambda s:escape(s,quote=True)
     mid=h(slug+"-orientation")
     url="https://fbritoferreira.github.io/gta6/?id="+ident
     return (
         '<section class="vc-garage-map" data-focused-garage-map="'+h(slug)+'" aria-labelledby="'+mid+'-title">'
-        '<h2 id="'+mid+'-title">Dove andare: '+h(title)+'</h2>'
+        '<'+heading+' id="'+mid+'-title">Dove andare: '+h(title)+'</'+heading+'>'
         '<p><strong>'+h(district)+'</strong>. '+h(hint)+'</p>'
         '<div class="vc-focused-map-view">'
         '<svg id="'+mid+'" viewBox="0 0 640 420" data-detail-view="128 84 384 252" role="img" '
@@ -58,5 +93,5 @@ def _render(base, slug, entry, detail_label):
         '<small>Dati di <a href="'+PROVIDER+'" target="_blank" rel="noopener noreferrer">Open GTA 6 Map</a> '
         '(fbritoferreira), ritagliati e ridisegnati; '
         '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</small>'
-        '</section>'
+        + related + '</section>'
     )

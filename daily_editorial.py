@@ -343,7 +343,8 @@ def persist(candidate, published, expected, slot=""):
 def build(write, layout, url, crumbs):
     from article_tags_v1 import with_visual_topics
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
-    from garage_orientation_v1 import STOCK_305_PATH, render_stock_305
+    from garage_orientation_v1 import (STOCK_305_PATH, STYLE_PLACES_PATH, render_stock_305,
+        render_style_step, stock_305_style_link, style_map_source)
     from wyman_reader_v1 import START, enrich, navigation
     paths = []
     history = releases()
@@ -376,9 +377,11 @@ def build(write, layout, url, crumbs):
                 for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
                                    ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
             if path == STOCK_305_PATH:
-                body += render_stock_305(url())
-            body += '<h2>Passaggi</h2><ol class="ed-section">' + "".join(
+                body += render_stock_305(url()) + stock_305_style_link(url())
+            step_scope = ' data-style-places' if path == STYLE_PLACES_PATH else ''
+            body += '<h2>Passaggi</h2><ol class="ed-section"'+step_scope+'>' + "".join(
                 "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p>"
+                + (render_style_step(url(), i) if path == STYLE_PLACES_PATH else "")
                 + photo_link(visuals.get(i), url) + "</li>"
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         body += "".join(render_section(section) for section in sections)
@@ -387,7 +390,8 @@ def build(write, layout, url, crumbs):
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
                              'consultata il ' + escape(row["verified"])) + '</li>'
-                           for source in row["sources"]) + (photo_source(url) if visuals else "") + '</ul></section>'
+                           for source in row["sources"]) + (photo_source(url) if visuals else "")
+                 + (style_map_source() if path == STYLE_PLACES_PATH else "") + '</ul></section>'
                  + '<nav class="ed-related" aria-label="Articoli correlati">'
                  + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
                            + '</a>' for target in row["related"]) + '</nav></article>')

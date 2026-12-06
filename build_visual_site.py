@@ -175,8 +175,8 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         version=hashlib.sha256(Path('site/assets',css).read_bytes()+Path('site/assets',js).read_bytes()).hexdigest()[:12]
         page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
         page=page.replace('</body>',f'<script src="{url("assets/"+js)}?v={version}" defer></script></body>',1)
-    from garage_orientation_v1 import STOCK_305_PATH
-    if path==VEHICLE_PATH or path.startswith((VEHICLE_PATH,garage_guides.PATH)) or path in (vehicle_progression.CLONER,vehicle_progression.SELL,STOCK_305_PATH):
+    from garage_orientation_v1 import STOCK_305_PATH, STYLE_PLACES_PATH
+    if path==VEHICLE_PATH or path.startswith((VEHICLE_PATH,garage_guides.PATH)) or path in (vehicle_progression.CLONER,vehicle_progression.SELL,STOCK_305_PATH,STYLE_PLACES_PATH):
         css,js='vehicle-finder-v1.css','vehicle-finder-v1.js'
         version=hashlib.sha256(
             Path('site/assets',css).read_bytes()+Path('site/assets',js).read_bytes()).hexdigest()[:12]

@@ -34,8 +34,12 @@ class ChapterGuideRoutesTests(unittest.TestCase):
         paths += [path for path, _, _ in UNCERTAIN_ROUTES]
         self.assertEqual(len(paths), len(set(paths)))
         for path in paths:
-            self.assertTrue((Path("_site") / path / "index.html").is_file(), path)
+            destination, _, fragment = path.partition("#")
+            target = Path("_site") / destination / "index.html"
+            self.assertTrue(target.is_file(), path)
             self.assertIn('href="' + BASE + path + '"', page)
+            if fragment:
+                self.assertIn('id="' + fragment + '"', target.read_text(encoding="utf-8"), path)
         self.assertNotIn('data-guide-chapter="3" open', page)
 
 
