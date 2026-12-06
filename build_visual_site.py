@@ -903,7 +903,8 @@ def validate(guides):
             raise ValueError('Invalid canonical path')
         for source in [g['source_url'],*g.get('extra_sources',[])]:
             parts=urlsplit(source)
-            if parts.scheme!='https' or parts.hostname not in allowed or parts.username or parts.password:
+            reviewed_range_source = g['id']=='poligoni-concentrazione' and source=='https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/'
+            if parts.scheme!='https' or (parts.hostname not in allowed and not reviewed_range_source) or parts.username or parts.password:
                 raise ValueError('Unapproved guide source')
         if not g['steps'] or g['hero_media'] not in MEDIA:
             raise ValueError('Incomplete guide')

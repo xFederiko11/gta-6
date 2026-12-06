@@ -20,6 +20,7 @@ ALLOWED={
     'www.insider-gaming.com',
     'www.pushsquare.com',
     'pushsquare.com',
+    'allthings.how',
 }
 SCHEMA='gta6-step-image-sources-v1'
 

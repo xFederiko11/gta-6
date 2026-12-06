@@ -176,6 +176,14 @@ class VisualSiteTests(unittest.TestCase):
             self.assertEqual(text.count('class="v-check"'),count,path)
             for phrase in required:
                 self.assertIn(phrase,text,path)
+        shooting,_=parse(ROOT/'guide-e-tutorial/poligoni-concentrazione/index.html')
+        step4=shooting.split('id="passaggio-4"',1)[1].split('id="passaggio-5"',1)[0]
+        self.assertIn('Market Range',step4)
+        self.assertIn('Beginner',step4)
+        self.assertIn('premi Giù sulla croce',step4)
+        self.assertIn('data-photo-source-step="4"',step4)
+        self.assertIn('https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/',step4)
+        self.assertNotIn('static.allthings.how',shooting)
         text,_=parse(ROOT/'guide-e-tutorial/sportive-randy-posizioni/index.html')
         self.assertIn('https://www.powerpyx.com/gta-6-how-to-register-advanced-tracker-cars/',text)
         self.assertIn('https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/',text)
