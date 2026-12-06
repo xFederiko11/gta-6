@@ -18,6 +18,7 @@ import daily_editorial
 import patch_archive_v1
 import cinematic_site
 import garage_guides_v1 as garage_guides
+import garage_atlas_v1 as garage_atlas
 import vehicle_progression_guides_v1 as vehicle_progression
 import article_chronology_v1 as chronology
 import strip_club_guide_v1
@@ -142,6 +143,8 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         body+=garage_guides.banner(BASE+'/')
     if path == garage_guides.BUY:
         body+='<p class="v-guide-video-crosslink">'+garage_guides.internal(BASE+'/',garage_guides.STORE,"Ti manca Store n’ Bolt? Vedi la guida del garage EXTRA ad Ambrosia →")+'</p>'
+    if path in (garage_guides.PATH,garage_guides.BUY,garage_guides.STORE):
+        body+=garage_atlas.gateway(BASE+'/')
     page=ORIGINAL_LAYOUT(title,desc,path,body,section,image,robots,structured)
     page=re.sub(r'<header class="site-header">.*?</header>',lambda _:header(path),page,count=1,flags=re.S)
     page=re.sub(r'<footer class="footer">.*?</footer>',lambda _:footer(),page,count=1,flags=re.S)
@@ -187,6 +190,10 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
             f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
         page=page.replace('</body>',
             f'<script src="{url("assets/"+js)}?v={version}" defer></script></body>',1)
+    if path==garage_atlas.PATH:
+        css='vehicle-finder-v1.css'
+        version=hashlib.sha256(Path('site/assets',css).read_bytes()).hexdigest()[:12]
+        page=page.replace('</head>',f'<link rel="stylesheet" href="{url("assets/"+css)}?v={version}"></head>',1)
     if path==ROCKSTAR_GALLERY_PATH:
         css,js='rockstar-gallery-v1.css','rockstar-gallery-v1.js'
         version=hashlib.sha256(
@@ -1058,6 +1065,12 @@ def main():
     for gp,gt,gd,gb,gtype in garage_guides.pages(BASE+'/'):
         legacy.write(gp+'index.html',layout(gt,gd,gp,gb,'guide',structured={'@context':'https://schema.org','@type':gtype,'name':gt,'description':gd,'url':url(gp),'inLanguage':'it-IT'}))
         new_paths.append(gp)
+    garage_catalog_paths=set(new_paths)|{garage_guides.VANESSA,"articoli/gta-vi-ultimate-edition-auto-garage/"}
+    gp=garage_atlas.PATH
+    legacy.write(gp+'index.html',layout(garage_atlas.TITLE,garage_atlas.DESCRIPTION,gp,
+        garage_atlas.render(BASE+'/',garage_catalog_paths),'guide',
+        structured={'@context':'https://schema.org','@type':'Article','name':garage_atlas.TITLE,'url':url(gp),'inLanguage':'it-IT'}))
+    new_paths.append(gp)
     glitch_title='Glitch GTA 6 su PS5: exploit e stato delle patch'
     legacy.write('glitch/index.html',layout(glitch_title,'Solo glitch documentati, separati dalle guide legittime.','glitch/',chronology.glitch_page(url),'guide',structured={'@context':'https://schema.org','@type':'CollectionPage','name':glitch_title,'url':url('glitch/')}))
     new_paths.append('glitch/')

@@ -63,6 +63,8 @@ def inventory():
     for tv in read("data/hdr_oled.json")["families"]:
         p="hdr-oled/"+tv["slug"]+"/"
         rows.append((p,"HDR PS5: "+tv["brand"]+" "+tv["series"],"HDR OLED",dates.get(p)))
+    import garage_atlas_v1 as garage_atlas
+    rows.append((garage_atlas.PATH,garage_atlas.TITLE,"Garage",garage_atlas.PUBLISHED))
     if not set(dates)<= {r[0] for r in rows}:raise ValueError("Unknown publication path")
     return ordered(rows)
 # Every article belongs to exactly one parent and one child. Keep the legacy
