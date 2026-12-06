@@ -3,6 +3,7 @@ import re
 import unittest
 from pathlib import Path
 from garage_guides_v1 import PATH,SOUTH,DOMESTIC,STORY,VANESSA,BUY,pages,SOUTH_MEDIA,MEDIA_REGISTRY
+from garage_guides_v1 import PEGASSI, PEGASSI_PHOTO, PEGASSI_PICKUP, PEGASSI_B1, PEGASSI_RAMP, HONEST_ABE, ULTIMATE_EDITION
 from garage_orientation_v1 import STOCK_305_PATH, render_stock_305
 BASE="https://xfederiko11.github.io/gta-6/"
 ROOT=Path("_site")
@@ -39,11 +40,46 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn(BASE+VANESSA,result[PATH])
         self.assertIn(BASE+BUY,result[PATH])
         self.assertIn("The Cartel Heist",result[PATH])
-        for body in result.values():
+        for path,body in result.items():
             self.assertEqual(body.count("<h1>"),1)
-            self.assertNotIn("<img",body)
+            if path==STORY+PEGASSI+"/":
+                self.assertEqual(body.count("<img"),1)
+                self.assertIn('src="'+BASE+PEGASSI_PHOTO+'"',body)
+            else:
+                self.assertNotIn("<img",body)
             self.assertNotIn("<iframe",body)
             self.assertNotIn("data-pin-lat",body)
+    def test_pegassi_story_reward_is_separate_from_the_ultimate_pickup(self):
+        import json
+        result={path:body for path,_,_,body,_ in pages(BASE)}
+        pegassi=STORY+PEGASSI+"/"
+        wrapper, sources=result[pegassi].split('id="fonti"',1)
+        story, cheetah=wrapper.split('id="'+PEGASSI_PICKUP+'"',1)
+        self.assertIn('href="#'+PEGASSI_PICKUP+'"',story)
+        self.assertIn("Operation Savage Glory",story)
+        self.assertIn("I tre posti sono il premio della missione",story)
+        self.assertIn("Honest Abe",cheetah)
+        self.assertIn("segnaposto viola",cheetah)
+        self.assertIn("Parking B1",cheetah)
+        self.assertIn("ascensore di fronte all’ingresso",cheetah)
+        self.assertIn("rampa a sinistra",cheetah)
+        self.assertIn("non mostra l’ascensore né il posto auto al B1",cheetah)
+        self.assertIn('href="'+BASE+SOUTH+'"',cheetah)
+        self.assertIn("non il premio di Operation Savage Glory",cheetah)
+        self.assertEqual(re.findall(r'data-pegassi-pickup-step="(\d)"',cheetah),["1","2","3"])
+        for url in (PEGASSI_B1,PEGASSI_RAMP,HONEST_ABE,ULTIMATE_EDITION):
+            self.assertEqual(sources.count(url),1)
+        for path,body in result.items():
+            if path!=pegassi:
+                self.assertNotIn(PEGASSI_PICKUP,body)
+        root=Path("site/assets/rockstar/gta-vi")
+        manifest=json.loads((root/"manifest.json").read_text())
+        asset=next(row for row in manifest["assets"] if row["preview"]==PEGASSI_PHOTO.split("/gta-vi/",1)[1])
+        self.assertEqual(asset["original_entry"],"ULTIMATE_EDITION_GROTTI_CHEETAH_01.jpg")
+        from PIL import Image
+        with Image.open(root/asset["preview"]) as image:
+            self.assertEqual(image.size,(480,270))
+
     def test_codes_preserve_digits_and_work_without_javascript(self):
         from garage_codes_v1 import CODES, code_field
         result={path:body for path,_,_,body,_ in pages(BASE)}
@@ -192,6 +228,56 @@ class Stock305OrientationTests(unittest.TestCase):
         self.assertIn('vehicle-finder-v1.css', html)
         self.assertIn('class="ed-photo-link"', html)
         self.assertNotIn('clothing-001', (root/"articoli/squalo-ultimate-washington-beach/index.html").read_text())
+
+
+class UltimateStyleOrientationTests(unittest.TestCase):
+    def test_style_panels_have_independent_single_pins_and_licensed_local_geometry(self):
+        import xml.etree.ElementTree as ET
+        from garage_orientation_v1 import STYLE_PLACES, render_style_step, style_map_source
+        for n, (slug, (pin,*_), label) in STYLE_PLACES.items():
+            body=render_style_step(BASE,n)
+            self.assertIn(f'<h3 id="{slug}-orientation-title"',body)
+            self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',body),[pin])
+            self.assertIn(f'aria-controls="{slug}-orientation"',body)
+            self.assertIn('viewBox="0 0 640 420"',body)
+            self.assertIn('data-detail-view="128 84 384 252"',body)
+            self.assertIn(label,body)
+            self.assertIn(f'https://fbritoferreira.github.io/gta6/?id={pin}',body)
+            self.assertIn('CC BY 4.0',body)
+            self.assertNotIn('<iframe',body)
+            svg=Path('site/assets/garage-orientation',slug+'.svg')
+            self.assertLess(svg.stat().st_size,185_000)
+            self.assertIn('Adapted geometry: Open GTA 6 Map',svg.read_text())
+            element=ET.parse(svg).getroot()
+            self.assertEqual(element.attrib['viewBox'],'0 0 64 42')
+            for node in element:
+                self.assertIn(node.tag.rsplit('}',1)[-1],{'rect','path'})
+                self.assertFalse(any('href' in key for key in node.attrib))
+        self.assertEqual(render_style_step(BASE,2),"")
+        self.assertIn('b57d65c20db2596eb33043724b7246745adc1aa3',style_map_source())
+
+    def test_generated_style_maps_precede_existing_photos_and_crosslink_stock(self):
+        import daily_editorial as editorial
+        from garage_orientation_v1 import STYLE_PLACES_PATH
+        paths=(STYLE_PLACES_PATH, STOCK_305_PATH)
+        if not all((ROOT/path/'index.html').is_file() for path in paths):
+            self.skipTest("build not generated")
+        sara, stock=[(ROOT/path/'index.html').read_text() for path in paths]
+        for path,body in zip(paths,(sara,stock),strict=True):
+            editorial.verify_page(body,editorial.release_at(path))
+            editorial.verify_sitemap((ROOT/'sitemap.xml').read_text(),editorial.release_at(path))
+        self.assertIn('vehicle-finder-v1.js',sara)
+        self.assertIn('vehicle-finder-v1.css',sara)
+        steps=sara.split('data-style-places>',1)[1].split('</ol>',1)[0].split('</li>')
+        self.assertLess(steps[0].index('data-map-pin="haircut-001"'),steps[0].index('ed-photo-link'))
+        self.assertNotIn('data-map-pin',steps[1])
+        self.assertLess(steps[2].index('data-map-pin="tattoo-001"'),steps[2].index('ed-photo-link'))
+        self.assertIn(BASE+STOCK_305_PATH+'#stock-305-orientation-title',steps[2])
+        self.assertIn(BASE+STYLE_PLACES_PATH+'#electric-fang-orientation-title',stock)
+        self.assertEqual(stock.count('data-map-pin='),1)
+        footer=sara.split('class="ed-sources"',1)[1].split('</ul>',1)[0]
+        self.assertEqual(footer.count('Open GTA 6 Map'),1)
+        self.assertIn('Archivio fotografico Rockstar Games',footer)
 
 
 if __name__=="__main__":unittest.main()

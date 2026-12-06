@@ -158,6 +158,10 @@
         {
           "path": "veicoli/",
           "label": "Catalogo dei veicoli"
+        },
+        {
+          "path": "guide-e-tutorial/meditazione-capitolo-1/",
+          "label": "Prima meditazione del Capitolo 1"
         }
       ],
       "sources": [
@@ -168,9 +172,78 @@
         {
           "title": "Rockstar Games — GTA VI",
           "url": "https://www.rockstargames.com/VI"
+        },
+        {
+          "title": "Rockstar Games — bonus della Ultimate Edition",
+          "url": "https://www.rockstargames.com/VI/editions/ultimate-edition"
+        },
+        {
+          "title": "PowerPyx — sblocco dei bonus Ultimate Edition",
+          "url": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
+        },
+        {
+          "title": "PowerPyx — Just a Scratch e il pickup di Jason",
+          "url": "https://www.powerpyx.com/gta-6-just-a-scratch-fix-your-car-walkthrough/"
+        },
+        {
+          "title": "Push Square — dove cercare moto e kayak",
+          "url": "https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses#jasons-safehouse-vehicles-location"
+        },
+        {
+          "title": "PC Gamer — menu Retro Build",
+          "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-ultimate-edition-bonuses/"
+        },
+        {
+          "title": "GamesRadar — bonus e finestra del Capitolo 1",
+          "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/"
+        },
+        {
+          "title": "Open GTA 6 Map — dati dei due segnaposto della community",
+          "url": "https://github.com/fbritoferreira/gta6/blob/b57d65c20db2596eb33043724b7246745adc1aa3/public/data/locations.json"
         }
       ],
-      "share_summary": "Rideout Customs, interni, collezione Wyman e veicoli del rifugio: quattro immagini ufficiali. Non sono istruzioni di sblocco."
+      "share_summary": "Rideout Customs, interni, collezione Wyman e veicoli del rifugio: quattro immagini ufficiali. Non sono istruzioni di sblocco.",
+      "field_guide": {
+        "id": "key-lento-capitolo-1",
+        "title": "Capitolo 1: i bonus Ultimate a Key Lento",
+        "label": "Bonus a Key Lento",
+        "intro": "Hai la Ultimate Edition? Prima di passare al Capitolo 2 fai queste due tappe. La moto e il kayak sono bonus del rifugio; il kit Retro Build modifica il pickup che Jason ha già.",
+        "steps": [
+          {
+            "title": "A casa di Jason, dopo la prima missione",
+            "map_id": "safehouse-001",
+            "map_label": "Apri il pin della casa di Jason",
+            "text": "Torna al rifugio su palafitte di Key Lento. Cerca la Dinka Enduro sotto la casa e il Crest Kayak vicino alla rampa verso l’acqua.",
+            "photos": [
+              {
+                "image": "ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_02.jpg",
+                "alt": "Dinka Enduro verde oliva, immagine promozionale Rockstar Games.",
+                "caption": "La Dinka Enduro da riconoscere."
+              },
+              {
+                "image": "ULTIMATE_EDITION_SAFEHOUSE_VEHICLES_03.jpg",
+                "alt": "Crest Kayak arancione, immagine promozionale Rockstar Games.",
+                "caption": "Il Crest Kayak da riconoscere."
+              }
+            ]
+          },
+          {
+            "title": "Da Joey con il Ganado, durante Just a Scratch",
+            "map_id": "vehicle-mod-shop-006",
+            "map_label": "Apri il pin di Coastal Auto Care",
+            "text": "Durante la missione Just a Scratch porta il Ganado di Jason a Coastal Auto Care, a Key Lento. Joey ripara il pickup; per montare il kit Ultimate apri il menu qui sotto. Non devi acquistare un altro pickup. Il kit non è la stessa cosa delle modifiche a pagamento.",
+            "menu": "Pro Builds → Full Kits → Retro Build – Ultimate Edition",
+            "photos": [
+              {
+                "image": "ULTIMATE_EDITION_VAPID_GANADO_RETRO_BUILD_01.jpg",
+                "alt": "Vapid Ganado giallo a strisce rosse con il kit Retro Build, immagine promozionale Rockstar Games.",
+                "caption": "Il Ganado con il kit già montato. La foto non mostra la posizione dell’officina o il menu."
+              }
+            ]
+          }
+        ],
+        "finish": "Controllo: hai individuato moto e kayak e il Ganado ha l’aspetto del kit. Fallo prima di lasciare il Capitolo 1; non dare per scontato che i bonus siano ancora disponibili più avanti."
+      }
     }
   ]
 }

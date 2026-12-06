@@ -42,6 +42,22 @@ def load():
             # new binary assets or packaging the originals on Pages.
             for width in (960,1600):
                 row['variants'].setdefault(str(width),'previews/'+row['sha256'][:20]+'-'+str(width)+'.webp')
+        if guide := article.get('field_guide'):
+            ids = {section['id'] for section in article['sections']}
+            if guide['id'] in ids or not re.fullmatch(r'[a-z0-9-]+', guide['id']):
+                raise ValueError('Invalid editorial field guide anchor')
+            ids = [step['map_id'] for step in guide['steps']]
+            if len(ids) != len(set(ids)) or any(not re.fullmatch(r'[a-z0-9-]+', pin) for pin in ids):
+                raise ValueError('Invalid editorial field guide map pin')
+            photos = [photo['image'] for step in guide['steps'] for photo in step['photos']]
+            if len(photos) != len(set(photos)):
+                raise ValueError('Repeated editorial field guide photograph')
+            for name in photos:
+                if not (LIBRARY / images[name]['preview']).is_file():
+                    raise ValueError('Missing field guide preview: '+name)
+        source_urls = [source['url'] for source in article['sources']]
+        if len(source_urls) != len(set(source_urls)):
+            raise ValueError('Repeated editorial source')
     return library, articles, images
 
 
@@ -90,6 +106,39 @@ def figure(section, row, url, *, eager=False):
             'Apri originale 4K ↗</a></figcaption></figure>')
 
 
+def field_guide(guide, images, url):
+    """Render a practical route without repackaging the original promo media."""
+    ident = escape(guide['id'], quote=True)
+    steps = []
+    for step in guide['steps']:
+        pin_url = 'https://fbritoferreira.github.io/gta6/?id=' + step['map_id']
+        menu = '<p><strong>'+escape(step['menu'])+'</strong></p>' if step.get('menu') else ''
+        photos = []
+        for photo in step['photos']:
+            row = images[photo['image']]
+            photos.append(
+                '<figure class="ed-photo"><img data-promotional-media="rockstar" src="'+
+                escape(asset_url(url, row['preview']), quote=True)+'" width="480" height="270" '
+                'loading="lazy" decoding="async" alt="'+escape(photo['alt'], quote=True)+'">'
+                '<figcaption>'+escape(photo['caption'])+' '
+                '<a href="'+escape(row['reference_url'], quote=True)+
+                '" target="_blank" rel="noopener noreferrer">Immagine promozionale: © Rockstar Games</a>'
+                '</figcaption></figure>'
+            )
+        steps.append(
+            '<li><h3>'+escape(step['title'])+'</h3><p>'+escape(step['text'])+'</p>'+menu+
+            '<p><a href="'+escape(pin_url, quote=True)+'" target="_blank" rel="noopener noreferrer">'+
+            escape(step['map_label'])+' ↗</a></p>'+''.join(photos)+'</li>'
+        )
+    return (
+        '<section class="ed-section" id="'+ident+'" aria-labelledby="'+ident+'-titolo">'
+        '<h2 id="'+ident+'-titolo">'+escape(guide['title'])+'</h2><p>'+escape(guide['intro'])+'</p>'
+        '<ol class="ed-section">'+''.join(steps)+'</ol><p>'+escape(guide['finish'])+'</p>'
+        '<p>I pin sono riferimenti della mappa della community. Le immagini promozionali aiutano a '
+        'riconoscere i veicoli, non verificano il punto sulla mappa o i passaggi nel gioco.</p></section>'
+    )
+
+
 def home_feature(url, *, all_articles=False):
     _, articles, images = load()
     def card(article):
@@ -115,6 +164,9 @@ def build(write, layout, url, crumbs):
         intro = ''.join('<p>'+escape(p)+'</p>' for p in article['intro'])
         toc = ''.join('<a href="#'+s['id']+'">'+escape(s['title'].split(':')[0])+'</a>'
                       for s in article['sections'])
+        guide = article.get('field_guide')
+        if guide:
+            toc = '<a href="#'+escape(guide['id'], quote=True)+'">'+escape(guide['label'])+'</a>'+toc
         body = (crumbs([('Articoli', INDEX_PATH), (article['title'], path)])+
                 '<article class="ed-article"><header class="ed-intro"><span class="ed-kicker">'
                 'GTA VI · ARTICOLO ILLUSTRATO</span><h1>'+escape(article['title'])+'</h1>'
@@ -125,6 +177,8 @@ def build(write, layout, url, crumbs):
             body += ('<section class="ed-section" id="'+section['id']+'"><h2>'+
                      escape(section['title'])+'</h2>'+figure(section, images[section['image']], url, eager=i==0)+
                      ''.join('<p>'+escape(p)+'</p>' for p in section['paragraphs'])+'</section>')
+        if guide:
+            body += field_guide(guide, images, url)
         related=article.get('related', [{'path':'mappe-guide/','label':'Mappe delle guide'},
                                       {'path':'collezionabili/percorsi/','label':'Percorsi collezionabili'}])
         related_html=''.join('<a href="'+url(r['path'])+'">'+escape(r['label'])+' →</a>' for r in related)

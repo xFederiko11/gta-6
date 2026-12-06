@@ -656,12 +656,25 @@ def browser_qa():
                             assert int.from_bytes(img[16:20],'big')==width
                             print('ROCKSTAR_GALLERY_QA',width,flush=True)
                     if path=='articoli/gta-vi-ultimate-edition-auto-garage/':
-                        assert page.locator('.ed-section').count()==4
-                        assert page.locator('.ed-photo img').count()==4
+                        essay=page.locator('article > section.ed-section:not(#key-lento-capitolo-1)')
+                        assert essay.count()==4
+                        assert essay.locator('.ed-photo img').count()==4
                         assert page.locator('.ed-related a[href$="/salvare-auto/"]').count()==1
+                        key_lento=page.locator('#key-lento-capitolo-1')
+                        assert key_lento.is_visible() and key_lento.locator('ol > li').count()==2
+                        assert key_lento.get_by_text('Pro Builds → Full Kits → Retro Build – Ultimate Edition').is_visible()
+                        for pin in ('safehouse-001','vehicle-mod-shop-006'):
+                            assert key_lento.locator('a[href="https://fbritoferreira.github.io/gta6/?id='+pin+'"]').count()==1
+                        key_lento_photos=key_lento.locator('img[data-promotional-media="rockstar"]')
+                        assert key_lento_photos.count()==3
+                        for photo in key_lento_photos.all():
+                            photo.scroll_into_view_if_needed()
+                            photo.evaluate('(i)=>i.decode()')
+                            assert photo.evaluate('(i)=>i.naturalWidth===480 && i.naturalHeight===270')
                         if width in (390,1440):
-                            for photo in page.locator('.ed-photo img').all():
+                            for photo in essay.locator('.ed-photo img').all():
                                 photo.scroll_into_view_if_needed()
+                                photo.evaluate('(i)=>i.decode()')
                                 assert photo.evaluate('(i)=>i.complete && i.naturalWidth>0')
                             page.evaluate('window.scrollTo(0,0)')
                             page.screenshot(path=str(out/f'ultimate-car-editorial-{width}.png'),full_page=True,animations='disabled')

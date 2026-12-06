@@ -31,6 +31,14 @@ DELIVERY="https://www.powerpyx.com/gta-6-delivery-day-meet-randy-walkthrough/"
 CLONER="https://www.powerpyx.com/gta-6-how-to-get-key-cloner/"
 MISSED="https://www.vice.com/en/article/gta-6-pink-porsche-location-garage-code/"
 CODES="https://www.gta-companion.com/guides/garage-codes"
+PEGASSI="pegassi-residences"
+PEGASSI_PICKUP="cheetah-ultimate-b1"
+PEGASSI_PHOTO="assets/rockstar/gta-vi/previews/1a4f55bea72fb2c1e7c3-480.webp"
+PEGASSI_ART="https://www.rockstargames.com/VI/media"
+ULTIMATE_EDITION="https://www.rockstargames.com/VI/editions/ultimate-edition"
+HONEST_ABE="https://www.powerpyx.com/gta-6-honest-abe-negotiate-a-deal-with-abe-walkthrough"
+PEGASSI_RAMP="https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
+PEGASSI_B1="https://www.pushsquare.com/guides/gta-6-how-to-get-ultimate-edition-items-and-pre-order-bonuses#95-grotti-cheetah-location"
 
 STORY_ROWS=(
  ("port-gellhorn","Port Gellhorn Station","2","Daily Driver","Port Gellhorn, Kelly County",1),
@@ -240,6 +248,34 @@ def story_body(base):
     for ident,name,chapter,mission,area,spots in STORY_ROWS:
         body+='<section class="vc-instructions" id="'+e(ident)+'" data-story-garage="'+e(ident)+'"><h2>'+internal(base,STORY+ident+"/",name)+'</h2><p><strong>'+e(area)+' · '+str(spots)+' '+('posto' if spots==1 else 'posti')+'</strong></p><ol><li><span aria-hidden="true">1</span><div>Completa '+e(mission)+' nel Capitolo '+e(chapter)+'.</div></li><li><span aria-hidden="true">2</span><div>Controlla la nuova proprietà e gli slot disponibili nel menu garage.</div></li></ol><p class="vc-check">Non acquistarlo: è un premio della storia. Nessuna auto speciale inclusa confermata.</p></section>'
     return body+end_with_sources(base,[("PowerPyx — garage storia",GARAGES),("GTABase — proprietà",PROPERTIES)],'<p>Gli otto posti di storia non equivalgono agli otto garage acquistabili del trofeo Little Boxes.</p>')
+
+def pegassi_cheetah(base,sources):
+    index=source_index(sources)
+    rows=(
+        ("Trova il segnaposto viola","Finisci Honest Abe. Poi apri la mappa, seleziona il segnaposto viola della Cheetah e segui il percorso fino a Pegassi Residences, a Tequesta Retreat.",PEGASSI_RAMP),
+        ("Scendi a Parking B1","Entra dalla porta principale e prendi l’ascensore di fronte all’ingresso. Se sei in auto, puoi scendere dalla rampa a sinistra dell’ingresso della hall.",None),
+        ("Riconosci e ritira l’auto","Al B1 cerca la Grotti Cheetah bianca con le strisce rosse e sali a bordo.",PEGASSI_B1),
+    )
+    items=[]
+    for n,(title,instruction,source) in enumerate(rows,1):
+        proof=citation(index,source) if source else citation(index,PEGASSI_B1,"Ascensore")+" "+citation(index,PEGASSI_RAMP,"Rampa")
+        items.append('<li data-pegassi-pickup-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span>'
+                     '<div><h3>'+e(title)+'</h3><p>'+e(instruction)+' '+proof+'</p></div></li>')
+    return ('<section class="vc-instructions" id="'+PEGASSI_PICKUP+'" aria-labelledby="pegassi-pickup-title">'
+            '<h2 id="pegassi-pickup-title">Ultimate Edition: come ritirare la Grotti Cheetah al B1</h2>'
+            '<p>La ’95 Grotti Cheetah è un bonus dell’Ultimate Edition, non il premio di Operation Savage Glory. '
+            +citation(index,ULTIMATE_EDITION)+' Nel Capitolo 5, Honest Abe parte quando esci per la prima volta dall’attico dopo Operation Savage Glory. '
+            +citation(index,HONEST_ABE)+'</p><ol>'+''.join(items)+'</ol>'
+            '<figure class="g-map-preview" data-pegassi-cheetah-photo style="max-width:480px;margin:1rem 0">'
+            '<img src="'+e(base+PEGASSI_PHOTO)+'" width="480" height="270" loading="lazy" decoding="async" '
+            'alt="Grotti Cheetah bianca con strisce rosse davanti all’insegna Pegassi South Tower">'
+            '<figcaption>Immagine promozionale: © Rockstar Games / Take-Two Interactive. '
+            'L’insegna Pegassi South Tower aiuta a riconoscere il complesso; la foto non mostra l’ascensore né il posto auto al B1. '
+            +ref(PEGASSI_ART,"Immagini ufficiali Rockstar")+'</figcaption></figure>'
+            '<p>Non è la 1010 Cheetah: quella si ottiene con i cinque murales e il codice 1010 a '
+            +internal(base,SOUTH,"Southside Storage")+'.</p></section>')
+
+
 def story_detail(base,row):
     ident,name,chapter,mission,area,spots=row
     map_url="https://www.gtabase.com/gta-6/properties/"+ident+("-station-garage" if ident=="port-gellhorn" else "-garage")
@@ -247,6 +283,12 @@ def story_detail(base,row):
     body=start(base,title,"Garage gratuito della storia: "+area+", "+str(spots)+(" posto" if spots==1 else " posti")+".")
     body+=facts([("Capitolo",chapter),("Missione",mission),("Zona",area),("Capienza",str(spots)),("Prezzo","Gratuito: premio della storia")])
     sources=[("PowerPyx · garage gratuiti della storia",GARAGES),("GTABase · posizione del garage",map_url)]
+    if ident==PEGASSI:
+        body+='<p class="vc-check">Cerchi l’auto bianca e rossa? <a href="#'+PEGASSI_PICKUP+'">Vai al ritiro della Cheetah Ultimate al B1</a>.</p>'
+        sources += [("Rockstar Games · bonus Ultimate Edition",ULTIMATE_EDITION),
+                    ("PowerPyx · quando inizia Honest Abe",HONEST_ABE),
+                    ("PowerPyx · segnaposto viola e rampa",PEGASSI_RAMP),
+                    ("Push Square · ingresso, ascensore e parcheggio B1",PEGASSI_B1)]
     result="Compare "+name+" con "+str(spots)+(" posto." if spots==1 else " posti.")
     if ident=="thompson-court":
         mission_ref="https://www.gtabase.com/gta-6/missions/company-cars"
@@ -314,7 +356,11 @@ def story_detail(base,row):
             ("Conserva i veicoli","Prima di lasciare un’auto speciale, verifica che sia registrata e che esista un posto libero.","Il veicolo risulta registrato e il garage utilizzabile.",PROPERTIES),
         )
     body+=steps_with_sources(rows,sources)
-    body+='<p class="vc-check">Questo garage non sostituisce gli otto acquisti del trofeo Little Boxes. Nessun veicolo speciale incluso risulta confermato dalle fonti consultate.</p>'
+    if ident==PEGASSI:
+        body+='<p class="vc-check">I tre posti sono il premio della missione. Questo garage non sostituisce gli otto acquisti del trofeo Little Boxes.</p>'
+        body+=pegassi_cheetah(base,sources)
+    else:
+        body+='<p class="vc-check">Questo garage non sostituisce gli otto acquisti del trofeo Little Boxes. Nessun veicolo speciale incluso risulta confermato dalle fonti consultate.</p>'
     return body+end_with_sources(base,sources,'<p>'+internal(base,STORY,"Tutti i quattro garage della storia")+'</p>')
 def pages(base):
     result=[(PATH,"Garage gratuiti GTA VI: sette sblocchi, codici e ricompense","Guida ai garage gratuiti GTA VI: Southside Storage, Domestic Timbers, Del Rio e ricompense della storia. Distinzione Little Boxes.",index_body(base),"CollectionPage"),

@@ -98,35 +98,35 @@
 .vc-code button[hidden]{display:none}.vc-code small{flex-basis:100%;color:var(--r-muted,#c0aecb)}
 .vc-code :is(button,input):focus-visible{outline:2px solid var(--r-cyan,#87ded9);outline-offset:3px}
 
-/* Visual orientation and compact in-page notes for the garage articles. */
-.vc-article[data-garage-guide] .vc-garage-map{
+/* Visual orientation and compact in-page notes for the garage and style guides. */
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-garage-map{
  border:1px solid var(--r-line,#706281);border-radius:.9rem;background:var(--r-surface,#1e1a2a);
  padding:clamp(.85rem,3vw,1.3rem);margin-block:1.15rem;min-inline-size:0;
 }
-.vc-article[data-garage-guide] .vc-garage-map h2{margin-block:0 .55rem}
-.vc-article[data-garage-guide] .vc-garage-map p{margin-block:.45rem .7rem}
-.vc-article[data-garage-guide] .vc-garage-map button{
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-garage-map :is(h2,h3){margin-block:0 .55rem}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-garage-map p{margin-block:.45rem .7rem}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-garage-map button{
  border:1px solid var(--r-line,#706281);border-radius:.6rem;min-block-size:44px;background:var(--r-soft,#292038);
  color:var(--r-text,#fff);padding:.5rem .85rem;font:inherit;font-weight:750;cursor:pointer;
 }
-.vc-article[data-garage-guide] .vc-focused-map-view{
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-focused-map-view{
  position:relative;border:1px solid var(--r-line,#706281);border-radius:.6rem;overflow:hidden;
  background:#163952;
 }
-.vc-article[data-garage-guide] .vc-focused-map-view svg{display:block;width:100%;height:auto}
-.vc-article[data-garage-guide] .vc-map-place{
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-focused-map-view svg{display:block;width:100%;height:auto}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-place{
  display:flex;gap:.45rem;align-items:center;font-size:.85rem;font-weight:700;
 }
-.vc-article[data-garage-guide] .vc-map-place span{inline-size:.75rem;block-size:.75rem;border-radius:50%;background:#ff75bd}
-.vc-article[data-garage-guide] .vc-map-controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.55rem}
-.vc-article[data-garage-guide] .vc-map-controls[hidden]{display:none}
-.vc-article[data-garage-guide] .vc-map-controls button{font-size:.875rem;padding-inline:.65rem}
-.vc-article[data-garage-guide] .vc-map-controls button[aria-pressed=true]{border-color:#ed5ead;box-shadow:inset 0 0 0 1px #ed5ead}
-.vc-article[data-garage-guide] .vc-map-geography text{
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-place span{inline-size:.75rem;block-size:.75rem;border-radius:50%;background:#ff75bd}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-controls{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.55rem}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-controls[hidden]{display:none}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-controls button{font-size:.875rem;padding-inline:.65rem}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-controls button[aria-pressed=true]{border-color:#ed5ead;box-shadow:inset 0 0 0 1px #ed5ead}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-geography text{
  fill:#fff;stroke:#203449;stroke-width:6;stroke-linejoin:round;paint-order:stroke;
  font:750 27px system-ui,sans-serif;
 }
-.vc-article[data-garage-guide] .vc-map-geography .vc-map-water-label{fill:#e2f5ff;stroke:#234c63}
+:is(.vc-article[data-garage-guide], .ed-article [data-style-places]) .vc-map-geography .vc-map-water-label{fill:#e2f5ff;stroke:#234c63}
 .vc-article[data-garage-guide] .vc-source-ref{white-space:normal;text-decoration:underline;text-underline-offset:.16em}
 .vc-article[data-garage-guide] .vc-source-ref:focus-visible,
 .vc-article[data-garage-guide] .vc-garage-map button:focus-visible{outline:2px solid currentColor;outline-offset:3px}

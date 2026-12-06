@@ -13,6 +13,7 @@ CHAPTER_ROUTES = (
     (1, (
         ("guide-e-tutorial/soldi-facili-capitolo-1/", "Bottini e denaro iniziale", "Prima del passaggio al Capitolo 2."),
         ("guide-e-tutorial/viaggio-rapido-taxi/", "Viaggio rapido in taxi", "Dopo Gone Fishing."),
+        ("articoli/gta-vi-ultimate-edition-auto-garage/#key-lento-capitolo-1", "Bonus Ultimate a Key Lento", "Dopo la prima missione: Enduro e kayak. Da Joey durante Just a Scratch: kit Ganado."),
         ("guide-e-tutorial/meditazione-capitolo-1/", "Prima meditazione", "Prima occasione a casa di Jason; il percorso prosegue nei capitoli successivi."),
     )),
     (2, (
