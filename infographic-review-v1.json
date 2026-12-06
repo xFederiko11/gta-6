@@ -192,7 +192,7 @@
       "footer": "Controlla il totale nella sezione Progressi.",
       "copy": "🏅 GTA VI | Per The Shootist e il 100% servono 42 ori: 18 a Griffin e 24 a Rodgers Ranch. Il Waiver Pass da 5 GTA$ sblocca le prove. Fonte: PowerPyx.",
       "path": "guide-e-tutorial/poligoni-concentrazione/",
-      "reviewed_on": "2026-11-29",
+      "reviewed_on": "2026-12-06",
       "valid_through": "2026-12-13",
       "basis": {
         "id": "poligoni-concentrazione",
@@ -202,13 +202,16 @@
           "Raggiungi Griffin Shooting Range oppure Rodgers Ranch: controlla il nome del poligono sulla mappa.",
           "Parla con l’addetto del negozio al poligono e acquista il pass Waiver Pass per 5 GTA$: sblocca le prove sulla mappa.",
           "Scegli una prova disponibile. Usa l’arma richiesta oppure noleggiala per 10 GTA$, secondo la guida PowerPyx.",
-          "Per allenare la Concentrazione completa una prova o esci da essa e controlla il progresso della barra viola.",
+          "Per allenare la Concentrazione scegli Jason o Lucia, a seconda di chi ne ha bisogno. A Rodgers Ranch, a nord-est di Port Gellhorn, cerca il banco con il cartello «COLD RANGE BEHIND RED LINE». Su PS5 premi Triangolo quando compare «Market Range» e seleziona «Beginner». Completa la prova, esci dalla schermata dei risultati e riavvia Beginner per continuare.",
           "Per il trofeo e il 100%, ripeti le prove fino a ottenere l’Oro in ciascuna di quelle richieste, in entrambi i poligoni."
         ],
-        "benefit": "PowerPyx descrive un aumento permanente della Concentrazione dopo le prove, anche se interrotte. La raccolta delle 42 medaglie Oro resta un requisito distinto.",
+        "benefit": "Per allenare la Concentrazione, PowerPyx indica Market Range → Beginner a Rodgers Ranch. Ripeti la prova con il personaggio a cui serve. Le 42 medaglie Oro restano un obiettivo distinto.",
         "caution": "Non abbiamo verificato personalmente il metodo. Non confondere i percorsi, le singole prove e i livelli di medaglia; il riferimento operativo per il 100% è il totale di 42 Ori.",
         "extra_sources": [
-          "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/"
+          "https://www.powerpyx.com/gta-6-100-completion-checklist-guide/",
+          "https://www.powerpyx.com/gta-6-how-to-increase-character-stats-health-cardio-focus/",
+          "https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/",
+          "https://www.pushsquare.com/guides/gta-6-workouts-explained-and-why-to-do-them"
         ]
       }
     }
