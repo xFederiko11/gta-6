@@ -1244,5 +1244,66 @@
     },
     "published": "2026-12-02",
     "release_slot": "2026-12-02T10:52:41.990162+01:00"
+  },
+  {
+    "id": "ps5-aggiornamento-26-08-14-40-00",
+    "topic": "firmware-ps5-26-08-14-40-00",
+    "kind": "news",
+    "category": "News e patch",
+    "status": "Ufficiale",
+    "verified": "2026-12-06",
+    "reviewer": "GTA VI Italia · verifica fonti PlayStation",
+    "title": "Aggiornamento PS5 26.08-14.40.00: cosa cambia e come verificare la versione",
+    "description": "Sony ha aggiornato PS5 e PS5 Pro: sicurezza, prestazioni e stabilità del sistema. Come controllare la versione e distinguerla dalla patch di GTA VI.",
+    "answer": "Il 3 dicembre Sony ha annunciato il firmware 26.08-14.40.00 per PS5. Le note indicano interventi su sicurezza, prestazioni e stabilità del sistema. È un aggiornamento della console, non una patch di GTA VI.",
+    "value": "Distingui l’avviso della console dal download del gioco e verifica il numero esatto senza scaricare o reinstallare nulla se sei già aggiornato.",
+    "sections": [
+      {
+        "title": "Cosa cambia su PS5 e PS5 Pro",
+        "text": "Sony descrive correzioni di sicurezza e miglioramenti al funzionamento generale del software della console, senza elencare singoli problemi risolti. Non attribuisce a questa versione novità per la grafica, gli FPS o le missioni di GTA VI. Per gli interventi sul gioco, controlla separatamente le note di Rockstar."
+      },
+      {
+        "title": "Come controllare senza reinstallare nulla",
+        "text": "Se sullo schermo leggi «Aggiornamento software di sistema», sta aggiornando la console. Lasciala finire senza spegnerla. Poi apri Impostazioni › Sistema › Software di sistema › Informazioni sulla console e cerca 26.08-14.40.00 nel numero mostrato."
+      },
+      {
+        "title": "Se vedi ancora «Aggiornamento disponibile»",
+        "text": "In Impostazioni › Sistema › Software di sistema, apri Impostazioni e aggiornamento del software di sistema e scegli Aggiorna software di sistema. Se l’avviso non compare e la versione è già quella indicata, non devi ripetere l’installazione."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/ps5/system-software-info/",
+        "name": "PlayStation Italia · note ufficiali della versione",
+        "date": "2026-12-03",
+        "evidence": "Versione: 26.08-14.40.00"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/hardware/ps5/system-software/",
+        "name": "PlayStation Italia · procedura ufficiale della console",
+        "date": null,
+        "evidence": "Viene visualizzato Aggiornamento disponibile quando è disponibile una versione più recente."
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-ps5-aggiornamenti-modalita-riposo/",
+      "patch/2026-11-30/"
+    ],
+    "tags": [
+      "gta-vi",
+      "ps5-pro"
+    ],
+    "cover": {
+      "alt": "Scheda testuale originale: PS5 26.08-14.40.00, sicurezza, stabilità e prestazioni. Non è una patch di GTA VI.",
+      "credit": "Grafica originale · GTA VI Italia",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2027-01-31",
+      "rights": "Grafica originale creata per questa notizia: testo, colori e geometrie propri, font DejaVu Sans. Nessun logo, foto dell’utente, screenshot o asset di terzi.",
+      "source": "https://github.com/xFederiko11/gta-6/blob/main/editorial/media/ps5-aggiornamento-26-08-14-40-00.jpg",
+      "sha256": "8a1b7c79501babb2076fd0fc50953661f29f57c32863848f39e9ca6b29fc38bd"
+    },
+    "published": "2026-12-06",
+    "release_slot": "2026-12-06T18:39:40.441742+01:00"
   }
 ]
