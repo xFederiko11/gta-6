@@ -27,6 +27,14 @@
         {
           "title": "GTABase · scheda missione",
           "url": "https://www.gtabase.com/gta-6/strangers/the-final-flush"
+        },
+        {
+          "title": "GamesRadar+ / Rockstar Games · foto del pannello del depuratore",
+          "url": "https://cdn.mos.cms.futurecdn.net/QcPjDNobyw7DRoQFCyZQpE.jpg"
+        },
+        {
+          "title": "GamesRadar+ / Rockstar Games · notifica della resistenza massima",
+          "url": "https://cdn.mos.cms.futurecdn.net/LhiM3cHAkNP4jtcCsnBUMV.jpg"
         }
       ],
       "steps": [
@@ -48,15 +56,19 @@
         },
         {
           "title": "Sblocca il passaggio nel depuratore",
-          "text": "Raggiungi il luogo indicato dalla missione. Raggiungi il quadro sulla passerella metallica. Alla console usa i comandi a sinistra per lasciare tutti gli indicatori verdi, quindi aziona la leva a destra: si apre la via al piano inferiore.",
+          "text": "Cerca il pannello sulla passerella metallica. A sinistra dello schermo ci sono tre spie: premi il pulsante accanto a ogni spia rossa per farla diventare verde. Quando sono tutte verdi, tira la leva grande a destra: si apre la scala.",
           "visual": {
-            "label": "Guarda come è fatta la console nella guida originale",
-            "url": "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/"
+            "label": "Riconosci le tre spie e la leva sulla console",
+            "url": "https://cdn.mos.cms.futurecdn.net/QcPjDNobyw7DRoQFCyZQpE.jpg"
           }
         },
         {
           "title": "Completa la sequenza finale",
-          "text": "Davanti alla camera, usa il pulsante esterno per mandare prima Merle. Entra tu quando tocca al tuo personaggio e aspetta il ritorno a casa."
+          "text": "Davanti alla camera, usa il pulsante esterno per mandare prima Merle. Entra tu quando tocca al tuo personaggio e aspetta il ritorno a casa.",
+          "visual": {
+            "label": "Guarda la notifica di aumento della resistenza dopo il ritorno",
+            "url": "https://cdn.mos.cms.futurecdn.net/LhiM3cHAkNP4jtcCsnBUMV.jpg"
+          }
         }
       ]
     },
@@ -91,6 +103,22 @@
         {
           "title": "PowerPyx · ultimo incontro con Kyle",
           "url": "https://www.powerpyx.com/gta-6-buddy-check-on-kyle-walkthrough/"
+        },
+        {
+          "title": "GTA6Map.net · R1 su PS5 e notifica nella partita di Lucia",
+          "url": "https://www.gta6map.net/wiki/gta-6/story-missions/hazardous-materials-mission-guide"
+        },
+        {
+          "title": "GTA Boss · effetto della fragola e vassoio nel fienile",
+          "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-mutated-strawberries"
+        },
+        {
+          "title": "GTA Boss / Rockstar Games · notifica della resistenza massima (Xbox)",
+          "url": "https://img.gtaboss.gg/articles/gta-6-max-stamina-increased-toast.webp"
+        },
+        {
+          "title": "GTA Boss / Rockstar Games · foto del vassoio",
+          "url": "https://img.gtaboss.gg/articles/gta-6-mutated-strawberries-tray.webp"
         }
       ],
       "steps": [
@@ -116,7 +144,19 @@
         },
         {
           "title": "Consegna il furgone e scegli di mangiare",
-          "text": "Riporta il furgone al fienile. Alla fine della conversazione, quando Kyle ti porge la fragola mutata, scegli di mangiarla subito."
+          "text": "Riporta il furgone al fienile. Alla fine della conversazione, prendi la fragola mutata che Kyle ti porge. Su PS5 premi R1 quando vedi il comando per mangiarla. Prima di uscire, cerca la notifica «Max stamina increased». Nella foto qui sotto i tasti mostrati sono quelli Xbox.",
+          "visual": {
+            "label": "Riconosci la notifica di aumento della resistenza",
+            "url": "https://img.gtaboss.gg/articles/gta-6-max-stamina-increased-toast.webp"
+          }
+        },
+        {
+          "title": "Se hai rifiutato, controlla il vassoio prima di uscire",
+          "text": "Vicino a Kyle cerca il vassoio metallico sopra le cassette. Se c’è ancora una fragola, prova a prenderla e verifica se compare la notifica. Il vassoio può essere vuoto se torni più tardi.",
+          "visual": {
+            "label": "Guarda dove sono le fragole nel fienile",
+            "url": "https://img.gtaboss.gg/articles/gta-6-mutated-strawberries-tray.webp"
+          }
         },
         {
           "title": "Se vuoi finire la catena, attendi il nuovo invito",
