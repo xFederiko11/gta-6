@@ -64,9 +64,9 @@ def money(n):
 
 
 def card(slug, category, name, spots, body, links):
-    return ('<li class="vc-card" id="'+e(slug)+'" data-atlas-kind="'+e(category)+'"><h3>'+
+    return ('<div class="vc-card" role="listitem" id="'+e(slug)+'" data-atlas-kind="'+e(category)+'"><h3>'+
             e(name)+'</h3><p><strong>'+str(spots)+(' posto auto' if spots==1 else ' posti auto')+
-            '</strong></p><p>'+body+'</p><p>'+' · '.join(links)+'</p></li>')
+            '</strong></p><p>'+body+'</p><p>'+' · '.join(links)+'</p></div>')
 
 
 def _rows(base, group, category, available):
@@ -110,7 +110,7 @@ def _render(base, available, trophy, free, register, store):
         '<nav class="vc-related" aria-label="Tipi di garage"><a href="#acquistabili">8 Acquistabili</a>'
         '<a href="#missioni">4 Missioni principali</a><a href="#nascosti">5 Nascosti o opzionali</a>'
         '<a href="#bonus">3 Bonus</a><a href="#da-verificare">Da verificare</a></nav>'
-        '<section class="vc-instructions" id="acquistabili"><h2>Acquistabili: dove spendere meno</h2>'
+        '<section id="acquistabili"><h2>Acquistabili: dove spendere meno</h2>'
         '<ol><li><div><h3>Sblocca l’app</h3><p>Completa Daily Driver per Moses nel Capitolo 2. '
         'Apri Vice City Real Estate sul telefono di gioco. Il garage regalato da Moses è separato dagli acquisti.</p></div></li>'
         '<li><div><h3>Controlla prezzo e posto</h3><p>Se ti serve un solo slot, parti da Mitchel Auto Center. '
@@ -118,17 +118,17 @@ def _render(base, available, trophy, free, register, store):
         '<li><div><h3>Verifica la proprietà</h3><p>Cerca «Posseduta» e controlla i posti dal menu Garage. '
         'Se l’app dice «0 proprietà disponibili» senza il trofeo, ricontrolla Store n’ Bolt dopo Dubious Provenance.</p></div></li></ol>'
         '<p>Per tutti e otto: <strong>200.000 GTA$</strong> a listino o <strong>160.000 GTA$</strong> se tutti gli acquisti beneficiano dello sconto BuckMe Gold. '
-        +a(base+trophy,"Guida al trofeo Posto riservato")+'.</p><ul class="vc-grid">'+''.join(rows)+'</ul></section>'
-        '<section class="vc-instructions" id="missioni"><h2>Garage delle missioni principali</h2>'
+        +a(base+trophy,"Guida al trofeo Posto riservato")+'.</p><div class="vc-grid" role="list">'+''.join(rows)+'</div></section>'
+        '<section id="missioni"><h2>Garage delle missioni principali</h2>'
         '<p>Non paghi e non devi cercare un codice. Dopo la missione indicata, controlla il messaggio ricevuto e la scheda sulla mappa.</p>'
-        '<ul class="vc-grid">'+_rows(base,STORY,"storia",available)+'</ul></section>'
-        '<section class="vc-instructions" id="nascosti"><h2>Garage EXTRA: nascosti o ricompense opzionali</h2>'
+        '<div class="vc-grid" role="list">'+_rows(base,STORY,"storia",available)+'</div></section>'
+        '<section id="nascosti"><h2>Garage EXTRA: nascosti o ricompense opzionali</h2>'
         '<p>Non li compri nell’app. Per Del Rio e Southside conviene leggere le guide mentre sei ancora nel Capitolo 3.</p>'
-        '<ul class="vc-grid">'+_rows(base,EXTRAS,"extra",available)+'</ul></section>'
-        '<section class="vc-instructions" id="bonus"><h2>Garage inclusi in bonus</h2>'
+        '<div class="vc-grid" role="list">'+_rows(base,EXTRAS,"extra",available)+'</div></section>'
+        '<section id="bonus"><h2>Garage inclusi in bonus</h2>'
         '<p>Controlla i contenuti che possiedi già. Nessuno di questi serve per il trofeo.</p>'
-        '<ul class="vc-grid">'+''.join(bonuses)+'</ul></section>'
-        '<section class="vc-instructions" id="da-verificare"><h2>Da verificare: non contarli come posti tuoi</h2>'
+        '<div class="vc-grid" role="list">'+''.join(bonuses)+'</div></section>'
+        '<section id="da-verificare"><h2>Da verificare: non contarli come posti tuoi</h2>'
         '<p><strong>Diablo Roofing:</strong> PowerPyx lo segnala come premio della street art di Ahol; '
         'manca una prova indipendente del posto utilizzabile. Non è incluso nelle quattro categorie sopra.</p>'
         '<p>Altri depositi contengono auto speciali, ma entrare o portare via l’auto non prova che il posto sia tuo. '
