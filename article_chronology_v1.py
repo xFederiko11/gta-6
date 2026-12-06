@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 import json,re
+import garage_extra_routes_v1 as garage_extra
 from permanent_boosts_v1 import archive_rows as boost_rows
 from daily_editorial import releases, path_for, release_at, status_label
 from vehicle_progression_guides_v1 import ARTICLES as VEHICLE_PROGRESSION
@@ -25,6 +26,7 @@ EXTRA += [
  ("trofei/medaglie-oro/","Trofei Oro e medaglie Oro","Trofei"),
  ("collezionabili/percorsi/","Percorsi collezionabili per regione","Collezionabili"),
 ]
+EXTRA += [(p,t,"Garage") for p,t in garage_extra.ARCHIVE]
 EXTRA += [(STORY+ident+"/",name+" Garage: come sbloccarlo","Garage") for ident,name,*_ in STORY_ROWS]
 CATEGORIES=("News e patch","Guide legittime","Missioni","Veicoli","Garage","Trofei","Collezionabili","Trucchi","Glitch","HDR OLED","Approfondimenti")
 GUIDE_CATEGORIES={"Soldi":"Guide legittime","Collezionabili":"Collezionabili","Platino":"Trofei","Trofei":"Trofei","Movimento":"Guide legittime","Garage":"Garage","Auto speciali":"Missioni","Glitch":"Glitch"}
@@ -47,7 +49,7 @@ def inventory():
         for g in read(filename)["guides"]:
             path=g.get("canonical_path") or "guide-e-tutorial/"+g["id"]+"/"
             rows.append((path,g["title"],GUIDE_CATEGORIES.get(g["tag"],"Guide legittime"),dates.get(path) or g.get("published")))
-    rows += [(p,t,c,dates.get(p) or {STRIP_CLUB_PATH:STRIP_CLUB_PUBLISHED,STORE:STORE_PUBLISHED}.get(p)) for p,t,c in EXTRA]
+    rows += [(p,t,c,dates.get(p) or {STRIP_CLUB_PATH:STRIP_CLUB_PUBLISHED,STORE:STORE_PUBLISHED,**dict.fromkeys(garage_extra.ROUTES,garage_extra.PUBLISHED)}.get(p)) for p,t,c in EXTRA]
     rows += [(p,t,"Guide legittime",dates.get(p)) for p,t,_ in VEHICLE_PROGRESSION]
     for car in read("data/vehicle_catalog_v1.json")["items"]:
         if car["status"]!="Verificata":continue # noindex research cards do not belong in the reviewed archive

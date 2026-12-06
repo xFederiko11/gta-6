@@ -6,6 +6,7 @@ import json
 from garage_codes_v1 import code_field
 from garage_orientation_v1 import MAPS, render as render_orientation
 from interactive_article_maps_v1 import render as render_interactive_map
+import garage_extra_routes_v1 as garage_extra
 
 PATH="garage-gratuiti/"
 SOUTH=PATH+"southside-storage/"
@@ -205,10 +206,10 @@ def garage_extras(base):
         '<li><strong>Scuttlebutt Drive, Key Lento:</strong> ricompensa delle sfide di pesca di Cal con Jason. '
         'Ritira prima la ’77 Phoenix da Joey a Coastal Auto Care; quando riparti, Cal ti manda l’indirizzo del garage. '
         +ref("https://www.youtube.com/watch?v=f7z7Vet_j3A&t=148s","Messaggio di Cal nel gameplay originale (2:28)")+'. '
-        'La scheda mostra un posto, occupato se ci lasci la Phoenix. '+ref(SCUTTLEBUTT_VIDEO,"Scheda nel gameplay originale (0:13)")+'.</li>'
+        'La scheda mostra un posto, occupato se ci lasci la Phoenix. '+ref(SCUTTLEBUTT_VIDEO,"Scheda nel gameplay originale (0:13)")+" · "+internal(base,garage_extra.SCUTTLE,"Guida Scuttlebutt →")+'.</li>'
         '<li><strong>McClane, Hamlet:</strong> il garage è mostrato dopo il finale. PowerPyx indica che la serranda '
         'si può aprire già nel Capitolo 2; non dare per scontato che l’apertura anticipata assegni anche il posto. '
-        +ref(MCCLANE_VIDEO,"Scheda nel gameplay originale (13:52)")+'.</li>'
+        +ref(MCCLANE_VIDEO,"Scheda nel gameplay originale (13:52)")+" · "+internal(base,garage_extra.MCCLANE,"Guida McClane →")+'.</li>'
         '<li><strong>Diablo Roofing, Vice City:</strong> PowerPyx lo indica come premio per aver scansionato tutta '
         'la street art di Ahol. Il posto di proprietà non è verificato direttamente qui. '
         +ref(DIABLO_ART,"Percorso della raccolta Ahol")+'.</li>'
@@ -276,6 +277,10 @@ def index_body(base):
     for name,target,reward,desc in cards:
         body+='<div class="vc-card" data-garage-entry><h3>'+internal(base,target,name)+'</h3><p><strong>'+e(reward)+'</strong></p><p>'+e(desc)+'</p></div>'
     body+='</div></section><section><h2>Codici dei garage</h2>'+code_field("1010","Southside Storage")+code_field("92665","Del Rio Boulevard")+'</section><section><h2>Garage con auto, proprietà non confermata</h2><p>'+internal(base,BOBCAT,"Red Apple Orchard — 360782, Applesauce Bobcat")+' · '+internal(base,COQUETTE,"Party House — 092319, Spiderweb Coquette")+'</p><p>Il recupero dell’auto non conferma uno slot di proprietà. Controlla il menu garage e la registrazione.</p></section>'
+    body+=('<section id="garage-extra"><h2>Garage EXTRA: senza acquisto nell’app</h2><p>'+
+        internal(base,garage_extra.SCUTTLE,"Scuttlebutt Drive: pesca con Cal e ritira la Phoenix")+
+        ' · '+internal(base,garage_extra.MCCLANE,"McClane: recupera la Ganado a Hamlet")+
+        '.</p><p>Questi due posti si aggiungono alle sette guide qui sopra. Diablo Roofing resta in verifica.</p></section>')
     body+='<section><h2>Platino: otto acquisti separati</h2><p>Little Boxes richiede tutti gli otto garage acquistabili tramite Vice City Real Estate. I bonus gratuiti, di storia o di edizione non li sostituiscono. Non sommare varianti di cataloghi discordanti come totale definitivo dei garage.</p>'+internal(base,BUY,"Requisito del trofeo →")+' · '+internal(base,STORE,"Garage EXTRA: Store n’ Bolt ad Ambrosia →")+'</section>'
     return body+end(base,[("PowerPyx — garage",GARAGES),("GTABase — sblocco garage",PROPERTIES),("GTABase — Southside",SOUTH_MAP),("GTABase — Domestic Timbers",TEMP_MAP),("PowerPyx — Tempesta",COLLECT),("VICE — Del Rio mancabile",MISSED),("GTA Companion — codici",CODES)])
 def south_body(base):
@@ -450,4 +455,4 @@ def pages(base):
     for row in STORY_ROWS:
         ident,name,chapter,mission,area,spots=row
         result.append((STORY+ident+"/",name+" Garage GTA 6: posizione e sblocco","Garage gratuito in "+area+": completa "+mission+" nel Capitolo "+chapter+". Capienza: "+str(spots)+".",story_detail(base,row),"Article"))
-    return result
+    return result+garage_extra.pages(base)
