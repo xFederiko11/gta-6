@@ -343,17 +343,20 @@
     const interval = 6400;
     let active = 0;
     let requested = 0;
-    let playing = !reduced.matches;
+    let playing = !reduced.matches && !hero.contains(document.activeElement);
+    let hovering = window.matchMedia('(hover: hover) and (pointer: fine)').matches && hero.matches(':hover');
     let visible = false;
     let ready = false;
     let pending = false;
+    let automaticPending = false;
+    let pointerAction = null;
     let timeout = 0;
     let ticket = 0;
     let animation;
     let fadingFrom;
     const failed = new Set();
 
-    function canPlay() { return playing && ready && visible && !document.hidden; }
+    function canPlay() { return playing && !hovering && ready && visible && !document.hidden; }
 
     function renderProgress() {
       progress.max = scenes.length;
@@ -383,6 +386,16 @@
       }
     }
 
+    function suspend() {
+      if (automaticPending) {
+        ticket++;
+        automaticPending = false;
+        pending = false;
+        requested = active;
+      }
+      schedule();
+    }
+
     function srcset(value) {
       if (typeof value !== 'string') return '';
       return value.split(',').map(part => {
@@ -407,17 +420,20 @@
       requested = position;
       window.clearTimeout(timeout);
       if (position === active) {
+        automaticPending = false;
         pending = false;
         schedule();
         return;
       }
       pending = true;
+      automaticPending = automatic;
       const scene = scenes[position];
       const replacement = new Image();
       const accept = () => {
         if (token !== ticket) return;
         if (!replacement.naturalWidth) { reject(); return; }
         if (automatic && !canPlay()) {
+          automaticPending = false;
           pending = false;
           requested = active;
           schedule();
@@ -434,6 +450,7 @@
         current = replacement;
         label.textContent = scene.label || scene.alt || '';
         active = position;
+        automaticPending = false;
         pending = false;
         renderProgress();
         if (!reduced.matches && typeof replacement.animate === 'function') {
@@ -450,6 +467,7 @@
         if (token !== ticket) return;
         failed.add(position);
         requested = active;
+        automaticPending = false;
         pending = false;
         schedule();
       };
@@ -481,7 +499,34 @@
 
     prev.addEventListener('click', () => show(-1));
     next.addEventListener('click', () => show(1));
-    toggle.addEventListener('click', () => { playing = !playing; schedule(); });
+    // Focus stops rotation until explicitly restarted; moving focus away never restarts it.
+    hero.addEventListener('focusin', () => {
+      if (!playing) return;
+      playing = false;
+      suspend();
+    });
+    hero.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = true;
+      suspend();
+    });
+    hero.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      hovering = false;
+      schedule();
+    });
+    toggle.addEventListener('pointerdown', event => {
+      if (event.isPrimary && event.button === 0) pointerAction = !playing;
+    });
+    toggle.addEventListener('pointercancel', () => { pointerAction = null; });
+    toggle.addEventListener('click', event => {
+      // The ensuing focusin can already change Pausa to Avvia before a pointer click.
+      // Honour the action the user saw when pressing; keyboard clicks use the current action.
+      playing = event.detail > 0 && pointerAction !== null ? pointerAction : !playing;
+      pointerAction = null;
+      if (playing) schedule();
+      else suspend();
+    });
     reduced.addEventListener?.('change', event => {
       if (event.matches) {
         playing = false;
@@ -489,7 +534,7 @@
         fadingFrom?.remove();
         fadingFrom = null;
       }
-      schedule();
+      suspend();
     });
     document.addEventListener('visibilitychange', schedule);
     if ('IntersectionObserver' in window) {

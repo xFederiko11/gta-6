@@ -261,9 +261,27 @@ html.le-shell .page-meta-social {
 }
 html.le-shell .page-meta-social strong { color: var(--le-cyan); }
 html.le-shell .page-meta-social:is(:hover,:focus-visible) { text-decoration: underline; }
-.le-shell .page-meta-views { min-block-size: 24px; }
+/* Reserve the same two cells for loading text, SVG count and unavailable text. */
+html.le-shell .page-meta-views {
+  display: inline-grid;
+  grid-template-columns: 1.2rem 13.2rem;
+  gap: .25rem;
+  align-items: center;
+  block-size: 26px;
+}
+.le-shell .page-meta-views :is(.views-badge,.views-fallback) { grid-area: 1 / 2; }
+.le-shell .page-meta-views .views-fallback {
+  white-space: normal;
+  font-size: .73rem;
+  line-height: 1.1;
+}
 .le-shell :is(.page-meta,.le-hero-credit) img { vertical-align: middle; }
-.le-shell .views-badge { max-inline-size: min(10rem,100%); }
+.le-shell .page-meta-views .views-badge {
+  max-inline-size: min(100%,190px);
+  block-size: 24px;
+  object-fit: contain;
+  object-position: left center;
+}
 
 html.le-shell .v-footer,
 html.le-shell .footer {
@@ -594,12 +612,11 @@ html.le-shell body:has(.le-hero) main > .page-meta {
 }
 .le-shell .le-hero-actions :is(a,button):hover { border-color: #4deeea; }
 .le-shell .le-hero-controls {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
   align-items: center;
   grid-row: 3;
-  justify-content: space-between;
   inline-size: 100%;
-  flex-wrap: wrap;
   gap: .45rem .8rem;
   margin-block-start: .7rem;
   color: #fff8fc;
@@ -607,6 +624,10 @@ html.le-shell body:has(.le-hero) main > .page-meta {
 }
 .le-shell .le-hero-buttons { display: flex; align-items: center; gap: .35rem; min-inline-size: 0; }
 .le-shell .le-hero-buttons[hidden] { display: flex!important; visibility: hidden; }
+/* Toggling Pausa/Avvia must not change row geometry, especially at 1024px. */
+.le-shell .le-hero-buttons :is([data-le-hero-prev],[data-le-hero-next]) { inline-size: 44px; }
+.le-shell .le-hero-buttons [data-le-hero-toggle] { inline-size: 4.1rem; }
+
 .le-shell .le-hero-controls button {
   min-inline-size: 44px;
   min-block-size: 44px;
@@ -644,10 +665,11 @@ html.le-shell body:has(.le-hero) main > .page-meta {
   background: #4deeea;
 }
 .le-shell .le-hero-credit {
-  display: inline-flex;
+  display: grid;
+  justify-self: start;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .35rem;
+  gap: .1rem;
+  min-inline-size: 0;
   max-inline-size: 100%;
   color: #fff2fa;
   background: #111524ef;
@@ -657,7 +679,15 @@ html.le-shell body:has(.le-hero) main > .page-meta {
   font: 650 .71rem/1.35 var(--le-label);
   letter-spacing: .012em;
 }
+.le-shell .le-hero-credit [data-le-hero-label] {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .le-shell .le-hero-credit a { color: #b6fff5; }
+
 .le-shell :is(.le-hero-credit,.le-hero-controls) { overflow-wrap: anywhere; }
 
 /* Editorial building blocks. */
@@ -872,10 +902,8 @@ html.le-shell body:has(.le-hero) main > .page-meta {
 /* Thumb-first mobile. Padding makes the last line reachable above the dock. */
 @media (max-width:1023.98px) {
   html.le-shell { --le-header: 3.65rem; }
-  .le-shell body:has(.le-bottom-dock) {
-    padding-block-end: calc(var(--le-dock) + var(--le-safe-bottom) + .5rem);
-    scroll-padding-block-end: calc(var(--le-dock) + var(--le-safe-bottom) + .5rem);
-  }
+  html.le-shell:has(.le-bottom-dock) { scroll-padding-block-end: calc(var(--le-dock) + var(--le-safe-bottom) + .5rem); }
+  .le-shell body:has(.le-bottom-dock) { padding-block-end: calc(var(--le-dock) + var(--le-safe-bottom) + .5rem); }
   html.le-shell .v-header .ed-nav-shortcuts { display: none; }
   html.le-shell .v-header .v-header-inner {
     padding-inline: max(.75rem,env(safe-area-inset-left,0px)) max(.75rem,env(safe-area-inset-right,0px));
@@ -954,8 +982,11 @@ html.le-shell body:has(.le-hero) main > .page-meta {
     gap: .28rem;
   }
   html.le-shell .page-meta .page-meta-social span { display: none; }
-  html.le-shell .page-meta .page-meta-views { gap: .23rem; min-block-size: 24px; }
-  html.le-shell .page-meta .page-meta-views img { max-inline-size: 8.2rem; }
+  html.le-shell .page-meta .page-meta-views {
+    grid-template-columns: .95rem 8.2rem;
+    gap: .23rem;
+  }
+  html.le-shell .page-meta .page-meta-views .views-fallback { font-size: .68rem; }
   html.le-shell .page-meta .view-eye { inline-size: .95rem; block-size: .95rem; }
   .le-shell .le-hero {
     min-block-size: 100svh;
@@ -1051,6 +1082,9 @@ html.le-shell body:has(.le-hero) main > .page-meta {
     align-content: center;
     padding: max(.65rem,env(safe-area-inset-top,0px)) max(.65rem,env(safe-area-inset-right,0px)) max(.65rem,var(--le-safe-bottom)) max(.65rem,env(safe-area-inset-left,0px));
   }
+}
+@media (max-width:580px) {
+  .le-shell .le-hero-controls { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width:520px) {
   .le-shell .le-bento { gap: .55rem; }
