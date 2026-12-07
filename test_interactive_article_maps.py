@@ -169,6 +169,7 @@ class NativeMapTests(TestCase):
         self.assertIn("Il nostro segnaposto indica il cortile, non il tastierino.",html)
         self.assertIn('href="#passo-garage-del-rio"',html)
         self.assertIn("CC BY 4.0",html)
+        self.assertIn("Centra obiettivo",html)
         self.assertNotIn("<iframe",html)
         self.assertNotIn("leonida-la-perle",html)
 
@@ -239,7 +240,7 @@ def browser():
             binary=os.environ.get("LEONIDA_CHROMIUM")
             engine=os.environ.get("LEONIDA_ENGINE","chromium")
             app=getattr(pw,engine).launch(**({"executable_path":binary} if binary and engine=="chromium" else {}))
-            def prepared(width, js=True, block=False, theme="dark"):
+            def prepared(width, js=True, block=False, theme="dark", hold_guide=False):
                 ctx=app.new_context(viewport={"width":width,"height":920},has_touch=width<1024,
                                     java_script_enabled=js,reduced_motion="reduce")
                 def handle(r):
@@ -248,6 +249,7 @@ def browser():
                     else: r.abort()
                 ctx.route("**/*",handle)
                 ctx.add_init_script(f'localStorage.setItem("gta6-theme-v1","{theme}");')
+                ctx.add_init_script(f"window.__holdGuideMap={str(hold_guide).lower()};")
                 # Keep the initial observer idle even on a tall viewport, then explicitly trigger it.
                 ctx.add_init_script("""(() => {
                     const Native=window.IntersectionObserver;
@@ -255,7 +257,7 @@ def browser():
                     window.IntersectionObserver=class extends Native {
                       constructor(cb,opts) { super(cb,opts); this.cb=cb; }
                       observe(t) {
-                        if (t.closest?.('[data-vim-native]')) window.__mapIntersection.push(()=>this.cb([{isIntersecting:true,target:t,intersectionRatio:1}]));
+                        if (t.closest?.('[data-vim-native]') || (window.__holdGuideMap && t.matches?.('[data-open-gta-guide-map]'))) window.__mapIntersection.push(()=>this.cb([{isIntersecting:true,target:t,intersectionRatio:1}]));
                         else super.observe(t);
                       }
                     }
@@ -365,12 +367,57 @@ def browser():
                 assert abs(pin.bounding_box()["x"]+22-canvas.bounding_box()["x"]-canvas.bounding_box()["width"]/2)<=2
                 pin.press("Enter")
                 assert "Cortile del garage" in canvas.locator(".leaflet-popup-content").inner_text()
-                section.locator('[data-ogm-action="out"]').click()
-                section.locator('[data-ogm-action="home"]').click()
-                assert "Cortile del garage" in canvas.locator(".leaflet-popup-content").inner_text()
+                pin.press("Escape")
+                section.locator('[data-ogm-action="in"]').click()
+                assert section.locator('[data-ogm-action="in"]').is_disabled()
+                canvas.press("ArrowRight")
+                page.wait_for_function("""() => {
+                    const pin=document.querySelector('.ogm-pin').getBoundingClientRect();
+                    const map=document.querySelector('[data-ogm-canvas]').getBoundingClientRect();
+                    return Math.abs(pin.x+22-map.x-map.width/2)>20;
+                }""")
+                recenter=stage.get_by_role("button",name="Centra obiettivo")
+                assert recenter.is_visible()
+                hit=recenter.bounding_box()
+                assert hit["height"]>=44 and hit["width"]>=44
+                if width<1024: recenter.tap()
+                else: recenter.click()
+                assert not section.locator('[data-ogm-action="in"]').is_disabled()
+                assert abs(pin.bounding_box()["x"]+22-canvas.bounding_box()["x"]-canvas.bounding_box()["width"]/2)<=2
+                assert not canvas.locator(".leaflet-popup-content").is_visible()
                 assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
                 ctx.close()
                 print("OPEN_GTA_DEL_RIO_GUIDE_OK",width,"live" if live else "fixture",flush=True)
+            # Verify the linked instruction stands still on init and when delayed tiles arrive.
+            for width in (320,390):
+                ctx,page=prepared(width,hold_guide=True)
+                delayed=[]
+                ctx.route(tile_re,lambda request: delayed.append(request))
+                assert page.goto(origin+DEL_RIO+"#passo-garage-del-rio").status==200
+                step=page.locator("#passo-garage-del-rio")
+                assert 0 <= step.bounding_box()["y"] < 920
+                def position():
+                    return step.evaluate("(el) => {const y=el.getBoundingClientRect().top; return [y, y+window.scrollY]}")
+                before=position()
+                page.evaluate("window.__mapIntersection.forEach(f=>f())")
+                page.wait_for_function("document.querySelector('[data-ogm-canvas]').classList.contains('leaflet-container')")
+                loading=position()
+                assert all(abs(a-b)<=1 for a,b in zip(before,loading)), (width,"init",before,loading)
+                page.wait_for_function("document.querySelectorAll('.leaflet-tile').length > 0")
+                central=page.locator('.leaflet-tile[src$="/5/5,58,60.webp"]').get_attribute("src")
+                for _ in range(10):
+                    if any(r.request.url==central for r in delayed):
+                        break
+                    page.wait_for_timeout(50)
+                assert any(r.request.url==central for r in delayed),central
+                for route in delayed: tile_route(route)
+                page.locator("[data-ogm-stage][data-ogm-ready]").wait_for()
+                after=position()
+                assert all(abs(a-b)<=1 for a,b in zip(before,after)), (width,"tiles",before,after)
+                assert page.locator("[data-ogm-controls] button").last.is_enabled()
+                assert page.get_by_role("button",name="Centra obiettivo").is_visible()
+                print("OPEN_GTA_DEL_RIO_STEP_STABLE",width,before,after,flush=True)
+                ctx.close()
             ctx,page=prepared(390)
             page.goto(origin+DEL_RIO)
             section=page.locator("[data-open-gta-guide-map]")
@@ -382,7 +429,10 @@ def browser():
             ctx,page=prepared(390,js=False)
             page.goto(origin+DEL_RIO)
             section=page.locator("[data-open-gta-guide-map]")
-            assert section.locator("[data-ogm-stage]").is_hidden()
+            assert section.locator("[data-ogm-stage]").is_visible()
+            assert section.locator("[data-ogm-status]").is_visible()
+            assert section.locator("[data-ogm-controls] button").last.is_hidden()
+            assert section.locator("[data-ogm-center]").is_hidden()
             assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
             ctx.close()
             ctx,page=prepared(390,js=False)

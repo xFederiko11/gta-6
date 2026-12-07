@@ -4,8 +4,10 @@
   if (!root || !window.L) return; // Text and the original map link also work without JS.
   const L = window.L;
   const stage = root.querySelector('[data-ogm-stage]');
+  const canvas = root.querySelector('[data-ogm-canvas]');
   const status = root.querySelector('[data-ogm-status]');
   const controls = root.querySelector('[data-ogm-controls]');
+  const recenter = root.querySelector('[data-ogm-center]');
   const x = Number(root.dataset.x), y = Number(root.dataset.y);
   if (!Number.isFinite(x) || !Number.isFinite(y)) return;
   const point = [-y, x]; // Open GTA 6 Map: north is -y, east is x.
@@ -13,9 +15,9 @@
   function start() {
     if (started) return;
     started = true;
-    stage.hidden = false;
+    status.textContent = 'Caricamento della mappa originale…';
     const initialZoom = 6;
-    const map = L.map(root.querySelector('[data-ogm-canvas]'), {
+    const map = L.map(canvas, {
       crs: L.CRS.Simple, minZoom: 2, maxZoom: 7, zoomControl: false,
       attributionControl: false, scrollWheelZoom: false, dragging: !L.Browser.touch,
       touchZoom: true, zoomAnimation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -42,8 +44,11 @@
       switch (event.target.closest('button')?.dataset.ogmAction) {
         case 'in': map.zoomIn(); break;
         case 'out': map.zoomOut(); break;
-        case 'home': map.setView(point, initialZoom, {animate: false}); marker.openPopup(); break;
       }
+    });
+    recenter.addEventListener('click', () => {
+      map.closePopup();
+      map.setView(point, initialZoom, {animate: false});
     });
     let ready = false;
     const fail = () => {
@@ -61,7 +66,9 @@
         ready = true;
         clearTimeout(timeout);
         status.hidden = true;
-        controls.hidden = false;
+        canvas.inert = false;
+        controls.inert = false;
+        recenter.hidden = false;
         stage.dataset.ogmReady = '1';
         updateButtons();
       }
