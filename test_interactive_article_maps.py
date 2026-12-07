@@ -170,6 +170,9 @@ class NativeMapTests(TestCase):
         self.assertIn('href="#passo-garage-del-rio"',html)
         self.assertIn("CC BY 4.0",html)
         self.assertIn("Centra obiettivo",html)
+        self.assertEqual(int(section["data-start-zoom"]),5)
+        self.assertEqual([(p["id"],p["x"],p["y"]) for p in json.loads(section["data-landmarks"])],
+                         [("tattoo-008",479.3,468.4),("clothing-068",480.4,467.3)])
         self.assertNotIn("<iframe",html)
         self.assertNotIn("leonida-la-perle",html)
 
@@ -356,7 +359,9 @@ def browser():
                 canvas=stage.locator("[data-ogm-canvas]")
                 pin=canvas.locator(".ogm-pin")
                 assert pin.count()==1
-                assert canvas.locator(".leaflet-marker-icon").count()==1
+                assert canvas.locator(".leaflet-marker-icon").count()==3
+                landmarks=canvas.locator(".ogm-landmark")
+                assert sorted(landmarks.evaluate_all("nodes => nodes.map(n => n.title)"))==["Aline’s Thrift Store","Twa Ponya Tattoo"]
                 assert len(requested)>1 and any(x.endswith("/5/5,58,60.webp") for x in requested),requested
                 assert all(tile_re.fullmatch(x) for x in requested),requested
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
@@ -368,8 +373,22 @@ def browser():
                 pin.press("Enter")
                 assert "Cortile del garage" in canvas.locator(".leaflet-popup-content").inner_text()
                 pin.press("Escape")
-                section.locator('[data-ogm-action="in"]').click()
-                assert section.locator('[data-ogm-action="in"]').is_disabled()
+                plus=section.locator('[data-ogm-action="in"]')
+                minus=section.locator('[data-ogm-action="out"]')
+                # A wider initial view than the previous zoom 6 leaves two steps to street detail.
+                minus.click()
+                assert landmarks.count()==0
+                stage.get_by_role("button",name="Centra obiettivo").click()
+                assert landmarks.count()==2
+                plus.click()
+                assert not plus.is_disabled()
+                plus.click()
+                assert plus.is_disabled()
+                if width>=1024:
+                    canvas.click(position={"x":30,"y":30})
+                    page.mouse.wheel(0,260)
+                    page.wait_for_function("!document.querySelector('[data-ogm-action=in]').disabled")
+                    while not plus.is_disabled(): plus.click()
                 canvas.press("ArrowRight")
                 page.wait_for_function("""() => {
                     const pin=document.querySelector('.ogm-pin').getBoundingClientRect();
@@ -385,6 +404,12 @@ def browser():
                 assert not section.locator('[data-ogm-action="in"]').is_disabled()
                 assert abs(pin.bounding_box()["x"]+22-canvas.bounding_box()["x"]-canvas.bounding_box()["width"]/2)<=2
                 assert not canvas.locator(".leaflet-popup-content").is_visible()
+                assert landmarks.count()==2
+                reference=landmarks.filter(has=page.locator("svg")).first
+                reference_name=reference.get_attribute("title")
+                if width<1024: reference.tap()
+                else: reference.click()
+                assert reference_name in canvas.locator(".leaflet-popup-content").inner_text()
                 assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
                 ctx.close()
                 print("OPEN_GTA_DEL_RIO_GUIDE_OK",width,"live" if live else "fixture",flush=True)

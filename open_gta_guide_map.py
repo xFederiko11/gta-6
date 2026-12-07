@@ -3,6 +3,7 @@
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+import json
 
 TILE_ROOT = "https://fbritoferreira.github.io/gta6/"
 TILE_URL = TILE_ROOT + "tiles/night/{z}/{z},{y},{x}.webp"
@@ -12,12 +13,20 @@ REVIEWED_COORDINATES = PROJECT + "/blob/912310a6f6d29a2c3e7480da03c0372f0767b1e3
 DEL_RIO_ID = "garage-016"
 # The reviewed source entry points to the courtyard property, not the keypad.
 DEL_RIO_XY = (481.4375, 468.875)
+DEL_RIO_ZOOM = 5
+# Selected by matching the reviewed records to the guide's filmed approach.
+DEL_RIO_LANDMARKS = (
+    {"id": "tattoo-008", "name": "Twa Ponya Tattoo", "icon": "tattoo", "x": 479.3, "y": 468.4},
+    {"id": "clothing-068", "name": "Aline’s Thrift Store", "icon": "shop", "x": 480.4, "y": 467.3},
+)
 
 def render():
     x, y = DEL_RIO_XY
+    landmarks = escape(json.dumps(DEL_RIO_LANDMARKS, ensure_ascii=False))
     return (
         '<section class="ogm-guide" data-open-gta-guide-map="garage-016" '
         f'data-x="{x}" data-y="{y}" data-tile-url="{escape(TILE_URL)}" '
+        f'data-start-zoom="{DEL_RIO_ZOOM}" data-landmarks="{landmarks}" '
         'id="mappa-garage-del-rio" aria-labelledby="titolo-mappa-del-rio">'
         '<h2 id="titolo-mappa-del-rio">Dove entrare: garage di Del Rio Boulevard</h2>'
         '<p><strong>La Perle, Vice City.</strong> Il nostro segnaposto indica il cortile, non il tastierino.</p>'
@@ -35,13 +44,17 @@ def render():
         '<button type="button" data-ogm-action="out" aria-label="Riduci lo zoom">−</button>'
         '<button type="button" data-ogm-action="in" aria-label="Aumenta lo zoom">+</button>'
         '</div>'
+        '<p class="ogm-hint" data-ogm-hint inert>'
+        '<span class="ogm-touch-tip">Usa due dita oppure + e − per lo zoom.</span>'
+        '<span class="ogm-mouse-tip">Clicca sulla mappa, poi usa la rotellina per lo zoom.</span>'
+        ' Il garage è in azzurro; le icone chiare sono punti di riferimento.</p>'
         '<p>Da <strong>Twa Ponya Tattoo</strong>, attraversa il viale verso est ed entra nel varco prima di '
         '<strong>Aline’s</strong>. Nel cortile cerca la tenda rossa di Auntie’s Place; la serranda con il fiocco è sulla destra.</p>'
         '<p class="ogm-links"><a href="#passo-garage-del-rio">Vai al passaggio 4 ↓</a>'
         f'<a href="{TILE_ROOT}?id={DEL_RIO_ID}" target="_blank" rel="noopener noreferrer">Apri la mappa completa ↗</a></p>'
         f'<p class="ogm-credit">Base originale: <a href="{PROJECT}">Open GTA 6 Map (fbritoferreira e contributori)</a> · '
         f'<a href="{LICENSE}">CC BY 4.0</a>. Tessere inalterate; '
-        f'<a href="{REVIEWED_COORDINATES}">posizione della fonte</a> con un segnaposto di GTA VI Italia.</p>'
+        f'<a href="{REVIEWED_COORDINATES}">posizione della fonte</a> con icone di GTA VI Italia per il garage e due riferimenti del percorso.</p>'
         '</section>'
     )
 
