@@ -145,7 +145,12 @@ class GarageGuidesTests(unittest.TestCase):
         for text in ("Daily Driver","Dubious Provenance","Posseduta","ultimo degli otto","Scuttlebutt","McClane","Diablo Roofing","non è verificato direttamente"):
             self.assertIn(text,story)
         refs=story.split('id="fonti"',1)[1]
-        self.assertEqual(len(re.findall(r'id="garage-source-\d+"',refs)),6)
+        self.assertEqual(len(re.findall(r'id="garage-source-\d+"',refs)),8)
+        self.assertIn("pizzafria.ig.com.br",refs)
+        self.assertIn("reddit.com/r/GTA/comments/1y67x41/",refs)
+        self.assertIn('id="store-n-bolt-non-compare"',story)
+        self.assertIn("Solo se vedi il cartello di vendita con il QR",story)
+        self.assertIn('<details class="vc-source"><summary>Spoiler Capitolo 3',story)
         self.assertIn(BASE+STORE,result[PATH])
 
     def test_hidden_routes_distinguish_ownership_and_destinations(self):
