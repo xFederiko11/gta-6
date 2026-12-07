@@ -180,6 +180,19 @@ def browser():
             keys=[{urlsplit(v.split()[0]).path for v in row["srcset"].split(",")} for row in scenes]
             context=app.new_context(viewport={"width":390,"height":880},has_touch=True,reduced_motion="no-preference")
             context.route("**/*",lambda req:req.continue_() if req.request.url.startswith(origin) else req.abort())
+            # HTML images elsewhere on the page may reuse a hero asset. Count
+            # detached hero images separately from normal editorial image requests.
+            context.add_init_script("""(() => {
+                const OriginalImage = window.Image;
+                window.__leAllocatedImages = [];
+                window.Image = new Proxy(OriginalImage, {
+                    construct(target, args, newTarget) {
+                        const image = Reflect.construct(target, args, newTarget);
+                        window.__leAllocatedImages.push(image);
+                        return image;
+                    }
+                });
+            })();""")
             page=context.new_page()
             loaded=set()
             def record(request):
@@ -193,7 +206,11 @@ def browser():
             # This includes the first speculative image budget, not the complete carousel.
             page.wait_for_timeout(1600)
             assert page.locator("[data-le-hero-progress]").evaluate("p=>p.value")==1
-            assert loaded=={0,1},(engine,loaded)
+            assert {0,1}<=loaded,(engine,loaded)
+            allocated=page.evaluate("""window.__leAllocatedImages
+                .filter(img=>img.classList.contains('le-hero-image'))
+                .map(img=>({src:new URL(img.src).pathname, priority:img.fetchPriority}))""")
+            assert allocated==[{"src":urlsplit(scenes[1]["src"]).path,"priority":"low"}],(engine,allocated)
             page.wait_for_function("document.querySelector('[data-le-hero-progress]').value===2",timeout=6000)
             print("LEONIDA_AUTOPLAY_OK",engine,"1 initial + 1 ahead; first advance in",round(monotonic()-begun,2),"s",flush=True)
             context.close()
