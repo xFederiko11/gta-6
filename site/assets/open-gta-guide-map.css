@@ -31,7 +31,9 @@
 
 .ogm-guide--step{margin:.75rem 0 1rem;padding:clamp(.45rem,1.3vw,.8rem);min-inline-size:0}
 .ogm-guide--step .ogm-stage{block-size:clamp(16rem,42vw,29rem);margin-block:0 .45rem}
-.ogm-guide--step .ogm-center b,.ogm-guide--step .ogm-touch-tip,.ogm-guide--step .ogm-mouse-tip{font-weight:inherit}
+.ogm-guide--step .ogm-center b,.ogm-guide--step .ogm-mouse-tip{font-weight:inherit}
+/* The wheel hint has no purpose or reserved space on touch screens. */
+@media (hover:none),(pointer:coarse){.ogm-guide--step .ogm-hint{display:none}}
 .ogm-guide--step .ogm-center{font-size:.82rem}
 .ogm-legend{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin-block:.1rem .35rem}
 .ogm-key{display:inline-flex;align-items:center;gap:.28rem;font-size:.81rem;font-weight:600;line-height:1.25}

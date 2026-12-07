@@ -57,7 +57,6 @@ def render_step(number, media_id, community_url):
         + _viewport("Mappa di " + name, inline=True) +
         f'<div class="ogm-legend" role="group" aria-label="Legenda della mappa">{legend}</div>'
         '<p class="ogm-hint" data-ogm-hint inert>'
-        '<b class="ogm-touch-tip">Zoom con due dita o + e −.</b>'
         '<b class="ogm-mouse-tip">Clic sulla mappa, poi rotellina per zoomare.</b></p>'
         f'<p class="ogm-step-note">{note}</p>'
         f'<p class="ogm-links"><a href="{TILE_ROOT}?id={upstream_id}" target="_blank" rel="noopener noreferrer">'
