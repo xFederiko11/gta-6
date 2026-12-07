@@ -136,6 +136,10 @@ jobs:
           python article_chronology_v1.py
       - name: Apply shared GTA VI sunset design and editorial navigation
         run: python sunset_blog_v1.py build
+      - name: Verify native maps and their reviewed asset scope
+        run: |
+          node --check site/assets/native-leonida-map-v1.js
+          python -m unittest -q test_interactive_article_maps
       - name: Audit actual local media and five-image guide target
         run: python media_quality_v1.py
       - name: Verify illustrated article and all 189 Rockstar originals
@@ -205,6 +209,7 @@ jobs:
             python -m playwright install-deps chromium
             python -c "$smoke"
           fi
+          python test_interactive_article_maps.py --browser
           python test_reader_experience.py --browser
           python cloux_preview_v1.py browser
           python sunset_blog_v1.py browser

@@ -1,0 +1,273 @@
+"""Contract checks and real browser QA for native article maps."""
+from copy import deepcopy
+from html.parser import HTMLParser
+from pathlib import Path
+from unittest import TestCase
+import json
+import re
+import sys
+import unittest
+
+import native_article_maps_v1 as native
+from interactive_article_maps_v1 import EXTERNAL_ALLOWED
+
+PILOT="articoli/gta-vi-leonida-sei-luoghi/"
+BASE="https://xfederiko11.github.io/gta-6/"
+IDS=("vice-city","leonida-keys","grassrivers","port-gellhorn","ambrosia","mount-kalaga")
+
+
+class Markup(HTMLParser):
+    def __init__(self, value):
+        super().__init__(convert_charrefs=True)
+        self.tags=[]
+        self.feed(value)
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag,dict(attrs)))
+
+
+class NativeMapTests(TestCase):
+    def setUp(self):
+        self.doc=native.read(native.DATA)
+        self.articles=native.read(Path("data/articles.json"))["articles"]
+        self.manifest=native.read(native.MEDIA/"manifest.json")
+        self.external=native.read(Path("data/map_external_permalinks_v1.json"))
+        self.assets=native.read(native.ASSETS)
+
+    def validate(self, value=None, assets=None):
+        return native.validate(self.doc if value is None else value,self.articles,self.manifest,
+                               self.external,EXTERNAL_ALLOWED,self.assets if assets is None else assets)
+
+    def test_six_regions_match_the_article_and_manifest_without_points(self):
+        row=self.validate()[PILOT]
+        self.assertEqual(tuple(p["id"] for p in row["places"]),IDS)
+        self.assertTrue(all(p["precision"]=="region" and "coords" not in p["geometry"] for p in row["places"]))
+        original=next(a for a in self.articles if a["id"]==row["article_id"])
+        self.assertEqual({p["section_id"]:p["image_ref"] for p in row["places"]},
+                         {p["id"]:p["image"] for p in original["sections"]})
+        self.assertIsNone(row["backdrop"])
+
+    def test_approximate_point_is_rejected(self):
+        self.doc["maps"][0]["places"][0]["coords"]=[555,401]
+        with self.assertRaisesRegex(ValueError,"cannot contain point coordinates"):
+            self.validate()
+
+    def test_exact_place_requires_approved_backdrop_and_matching_proof(self):
+        p=self.doc["maps"][0]["places"][0]
+        p.pop("schematic_slot")
+        p.update(precision="exact",coords=[555,401])
+        with self.assertRaisesRegex(ValueError,"separately reviewed"):
+            self.validate()
+
+    def test_raster_is_deny_by_default(self):
+        self.doc["maps"][0]["backdrop_id"]="unreviewed-raster"
+        with self.assertRaisesRegex(ValueError,"backdrop still needs review"):
+            self.validate()
+        a=deepcopy(self.assets)
+        a["approved"]=[dict(id="unreviewed-raster",path="https://example.org/map.webp",sha256="0"*64,
+                           license="CC-BY-4.0",source_url="https://example.org/source",rights_url="https://example.org/license",
+                           credit="Fixture",exact_places={},area_shapes={})]
+        with self.assertRaisesRegex(ValueError,"local map"):
+            self.validate(assets=a)
+
+    def test_reviewed_raster_requires_consistent_point_and_area_proofs(self):
+        # Synthetic review record and tmp asset: never catalogue this as real game evidence.
+        from hashlib import sha256
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            site=Path(d)
+            raster=site/"assets/maps/fixture.webp"
+            raster.parent.mkdir(parents=True)
+            data=(native.MEDIA/self.manifest["assets"][0]["preview"]).read_bytes()
+            raster.write_bytes(data)
+            row=self.doc["maps"][0]
+            row["backdrop_id"]="fixture"
+            point=row["places"][0]
+            point.pop("schematic_slot")
+            point.update(precision="exact",coords=[555,401])
+            evidence="https://example.org/review"
+            areas={p["id"]:dict(shape=self.doc["schematic"]["slots"][p["schematic_slot"]]["shape"],evidence_url=evidence)
+                   for p in row["places"][1:]}
+            self.assets["approved"]=[dict(id="fixture",path="assets/maps/fixture.webp",sha256=sha256(data).hexdigest(),
+                                         source_url=evidence,rights_url=evidence,credit="Fixture",license="CC0-1.0",
+                                         exact_places={point["id"]:dict(coords=[555,401],evidence_url=evidence)},
+                                         area_shapes=areas)]
+            verify=lambda: native.validate(self.doc,self.articles,self.manifest,self.external,EXTERNAL_ALLOWED,
+                                           self.assets,site=site)[PILOT]
+            self.assertEqual(verify()["places"][0]["geometry"]["coords"],[555,401])
+            point["coords"]=[555,402]
+            with self.assertRaisesRegex(ValueError,"separately reviewed"):verify()
+            point["coords"]=[555,401]
+            areas.pop(row["places"][1]["id"])
+            with self.assertRaisesRegex(ValueError,"cannot be overlaid"):verify()
+
+    def test_wrong_photo_external_and_route_are_rejected(self):
+        for key,value,error in [("image_ref","Leonida_Keys_01.jpg","photo must match"),
+                                ("image_ref","../../orig.webp","unauthorized map photo"),
+                                ("related_guide_url","//example.org/","Unsafe related guide"),
+                                ("external_ref_id","unknown-source","verified link registry"),
+                                ("section_id","new-unverified-section","article section")]:
+            with self.subTest(key=key,value=value):
+                d=deepcopy(self.doc)
+                d["maps"][0]["places"][0][key]=value
+                with self.assertRaisesRegex(ValueError,error):self.validate(d)
+
+    def test_duplicate_identity_and_invalid_shape_are_rejected(self):
+        d=deepcopy(self.doc)
+        d["maps"][0]["places"][1]["id"]=d["maps"][0]["places"][0]["id"]
+        with self.assertRaisesRegex(ValueError,"Duplicate place"): self.validate(d)
+        d=deepcopy(self.doc)
+        d["schematic"]["slots"]["vice-city"]["shape"]=[[1,1],[2,2],[3,3]]
+        with self.assertRaisesRegex(ValueError,"Invalid schematic polygon"):self.validate(d)
+
+    def test_markup_has_static_cards_and_preview_but_no_external_loader(self):
+        row=self.validate()[PILOT]
+        html=native.render(row,lambda p:BASE+p)
+        p=Markup(html)
+        self.assertEqual(sum("data-vim-native-card" in a for _,a in p.tags),6)
+        self.assertEqual(sum("data-vim-native-preview-place" in a for _,a in p.tags),6)
+        self.assertTrue(any("data-vim-native-canvas" in a and "hidden" in a for _,a in p.tags))
+        self.assertIn("data-vim-native-fallback",html)
+        self.assertIn("non in scala",html)
+        self.assertNotIn("<iframe",html)
+        self.assertFalse(any(t=="script" and "src" in a for t,a in p.tags))
+        images=[x for t,x in p.tags if t=="img"]
+        self.assertEqual(len(images),6)
+        self.assertTrue(all(x["loading"]=="lazy" and "/previews/" in x["src"] and x["data-promotional-media"]=="rockstar" for x in images))
+        payload=json.loads(re.search(r'<script type="application/json" data-vim-native-data>(.*?)</script>',html)[1])
+        self.assertIsNone(payload["backdrop"])
+        self.assertTrue(all("coords" not in place and len(place["shape"])>=3 for place in payload["places"]))
+        self.assertEqual({a["href"] for t,a in p.tags if t=="a" and "gtamap.io" in a["href"]},
+                         {EXTERNAL_ALLOWED["key-lento"],EXTERNAL_ALLOWED["port-gellhorn-garages"]})
+
+    def test_built_article_selectively_loads_local_map_assets(self):
+        root=Path("_site")
+        if not (root/PILOT/"index.html").exists(): self.skipTest("Run the visual build first")
+        native.verify_output(root)
+        article=(root/PILOT/"index.html").read_text()
+        self.assertIn('<link rel="canonical" href="'+BASE+PILOT+'"',article)
+        self.assertIn("native-leonida-map-v1.css?v=",article)
+        self.assertRegex(article,r'<script src="[^"]+/native-leonida-map-v1[.]js[?]v=[^"]+" defer>')
+        self.assertNotRegex(article,r'<script src="[^"]+vendor/leaflet')
+        map_html=article.split('data-vim-native="leonida-sei-regioni"',1)[1].split('</section>',1)[0]
+        self.assertNotIn("/rockstar/gta-vi/originals/",map_html)
+        self.assertFalse((root/"assets/rockstar/gta-vi/originals").exists())
+        self.assertTrue((root/"assets/vendor/leaflet-1.9.4/LICENSE").is_file())
+        for path in ("","trofei/","mappe-guide/"):
+            other=(root/path/"index.html").read_text()
+            self.assertNotIn("native-leonida-map-v1.js",other)
+            self.assertNotIn("data-vim-leaflet-js",other)
+
+
+def browser():
+    """Exercise exact Pages artifact, local-only, with/no JS and a blocked vendor."""
+    import os
+    from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+    from threading import Thread
+    from urllib.parse import urlsplit,unquote
+    from playwright.sync_api import sync_playwright
+    root=Path("_site").resolve()
+    class Serve(SimpleHTTPRequestHandler):
+        def log_message(self,*a): pass
+        def translate_path(self,path):
+            dest=(root/unquote(urlsplit(path).path).removeprefix("/gta-6/").lstrip("/")).resolve()
+            return str(dest if dest.is_relative_to(root) else root/"missing")
+        def do_GET(self):
+            path=Path(self.translate_path(self.path))
+            if path.is_dir(): path=path/"index.html"
+            if path.is_file() and path.suffix==".html":
+                raw=path.read_text().replace(BASE,origin).encode()
+                self.send_response(200)
+                self.send_header("Content-Type","text/html; charset=utf-8")
+                self.send_header("Content-Length",str(len(raw)))
+                self.end_headers(); self.wfile.write(raw)
+            else: super().do_GET()
+    server=ThreadingHTTPServer(("127.0.0.1",0),Serve)
+    origin=f"http://127.0.0.1:{server.server_port}/gta-6/"
+    Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            binary=os.environ.get("LEONIDA_CHROMIUM")
+            app=pw.chromium.launch(**({"executable_path":binary} if binary else {}))
+            def prepared(width, js=True, block=False, theme="dark"):
+                ctx=app.new_context(viewport={"width":width,"height":920},has_touch=width<1024,
+                                    java_script_enabled=js,reduced_motion="reduce")
+                def handle(r):
+                    if r.request.url.startswith(origin) and not (block and "/vendor/leaflet-" in r.request.url):
+                        r.continue_()
+                    else: r.abort()
+                ctx.route("**/*",handle)
+                ctx.add_init_script(f'localStorage.setItem("gta6-theme-v1","{theme}");')
+                # Keep the initial observer idle even on a tall viewport, then explicitly trigger it.
+                ctx.add_init_script("""(() => {
+                    const Native=window.IntersectionObserver;
+                    window.__mapIntersection=[];
+                    window.IntersectionObserver=class extends Native {
+                      constructor(cb,opts) { super(cb,opts); this.cb=cb; }
+                      observe(t) {
+                        if (t.closest?.('[data-vim-native]')) window.__mapIntersection.push(()=>this.cb([{isIntersecting:true,target:t,intersectionRatio:1}]));
+                        else super.observe(t);
+                      }
+                    }
+                })();""")
+                return ctx,ctx.new_page()
+            for width in (320,390,1024,1440):
+                for theme in ("dark","light"):
+                    ctx,page=prepared(width,theme=theme)
+                    errors=[]; broken=[]; vendors=[]
+                    page.on("pageerror",lambda e: errors.append(str(e)))
+                    page.on("request",lambda r: vendors.append(r.url) if "/vendor/leaflet-" in r.url else None)
+                    page.on("response",lambda r: broken.append(r.url) if r.url.startswith(origin) and r.status>=400 else None)
+                    assert page.goto(origin+PILOT).status==200
+                    stage=page.locator("[data-vim-native-stage]")
+                    assert stage.locator("[data-vim-native-schematic]").is_visible()
+                    assert not vendors, (width,theme,vendors)
+                    before=stage.bounding_box()["height"]
+                    page.evaluate("window.__mapIntersection.forEach(f=>f())")
+                    canvas=page.locator("[data-vim-native-canvas]")
+                    canvas.wait_for()
+                    page.locator("[data-vim-native-ready]").wait_for()
+                    assert abs(stage.bounding_box()["height"]-before)<1
+                    assert canvas.locator(".vnm-area").count()==6
+                    assert canvas.locator(".vnm-marker--exact").count()==0
+                    assert len(vendors)==2,vendors
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,theme)
+                    # Card -> map popup and region-first list is still navigable after interaction.
+                    card=page.locator("#leonida-sei-regioni-card-grassrivers [data-map-focus]")
+                    card.click()
+                    popup=canvas.locator(".leaflet-popup-content")
+                    assert "Grassrivers" in popup.inner_text()
+                    assert card.get_attribute("aria-current")=="location"
+                    # Keyboard geometry -> synchronized card.
+                    area=canvas.locator('.vnm-area[aria-label*="Vice City"]').first
+                    area.press("Enter")
+                    assert "Vice City" in popup.inner_text()
+                    assert page.locator('#leonida-sei-regioni-card-vice-city [data-map-focus]').get_attribute("aria-current")=="location"
+                    # Inline editorial jump uses the same component, not a second map.
+                    page.locator('#mount-kalaga [data-map-focus]').click()
+                    assert "Mount Kalaga" in popup.inner_text()
+                    assert not errors and not broken,(width,theme,errors,broken)
+                    ctx.close()
+                print("NATIVE_LEONIDA_MAP_BROWSER_OK",width,"light/dark",flush=True)
+            ctx,page=prepared(390,js=False)
+            page.goto(origin+PILOT)
+            assert page.locator("[data-vim-native-schematic]").is_visible()
+            assert page.locator("[data-vim-native-card]:visible").count()==6
+            assert page.locator("[data-vim-native-canvas]").is_hidden()
+            assert page.locator("[data-vim-native-fallback]").is_visible()
+            ctx.close()
+            ctx,page=prepared(390,block=True)
+            page.goto(origin+PILOT)
+            page.evaluate("window.__mapIntersection.forEach(f=>f())")
+            page.wait_for_function("document.querySelector('[data-vim-native]').dataset.vimNativeState==='error'")
+            assert page.locator("[data-vim-native-card]:visible").count()==6
+            assert page.locator("[data-vim-native-schematic]").is_visible()
+            ctx.close()
+            app.close()
+            print("NATIVE_LEONIDA_MAP_FALLBACK_OK no JS / vendor blocked",flush=True)
+    finally:
+        server.shutdown();server.server_close()
+
+
+if __name__=="__main__":
+    if "--browser" in sys.argv:browser()
+    else:unittest.main()

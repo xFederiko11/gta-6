@@ -14,6 +14,26 @@ from urllib.parse import urlsplit
 import json
 import re
 
+# New local native maps share this entry point; no change to legacy provider opt-in.
+def native_for_route(route):
+    from native_article_maps_v1 import registry
+    return registry().get(route)
+
+
+def render_native(row, url):
+    from native_article_maps_v1 import render
+    return render(row, url)
+
+
+def native_focus_link(row, section_id):
+    from native_article_maps_v1 import shortcut
+    return shortcut(row, section_id)
+
+
+def native_assets(url):
+    from native_article_maps_v1 import asset_tags
+    return asset_tags(url)
+
 BASE="https://xfederiko11.github.io/gta-6/"
 PRIMARY="https://vice-map.com/embed/map"
 SECONDARY="https://gta6.city/embed/map"
