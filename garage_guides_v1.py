@@ -156,7 +156,12 @@ def steps(rows,video_chapters=None,map_refs=None):
         video=video_reference(title,*video_chapters[n]) if video_chapters and n in video_chapters else ""
         map_card=render_southside_step_map(n,map_refs[n],SOUTH_MEDIA[map_refs[n]]["source_url"]) if map_refs and n in map_refs else ""
         source_card="" if map_refs and n in map_refs else '<p>'+ref(source,"Fonte e dettagli originali ↗")+'</p>'
-        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span><div><h3>'+e(title)+'</h3><p>'+e(action)+'</p><p><strong>Controllo:</strong> '+e(check)+'</p>'+map_card+source_card+video+'</div></li>')
+        instruction='<div><h3>'+e(title)+'</h3><p>'+e(action)+'</p><p><strong>Controllo:</strong> '+e(check)+'</p>'
+        if map_card:
+            content=instruction+'</div>'+map_card+('<div class="southside-step-video">'+video+'</div>' if video else '')
+        else:
+            content=instruction+source_card+video+'</div>'
+        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span>'+content+'</li>')
     return ''.join(result)+'</ol></section>'
 def end(base,refs,extra=""):
     return ('<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2>'+''.join(ref(u,n) for n,u in refs)+

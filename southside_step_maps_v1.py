@@ -47,7 +47,7 @@ def render_step(number, media_id, community_url):
         for style, kind, label in entries
     )
     note = ("Il pin indica il garage, non il tastierino." if number == 7 else
-            "Il pin indica la tappa, non il punto esatto da cui scattare. Cerca il segno 1010 seguendo le istruzioni.")
+            "Cerca il cerchio 1010 per scattare: il pin non indica il punto di scatto.")
     return (
         f'<section class="ogm-guide ogm-guide--step" id="mappa-southside-{number}" '
         f'data-open-gta-guide-map="{upstream_id}" data-southside-map-pin="{escape(media_id)}" '
@@ -55,7 +55,7 @@ def render_step(number, media_id, community_url):
         f'data-start-zoom="{DEL_RIO_ZOOM}" data-landmarks="{data}" data-pin-icon="{objective}" '
         f'data-pin-title="{escape(name)}" aria-label="Mappa: {escape(name)}">'
         + _viewport("Mappa di " + name, inline=True) +
-        f'<div class="ogm-legend" aria-label="Legenda della mappa">{legend}</div>'
+        f'<div class="ogm-legend" role="group" aria-label="Legenda della mappa">{legend}</div>'
         '<p class="ogm-hint" data-ogm-hint inert>'
         '<b class="ogm-touch-tip">Zoom con due dita o + e −.</b>'
         '<b class="ogm-mouse-tip">Clic sulla mappa, poi rotellina per zoomare.</b></p>'
