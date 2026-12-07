@@ -109,7 +109,7 @@
       if (!url || !/\.(?:png|webp|jpe?g|avif)$/i.test(url.pathname) ||
           !Array.isArray(b) || b.length !== 4 || !validPoint(b.slice(0, 2)) ||
           !validPoint(b.slice(2)) || b[0] >= b[2] || b[1] >= b[3]) return null;
-      raster = { url, bounds: b,
+      raster = { url, overview: localUrl(backdrop.overview), bounds: b,
         label: typeof backdrop.sourceLabel === 'string' ? backdrop.sourceLabel :
           typeof source.sourceLabel === 'string' ? source.sourceLabel : '' };
     }
@@ -197,6 +197,9 @@
     const stage = q(root, '[data-vim-native-stage]');
     const schematic = stage && q(stage, 'svg[data-vim-native-schematic]');
     const canvas = stage && q(stage, '[data-vim-native-canvas]');
+    const preview = stage && q(stage, '[data-vim-native-preview-img]');
+    const search = q(root, '[data-vim-native-search]');
+    const searchField = search && q(search, 'input');
     const controls = q(root, '[data-vim-native-controls]');
     const status = q(root, '[data-vim-native-status]');
     const list = q(root, '[data-vim-native-list]');
@@ -224,6 +227,7 @@
     let pristine = true;
     let touchActive = false;
     let viewport;
+    let pendingDetail;
     let L;
     const toPoint = ([x, y]) => [model.height - y, x];
     const label = text => { if (status) status.textContent = text; };
@@ -351,7 +355,8 @@
       root.dataset.vimNativeState = 'loading';
       init = (async () => {
         try {
-          const loaded = await Promise.all([loadLeaflet(root), loadBackdrop(model.raster)]);
+          const initialRaster = model.raster?.overview ? { ...model.raster, url: model.raster.overview } : model.raster;
+          const loaded = await Promise.all([loadLeaflet(root), loadBackdrop(initialRaster)]);
           L = loaded[0];
           const image = loaded[1];
           // Measure the interactive canvas while the server-rendered SVG remains visible.
@@ -379,13 +384,24 @@
             markerZoomAnimation: !motion.matches
           });
           overview();
-          const schematicLayer = L.svgOverlay(cloneSchematic(schematic, sequence), viewport,
-            { interactive: false, className: 'vnm-schematic-layer' });
-          schematicLayer.addTo(map);
+          if (!image) L.svgOverlay(cloneSchematic(schematic, sequence), viewport,
+            { interactive: false, className: 'vnm-schematic-layer' }).addTo(map);
           if (image) {
             const [x1, y1, x2, y2] = model.raster.bounds;
-            L.imageOverlay(image, L.latLngBounds([toPoint([x1, y2]), toPoint([x2, y1])]),
-              { interactive: false, className: 'vnm-local-backdrop', zIndex: 2 }).addTo(map);
+            const bounds = L.latLngBounds([toPoint([x1, y2]), toPoint([x2, y1])]);
+            const base = L.imageOverlay(image, bounds,
+              { interactive: false, className: 'vnm-local-backdrop', zIndex: 1 }).addTo(map);
+            function loadDetail() {
+              if (!model.raster.overview || pendingDetail || map.getZoom() < 0 ||
+                  navigator.connection?.saveData) return;
+              pendingDetail = loadBackdrop(model.raster).then(detail => {
+                if (!map || !detail) return;
+                L.imageOverlay(detail, bounds,
+                  { interactive: false, className: 'vnm-local-backdrop', zIndex: 2 }).addTo(map);
+                base.remove();
+              }).catch(() => { pendingDetail = null; });
+            }
+            map.on('zoomend', loadDetail);
           }
           popup = L.popup({ autoPan: false, keepInView: false, className: 'vnm-popup', maxWidth: 250 });
           for (const place of model.places.values()) {
@@ -411,6 +427,11 @@
             }
             if (!layer) continue;
             layer.addTo(map).on('click', () => focus(place.id, { pan: false }));
+            if (preview && !exact) {
+              const name = document.createElement('span');
+              name.textContent = place.name;
+              layer.bindTooltip(name, {permanent: true, direction: 'center', className: 'vnm-geo-label'});
+            }
             const element = layer.getElement();
             if (element) {
               element.setAttribute('role', 'button');
@@ -429,6 +450,8 @@
 
           if (toolbar.touch) toolbar.touch.hidden = !touchCapable;
           if (controls) controls.hidden = false;
+          if (preview) preview.hidden = true;
+          if (search) search.hidden = false;
           schematic.hidden = true;
           // SVG elements do not reflect the HTML hidden property in all engines.
           schematic.setAttribute('hidden', '');
@@ -462,17 +485,51 @@
           schematic.hidden = false;
           schematic.removeAttribute('hidden');
           if (controls) controls.hidden = true;
+          if (preview) preview.hidden = false;
+          if (search) search.hidden = true;
           root.removeAttribute('data-vim-native-ready');
           root.dataset.vimNativeState = 'error';
           failed = true;
           const name = model.places.get(selected)?.name;
-          label((name ? name + ' · ' : '') + 'Resta visibile lo schema: la mappa interattiva non è disponibile.');
+          label((name ? name + ' · ' : '') + (preview ? 'Resta visibile la carta: la modalità interattiva non è disponibile.' : 'Resta visibile lo schema: la mappa interattiva non è disponibile.'));
           return false;
         }
       })().finally(() => { init = null; });
       return init;
     }
 
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('it').trim();
+    searchField?.addEventListener('input', () => {
+      const term = normalize(searchField.value);
+      let count = 0;
+      for (const [card, key] of cards) {
+        const place = model.places.get(key);
+        const match = place && normalize(place.name + ' ' + place.region).includes(term);
+        card.hidden = !match;
+        const item = layers.get(key);
+        if (match) count++;
+        if (item) {
+          const element = item.layer.getElement();
+          element?.classList.toggle('vnm-filtered', !match);
+          if (match) {
+            element?.removeAttribute('aria-hidden');
+            element?.setAttribute('tabindex', '0');
+            item.layer.openTooltip();
+          } else {
+            element?.setAttribute('aria-hidden', 'true');
+            element?.setAttribute('tabindex', '-1');
+            item.layer.closeTooltip();
+          }
+        }
+      }
+      if (map && selected && cards.some(([card,key]) => key===selected && card.hidden)) {
+        selected = '';
+        map.closePopup(popup);
+        applySelection('');
+      }
+      const result = q(search, '[data-vim-native-results]');
+      if (result) result.textContent = count ? count + ' ' + (count===1 ? 'tappa' : 'tappe') : 'Nessuna tappa corrisponde';
+    });
     for (const [button, sign] of [[toolbar.zoomIn, 1], [toolbar.zoomOut, -1]]) {
       button?.addEventListener('click', () => {
         if (!map) return;

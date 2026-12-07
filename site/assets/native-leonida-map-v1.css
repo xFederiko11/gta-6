@@ -611,3 +611,93 @@ html[data-theme="light"] [data-vim-native] {
 
 .vnm-root [data-vim-native-fallback] { margin: .55rem 0 0; font-size: .85rem; }
 .vnm-root[data-vim-native-ready] [data-vim-native-fallback] { display: none; }
+
+/* Geographic atlas. A lightweight local map is visible before Leaflet; the
+ * detail raster is loaded only after zoom and does not change the layout. */
+[data-vim-native-geographic] {
+  --vnm-stage-block: clamp(24rem,65vw,37rem);
+}
+[data-vim-native-geographic] .vnm-stage,
+[data-vim-native-geographic] .vnm-map {
+  background: #172b42;
+}
+.vnm-root .vnm-geography-preview,
+.vnm-root .vnm-geographic-zones {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.vnm-geographic-zones polygon {
+  fill: #affffa17;
+  stroke: #b7fff5bc;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.vnm-geographic-zones polygon[data-map-selected="true"] { fill: #affffa50; }
+.vnm-root .leaflet-tooltip.vnm-geo-label {
+  pointer-events: none;
+  border: 0;
+  padding: .16rem .42rem;
+  color: #fff;
+  background: #102037e8;
+  font: 700 .70rem/1.35 system-ui,sans-serif;
+  letter-spacing: .015em;
+  box-shadow: none;
+  border-radius: .3rem;
+}
+.vnm-root .vnm-geo-label::before { display: none; }
+.vnm-search {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 0 0 .85rem;
+  font-size: .8rem;
+}
+.vnm-search label { display: grid; flex: 1 1 14rem; gap: .25rem; font-weight: 700; }
+.vnm-search input {
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  color: var(--vnm-text);
+  background: var(--vnm-bg);
+  border: 1px solid var(--vnm-border);
+  border-radius: .6rem;
+  padding: .45rem .7rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.vnm-search [data-vim-native-results] { color: var(--vnm-muted); padding: .68rem 0; }
+.vnm-map-links { font-size: .87rem; line-height: 1.65; }
+.vnm-map-links a { display: inline-block; }
+.vnm-geographic-zones text {
+  fill: #fff;
+  stroke: #102037;
+  paint-order: stroke;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  font: 800 10px/1 system-ui,sans-serif;
+}
+.vnm-root .vnm-filtered { display: none !important; }
+[data-vim-native-geographic] .vnm-map-column { min-inline-size: 0; }
+[data-vim-native-geographic] .vnm-map-column > .vnm-controls {
+  min-block-size: 3.3rem;
+  padding-block: .35rem;
+}
+[data-vim-native-geographic] :is(.vnm-search,.vnm-map-column > .vnm-controls)[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+[data-vim-native-geographic] .vnm-search [data-vim-native-results] { min-inline-size: 8.5rem; }
+@media (max-width: 550px) {
+  .vnm-root .leaflet-tooltip.vnm-geo-label { font-size: .61rem; padding-inline: .24rem; }
+  [data-vim-native-geographic] .vnm-search label { flex-basis: 100%; }
+  [data-vim-native-geographic] .vnm-search [data-vim-native-results] {
+    padding: 0;
+    height: 1.15rem;
+    min-inline-size: 0;
+  }
+}

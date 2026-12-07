@@ -44,7 +44,8 @@ class NativeMapTests(TestCase):
         original=next(a for a in self.articles if a["id"]==row["article_id"])
         self.assertEqual({p["section_id"]:p["image_ref"] for p in row["places"]},
                          {p["id"]:p["image"] for p in original["sections"]})
-        self.assertIsNone(row["backdrop"])
+        self.assertEqual(row["backdrop"]["id"],"leonida-geografia")
+        self.assertEqual(row["frame"],(416,584))
 
     def test_approximate_point_is_rejected(self):
         self.doc["maps"][0]["places"][0]["coords"]=[555,401]
@@ -127,14 +128,17 @@ class NativeMapTests(TestCase):
         self.assertEqual(sum("data-vim-native-preview-place" in a for _,a in p.tags),6)
         self.assertTrue(any("data-vim-native-canvas" in a and "hidden" in a for _,a in p.tags))
         self.assertIn("data-vim-native-fallback",html)
-        self.assertIn("non in scala",html)
+        self.assertIn("zone sono indicative, non confini",html)
+        self.assertIn("Open GTA 6 Map",html)
+        self.assertIn("data-vim-native-preview-img",html)
         self.assertNotIn("<iframe",html)
         self.assertFalse(any(t=="script" and "src" in a for t,a in p.tags))
-        images=[x for t,x in p.tags if t=="img"]
+        images=[x for t,x in p.tags if t=="img" and x.get("data-promotional-media")=="rockstar"]
         self.assertEqual(len(images),6)
         self.assertTrue(all(x["loading"]=="lazy" and "/previews/" in x["src"] and x["data-promotional-media"]=="rockstar" for x in images))
         payload=json.loads(re.search(r'<script type="application/json" data-vim-native-data>(.*?)</script>',html)[1])
-        self.assertIsNone(payload["backdrop"])
+        self.assertTrue(payload["backdrop"]["overview"].endswith("-anteprima.webp"))
+        self.assertEqual(payload["backdrop"]["bounds"],[0,0,416,584])
         self.assertTrue(all("coords" not in place and len(place["shape"])>=3 for place in payload["places"]))
         self.assertEqual({a["href"] for t,a in p.tags if t=="a" and "gtamap.io" in a["href"]},
                          {EXTERNAL_ALLOWED["key-lento"],EXTERNAL_ALLOWED["port-gellhorn-garages"]})
@@ -150,6 +154,13 @@ class NativeMapTests(TestCase):
             for name,digest in expected.items():
                 with self.subTest(root=root,name=name):
                     self.assertEqual(sha256((root/"assets/vendor/leaflet-1.9.4"/name).read_bytes()).hexdigest(),digest)
+
+    def test_geographic_preview_cannot_bypass_review(self):
+        for key in ("sha256","path"):
+            assets=deepcopy(self.assets)
+            assets["approved"][0]["preview"][key]="x"
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                self.validate(assets=assets)
 
     def test_built_article_selectively_loads_local_map_assets(self):
         root=Path("_site")
@@ -225,9 +236,12 @@ def browser():
             for width in (320,390,1024,1440):
                 for theme in ("dark","light"):
                     ctx,page=prepared(width,theme=theme)
-                    errors=[]; broken=[]; vendors=[]
+                    errors=[]; broken=[]; vendors=[]; map_images=[]
                     page.on("pageerror",lambda e: errors.append(str(e)))
-                    page.on("request",lambda r: vendors.append(r.url) if "/vendor/leaflet-" in r.url else None)
+                    def record(r):
+                        if "/vendor/leaflet-" in r.url: vendors.append(r.url)
+                        if "/assets/maps/leonida-geografia-" in r.url: map_images.append(r.url)
+                    page.on("request", record)
                     page.on("response",lambda r: broken.append(r.url) if r.url.startswith(origin) and r.status>=400 else None)
                     assert page.goto(origin+PILOT).status==200
                     stage=page.locator("[data-vim-native-stage]")
@@ -242,6 +256,27 @@ def browser():
                     assert canvas.locator(".vnm-area").count()==6
                     assert canvas.locator(".vnm-marker--exact").count()==0
                     assert len(vendors)==2,vendors
+                    assert stage.locator('[data-vim-native-preview-img]').is_hidden()
+                    assert canvas.locator('.vnm-local-backdrop').count()==1
+                    assert not any(url.endswith('912310a.webp') for url in map_images),map_images
+                    if width==390 and theme=="dark":
+                        shots=os.environ.get("LEONIDA_MAP_SCREENSHOTS")
+                        if shots:
+                            stage.screenshot(path=f"{shots}/leonida-carta-390.png",animations="disabled")
+                        zoom=page.locator('[data-vim-native-zoom-in]')
+                        for _ in range(3): zoom.click()
+                        canvas.locator('img[src$="912310a.webp"]').wait_for()
+                        assert any(url.endswith('912310a.webp') for url in map_images),map_images
+                        page.locator('[data-vim-native-reset]').click()
+                    query=page.locator('[data-vim-native-search] input')
+                    query.fill('gellhorn')
+                    assert page.locator('[data-vim-native-card]:visible').count()==1
+                    assert canvas.locator('.vnm-area:visible').count()==1
+                    query.fill('non-esiste')
+                    assert page.locator('[data-vim-native-card]:visible').count()==0
+                    query.fill('')
+                    assert page.locator('[data-vim-native-card]:visible').count()==6
+                    assert canvas.locator('.vnm-area').count()==6
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,theme)
                     # Card -> map popup and region-first list is still navigable after interaction.
                     card=page.locator("#leonida-sei-regioni-card-grassrivers [data-map-focus]")
@@ -265,6 +300,8 @@ def browser():
             assert page.locator("[data-vim-native-schematic]").is_visible()
             assert page.locator("[data-vim-native-card]:visible").count()==6
             assert page.locator("[data-vim-native-canvas]").is_hidden()
+            assert page.locator("[data-vim-native-preview-img]").is_visible()
+            assert not page.locator("[data-vim-native-search]").is_visible()
             assert page.locator("[data-vim-native-fallback]").is_visible()
             ctx.close()
             ctx,page=prepared(390,block=True)

@@ -42,3 +42,25 @@ python test_interactive_article_maps.py --browser
 Dopo l'integrazione del redesign, `python build_site.py --production` esegue il build completo in un solo passo. Le dipendenze documentate sono di build/test: nel browser la mappa non contatta servizi esterni.
 
 I test controllano asset condizionali, assenza di 404 locali nel percorso testato, geometria stabile, lettura senza JS, e fallimento gestito del vendor. Non sono un punteggio Lighthouse o una garanzia per tutti i dispositivi.
+
+## Carta geografica di Leonida
+
+L'articolo pilota ora mostra costa, isole e strade, non il diagramma
+originale. Le zone sono finestre di orientamento: tre inviluppi ricavati
+dagli anelli dei distretti e tre aree ampie intorno a un luogo denominato
+nella fonte. Non sono confini ufficiali, né prove della posizione delle foto.
+La ricerca locale filtra le sei tappe dell'articolo, non l'intero mondo di gioco.
+Le mappe complete citate dal lettore sono link, non vengono incorporate.
+
+La carta originale di GTA VI Italia è disegnata con i dati cartografici aperti
+di [Open GTA 6 Map](https://github.com/fbritoferreira/gta6/tree/912310a6f6d29a2c3e7480da03c0372f0767b1e3)
+(fbritoferreira e contributori, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Usiamo le geometrie vettoriali di costa e strade, non il poster Rockstar, immagini
+estratte dal gioco o tile delle mappe di altri siti. Le geometrie sono ritagliate
+e ridisegnate nei nostri colori. Licenza, versione e impronte sono nel registro asset.
+La preview leggera funziona senza script; il dettaglio viene chiesto quando si
+ingrandisce (mai se il browser dichiara il risparmio dati).
+
+Per rigenerare gli asset con Pillow, da un checkout Git della fonte aperta
+che contenga lo SHA documentato: `python tools/render_leonida_geography.py /path/to/gta6-open`.
+La normale build non scarica asset e non dipende da Pillow per la nuova mappa.
