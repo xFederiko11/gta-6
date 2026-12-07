@@ -340,7 +340,10 @@
     if (!current || !label || !progress || !prev || !next || !toggle ||
         scenes.length < 2 || scenes.some(scene => !localUrl(scene?.src))) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const interval = 6400;
+    const initial = current;
+    const interval = 4200;
+    const records = new Map();
+    const failed = new Set();
     let active = 0;
     let requested = 0;
     let playing = !reduced.matches && !hero.contains(document.activeElement);
@@ -351,10 +354,11 @@
     let automaticPending = false;
     let pointerAction = null;
     let timeout = 0;
+    let primeDelay = 0;
+    let idle = null;
     let ticket = 0;
     let animation;
     let fadingFrom;
-    const failed = new Set();
 
     function canPlay() { return playing && !hovering && ready && visible && !document.hidden; }
 
@@ -378,12 +382,38 @@
       hero.dataset.leRotating = String(canPlay());
     }
 
+    function cancelPrime() {
+      window.clearTimeout(primeDelay);
+      if (idle !== null) window.cancelIdleCallback?.(idle);
+      idle = null;
+    }
+
     function schedule() {
       window.clearTimeout(timeout);
+      cancelPrime();
       renderToggle();
-      if (canPlay() && !pending && failed.size < scenes.length - 1) {
-        timeout = window.setTimeout(() => { show(1, true); }, interval);
-      }
+      if (!canPlay() || pending || candidate(active, 1) === active) return;
+      timeout = window.setTimeout(() => { void show(1, true); }, interval);
+      if (navigator.connection?.saveData) return;
+      const prime = () => {
+        idle = null;
+        if (!canPlay() || pending) return;
+        const position = candidate(active, 1);
+        if (position === active || records.has(position)) return;
+        // A detached responsive image is itself reused at display time; no duplicate link preload.
+        const record = prepare(position, 'low');
+        void record.result.then(ok => {
+          if (!ok && records.get(position) === record) {
+            records.delete(position);
+            failed.add(position);
+          }
+        });
+      };
+      primeDelay = window.setTimeout(() => {
+        if (typeof window.requestIdleCallback === 'function') {
+          idle = window.requestIdleCallback(prime, { timeout: 1000 });
+        } else prime();
+      }, 260);
     }
 
     function suspend() {
@@ -405,8 +435,8 @@
       }).filter(Boolean).join(', ');
     }
 
-    function candidate(offset) {
-      let position = requested;
+    function candidate(from, offset) {
+      let position = from;
       for (let attempt = 0; attempt < scenes.length; attempt++) {
         position = (position + offset + scenes.length) % scenes.length;
         if (!failed.has(position)) return position;
@@ -414,91 +444,149 @@
       return active;
     }
 
-    function show(offset, automatic = false) {
-      const position = candidate(offset);
+    function prune() {
+      if (records.size <= 4) return;
+      for (const [position, record] of records) {
+        if (records.size <= 4) break;
+        if (position === active || position === requested || record.image.isConnected) continue;
+        records.delete(position);
+        if (record.state === 'loading') record.cancel();
+      }
+    }
+
+    function prepare(position, priority) {
+      const cached = records.get(position);
+      if (cached) {
+        records.delete(position);
+        records.set(position, cached);
+        if (cached.state === 'loading' && priority === 'high') cached.image.fetchPriority = 'high';
+        return cached;
+      }
+
+      const scene = scenes[position];
+      const image = new Image();
+      const record = { image, state: 'loading', result: null, cancel: null };
+      const width = initial.getAttribute('width');
+      const height = initial.getAttribute('height');
+      if (width) image.setAttribute('width', width);
+      if (height) image.setAttribute('height', height);
+      image.className = initial.className;
+      image.alt = scene.alt || '';
+      image.decoding = 'async';
+      image.fetchPriority = priority;
+      const positionValue = String(scene.position || '');
+      if (/^(?:\d{1,3}%|center|left|right) (?:\d{1,3}%|center|top|bottom)$/.test(positionValue)) {
+        image.style.objectPosition = positionValue;
+      }
+      image.sizes = initial.sizes || '100vw';
+
+      record.result = new Promise(resolve => {
+        let expiry;
+        const finish = ok => {
+          if (record.state !== 'loading') return;
+          window.clearTimeout(expiry);
+          record.state = ok ? 'ready' : 'failed';
+          resolve(ok);
+        };
+        record.cancel = () => {
+          if (record.state !== 'loading') return;
+          finish(false);
+          image.removeAttribute('srcset');
+          image.removeAttribute('src');
+        };
+        image.addEventListener('load', () => {
+          if (!image.naturalWidth) finish(false);
+          else if (typeof image.decode !== 'function') finish(true);
+          else image.decode().then(() => finish(true), () => finish(Boolean(image.naturalWidth)));
+        }, { once: true });
+        image.addEventListener('error', () => finish(false), { once: true });
+        expiry = window.setTimeout(record.cancel, 10000);
+      });
+      records.set(position, record);
+      const candidates = srcset(scene.srcset);
+      if (candidates) image.srcset = candidates;
+      image.src = localUrl(scene.src).href;
+      prune();
+      return record;
+    }
+
+    function finishSelection() {
+      automaticPending = false;
+      pending = false;
+      requested = active;
+      schedule();
+    }
+
+    function swap(position, replacement) {
+      const scene = scenes[position];
+      animation?.cancel();
+      fadingFrom?.remove();
+      fadingFrom = null;
+      const prior = current;
+      prior.removeAttribute('data-le-hero-image');
+      prior.setAttribute('aria-hidden', 'true');
+      replacement.removeAttribute('aria-hidden');
+      replacement.dataset.leHeroImage = '';
+      prior.after(replacement);
+      current = replacement;
+      label.textContent = scene.label || scene.alt || '';
+      active = position;
+      renderProgress();
+      if (!reduced.matches && typeof replacement.animate === 'function') {
+        fadingFrom = prior;
+        animation = replacement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 440, easing: 'ease-out' });
+        animation.onfinish = () => {
+          if (fadingFrom !== prior || current === prior) return;
+          prior.remove();
+          fadingFrom = null;
+        };
+      } else prior.remove();
+      prune();
+      finishSelection();
+    }
+
+    function waitFor(record, duration) {
+      if (record.state !== 'loading') return record.result;
+      let timer;
+      const deadline = new Promise(resolve => { timer = window.setTimeout(() => resolve(false), duration); });
+      return Promise.race([record.result, deadline]).finally(() => window.clearTimeout(timer));
+    }
+
+    async function show(offset, automatic = false) {
       const token = ++ticket;
-      requested = position;
+      requested = candidate(requested, offset);
       window.clearTimeout(timeout);
-      if (position === active) {
-        automaticPending = false;
-        pending = false;
-        schedule();
+      cancelPrime();
+      if (requested === active) {
+        finishSelection();
         return;
       }
       pending = true;
       automaticPending = automatic;
-      const scene = scenes[position];
-      const replacement = new Image();
-      const accept = () => {
+      // One unavailable scene must not block playback or cause a full extra rotation delay.
+      for (let attempts = 0; attempts < 2 && requested !== active; attempts++) {
+        const position = requested;
+        const record = prepare(position, automatic ? 'auto' : 'high');
+        const ok = await waitFor(record, automatic ? 4600 : 3500);
         if (token !== ticket) return;
-        if (!replacement.naturalWidth) { reject(); return; }
         if (automatic && !canPlay()) {
-          automaticPending = false;
-          pending = false;
-          requested = active;
-          schedule();
+          finishSelection();
           return;
         }
-        animation?.cancel();
-        fadingFrom?.remove();
-        fadingFrom = null;
-        const prior = current;
-        prior.removeAttribute('data-le-hero-image');
-        prior.setAttribute('aria-hidden', 'true');
-        replacement.dataset.leHeroImage = '';
-        prior.after(replacement);
-        current = replacement;
-        label.textContent = scene.label || scene.alt || '';
-        active = position;
-        automaticPending = false;
-        pending = false;
-        renderProgress();
-        if (!reduced.matches && typeof replacement.animate === 'function') {
-          fadingFrom = prior;
-          animation = replacement.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 540, easing: 'ease-out' });
-          animation.onfinish = () => {
-            prior.remove();
-            if (fadingFrom === prior) fadingFrom = null;
-          };
-        } else prior.remove();
-        schedule();
-      };
-      const reject = () => {
-        if (token !== ticket) return;
+        if (ok && record.image.naturalWidth) {
+          swap(position, record.image);
+          return;
+        }
         failed.add(position);
-        requested = active;
-        automaticPending = false;
-        pending = false;
-        schedule();
-      };
-      const width = current.getAttribute('width');
-      const height = current.getAttribute('height');
-      if (width) replacement.setAttribute('width', width);
-      if (height) replacement.setAttribute('height', height);
-      replacement.className = current.className;
-      replacement.alt = scene.alt || '';
-      replacement.decoding = 'async';
-      replacement.fetchPriority = 'low';
-      const positionValue = String(scene.position || '');
-      if (/^(?:\d{1,3}%|center|left|right) (?:\d{1,3}%|center|top|bottom)$/.test(positionValue)) {
-        replacement.style.objectPosition = positionValue;
+        if (records.get(position) === record) records.delete(position);
+        record.cancel?.();
+        requested = candidate(position, offset);
       }
-      replacement.sizes = current.sizes || '100vw';
-      const candidates = srcset(scene.srcset);
-      replacement.addEventListener('load', () => {
-        if (typeof replacement.decode !== 'function') accept();
-        else replacement.decode().then(accept, () => {
-          if (replacement.naturalWidth) accept();
-          else reject();
-        });
-      }, { once: true });
-      replacement.addEventListener('error', reject, { once: true });
-      if (candidates) replacement.srcset = candidates;
-      replacement.src = localUrl(scene.src).href;
+      finishSelection();
     }
 
-    prev.addEventListener('click', () => show(-1));
-    next.addEventListener('click', () => show(1));
+    prev.addEventListener('click', () => { void show(-1); });
+    next.addEventListener('click', () => { void show(1); });
     // Focus stops rotation until explicitly restarted; moving focus away never restarts it.
     hero.addEventListener('focusin', () => {
       if (!playing) return;
@@ -536,19 +624,32 @@
       }
       suspend();
     });
-    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) suspend();
+      else schedule();
+    });
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        schedule();
+        if (visible) schedule();
+        else suspend();
       }, { threshold: 0.1 });
       observer.observe(hero);
     } else visible = true;
-    const onReady = () => { ready = true; schedule(); };
-    if (current.complete) onReady();
+    const afterInitial = () => {
+      if (initial.naturalWidth) {
+        records.set(0, { image: initial, state: 'ready', result: Promise.resolve(true) });
+      } else failed.add(0);
+      // Do not compete with the server-rendered first image or request hidden scenes at parse time.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+        ready = true;
+        schedule();
+      }));
+    };
+    if (initial.complete) afterInitial();
     else {
-      current.addEventListener('load', onReady, { once: true });
-      current.addEventListener('error', onReady, { once: true });
+      initial.addEventListener('load', afterInitial, { once: true });
+      initial.addEventListener('error', afterInitial, { once: true });
     }
     renderProgress();
     schedule();

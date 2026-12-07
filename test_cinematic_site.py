@@ -91,13 +91,13 @@ class CinematicTests(unittest.TestCase):
                 self.assertIn('class="ci-section-cover"',page,path)
                 self.assertIn('Immagine promozionale ufficiale',page,path)
 
-    def test_slideshow_has_twenty_real_responsive_originals(self):
+    def test_slideshow_has_thirty_two_real_responsive_originals(self):
         import json,re
         page=Path('_site/index.html').read_text(encoding='utf-8')
         raw=re.search(r'<script type="application/json" id="hero-slides">(.*?)</script>',page).group(1)
         slides=json.loads(raw)
-        self.assertEqual(len(slides),20)
-        self.assertEqual(len({s['name'] for s in slides}),20)
+        self.assertEqual(len(slides),32)
+        self.assertEqual(len({s['name'] for s in slides}),32)
         self.assertNotIn('Jason_and_Lucia_03.jpg',{s['name'] for s in slides})
         for slide in slides:
             rel=unquote(urlsplit(slide['src']).path.removeprefix('/gta-6/'))

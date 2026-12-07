@@ -39,6 +39,18 @@ HERO_SLIDES = [
     ('Mount_Kalaga_National_Park_04.jpg','Mount Kalaga · La strada nella valle','60% 50%'),
     ('Mount_Kalaga_National_Park_05.jpg','Mount Kalaga · La vita nel bosco','65% 50%'),
     ('Mount_Kalaga_National_Park_06.jpg','Mount Kalaga · Il fiume, da vicino','53% 55%'),
+    ('Vice_City_12.jpg','Vice City · Dalla raccolta ufficiale','58% 50%'),
+    ('Vice_City_21.jpg','Vice City · Un’altra prospettiva','52% 50%'),
+    ('Leonida_Keys_02.jpg','Leonida Keys · Dalla raccolta ufficiale','58% 50%'),
+    ('Leonida_Keys_03.jpg','Leonida Keys · Un’altra prospettiva','62% 50%'),
+    ('Grassrivers_01.jpg','Grassrivers · Dalla raccolta ufficiale','60% 50%'),
+    ('Grassrivers_06.jpg','Grassrivers · Un’altra prospettiva','56% 50%'),
+    ('Port_Gellhorn_02.jpg','Port Gellhorn · Dalla raccolta ufficiale','60% 50%'),
+    ('Port_Gellhorn_05.jpg','Port Gellhorn · Un’altra prospettiva','58% 50%'),
+    ('Ambrosia_02.jpg','Ambrosia · Dalla raccolta ufficiale','58% 50%'),
+    ('Ambrosia_03.jpg','Ambrosia · Un’altra prospettiva','61% 50%'),
+    ('Ambrosia_06.jpg','Ambrosia · Un altro scorcio','58% 50%'),
+    ('Mount_Kalaga_National_Park_02.jpg','Mount Kalaga · Dalla raccolta ufficiale','58% 50%'),
 ]
 GUIDES = {
     'registrare-auto-personale': 'Jason_and_Lucia_11.jpg',
@@ -141,7 +153,14 @@ def magazine_hero(url, first_guide):
         '<span>'+label+'</span><span class="mag-route-arrow" aria-hidden="true">↗</span></a>'
         for label,path,icon in TASKS)
     initial=(MAGAZINE_HERO, "Vice City dopo il tramonto", "58% 50%")
-    featured=[initial,*HERO_SLIDES[1:]]
+    # Alternate places; widening the list does not create eager DOM images.
+    from itertools import zip_longest
+    groups={}
+    for scene in HERO_SLIDES[1:]:
+        groups.setdefault(scene[0].rsplit('_',1)[0],[]).append(scene)
+    rotate=list(groups.values())[1:]+list(groups.values())[:1]
+    featured=[initial,*(scene for ring in zip_longest(*rotate) for scene in ring if scene)]
+    assert len(featured)==len({scene[0] for scene in featured})==len(HERO_SLIDES)
     slides=json.dumps([{
         "src":url("assets/cinematic/"+media_name(name,960)),
         "srcset":", ".join((url("assets/rockstar/gta-vi/"+ROWS[name]["preview"])+" 480w",
