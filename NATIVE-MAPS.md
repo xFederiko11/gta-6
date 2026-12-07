@@ -1,0 +1,44 @@
+# Atlante nativo di Leonida (fase pilota)
+
+## File e flusso
+
+| File | Responsabilità |
+| --- | --- |
+| `data/article_maps.json` | Profili della mappa con ID dell'articolo, inquadratura, luoghi, precisione, fonte, foto e link. Le forme sono in un riquadro di disegno separato, non in uno spazio di coordinate GTA VI. |
+| `data/article_map_assets_v1.json` | Registro dei fondali WebP locali e delle eventuali coordinate o forme revisionate. Inizia vuoto: oggi non serve un raster. |
+| `native_article_maps_v1.py` | Validazione, schema SVG non in scala, elenco utile anche senza JS, payload JSON e verifica dei permalink emessi. |
+| `interactive_article_maps_v1.py` | Facciata comune: continua a offrire i pannelli esterni su consenso dove usati, e aggiunge le mappe native registrate. |
+| `editorial_articles.py`, `build_visual_site.py`, `build_site.py` | Inseriscono il componente una volta sulla rotta registrata. Nell'articolo è dopo l'introduzione e l'indice, con link dalle tappe. Gli asset partono solo nelle pagine con il componente. |
+| `site/assets/native-leonida-map-v1.css`, `site/assets/native-leonida-map-v1.js` | 65/35 a schermo grande; mappa e lista a scorrimento su mobile; SVG stabile, focus bidirezionale, zoom e fallback. Foglio e script Leaflet arrivano quando la mappa entra in vista o al primo gesto. |
+| `site/assets/vendor/leaflet-1.9.4/` | Leaflet 1.9.4 distribuzione ufficiale, BSD-2-Clause, source map e asset del pacchetto. Nessun CDN a runtime. |
+| `test_interactive_article_maps.py`, workflow Pages, contratto | Controlli su precisione, asset, link, lazy loading, focus, layout e fallback. |
+
+Per aggiungere un articolo illustrato, usa il suo `id` esatto in `data/articles.json`, la rotta canonica e, per ogni tappa, il relativo `section_id` e lo stesso nome file del manifest. Una mappa per una guida o scheda luogo già costruita ha `article_id: null` e `section_id: null`; aggiungi la sua rotta e verifica il build. Se c'è già un pannello mappa, migralo esplicitamente invece di sovrapporre i due.
+
+Il diagramma della prima mappa non misura distanze, confini o posizione dello scatto. La coppia `center` centra il disegno; `coords` è vietato per macro-aree. Il raster opzionale richiede un file sotto `site/assets/maps/`, SHA-256, licenza collegata e prova per ciascun punto preciso o poligono su raster. La CSS e Leaflet non trasformano una foto in prova cartografica.
+
+Leaflet upstream: [tag v1.9.4](https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4) e [CRS.Simple](https://leafletjs.com/examples-v1/crs-simple/crs-simple.html). Tarball npm SHA-256 `84c65a256e50657896f54c33bd857b6849ebe94c817803be818bf32a3dde0b77`; `leaflet.js` SHA-256 `db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a`; `leaflet.css` SHA-256 `a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6`. Il loader verifica l'integrità dei due asset runtime. Non cambiare la versione o le impronte senza rinnovare la verifica. Il CSS ufficiale usa CRLF: conserva i byte originali con gli attributi Git e con upload binario. Il test confronta entrambe le impronte nel checkout e nell’output.
+
+## Comandi
+
+Dalla radice del repository, con Python 3.12:
+
+```sh
+python -m pip install Pillow
+python build_site.py                        # build base di compatibilità
+python reader_experience.py --build          # build visivo con articoli e mappe
+GTA6_FETCH_ROCKSTAR_ART=false python social_cards_v2.py
+python editorial_feed_v1.py
+python article_chronology_v1.py
+python sunset_blog_v1.py build
+python media_quality_v1.py
+python -m unittest -q test_interactive_article_maps test_interactive_article_maps_v1 test_curated_map_permalinks_v1 test_editorial_articles test_public_cover_contract_v1 test_internal_link_graph_v1
+node --check site/assets/native-leonida-map-v1.js
+python -m pip install playwright
+python -m playwright install chromium
+python test_interactive_article_maps.py --browser
+```
+
+Dopo l'integrazione del redesign, `python build_site.py --production` esegue il build completo in un solo passo. Le dipendenze documentate sono di build/test: nel browser la mappa non contatta servizi esterni.
+
+I test controllano asset condizionali, assenza di 404 locali nel percorso testato, geometria stabile, lettura senza JS, e fallimento gestito del vendor. Non sono un punteggio Lighthouse o una garanzia per tutti i dispositivi.

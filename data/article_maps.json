@@ -1,0 +1,340 @@
+{
+  "schema": "gta6-native-article-maps-v1",
+  "schematic": {
+    "width": 1000,
+    "height": 620,
+    "basis": "Schema editoriale originale, non in scala; non è un rilievo né una mappa estratta dal gioco.",
+    "slots": {
+      "mount-kalaga": {
+        "label": [
+          445,
+          113
+        ],
+        "shape": [
+          [
+            316,
+            65
+          ],
+          [
+            421,
+            44
+          ],
+          [
+            557,
+            58
+          ],
+          [
+            597,
+            109
+          ],
+          [
+            548,
+            171
+          ],
+          [
+            418,
+            182
+          ],
+          [
+            305,
+            148
+          ]
+        ]
+      },
+      "ambrosia": {
+        "label": [
+          478,
+          252
+        ],
+        "shape": [
+          [
+            348,
+            200
+          ],
+          [
+            461,
+            181
+          ],
+          [
+            568,
+            193
+          ],
+          [
+            613,
+            230
+          ],
+          [
+            577,
+            288
+          ],
+          [
+            470,
+            312
+          ],
+          [
+            353,
+            281
+          ]
+        ]
+      },
+      "port-gellhorn": {
+        "label": [
+          211,
+          304
+        ],
+        "shape": [
+          [
+            96,
+            250
+          ],
+          [
+            191,
+            224
+          ],
+          [
+            290,
+            234
+          ],
+          [
+            336,
+            269
+          ],
+          [
+            309,
+            327
+          ],
+          [
+            249,
+            373
+          ],
+          [
+            135,
+            369
+          ],
+          [
+            83,
+            315
+          ]
+        ]
+      },
+      "grassrivers": {
+        "label": [
+          488,
+          419
+        ],
+        "shape": [
+          [
+            342,
+            372
+          ],
+          [
+            419,
+            328
+          ],
+          [
+            552,
+            325
+          ],
+          [
+            625,
+            364
+          ],
+          [
+            625,
+            434
+          ],
+          [
+            552,
+            480
+          ],
+          [
+            452,
+            494
+          ],
+          [
+            356,
+            453
+          ]
+        ]
+      },
+      "vice-city": {
+        "label": [
+          784,
+          358
+        ],
+        "shape": [
+          [
+            702,
+            263
+          ],
+          [
+            778,
+            241
+          ],
+          [
+            842,
+            262
+          ],
+          [
+            901,
+            311
+          ],
+          [
+            915,
+            365
+          ],
+          [
+            878,
+            426
+          ],
+          [
+            781,
+            445
+          ],
+          [
+            687,
+            414
+          ],
+          [
+            659,
+            355
+          ]
+        ]
+      },
+      "leonida-keys": {
+        "label": [
+          583,
+          550
+        ],
+        "shape": [
+          [
+            462,
+            540
+          ],
+          [
+            528,
+            500
+          ],
+          [
+            625,
+            497
+          ],
+          [
+            739,
+            475
+          ],
+          [
+            784,
+            497
+          ],
+          [
+            758,
+            537
+          ],
+          [
+            697,
+            569
+          ],
+          [
+            598,
+            591
+          ],
+          [
+            511,
+            589
+          ]
+        ]
+      }
+    }
+  },
+  "maps": [
+    {
+      "map_id": "leonida-sei-regioni",
+      "article_id": "gta-vi-leonida-sei-luoghi",
+      "route": "articoli/gta-vi-leonida-sei-luoghi/",
+      "title": "Le sei tappe di Leonida",
+      "source_url": "https://www.rockstargames.com/VI/media/screenshots",
+      "source_label": "Rockstar Games · nomi e immagini ufficiali",
+      "center": [
+        500,
+        310
+      ],
+      "zoom": 0,
+      "backdrop_id": null,
+      "places": [
+        {
+          "id": "vice-city",
+          "name": "Vice City",
+          "region": "Vice City",
+          "precision": "region",
+          "schematic_slot": "vice-city",
+          "section_id": "vice-city",
+          "summary": "Campi da basket, palme e grattacieli nella veduta urbana.",
+          "image_ref": "Vice_City_03.jpg",
+          "related_guide_url": "mappe-guide/",
+          "external_ref_id": null
+        },
+        {
+          "id": "leonida-keys",
+          "name": "Leonida Keys",
+          "region": "Leonida Keys",
+          "precision": "region",
+          "schematic_slot": "leonida-keys",
+          "section_id": "leonida-keys",
+          "summary": "Isole, lunghi ponti e un idrovolante sopra l’acqua.",
+          "image_ref": "Leonida_Keys_01.jpg",
+          "related_guide_url": "articoli/gta-vi-ultimate-edition-auto-garage/#key-lento-capitolo-1",
+          "external_ref_id": "key-lento"
+        },
+        {
+          "id": "grassrivers",
+          "name": "Grassrivers",
+          "region": "Grassrivers",
+          "precision": "region",
+          "schematic_slot": "grassrivers",
+          "section_id": "grassrivers",
+          "summary": "Un airboat attraversa un canale nella vegetazione.",
+          "image_ref": "Grassrivers_03.jpg",
+          "related_guide_url": "articoli/mill-station-radar-base/",
+          "external_ref_id": null
+        },
+        {
+          "id": "port-gellhorn",
+          "name": "Port Gellhorn",
+          "region": "Port Gellhorn",
+          "precision": "region",
+          "schematic_slot": "port-gellhorn",
+          "section_id": "port-gellhorn",
+          "summary": "L’insegna dello Starlet Motel emerge al crepuscolo.",
+          "image_ref": "Port_Gellhorn_01.jpg",
+          "related_guide_url": "garage-gratuiti/garage-storia/port-gellhorn/",
+          "external_ref_id": "port-gellhorn-garages"
+        },
+        {
+          "id": "ambrosia",
+          "name": "Ambrosia",
+          "region": "Ambrosia",
+          "precision": "region",
+          "schematic_slot": "ambrosia",
+          "section_id": "ambrosia",
+          "summary": "Motociclisti e insegne lungo una via della cittadina.",
+          "image_ref": "Ambrosia_01.jpg",
+          "related_guide_url": "articoli/store-n-bolt-garage-extra/",
+          "external_ref_id": null
+        },
+        {
+          "id": "mount-kalaga",
+          "name": "Mount Kalaga",
+          "region": "Mount Kalaga",
+          "precision": "region",
+          "schematic_slot": "mount-kalaga",
+          "section_id": "mount-kalaga",
+          "summary": "Bosco e luce bassa nel parco nazionale.",
+          "image_ref": "Mount_Kalaga_National_Park_03.jpg",
+          "related_guide_url": "mappe-guide/",
+          "external_ref_id": null
+        }
+      ]
+    }
+  ]
+}

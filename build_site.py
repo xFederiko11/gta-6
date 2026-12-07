@@ -113,6 +113,11 @@ def layout(title, desc, path, body, section=None, image=None, robots="index,foll
             publication=published_day(path)
             if publication and not structured.get("datePublished"):
                 structured["datePublished"]=publication
+    map_script=""
+    if '<section class="vnm-root" data-vim-native="' in body:
+        from interactive_article_maps_v1 import native_assets
+        map_css,map_script=native_assets(url)
+        extra_styles+=map_css
     meta=news_meta(title,desc,canonical,image,robots=robots,structured=structured,modified=modified)
     info=page_meta(canonical,path)
     return (f'<!doctype html><html lang="it"><head>{meta}{extra_styles}</head><body>'
@@ -128,7 +133,7 @@ def layout(title, desc, path, body, section=None, image=None, robots="index,foll
        f'<div><a href="{url("trofei/")}">Trofei</a> · <a href="{url("guide-e-tutorial/")}">Guide e tutorial</a> · <a href="{url("hdr-oled/")}">HDR OLED</a> · <a href="{url("trucchi/")}">Trucchi PS5</a> · <a href="{url("fonti/")}">Fonti e metodo</a> · <a href="{url("scoperte/")}">Scoperte community</a>'
        f'<p class="footer-social"><a href="{SOCIAL_URL}" rel="me noopener noreferrer" target="_blank">𝕏 Aggiornamenti su {SOCIAL_HANDLE} ↗</a></p>'
        f'<p class="footer-privacy"><a href="{url("privacy/")}">Privacy e visite</a></p></div>'
-       '</div></footer></body></html>')
+       '</div></footer>'+map_script+'</body></html>')
 
 def crumbs(parts):
     b=[f'<a href="{url()}">GTA 6 Italia</a>']

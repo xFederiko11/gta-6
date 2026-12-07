@@ -145,6 +145,12 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         body+='<p class="v-guide-video-crosslink">'+garage_guides.internal(BASE+'/',garage_guides.STORE,"Ti manca Store n’ Bolt? Vedi la guida del garage EXTRA ad Ambrosia →")+'</p>'
     if path in (garage_guides.PATH,garage_guides.BUY,garage_guides.STORE):
         body+=garage_atlas.gateway(BASE+'/')
+    if not path.startswith("articoli/"):
+        from interactive_article_maps_v1 import native_for_route, render_native
+        if native_row:=native_for_route(path):
+            if 'data-vi-map' in body or 'data-focused-garage-map' in body:
+                raise ValueError(f"{path}: migrate the existing map explicitly instead of rendering two maps")
+            body+=render_native(native_row,url)
     page=ORIGINAL_LAYOUT(title,desc,path,body,section,image,robots,structured)
     page=re.sub(r'<header class="site-header">.*?</header>',lambda _:header(path),page,count=1,flags=re.S)
     page=re.sub(r'<footer class="footer">.*?</footer>',lambda _:footer(),page,count=1,flags=re.S)
@@ -1206,6 +1212,8 @@ def main():
         if mod is None: mod=ET.SubElement(row,ns+'lastmod')
         mod.text=site_info.iso_modified(path)
     tree.write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+    from native_article_maps_v1 import verify_output as verify_native_maps
+    verify_native_maps(legacy.OUT)
     legacy.write('design-version.json',json.dumps({'version':DESIGN_VERSION,'asset_version':ASSET_VERSION,'guides':len(guides),'image_assets':len(MEDIA),'generated_by':'build_visual_site.py'},indent=2)+'\n')
     print('VISUAL_SITE_BUILT',DESIGN_VERSION,'guides',len(guides),'media',len(MEDIA))
 

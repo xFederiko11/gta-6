@@ -7,6 +7,7 @@ from urllib.parse import quote
 import json
 import re
 import permanent_boosts_v1 as boosts
+from interactive_article_maps_v1 import native_for_route, native_focus_link, render_native
 
 LIBRARY = Path('site/assets/rockstar/gta-vi')
 LIBRARY_PATH = 'assets/rockstar/gta-vi/'
@@ -162,9 +163,12 @@ def build(write, layout, url, crumbs):
     paths = [INDEX_PATH]
     for article in articles:
         path = article['path']
+        native_map = native_for_route(path)
         intro = ''.join('<p>'+escape(p)+'</p>' for p in article['intro'])
         toc = ''.join('<a href="#'+s['id']+'">'+escape(s['title'].split(':')[0])+'</a>'
                       for s in article['sections'])
+        if native_map:
+            toc = ('<a href="#'+escape(native_map['map_id'],quote=True)+'">Mappa delle tappe</a>')+toc
         guide = article.get('field_guide')
         if 'boost' in article:
             toc = '<a href="#procedura">Passaggi</a>' + toc
@@ -177,10 +181,13 @@ def build(write, layout, url, crumbs):
                 '<p class="ed-byline">GTA 6 Italia · <time datetime="'+article['published']+'">'+
                 article['published']+'</time> · Immagini Rockstar Games</p>'+intro+'</header>'
                 '<nav class="ed-toc" aria-label="Sezioni dell’articolo">'+toc+'</nav>')
+        if native_map:
+            body += render_native(native_map, url)
         for i, section in enumerate(article['sections']):
+            focus = native_focus_link(native_map,section['id']) if native_map else ''
             body += ('<section class="ed-section" id="'+section['id']+'"><h2>'+
                      escape(section['title'])+'</h2>'+figure(section, images[section['image']], url, eager=i==0)+
-                     ''.join('<p>'+escape(p)+'</p>' for p in section['paragraphs'])+'</section>')
+                     ''.join('<p>'+escape(p)+'</p>' for p in section['paragraphs'])+focus+'</section>')
         if 'boost' in article:
             body += boosts.procedure(article)
         if guide:

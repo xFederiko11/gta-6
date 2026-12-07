@@ -39,7 +39,8 @@ class EditorialTests(unittest.TestCase):
         article=articles[0]
         page=(root/article['path']/'index.html').read_text(encoding='utf-8')
         parser=Images();parser.feed(page)
-        photos=[im for im in parser.images if '/assets/rockstar/' in im.get('src','')]
+        photos=[im for im in parser.images if '/assets/rockstar/' in im.get('src','') and
+                im.get('data-promotional-media')!='rockstar']
         self.assertEqual(len(photos),6)
         self.assertEqual(len({p['src'] for p in photos}),6)
         self.assertEqual(page.count('<h1'),1)
