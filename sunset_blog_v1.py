@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 import argparse, hashlib, json, re, shutil, time
 import magazine_article_v1 as magazine_article
+import leonida_shell_v1 as leonida
 from magazine_popular_v1 import popular_panel
 
 ROOT=Path("_site")
@@ -251,6 +252,9 @@ def apply(root=ROOT):
     digest=hashlib.sha256(src.read_bytes()+script.read_bytes()).hexdigest()[:12]
     shutil.copy2(src,root/"assets"/CSS)
     shutil.copy2(script,root/"assets"/SEARCH_JS)
+    le_version=leonida.digest()
+    for asset in leonida.ASSETS:
+        shutil.copy2(Path("site/assets")/asset,root/"assets"/asset)
     stable=[root/"sitemap.xml",root/"articoli/feed.json"]
     before=[p.read_bytes() for p in stable]
     catalog=magazine_article.load_catalog(root)
@@ -258,12 +262,12 @@ def apply(root=ROOT):
     for file in sorted(root.rglob("index.html")):
         path=file.relative_to(root).as_posix().removesuffix("index.html")
         page=file.read_text(encoding="utf-8")
-        out=inject(page,path,digest,catalog)
+        out=leonida.inject(inject(page,path,digest,catalog),path,le_version)
         if out==page:continue
         assert contracts(page)==contracts(out),path
         assert page.count('class="v-step"')==out.count('class="v-step"'),path
         assert page.count('<iframe')==out.count('<iframe'),path
-        assert inject(out,path,digest,catalog)==out,path
+        assert leonida.inject(inject(out,path,digest,catalog),path,le_version)==out,path
         file.write_text(out,encoding="utf-8")
         total+=1
         layouts+=int('data-sunset-layout=' in out)
