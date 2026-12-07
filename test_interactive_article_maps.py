@@ -11,6 +11,8 @@ import unittest
 import native_article_maps_v1 as native
 import open_gta_guide_map as original
 from interactive_article_maps_v1 import EXTERNAL_ALLOWED
+# unittest also discovers this focused suite through the existing CI entry point.
+from test_step_guide_maps_v1 import ReviewedStepTests
 
 PILOT="articoli/gta-vi-leonida-sei-luoghi/"
 BASE="https://xfederiko11.github.io/gta-6/"
