@@ -487,9 +487,12 @@ jobs:
                           print('PUBLIC_KEY_CLONER_ORIGINAL_VIDEO_OK',base+path)
                       if path == 'garage-gratuiti/domestic-timbers/':
                           assert '25.000 GTA$' in text and 'Little Boxes' in text
-                          assert text.count('data-map-pin=')==1 and 'data-map-pin="garage-018"' in text
-                          assert 'data-map-view="detail"' in text and 'data-vi-map ' not in text
-                          assert 'assets/garage-orientation/domestic-timbers.svg' in text
+                          assert text.count('data-open-gta-guide-map=')==1 and 'data-vi-map ' not in text
+                          assert 'data-map-pin=' not in text and 'assets/garage-orientation/domestic-timbers.svg' not in text
+                          tempesta_step=text.split('data-garage-step="6"',1)[1].split('data-garage-step="7"',1)[0]
+                          assert 'data-open-gta-guide-map="garage-018"' in tempesta_step
+                          assert 'data-start-zoom="2"' in tempesta_step and 'data-ogm-center' in tempesta_step
+                          assert 'Legenda della mappa' in tempesta_step and 'open-gta-guide-map.js?v=' in text
                           print('PUBLIC_DOMESTIC_TIMBERS_REWARD_OK',base+path)
                       if path == 'collezionabili/percorsi/':
                           assert text.count('data-collectible-video="') == 2
