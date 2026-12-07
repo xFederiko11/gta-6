@@ -132,10 +132,13 @@ def _render(base, available, trophy, free, register, store):
         'Se il tastierino non risponde, torna al portatile: conoscere 92665 non basta. Prima di uscire, verifica sia il garage sia il veicolo.</p>'
         '<p><strong>Domestic Timbers e Scuttlebutt Drive:</strong> fai l’ultimo passaggio, non solo il primo incarico. Per Randy aspetta Collect the Tempesta dopo Delivery Day. '
         'Per Cal verifica tutti e cinque i record e ritira la Phoenix da Joey prima di cercare il messaggio del garage.</p>'
-        '<p><strong>Store n’ Bolt:</strong> se nell’app mancano posti da comprare, ricontrolla dopo Dubious Provenance. '
+        '<p><strong>Store n’ Bolt:</strong> se manca nell’app dopo Dubious Provenance, verifica il cartello di vendita o riprova al mattino. '
+        +a(base+store+"#store-n-bolt-non-compare","Controlli per Store n’ Bolt")+'. '
         '<strong>McClane:</strong> torna con Jason dopo il finale e verifica il posto separatamente dalla Ganado.</p>'
         '<p>Per i quattro garage della storia non serve un post Snapmatic. Controlla la missione indicata, il messaggio e la scheda nella mappa. '
-        'Per i bonus, verifica prima edizione o abbonamento: non sono necessari per il trofeo.</p></section>'
+        'I bonus non servono per il trofeo.</p>'
+        '<p><strong>Paradise:</strong> se non vedi la W di Wyman, cerca Check out the Mud Club (Thrillbillies) tra le missioni facoltative dopo Coffee Break. Nella prova di Rare Thief la W è tornata nel Capitolo 3 quando Port Gellhorn non era più in rosso. Se avevi già finito la gara, cerca invece il messaggio del buggy e la voce di ritiro in Esplorazione.</p>'
+        '<p><strong>Bonus assente?</strong> Controlla prima Pausa → Store e la descrizione del beneficio nella sezione Ultimate Edition, Vintage Vice City Pack o GTA+. Verifica di possedere il contenuto o di avere l’abbonamento attivo prima di ripetere una missione.</p></section>'
         '<section id="bonus"><h2>Garage inclusi in bonus</h2>'
         '<p>Controlla i contenuti che possiedi già. Nessuno di questi serve per il trofeo.</p>'
         '<div class="vc-grid" role="list">'+''.join(bonuses)+'</div></section>'
@@ -148,6 +151,10 @@ def _render(base, available, trophy, free, register, store):
         external(VIDEO,"CROWNED · video di gameplay e schede dei garage")+'</li><li>'+
         external(APP,"Leonida Motor Club · raffronto fra app, prezzi e sblocchi")+'</li><li>'+
         external(POWER,"PowerPyx · requisiti e ricompense")+'</li><li>'+
+        external("https://rarethief.com/gta-vi-find-cars-for-wyman-guide/","Rare Thief · prove di sblocco di Wyman")+' · '+
+        external("https://support.rockstargames.com/articles/1tnvcdbUMG0v1yJ1SVn0WU/claiming-ultimate-edition-bonuses-in-grand-theft-auto-vi","Rockstar · verifica bonus Ultimate Edition")+' · '+
+        external("https://support.rockstargames.com/articles/6jNu7A4boeV6E2GHuEuNuv/claiming-vintage-vice-city-pack-pre-order-bonuses-in-grand-theft-auto-vi","Rockstar · bonus Vintage Vice City")+' · '+
+        external("https://support.rockstargames.com/articles/xnog5TdRlbJNQosdltLFS/claiming-gta-benefits-in-grand-theft-auto-vi","Rockstar · bonus GTA+")+'</li><li>'+
         external("https://rarethief.com/gta-vi-vanessas-pink-growler-and-laptop-password-guide/","Rare Thief · passaggi del portatile di Vanessa")+'</li><li>'+
         external(MAP_DATA,"Open GTA 6 Map · pin (CC BY 4.0)")+
         '. I pin indicano la posizione; le etichette della community non provano proprietà o sblocco.</li><li>'+
