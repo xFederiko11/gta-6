@@ -8,6 +8,30 @@ from garage_orientation_v1 import STOCK_305_PATH, render_stock_305
 BASE="https://xfederiko11.github.io/gta-6/"
 ROOT=Path("_site")
 class GarageGuidesTests(unittest.TestCase):
+    def test_southside_has_one_map_and_legend_inside_each_location_step(self):
+        from southside_step_maps_v1 import SOUTH_POINTS
+        south=next(body for path,_,_,body,_ in pages(BASE) if path==SOUTH)
+        steps=re.split(r'<li data-garage-step="(\d+)">',south)[1:]
+        actual={}
+        for n,body in zip(steps[::2],steps[1::2]):
+            points=re.findall(r'data-open-gta-guide-map="([^"]+)"',body)
+            if points:
+                self.assertEqual(len(points),1)
+                self.assertEqual(body.count('class="ogm-legend"'),1)
+                self.assertIn(f'id="mappa-southside-{n}"',body)
+                self.assertIn(f'href="https://fbritoferreira.github.io/gta6/?id={points[0]}"',body)
+                actual[int(n)]=points[0]
+        self.assertEqual(actual,{n:v[0] for n,v in SOUTH_POINTS.items()})
+        self.assertEqual(actual,{2:"mural-003",3:"mural-005",4:"mural-004",
+                                 5:"mural-001",6:"mural-002",7:"garage-017"})
+        self.assertIn('id="mappa-interattiva"',south)
+        self.assertNotIn('data-vi-map',south)
+        self.assertNotIn('data-ogm-key="shop"',south)
+        for path,_,_,body,_ in pages(BASE):
+            if path!=SOUTH:
+                self.assertNotIn("data-southside-map-pin",body)
+                self.assertNotIn('class="ogm-legend"',body)
+
     def test_source_only_and_distinct_unlocks(self):
         result={path:body for path,_,_,body,_ in pages(BASE)}
         self.assertEqual(len(result),11)

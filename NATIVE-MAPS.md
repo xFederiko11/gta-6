@@ -84,3 +84,15 @@ senza tessere.
 La mappa non invia il referrer alle richieste delle tessere. Il test CI
 usa una fixture per le richieste esterne; usa OPEN_GTA_LIVE_TILES=1 per provarle
 con immagini originali. Nessun'altra guida cambia.
+
+### Pilota con una mappa per passaggio: Southside Storage
+
+La guida conserva le istruzioni e i filmati originali. I cinque murales e il
+garage hanno ognuno una mappa inline, con dati dal registro
+`southside_step_maps_v1.py` e ID di ancoraggio propri; l’indice punta alle tappe.
+Non ci sono mappe per l’attivazione in Snapmatic o per la registrazione auto.
+Il pin del murale orienta ma non pretende di segnare il punto di scatto.
+Ogni mappa conserva il link originale anche senza JavaScript, parte allo
+zoom minimo e viene inizializzata quando entra vicino alla finestra. Leaflet
+e gli asset comuni vengono inclusi una volta per pagina. La legenda indica
+solo l’obiettivo e i tipi di riferimenti di storia mostrati nella tappa.

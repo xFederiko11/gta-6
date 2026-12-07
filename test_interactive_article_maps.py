@@ -15,6 +15,7 @@ from interactive_article_maps_v1 import EXTERNAL_ALLOWED
 PILOT="articoli/gta-vi-leonida-sei-luoghi/"
 BASE="https://xfederiko11.github.io/gta-6/"
 DEL_RIO="veicoli/pfister-vanessas-growler/"
+SOUTHSIDE="garage-gratuiti/southside-storage/"
 IDS=("vice-city","leonida-keys","grassrivers","port-gellhorn","ambrosia","mount-kalaga")
 
 
@@ -266,7 +267,7 @@ def browser():
                     window.IntersectionObserver=class extends Native {
                       constructor(cb,opts) { super(cb,opts); this.cb=cb; }
                       observe(t) {
-                        if (t.closest?.('[data-vim-native]') || (window.__holdGuideMap && t.matches?.('[data-open-gta-guide-map]'))) window.__mapIntersection.push(()=>this.cb([{isIntersecting:true,target:t,intersectionRatio:1}]));
+                        if (t.closest?.('[data-vim-native]') || (window.__holdGuideMap && t.closest?.('[data-open-gta-guide-map]'))) window.__mapIntersection.push(()=>this.cb([{isIntersecting:true,target:t,intersectionRatio:1}]));
                         else super.observe(t);
                       }
                     }
@@ -420,6 +421,78 @@ def browser():
                 assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
                 ctx.close()
                 print("OPEN_GTA_DEL_RIO_GUIDE_OK",width,"live" if live else "fixture",flush=True)
+            # The six maps belong to their steps; do not activate any other map on zoom/reset.
+            from southside_step_maps_v1 import SOUTH_POINTS
+            for width in (320,390):
+                ctx,page=prepared(width,hold_guide=True)
+                tiles_seen=[]
+                def observe_tiles(route):
+                    tiles_seen.append(route.request.url)
+                    tile_route(route)
+                ctx.route(tile_re,observe_tiles)
+                assert page.goto(origin+SOUTHSIDE).status==200
+                assert page.evaluate("window.__mapIntersection.length")==6
+                assert not tiles_seen
+                all_stages=page.locator("[data-ogm-stage]")
+                assert all_stages.count()==6
+                assert page.locator('script[src*="vendor/leaflet-1.9.4/leaflet.js"]').count()==1
+                for index,(n,(upstream_id,name,*_)) in enumerate(SOUTH_POINTS.items()):
+                    section=page.locator(f'[data-garage-step="{n}"] [data-open-gta-guide-map="{upstream_id}"]')
+                    section.scroll_into_view_if_needed()
+                    before=page.locator("[data-ogm-stage][data-ogm-ready]").count()
+                    page.evaluate("(i)=>window.__mapIntersection[i]()",index)
+                    stage=section.locator("[data-ogm-stage][data-ogm-ready]")
+                    stage.wait_for(timeout=20000)
+                    assert page.locator("[data-ogm-stage][data-ogm-ready]").count()==before+1
+                    assert section.locator('.ogm-pin').get_attribute('title')==name
+                    assert section.locator('.ogm-pin').count()==1
+                    assert section.locator('.ogm-legend b.ogm-key--objective').count()==1
+                    legend=section.locator(".ogm-legend")
+                    actual=set(legend.locator('[data-ogm-key]').evaluate_all("nodes => nodes.map(n => n.dataset.ogmKey)"))
+                    nearby=json.loads(section.get_attribute("data-landmarks"))
+                    expected={"garage" if n==7 else "mural"}|{p["icon"] for p in nearby}
+                    assert actual==expected and "shop" not in actual,(n,actual,expected)
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
+                    plus=section.get_by_role("button",name="Aumenta lo zoom")
+                    minus=section.get_by_role("button",name="Riduci lo zoom")
+                    assert minus.is_disabled()
+                    plus.tap()
+                    assert minus.is_enabled()
+                    if index:
+                        previous=page.locator(f'#mappa-southside-{n-1}').get_by_role("button",name="Riduci lo zoom")
+                        assert previous.is_disabled()
+                    section.get_by_role("button",name="Centra",exact=True).tap()
+                    assert minus.is_disabled()
+                    if width==390 and n==2 and (shots:=os.environ.get("LEONIDA_MAP_SCREENSHOTS")):
+                        section.screenshot(path=f"{shots}/southside-step-390.png",animations="disabled")
+                assert not page.locator('iframe').count()
+                ctx.close()
+                print("OPEN_GTA_SOUTHSIDE_STEPS_OK",width,"six independent maps/legends",flush=True)
+            ctx,page=prepared(390,hold_guide=True)
+            def selective_tiles(route):
+                if route.request.url.endswith("/2/2,7,8.webp"):
+                    route.abort()
+                else:
+                    tile_route(route)
+            ctx.route(tile_re,selective_tiles)
+            page.goto(origin+SOUTHSIDE)
+            first=page.locator("#mappa-southside-2")
+            first.scroll_into_view_if_needed()
+            page.evaluate("window.__mapIntersection[0]()")
+            first.locator("[data-ogm-stage][data-ogm-ready]").wait_for()
+            target=page.locator("#mappa-southside-5")
+            target.scroll_into_view_if_needed()
+            page.evaluate("window.__mapIntersection[3]()")
+            target.get_by_text("La mappa non è disponibile",exact=False).wait_for(timeout=10000)
+            assert target.get_by_role("link",name="Apri la mappa originale",exact=False).is_visible()
+            assert first.locator("[data-ogm-stage][data-ogm-ready]").count()==1
+            ctx.close()
+            ctx,page=prepared(390,js=False)
+            page.goto(origin+SOUTHSIDE)
+            assert page.locator(".ogm-legend").count()==6
+            assert page.get_by_role("link",name="Apri la mappa originale",exact=False).count()==6
+            assert not page.locator(".leaflet-container").count()
+            ctx.close()
             # Verify the linked instruction stands still on init and when delayed tiles arrive.
             for width in (320,390):
                 ctx,page=prepared(width,hold_guide=True)
