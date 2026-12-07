@@ -64,3 +64,13 @@ ingrandisce (mai se il browser dichiara il risparmio dati).
 Per rigenerare gli asset con Pillow, da un checkout Git della fonte aperta
 che contenga lo SHA documentato: `python tools/render_leonida_geography.py /path/to/gta6-open`.
 La normale build non scarica asset e non dipende da Pillow per la nuova mappa.
+
+### Pilota nella guida: Del Rio Boulevard
+
+L’atlante geografico mostra solo nomi delle tappe, senza perimetri colorati.
+La guida della Growler è l’unica a usare, per questa prova, un ritaglio ad
+alta leggibilità della stessa base. Ha un solo segnaposto per il cortile da
+garage-016; Aline’s e Twa Ponya sono etichette, non altri obiettivi.
+L’ingresso preciso si trova con i riferimenti della guida e il gameplay
+collegato, non da una coordinata attribuita alla serranda o al tastierino.
+Rigenerazione: python tools/render_del_rio_map.py /path/to/gta6-open.

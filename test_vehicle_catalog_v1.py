@@ -1,3 +1,4 @@
+import re
 """Vehicle index, one-model tutorials, search and source-rights regression."""
 import copy
 from pathlib import Path
@@ -54,14 +55,17 @@ class VehicleCatalogTests(unittest.TestCase):
         procedure=body.split('id="procedura"')[1].split("Controllo finale")[0]
         self.assertIn('href="#fonte-veicolo-4"',procedure)
         self.assertIn('href="#fonte-veicolo-5"',procedure)
-        self.assertIn("Alla sua destra trovi una serranda grigia con un fiocco rosa",procedure)
+        self.assertIn("la serranda grigia è sulla destra",procedure)
+        self.assertIn("fiocco rosa",procedure)
+        self.assertIn("Twa Ponya Tattoo",procedure)
         self.assertIn("92665",procedure)
         end=body.split("Fonti e posizione sulla mappa")[1]
         self.assertIn('id="fonte-veicolo-4"',end)
         self.assertEqual(body.count("https://alcasthq.com/"),1)
         self.assertIn('https://www.youtube.com/watch?v=4Sq6mZ-_zPI&amp;t=628s',end)
         self.assertNotIn("prima di tentare il furto",body)
-        self.assertNotIn("<img",body)
+        self.assertEqual(body.count("<img "),1)
+        self.assertIn("data-vim-native-preview-img",body)
         self.assertNotIn("<iframe",body)
         other=next(x for x in ITEMS if x["slug"]=="pfister-growler")
         self.assertNotIn("4Sq6mZ-_zPI",article_body(other,BASE,ITEMS))
@@ -148,12 +152,17 @@ class VehicleCatalogTests(unittest.TestCase):
             with self.subTest(car=car["slug"]):
                 html=article_body(car,BASE,doc["items"])
                 self.assertEqual(html.count("<h1>"),1)
-                self.assertEqual(html.count("<li>"),len(car["steps"]))
+                procedure=html.split('id="procedura"')[1].split("</ol>")[0]
+                self.assertEqual(len(re.findall(r"<li(?:\s[^>]*)?>",procedure)),len(car["steps"]))
                 self.assertIn(car["source_url"],html.replace("&amp;","&"))
                 self.assertIn(car["additional_source"],html.replace("&amp;","&"))
                 self.assertIn("Controllo finale",html)
                 self.assertIn(BASE+"salvare-auto/",html)
-                self.assertNotIn("<img ",html)
+                if car["slug"]=="pfister-vanessas-growler":
+                    self.assertEqual(html.count("<img "),1)
+                    self.assertIn("data-vim-native-preview-img",html)
+                else:
+                    self.assertNotIn("<img ",html)
                 self.assertNotIn("<iframe",html)
                 if car.get("video_url"):
                     self.assertIn('data-vc-load-video',html)
@@ -177,7 +186,11 @@ class VehicleCatalogTests(unittest.TestCase):
             self.assertIn("non verificata da noi direttamente",html)
             self.assertIn("diritti di riutilizzo da documentare",html)
             self.assertNotIn("intent/tweet",html)
-            self.assertNotIn("<img ",html)
+            if car["slug"]=="pfister-vanessas-growler":
+                self.assertEqual(html.count("<img "),1)
+                self.assertIn("data-vim-native-preview-img",html)
+            else:
+                self.assertNotIn("<img ",html)
 
     def test_new_hidden_cars_map_and_source_distinctions(self):
         for slug,clue in (("invetero-spiderweb-coquette","092319"),("declasse-applesauce-bobcat","360782"),("pfister-vanessas-growler","92665"),("maibatsu-penumbra-ff-verde","Vespucci Island")):

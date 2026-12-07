@@ -115,6 +115,8 @@
     }
     return {
       width, height, places, raster,
+      landmarks: (Array.isArray(source.landmarks) ? source.landmarks : []).filter(ref =>
+        ref && typeof ref.name === 'string' && validPoint(ref.coords)),
       center: validPoint(source.center) ? source.center : [width / 2, height / 2],
       zoom: Number.isFinite(source.zoom) ? Math.min(2, Math.max(-3, source.zoom)) : 0
     };
@@ -197,6 +199,7 @@
     const stage = q(root, '[data-vim-native-stage]');
     const schematic = stage && q(stage, 'svg[data-vim-native-schematic]');
     const canvas = stage && q(stage, '[data-vim-native-canvas]');
+    const guide = root.hasAttribute('data-vim-native-guide');
     const preview = stage && q(stage, '[data-vim-native-preview-img]');
     const search = q(root, '[data-vim-native-search]');
     const searchField = search && q(search, 'input');
@@ -283,8 +286,9 @@
         element?.classList.toggle(exact ? 'vnm-marker--active' : 'vnm-area--active', yes);
         if (yes) element?.setAttribute('aria-current', 'location');
         else element?.removeAttribute('aria-current');
-        if (!exact) layer.setStyle({ weight: yes ? 3 : 1.5, fillOpacity: yes ? 0.23 : 0.09 });
-        else layer.setZIndexOffset(yes ? 350 : 0);
+        if (exact) layer.setZIndexOffset(yes ? 350 : 0);
+        else if (!preview) layer.setStyle({ weight: yes ? 3 : 1.5, fillOpacity: yes ? 0.23 : 0.09 });
+        layer.getTooltip?.()?.getElement()?.classList.toggle('vnm-geo-label--selected', yes);
       }
     }
 
@@ -317,7 +321,7 @@
       revealCard(id);
       const target = exact ? layer.getLatLng() : layer.getBounds().getCenter();
       if (pan) {
-        const zoom = exact ? Math.min(1.25, Math.max(map.getZoom(), model.zoom + 0.75)) :
+        const zoom = exact ? (guide ? Math.min(-1.5, Math.max(map.getZoom(), -2.25)) : Math.min(1.25, Math.max(map.getZoom(), model.zoom + 0.75))) :
           Math.min(0.75, map.getBoundsZoom(layer.getBounds(), false, [100, 100]));
         map.stop();
         if (motion.matches) map.setView(target, zoom, { animate: false });
@@ -365,7 +369,7 @@
           viewport = L.latLngBounds([toPoint([0, model.height]), toPoint([model.width, 0])]);
           map = L.map(canvas, {
             crs: L.CRS.Simple,
-            minZoom: -3,
+            minZoom: guide ? -4 : -3,
             maxZoom: 2,
             zoomSnap: 0.25,
             zoomDelta: 0.5,
@@ -392,7 +396,7 @@
             const base = L.imageOverlay(image, bounds,
               { interactive: false, className: 'vnm-local-backdrop', zIndex: 1 }).addTo(map);
             function loadDetail() {
-              if (!model.raster.overview || pendingDetail || map.getZoom() < 0 ||
+              if (!model.raster.overview || pendingDetail || map.getZoom() < (guide ? -2.75 : 0) ||
                   navigator.connection?.saveData) return;
               pendingDetail = loadBackdrop(model.raster).then(detail => {
                 if (!map || !detail) return;
@@ -403,26 +407,38 @@
             }
             map.on('zoomend', loadDetail);
           }
+          for (const [index, ref] of model.landmarks.entries()) {
+            const name = document.createElement('span');
+            name.textContent = ref.name;
+            L.tooltip({permanent: true, direction: index%2 ? 'top' : 'left',
+              offset: index%2 ? [0,-5] : [-5,0], className: 'vnm-context-label'})
+              .setLatLng(toPoint(ref.coords)).setContent(name).addTo(map);
+          }
           popup = L.popup({ autoPan: false, keepInView: false, className: 'vnm-popup', maxWidth: 250 });
           for (const place of model.places.values()) {
             let layer;
             const exact = Boolean(place.coords);
             if (exact) {
-              const glyph = document.createElement('span');
+              const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              glyph.setAttribute('viewBox', '0 0 44 44');
               glyph.setAttribute('aria-hidden', 'true');
+              const pin = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+              pin.setAttribute('d', 'M22 40C18 35 10 27 10 19a12 12 0 1 1 24 0C34 27 26 35 22 40Z');
+              glyph.append(pin);
               layer = L.marker(toPoint(place.coords), {
                 title: place.name,
                 alt: place.name,
                 keyboard: true,
                 autoPanOnFocus: false,
                 icon: L.divIcon({ className: 'vnm-marker vnm-marker--exact', html: glyph,
-                  iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -16] })
+                  iconSize: [44, 44], iconAnchor: [22, 40], popupAnchor: [0, -30] })
               });
             } else if (place.shape) {
               layer = L.polygon(place.shape.map(toPoint), {
                 className: 'vnm-area vnm-area--' + place.precision,
                 color: '#4deeea', fillColor: '#4deeea', weight: 1.5,
-                fillOpacity: 0.09, opacity: 0.85, dashArray: '5 5', bubblingMouseEvents: false
+                fillOpacity: preview ? 0 : 0.09, opacity: preview ? 0 : 0.85,
+                dashArray: preview ? null : '5 5', bubblingMouseEvents: false
               });
             }
             if (!layer) continue;
@@ -430,7 +446,8 @@
             if (preview && !exact) {
               const name = document.createElement('span');
               name.textContent = place.name;
-              layer.bindTooltip(name, {permanent: true, direction: 'center', className: 'vnm-geo-label'});
+              name.addEventListener('click', event => { event.stopPropagation(); focus(place.id); });
+              layer.bindTooltip(name, {permanent: true, direction: 'center', interactive: true, className: 'vnm-geo-label'});
             }
             const element = layer.getElement();
             if (element) {

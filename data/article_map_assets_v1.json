@@ -399,6 +399,52 @@
         "sha256": "a7e99cc655ef98bc8941b645bdea8a3edd5fd18f86a78772dfbde2bed2117525"
       },
       "changes": "Costa e strade ridisegnate con la nostra grafica; zone evidenziate a scopo orientativo."
+    },
+    {
+      "id": "leonida-la-perle",
+      "path": "assets/maps/leonida-la-perle-912310a.webp",
+      "sha256": "c28f8aa8ec67e41ae36aaebc1f20d6386c5de29064ad11a2193d8895c03457fc",
+      "license": "CC-BY-4.0",
+      "source_url": "https://github.com/fbritoferreira/gta6/tree/912310a6f6d29a2c3e7480da03c0372f0767b1e3",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Open GTA 6 Map (fbritoferreira e contributori)",
+      "exact_places": {
+        "cortile-del-rio": {
+          "coords": [
+            1144,
+            988
+          ],
+          "evidence_url": "https://github.com/fbritoferreira/gta6/blob/912310a6f6d29a2c3e7480da03c0372f0767b1e3/public/data/locations.json"
+        }
+      },
+      "area_shapes": {},
+      "frame": [
+        2100,
+        2100
+      ],
+      "preview": {
+        "path": "assets/maps/leonida-la-perle-912310a-anteprima.webp",
+        "sha256": "d87165d14caa153b7b3e6a7b7f7a3d389b491aa0214f2005393d99e6aec5d712"
+      },
+      "changes": "Ritaglio e ridisegno di La Perle; i riferimenti provengono da garage-016, tattoo-008 e clothing-068.",
+      "landmarks": [
+        {
+          "name": "Twa Ponya Tattoo",
+          "coords": [
+            930,
+            940
+          ],
+          "evidence_url": "https://github.com/fbritoferreira/gta6/blob/912310a6f6d29a2c3e7480da03c0372f0767b1e3/public/data/locations.json"
+        },
+        {
+          "name": "Aline’s",
+          "coords": [
+            1040,
+            830
+          ],
+          "evidence_url": "https://github.com/fbritoferreira/gta6/blob/912310a6f6d29a2c3e7480da03c0372f0767b1e3/public/data/locations.json"
+        }
+      ]
     }
   ]
 }
