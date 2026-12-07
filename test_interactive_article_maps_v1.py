@@ -201,6 +201,7 @@ class EmbedMapTests(unittest.TestCase):
         self.assertNotIn("data-vi-map ",south)
         self.assertEqual(south.count("data-open-gta-guide-map="),6)
         self.assertEqual(south.count("data-southside-map-pin="),6)
+        self.assertNotIn("Zoom con due dita",south)
         self.assertEqual(south.count('data-youtube-id="mu_VCQKeXvM"'),6)
         self.assertIn("open-gta-guide-map.js?v=",south)
         self.assertNotIn("interactive-map-v1.js?v=",south)

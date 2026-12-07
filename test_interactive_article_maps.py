@@ -448,6 +448,7 @@ def browser():
                     assert section.locator('.ogm-pin').count()==1
                     assert section.locator('.ogm-legend b.ogm-key--objective').count()==1
                     legend=section.locator(".ogm-legend")
+                    assert legend.is_visible() and not section.locator("[data-ogm-hint]").is_visible()
                     actual=set(legend.locator('[data-ogm-key]').evaluate_all("nodes => nodes.map(n => n.dataset.ogmKey)"))
                     nearby=json.loads(section.get_attribute("data-landmarks"))
                     expected={"garage" if n==7 else "mural"}|{p["icon"] for p in nearby}
