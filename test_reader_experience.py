@@ -464,7 +464,7 @@ def browser_qa():
                         assert cover.evaluate('(img) => getComputedStyle(img).objectFit')=='cover'
                         assert cover.evaluate('(img) => getComputedStyle(img).transform')=='none'
                         assert hero.bounding_box()['height']>=page.viewport_size['height']-1
-                        assert hero.locator('[data-le-hero-progress]').get_attribute('max')=='20'
+                        assert hero.locator('[data-le-hero-progress]').get_attribute('max')=='32'
                         route=page.locator('.mag-routes > a')
                         assert route.count()==4 and all(l.bounding_box()['height']>=44 for l in route.all())
                         for label in ('Guide','Garage','Collezionabili','Trofei'):

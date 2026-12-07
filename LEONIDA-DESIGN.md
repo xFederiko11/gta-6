@@ -22,7 +22,7 @@ python test_leonida_shell_v1.py --browser
 - `site/assets/design-system.css`: token chiaro/scuro, shell condivisa, home cinematografica, bento, navigazione mobile, dialoghi e regole responsive di base.
 - `site/assets/ui-core.js`: ricerca sul catalogo pubblico già esistente, ricerca da tastiera, navigazione della galleria, hero e conteggio trofei in sola lettura.
 - `leonida_shell_v1.py` viene applicato da `sunset_blog_v1.py` a valle di SEO, feed, cover e catalogo. Non aggiunge percorsi né riscrive il sitemap. Non applica la shell ai redirect.
-- `cinematic_site.py` usa 20 immagini promozionali ufficiali, con la prima visibile anche senza JS e le successive richieste al bisogno. Il conteggio collezionabili e il totale trofei vengono dai dati correnti.
+- `cinematic_site.py` usa 32 immagini promozionali ufficiali, con la prima visibile anche senza JS e le successive richieste al bisogno. Il cambio scena attende circa 4,2 secondi, e solo dopo la prima foto visibile può preparare una singola immagine successiva; niente prefetch su risparmio dati. Il conteggio collezionabili e il totale trofei vengono dai dati correnti.
 - `rockstar_gallery_v1.py`: le schede restano utilizzabili senza JS. Il lightbox mostra la più grande derivata locale disponibile e rimanda alla raccolta ufficiale per gli originali. Gli originali grezzi non sono replicati o inclusi nel deploy.
 - Nessuna migrazione di salvataggi: rimangono i temi, le chiavi e i tracker esistenti. I numeri dei trofei non vengono dedotti dalle card o scritti dal nuovo JS.
 

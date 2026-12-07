@@ -917,27 +917,36 @@ html.le-shell body:has(.le-hero) main > .page-meta {
   html.le-shell .ed-nav-v3 .v-menu > nav {
     max-block-size: calc(100dvh - var(--le-header) - var(--le-dock) - var(--le-safe-bottom) - .7rem);
   }
-  .le-shell .le-bottom-dock {
+  /* Keep the five destinations in a viewport-width layer, independently
+     of Safari's nested scrolling/painting of the article carousel. */
+  html.le-shell body > .le-bottom-dock {
     position: fixed;
-    z-index: 45;
-    inset: auto 0 0;
-    display: grid;
-    grid-template-columns: repeat(5,minmax(0,1fr));
+    z-index: 60;
+    inset: auto auto 0 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-flow: row nowrap;
     align-items: center;
+    inline-size: 100%;
+    max-inline-size: 100%;
     min-block-size: calc(var(--le-dock) + var(--le-safe-bottom));
+    margin: 0;
     padding: .3rem max(.36rem,env(safe-area-inset-right,0px)) calc(.3rem + var(--le-safe-bottom)) max(.36rem,env(safe-area-inset-left,0px));
     gap: .16rem;
     border-block-start: 1px solid var(--le-line-strong);
     background: var(--le-ink);
-    background: color-mix(in srgb,var(--le-ink) 93%,transparent);
-    backdrop-filter: blur(1rem);
+    isolation: isolate;
+    transform: translateZ(0);
     box-shadow: 0 -12px 30px #06071132;
   }
-  .le-shell .le-bottom-dock > :is(a,button) {
+  html.le-shell body > .le-bottom-dock > :is(a,button) {
     appearance: none;
-    display: grid;
-    justify-items: center;
-    align-content: center;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: .19rem;
     min-inline-size: 44px;
     min-block-size: 49px;
@@ -1013,9 +1022,9 @@ html.le-shell body:has(.le-hero) main > .page-meta {
   .le-shell .le-rail { grid-auto-columns: minmax(0,69%); }
   .le-shell .cinema-home .ci-place-tabs,
   .le-shell .cinema-home .focus-choice-grid,
-  .le-shell .sunset-home .ed-home .archive-grid {
+  .le-shell .sunset-home #ultimi-articoli .archive-grid {
     overflow-x: auto;
-    overscroll-behavior-inline: contain;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-color: var(--le-line-strong) var(--le-ink);
     scrollbar-width: thin;
@@ -1023,21 +1032,43 @@ html.le-shell body:has(.le-hero) main > .page-meta {
   }
   .le-shell .cinema-home .ci-place-tabs { flex-wrap: nowrap; gap: .45rem; }
   .le-shell .cinema-home .ci-place-tabs button { flex: 0 0 auto; scroll-snap-align: start; }
-  .le-shell .cinema-home .focus-choice-grid,
-  .le-shell .sunset-home .ed-home .archive-grid {
+  .le-shell .cinema-home .focus-choice-grid {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0,69%);
+    grid-auto-columns: 69%;
     gap: .8rem;
   }
-  .le-shell .cinema-home .focus-choice-grid > *,
-  .le-shell .sunset-home .ed-home .archive-grid > * {
+  .le-shell .cinema-home .focus-choice-grid > * {
     grid-column: auto!important;
     min-inline-size: 0;
     scroll-snap-align: start;
   }
-  .le-shell .sunset-home .ed-home .archive-grid > :first-child { display: flex!important; }
-  .le-shell .sunset-home .ed-home .archive-grid > [hidden] { display: none!important; }
+  /* Explicit non-shrinking cards: flexible implicit grid tracks used to
+     collapse to 0–2px when the 25-column feed was put inside a narrow grid. */
+  .le-shell .sunset-home #ultimi-articoli .archive-grid {
+    --le-article-basis: 68%;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: .8rem;
+    overflow-y: hidden;
+    scroll-padding-inline: .25rem;
+  }
+  .le-shell .sunset-home #ultimi-articoli .archive-grid > .chronology-card {
+    display: flex!important;
+    flex: 0 0 var(--le-article-basis);
+    flex-direction: column;
+    min-inline-size: 0;
+    max-inline-size: 26rem;
+    scroll-snap-align: start;
+  }
+  .le-shell .sunset-home #ultimi-articoli .archive-grid > .chronology-card:last-child { scroll-snap-align: end; }
+  .le-shell .sunset-home #ultimi-articoli .archive-grid > .chronology-card[hidden] { display: none!important; }
+  .le-shell .sunset-home #ultimi-articoli .archive-grid > .chronology-card:focus-visible { outline-offset: -3px; }
+  .le-shell .sunset-home #ultimi-articoli .archive-grid .archive-copy > * { min-inline-size: 0; }
 
   .le-shell .le-filter-rail {
     flex-wrap: nowrap;
@@ -1092,9 +1123,9 @@ html.le-shell body:has(.le-hero) main > .page-meta {
   .le-shell .le-bento-card:is(:first-child,:last-child) { grid-column: 1/-1; min-block-size: 8rem; }
   .le-shell .le-bento-card > :is(p,small,span:not(.le-eyebrow,.le-bento-arrow)) { font-size: .82rem; line-height: 1.44; }
   .le-shell .le-bento-card .le-bento-arrow { inset: auto .8rem .55rem auto; }
-  .le-shell .le-rail,
-  .le-shell .cinema-home .focus-choice-grid,
-  .le-shell .sunset-home .ed-home .archive-grid { grid-auto-columns: minmax(0,82%); }
+  .le-shell .le-rail { grid-auto-columns: 82%; }
+  .le-shell .cinema-home .focus-choice-grid { grid-auto-columns: 82%; }
+  .le-shell .sunset-home #ultimi-articoli .archive-grid { --le-article-basis: 82%; }
   html.le-shell .page-meta .page-meta-group { gap: .16rem .6rem; }
   html.le-shell .page-meta-social { justify-content: flex-start; }
   html.le-shell .ed-nav-v3 .ed-nav-tools { gap: .3rem; }
