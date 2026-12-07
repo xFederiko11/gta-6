@@ -72,14 +72,15 @@ Nella scheda della Growler, la base carica direttamente le
 di Open GTA 6 Map, senza copie, ritagli o ridisegni. La richiesta non
 scarica le categorie o le icone del progetto. Il nostro SVG azzurro indica
 il cortile di garage-016 (481.4375, 468.875), non la serranda o il tastierino.
-Aggiungiamo solo due icone più discrete: Twa Ponya Tattoo (tattoo-008) e
-Aline’s Thrift Store (clothing-068), i riferimenti del passaggio 4. Le coordinate
-vengono dalla revisione indicata, nello spazio CRS.Simple (latitudine = -y).
-All’apertura e con «Centra» si vede il quartiere prima del dettaglio.
-Con poca scala le icone secondarie spariscono invece di sovrapporsi. Su touch
-si avvicina con due dita o +/−; con un mouse la rotellina parte dopo un clic e
-smette di catturare lo scorrimento uscendo dalla mappa. Le istruzioni e il link
-al sito originale restano disponibili anche se non si caricano le tessere.
+Le icone chiare sono riservate agli alloggi e ai garage di Jason e Lucia
+ottenuti nella storia. Non compaiono negozi, garage da comprare o bonus di
+edizione; il garage-obiettivo resta azzurro. Pegassi è un solo riferimento
+nel panorama: il garage ha un suo punto quando ci si avvicina. Coordinate
+come da revisione indicata, in CRS.Simple (latitudine = -y). All’apertura e
+con «Centra» si torna allo zoom minimo. I tasti +/− sono sulla mappa; su
+touch funziona anche il gesto a due dita e con il mouse la rotellina parte
+dopo un clic. Le indicazioni e il link originale restano disponibili anche
+senza tessere.
 La mappa non invia il referrer alle richieste delle tessere. Il test CI
 usa una fixture per le richieste esterne; usa OPEN_GTA_LIVE_TILES=1 per provarle
 con immagini originali. Nessun'altra guida cambia.

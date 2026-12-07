@@ -19,8 +19,8 @@
     // A guide without optional references must still show its destination.
   }
   const glyphs = {
-    tattoo: '<path d="m6 18 2-5L18 3l3 3-10 10-5 2Zm2-5 3 3m4-10 3 3"/><path d="M3 21h7"/>',
-    shop: '<path d="m8 4-5 3 2 5 3-1v9h8v-9l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/>',
+    home: '<path d="m3 11 9-7 9 7M5 10v10h14V10m-9 10v-6h4v6"/>',
+    garage: '<path d="m3 9 9-5 9 5v11H3Zm4 11v-8h10v8M7 16h10"/>',
   };
   const point = [-y, x]; // Open GTA 6 Map: north is -y, east is x.
   let started = false;
@@ -29,7 +29,7 @@
     started = true;
     status.textContent = 'Caricamento della mappa originale…';
     const map = L.map(canvas, {
-      crs: L.CRS.Simple, minZoom: 2, maxZoom: 7, zoomControl: false,
+      crs: L.CRS.Simple, minZoom: initialZoom, maxZoom: 7, zoomControl: false,
       attributionControl: false, scrollWheelZoom: false, dragging: !L.Browser.touch,
       touchZoom: true, zoomAnimation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
       fadeAnimation: false, maxBounds: [[-795, 170], [-170, 820]],
@@ -40,8 +40,9 @@
       if (!canvas.inert && mouse.matches && event.pointerType === 'mouse') map.scrollWheelZoom.enable();
     });
     canvas.addEventListener('pointerleave', () => map.scrollWheelZoom.disable());
+    const maxNativeZoom = 5;
     const tiles = L.tileLayer(root.dataset.tileUrl, {
-      tileSize: 256, maxNativeZoom: 5, noWrap: true, referrerPolicy: 'no-referrer',
+      tileSize: 256, maxNativeZoom, noWrap: true, referrerPolicy: 'no-referrer',
       bounds: [[-799, 160], [-160, 831]], updateWhenIdle: true,
     });
     const pin = L.divIcon({
@@ -50,7 +51,7 @@
     });
     const marker = L.marker(point, {icon: pin, title: 'Cortile del garage', zIndexOffset: 1000}).addTo(map);
     marker.bindPopup('Cortile del garage · Del Rio Boulevard');
-    const references = L.layerGroup();
+    const references = [];
     for (const ref of Array.isArray(nearby) ? nearby : []) {
       if (!ref || !Object.hasOwn(glyphs, ref.icon) || !Number.isFinite(ref.x) || !Number.isFinite(ref.y)) continue;
       const svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -58,12 +59,15 @@
       const icon = L.divIcon({className: 'ogm-landmark', iconSize: [44, 44], iconAnchor: [22, 22],
         popupAnchor: [0, -15], html: svg});
       const detail = document.createElement('span');
-      detail.textContent = ref.name + ' · Punto di riferimento';
-      L.marker([-ref.y, ref.x], {icon, title: ref.name}).bindPopup(detail).addTo(references);
+      detail.textContent = ref.name + (ref.icon === 'home' ? ' · Alloggio di storia' : ' · Garage di storia');
+      const reference = L.marker([-ref.y, ref.x], {icon, title: ref.name}).bindPopup(detail);
+      references.push({marker: reference, minZoom: Number.isInteger(ref.minZoom) ? ref.minZoom : initialZoom});
     }
     const showReferences = () => {
-      if (map.getZoom() >= initialZoom) references.addTo(map);
-      else references.removeFrom(map);
+      for (const ref of references) {
+        if (map.getZoom() >= ref.minZoom) ref.marker.addTo(map);
+        else ref.marker.removeFrom(map);
+      }
     };
     map.on('zoomend', showReferences);
     showReferences();
@@ -92,10 +96,11 @@
     };
     const timeout = setTimeout(fail, 15000);
     // Reveal the overlay only after the actual source tile under the pin has loaded.
-    const tx = Math.floor(x * (2 ** 5) / 256);
-    const ty = Math.floor(y * (2 ** 5) / 256);
+    const tileZoom = Math.min(initialZoom, maxNativeZoom);
+    const tx = Math.floor(x * (2 ** tileZoom) / 256);
+    const ty = Math.floor(y * (2 ** tileZoom) / 256);
     tiles.on('tileload', event => {
-      if (!ready && event.coords.x === tx && event.coords.y === ty && event.coords.z === 5) {
+      if (!ready && event.coords.x === tx && event.coords.y === ty && event.coords.z === tileZoom) {
         ready = true;
         clearTimeout(timeout);
         status.hidden = true;
@@ -108,7 +113,7 @@
       }
     });
     tiles.on('tileerror', event => {
-      if (event.coords.x === tx && event.coords.y === ty && event.coords.z === 5 && !ready) {
+      if (event.coords.x === tx && event.coords.y === ty && event.coords.z === tileZoom && !ready) {
         clearTimeout(timeout);
         // Leaflet is still processing the failed tile event; exit it before teardown.
         setTimeout(fail, 0);

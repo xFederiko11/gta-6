@@ -170,9 +170,15 @@ class NativeMapTests(TestCase):
         self.assertIn('href="#passo-garage-del-rio"',html)
         self.assertIn("CC BY 4.0",html)
         self.assertIn("Centra",html)
-        self.assertEqual(int(section["data-start-zoom"]),5)
-        self.assertEqual([(p["id"],p["x"],p["y"]) for p in json.loads(section["data-landmarks"])],
-                         [("tattoo-008",479.3,468.4),("clothing-068",480.4,467.3)])
+        self.assertEqual(int(section["data-start-zoom"]),2)
+        references=json.loads(section["data-landmarks"])
+        self.assertEqual({p["icon"] for p in references},{"home","garage"})
+        self.assertEqual({p["id"] for p in references},{
+            "safehouse-001","safehouse-002","safehouse-003","safehouse-005","safehouse-006",
+            "garage-010","garage-011","garage-012","garage-013",
+        })
+        bayside=next(p for p in references if p["id"]=="safehouse-002")
+        self.assertEqual((bayside["x"],bayside["y"]),(497.2,473.9))
         self.assertNotIn("<iframe",html)
         self.assertNotIn("leonida-la-perle",html)
 
@@ -359,10 +365,11 @@ def browser():
                 canvas=stage.locator("[data-ogm-canvas]")
                 pin=canvas.locator(".ogm-pin")
                 assert pin.count()==1
-                assert canvas.locator(".leaflet-marker-icon").count()==3
+                assert canvas.locator(".leaflet-marker-icon").count()==9
                 landmarks=canvas.locator(".ogm-landmark")
-                assert sorted(landmarks.evaluate_all("nodes => nodes.map(n => n.title)"))==["Aline’s Thrift Store","Twa Ponya Tattoo"]
-                assert len(requested)>1 and any(x.endswith("/5/5,58,60.webp") for x in requested),requested
+                assert canvas.get_by_title("Appartamento a Bayside",exact=True).count()==1
+                assert canvas.get_by_title("Garage Pegassi Residences",exact=True).count()==0
+                assert len(requested)>1 and any(x.endswith("/2/2,7,7.webp") for x in requested),requested
                 assert all(tile_re.fullmatch(x) for x in requested),requested
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
                 shots=os.environ.get("LEONIDA_MAP_SCREENSHOTS")
@@ -375,20 +382,21 @@ def browser():
                 pin.press("Escape")
                 plus=section.locator('[data-ogm-action="in"]')
                 minus=section.locator('[data-ogm-action="out"]')
-                # A wider initial view than the previous zoom 6 leaves two steps to street detail.
-                minus.click()
-                assert landmarks.count()==0
-                stage.get_by_role("button",name="Centra",exact=True).click()
-                assert landmarks.count()==2
-                plus.click()
-                assert not plus.is_disabled()
-                plus.click()
+                assert minus.is_disabled()
+                assert plus.is_enabled()
+                assert plus.bounding_box()["height"]>=44 and minus.bounding_box()["height"]>=44
+                for _ in range(3): plus.click()
+                assert canvas.get_by_title("Garage Pegassi Residences",exact=True).count()==1
+                for _ in range(2): plus.click()
                 assert plus.is_disabled()
                 if width>=1024:
-                    canvas.click(position={"x":30,"y":30})
+                    canvas.click(position={"x":75,"y":30})
                     page.mouse.wheel(0,260)
                     page.wait_for_function("!document.querySelector('[data-ogm-action=in]').disabled")
-                    while not plus.is_disabled(): plus.click()
+                    for _ in range(5):
+                        if plus.is_disabled(): break
+                        plus.click()
+                    assert plus.is_disabled()
                 canvas.press("ArrowRight")
                 page.wait_for_function("""() => {
                     const pin=document.querySelector('.ogm-pin').getBoundingClientRect();
@@ -404,12 +412,11 @@ def browser():
                 assert not section.locator('[data-ogm-action="in"]').is_disabled()
                 assert abs(pin.bounding_box()["x"]+22-canvas.bounding_box()["x"]-canvas.bounding_box()["width"]/2)<=2
                 assert not canvas.locator(".leaflet-popup-content").is_visible()
-                assert landmarks.count()==2
-                reference=landmarks.filter(has=page.locator("svg")).first
-                reference_name=reference.get_attribute("title")
+                assert minus.is_disabled() and landmarks.count()==8
+                reference=canvas.get_by_title("Appartamento a Bayside",exact=True)
                 if width<1024: reference.tap()
                 else: reference.click()
-                assert reference_name in canvas.locator(".leaflet-popup-content").inner_text()
+                assert "Appartamento a Bayside" in canvas.locator(".leaflet-popup-content").inner_text()
                 assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
                 ctx.close()
                 print("OPEN_GTA_DEL_RIO_GUIDE_OK",width,"live" if live else "fixture",flush=True)
@@ -429,7 +436,7 @@ def browser():
                 loading=position()
                 assert all(abs(a-b)<=1 for a,b in zip(before,loading)), (width,"init",before,loading)
                 page.wait_for_function("document.querySelectorAll('.leaflet-tile').length > 0")
-                central=page.locator('.leaflet-tile[src$="/5/5,58,60.webp"]').get_attribute("src")
+                central=page.locator('.leaflet-tile[src$="/2/2,7,7.webp"]').get_attribute("src")
                 for _ in range(10):
                     if any(r.request.url==central for r in delayed):
                         break
