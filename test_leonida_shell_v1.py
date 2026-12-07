@@ -34,8 +34,8 @@ class ShellTests(unittest.TestCase):
         self.assertIn(shell.MARKER,home)
         raw=re.search(r'<script type="application/json" data-le-scenes>(.*?)</script>',home)[1]
         slides=json.loads(raw)
-        self.assertEqual(len(slides),20)
-        self.assertEqual(len({s["src"] for s in slides}),20)
+        self.assertEqual(len(slides),32)
+        self.assertEqual(len({s["src"] for s in slides}),32)
         for slide in slides:
             self.assertTrue((root/slide["src"].removeprefix(shell.BASE)).is_file())
         self.assertEqual(home.count("data-le-hero-image"),1)
@@ -79,8 +79,9 @@ def browser():
     thread=Thread(target=server.serve_forever,daemon=True);thread.start()
     try:
         with sync_playwright() as pw:
-            binary=os.environ.get("LEONIDA_CHROMIUM")
-            app=pw.chromium.launch(**({"executable_path":binary} if binary else {}))
+            engine=os.environ.get("LEONIDA_ENGINE","chromium")
+            binary=os.environ.get("LEONIDA_CHROMIUM") if engine=="chromium" else None
+            app=getattr(pw,engine).launch(**({"executable_path":binary} if binary else {}))
             for width in (320,390,1024,1440):
                 mobile=width<1024
                 context=app.new_context(viewport={"width":width,"height":880},has_touch=mobile,reduced_motion="reduce")
@@ -88,7 +89,7 @@ def browser():
                 context.add_init_script('''(() => {
                     localStorage.setItem("gta6-italia:trophies:v1",JSON.stringify(["1","2","999"]));
                     window.__leShifts=[];
-                    if (PerformanceObserver.supportedEntryTypes.includes('layout-shift')) {
+                    if ('PerformanceObserver' in window && PerformanceObserver.supportedEntryTypes?.includes('layout-shift')) {
                       new PerformanceObserver(e=>window.__leShifts.push(...e.getEntries().filter(x=>!x.hadRecentInput).map(x=>x.value))).observe({type:'layout-shift',buffered:true});
                     }
                 })();''')
@@ -103,8 +104,28 @@ def browser():
                 assert page.locator("[data-le-trophy-count]").inner_text()=="2 / 55"
                 assert page.locator(".le-bottom-dock").is_visible()==mobile
                 if mobile:
-                    boxes=page.locator(".le-bottom-dock a").evaluate_all("a=>a.map(e=>[e.offsetWidth,e.offsetHeight])")
-                    assert all(min(*b)>=44 for b in boxes), boxes
+                    def check_dock():
+                        boxes=page.locator(".le-bottom-dock a").evaluate_all("""links=>links.map(a=>{
+                          const b=a.getBoundingClientRect();
+                          const hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);
+                          return [b.width,b.height,b.left,b.right,hit===a||a.contains(hit)];
+                        })""")
+                        assert len(boxes)==5 and all(w>=44 and h>=44 and l>=-1 and r<=width+1 and hit
+                                                      for w,h,l,r,hit in boxes),(engine,width,boxes)
+                    check_dock()
+                    rail=page.locator("#ultimi-articoli .archive-grid")
+                    rail.scroll_into_view_if_needed()
+                    cards=rail.locator("a[data-chronology-path]")
+                    assert cards.count()>=10
+                    assert cards.first.bounding_box()["width"]>=180,(engine,width,cards.first.bounding_box())
+                    for idx in (0,1,cards.count()-1):
+                        assert cards.nth(idx).bounding_box()["width"]>=180,(engine,width,idx)
+                    assert rail.evaluate("e=>e.scrollWidth>e.clientWidth"),(engine,width)
+                    cards.last.scroll_into_view_if_needed()
+                    assert rail.evaluate("e=>e.scrollLeft>0"),(engine,width)
+                    check_dock()
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(engine,width)
+                    page.evaluate("scrollTo(0,0)")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
                 assert page.evaluate("window.__leShifts.reduce((a,b)=>a+b,0)") == 0, (width,page.evaluate("window.__leShifts"))
                 if width in (390,1440):
@@ -150,7 +171,32 @@ def browser():
                     assert light.is_hidden()
                 assert not errors, (width,errors)
                 context.close()
-                print("LEONIDA_BROWSER_OK",width,"dark/light, search, media, no page overflow")
+                print("LEONIDA_BROWSER_OK",engine,width,"dark/light, search, media, readable rail and dock",flush=True)
+            # Exercise playback separately from the other tests' reduced-motion default.
+            from time import monotonic
+            from urllib.parse import urlsplit
+            home=(root/"index.html").read_text()
+            scenes=json.loads(re.search(r'<script type="application/json" data-le-scenes>(.*?)</script>',home)[1])
+            keys=[{urlsplit(v.split()[0]).path for v in row["srcset"].split(",")} for row in scenes]
+            context=app.new_context(viewport={"width":390,"height":880},has_touch=True,reduced_motion="no-preference")
+            context.route("**/*",lambda req:req.continue_() if req.request.url.startswith(origin) else req.abort())
+            page=context.new_page()
+            loaded=set()
+            def record(request):
+                path=urlsplit(request.url).path
+                if request.resource_type=="image":
+                    loaded.update(i for i,variants in enumerate(keys) if path in variants)
+            page.on("request",record)
+            begun=monotonic()
+            assert page.goto(origin,wait_until="domcontentloaded").status==200
+            page.wait_for_function("document.querySelector('[data-le-hero]').dataset.leRotating==='true'")
+            # This includes the first speculative image budget, not the complete carousel.
+            page.wait_for_timeout(1600)
+            assert page.locator("[data-le-hero-progress]").evaluate("p=>p.value")==1
+            assert loaded=={0,1},(engine,loaded)
+            page.wait_for_function("document.querySelector('[data-le-hero-progress]').value===2",timeout=6000)
+            print("LEONIDA_AUTOPLAY_OK",engine,"1 initial + 1 ahead; first advance in",round(monotonic()-begun,2),"s",flush=True)
+            context.close()
             app.close()
     finally:
         server.shutdown();server.server_close()
