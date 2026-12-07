@@ -1200,21 +1200,17 @@ def browser_qa():
                         viewer.screenshot(path=str(out/(key+'-map-expanded-'+str(width)+'.png')))
                         disclosure.locator(':scope > summary').click()
                         print('VEHICLE_GUIDE_MAP_BROWSER_OK',width,path,flush=True)
-                    focused=page.locator('[data-focused-garage-map]')
-                    if path.startswith('garage-gratuiti/') and focused.count() and width in (320,390,1440):
-                        assert focused.is_visible() and focused.locator('[data-map-pin]').count()==1
+                    from interactive_article_maps_v1 import LOCAL_GARAGE_ARTICLES
+                    if path in LOCAL_GARAGE_ARTICLES and width in (320,390,1440):
+                        target=6 if path.endswith('/domestic-timbers/') else 3 if path.endswith('/thompson-court/') else 2
+                        focused=page.locator(f'li[data-garage-step="{target}"] [data-open-gta-guide-map]')
+                        assert focused.count()==1 and focused.is_visible()
+                        assert focused.locator('[data-ogm-stage]').is_visible()
+                        assert focused.get_by_role('group',name='Legenda della mappa').is_visible()
                         assert focused.locator('iframe').count()==0
-                        svg=focused.locator('svg')
-                        area=svg.get_attribute('viewBox')
-                        button=focused.get_by_role('button',name='Vicino al garage')
-                        button.focus()
-                        button.press('Enter')
-                        assert button.get_attribute('aria-pressed')=='true'
-                        assert svg.get_attribute('viewBox')!=area
-                        focused.get_by_role('button',name='Vista zona').click()
-                        assert svg.get_attribute('viewBox')==area
+                        assert not page.locator('[data-map-view]').count()
                         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1')
-                        print('FOCUSED_GARAGE_MAP_BROWSER_OK',width,path,flush=True)
+                        print('IN_STEP_GARAGE_MAP_BROWSER_OK',width,path,flush=True)
                     if path=='collezionabili/percorsi/' and width==390:
                         map_details=page.locator('details.cr-map-extra')
                         assert map_details.count()==1

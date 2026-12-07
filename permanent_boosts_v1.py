@@ -141,6 +141,7 @@ def feature(url, *, index=False):
 
 
 def procedure(row):
+    from step_guide_maps_v1 import render_for as step_map
     players = row["players"]
     fields = (("Bonus", row["benefit"]), ("Quando", row["when"]), ("Dove", row["where"]),
               ("Chi può farla", players["who"]), ("Chi riceve il bonus", players["recipient"]),
@@ -150,7 +151,9 @@ def procedure(row):
         visual = step.get("visual") if i else None
         link = ('<p><a href="' + e(visual["url"]) + '" target="_blank" rel="noopener noreferrer">' +
                 e(visual["label"]) + ' ↗</a></p>') if visual else ""
-        steps.append("<li><h3>" + e(step["title"]) + "</h3><p>" + e(step["text"]) + "</p>" + link + "</li>")
+        steps.append(f'<li data-boost-step="{i+1}"><h3>' + e(step["title"]) + "</h3><p>"
+                     + e(step["text"]) + "</p>" + step_map(path(row), i+1, step["title"]+" "+step["text"])
+                     + link + "</li>")
     overview = "".join("<dt><strong>" + label + "</strong></dt><dd>" + e(value) + "</dd>" for label, value in fields)
     visual = row["steps"][0].get("visual")
     map_link = ('<p><a href="' + e(visual["url"]) + '" target="_blank" rel="noopener noreferrer">' +

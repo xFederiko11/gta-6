@@ -15,6 +15,7 @@ import site_info
 import editorial_articles
 import permanent_boosts_v1 as boosts
 import daily_editorial
+from step_guide_maps_v1 import render_for as render_step_map
 import patch_archive_v1
 import cinematic_site
 import garage_guides_v1 as garage_guides
@@ -548,8 +549,8 @@ def guide_seo_title(name):
 def guide(g,guides):
     """Reader-first walkthrough: tutorial immediately after title and safeguards.
 
-    All optional photos, maps, external media, editorial context and source
-    details live *after* the action steps, in a closed native details panel.
+    Reviewed points appear in their numbered steps. Optional location context,
+    full maps and sources stay available below the walkthrough.
     Never hide trophy-breaking prerequisites or invent gameplay evidence.
     """
     if g.get('commands'):
@@ -693,6 +694,7 @@ def guide(g,guides):
             f'<span class="v-step-kicker">PASSO {n+1} DI {count}</span>'
             f'<h3>{e(heading)}</h3><p>{e(text)}</p>'
             '</div></div>')
+        body+=render_step_map(path,n+1,heading+" "+text)
         if g['id']=='scansionare-veicoli':
             body+=render_waink_step(n)
         if g['id']=='registrare-auto-personale':

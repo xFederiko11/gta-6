@@ -19,6 +19,10 @@
       // A guide without optional references must still show its destination.
     }
     const glyphs = {
+      wreck: '<path d="m4 13 3-6h10l3 6v5H4Zm0 1h16M8 16h1m6 0h1m-9 2v2m10-2v2"/>',
+      shop: '<path d="M4 10l2-5h12l2 5v2H4Zm2 2v8h12v-8m-8 8v-6h4v6"/>',
+      place: '<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="6"/>',
+      dock: '<path d="M4 15h16l-3 4H7Zm8-9v9m0-8 5 5h-5M4 22h3m3 0h4m3 0h3"/>',
       home: '<path d="m3 11 9-7 9 7M5 10v10h14V10m-9 10v-6h4v6"/>',
       mural: '<path d="m4 20 2-6 10-10 4 4-10 10-6 2Zm2-6 4 4M14 6l4 4"/>',
       garage: '<path d="m3 9 9-5 9 5v11H3Zm4 11v-8h10v8M7 16h10"/>',

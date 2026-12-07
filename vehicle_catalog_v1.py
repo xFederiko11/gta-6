@@ -175,6 +175,7 @@ def article_body(car,base,all_cars):
         intro="Cerca questa variante nel mondo libero e confronta il riferimento visivo con la fonte. La posizione è documentata da guide esterne, non verificata da noi direttamente nel gioco."
     vanessa=slug==VANESSA_SLUG
     from open_gta_guide_map import render as render_open_gta_map
+    from step_guide_maps_v1 import render_for
     native_map=render_open_gta_map() if vanessa else ""
 
     original=SOURCE_LABELS[urlsplit(car["source_url"]).hostname]
@@ -204,13 +205,15 @@ def article_body(car,base,all_cars):
 
     def step_content(n,step):
         if not (vanessa and n==4):
-            return f'<li><span aria-hidden="true">{n:02d}</span><p>{e(step)}</p></li>'
+            map_card=render_for(PATH+slug+"/",n,step)
+            return (f'<li data-vehicle-step="{n}"><span aria-hidden="true">{n:02d}</span>'
+                    f'<p>{e(step)}</p>{map_card}</li>')
         step="Metti il waypoint su Twa Ponya Tattoo, sul lato ovest di Del Rio Boulevard. Attraversa il viale verso est ed entra nel varco tra i negozi, prima di Aline’s. Nel cortile cerca la tenda rossa di Auntie’s Place: la serranda grigia è sulla destra. Sul tastierino sotto il fiocco rosa inserisci 92665."
         note=(cite(VANESSA_SCREENSHOT_SOURCE,"Schermata della serranda e del tastierino")+' · '+
               cite(VANESSA_VIDEO_SOURCE,"Video dell’ingresso, 10:28"))
-        if native_map:
-            note='<a href="#mappa-garage-del-rio">Torna alla mappa del cortile ↑</a> · '+note
-        return f'<li id="passo-garage-del-rio"><span aria-hidden="true">{n:02d}</span><div><p>{e(step)}</p><p>{note}</p></div></li>'
+        return (f'<li data-vehicle-step="{n}" id="passo-garage-del-rio"><span aria-hidden="true">{n:02d}</span>'
+                f'<div><p>{e(step)}</p><p>{note}</p></div>{native_map}</li>')
+
 
     steps="".join(step_content(n,step) for n,step in enumerate(car["steps"],1))
     sources="".join(
@@ -279,7 +282,6 @@ def article_body(car,base,all_cars):
          f'<p class="vc-map">{cite(map_url,"Riferimento mappa GTABase")}</p>' if map_url else ''),
         '<p class="vc-safety"><strong>Attenzione:</strong> ',
         e(warning if car["kind"]!="Esplorazione" else "Posizione documentata, non spawn garantito. Controlla disponibilità e requisiti nel gioco."),'</p></section>',
-        native_map,
         '<section class="vc-instructions" id="procedura">',
         f'<h2>Come ottenerla: {len(car["steps"])} passaggi</h2><ol>',
         steps,'</ol><p class="vc-check"><strong>✓ Controllo finale:</strong> ',

@@ -31,45 +31,18 @@ def link(url, label):
     return '<a href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'
 
 
-def orientation(title, pin, district, hint, target, refs, scale, center):
-    """Project only validated points, not fictional street geometry."""
-    x0,y0=target
-    cx,cy=center
-    landmarks=[]
-    for label,x,y,side in refs:
-        px,py=round(cx+(x-x0)*scale),round(cy+(y-y0)*scale)
-        anchor="end" if side=="left" else "start"
-        lx=px-13 if side=="left" else px+13
-        landmarks.append(f'<path d="M{cx} {cy}L{px} {py}" stroke="#a8bacd" stroke-width="2" stroke-dasharray="6 8"/>'
-                         f'<rect x="{px-5}" y="{py-5}" width="10" height="10" fill="#a8bacd"/>'
-                         f'<text x="{lx}" y="{py+7}" text-anchor="{anchor}">{e(label)}</text>')
-    return (
-        '<section class="vc-garage-map" id="mappa" aria-labelledby="extra-map-title">'
-        '<h2 id="extra-map-title">Dove andare: '+e(title)+'</h2><p><strong>'+e(district)+'</strong>. '+e(hint)+'</p>'
-        '<div class="vc-focused-map-view"><svg viewBox="0 0 640 290" role="img" aria-labelledby="extra-plot-title extra-plot-desc">'
-        '<title id="extra-plot-title">'+e(title)+'</title><desc id="extra-plot-desc">'
-        'Schema orientato a nord con il solo pin del garage e un riferimento vicino. '+e(hint)+'</desc>'
-        '<rect width="640" height="290" rx="18" fill="#222b3c"/>'
-        '<path d="M52 93V53M42 67l10-14 10 14" stroke="#fff" stroke-width="4" fill="none"/>'
-        '<g fill="#fff" font-family="system-ui,sans-serif" font-size="24" font-weight="600">'
-        '<text x="52" y="40" text-anchor="middle">N</text>'+''.join(landmarks)+
-        f'<g data-map-pin="{e(pin)}" transform="translate({cx} {cy})">'
-        '<path d="M0 0c-8-12-19-24-19-37a19 19 0 0 1 38 0C19-24 8-12 0 0Z" fill="#ff75bd" stroke="#181925" stroke-width="3"/>'
-        '<circle cy="-36" r="6.5" fill="#181925"/></g>'
-        f'<text x="{cx}" y="{cy+40}" text-anchor="middle">{e(title)}</text></g></svg></div>'
-        '<p>'+link(OPEN_MAP+pin,"Apri il pin nella mappa interattiva ↗")+'</p><small>Schema di orientamento, non percorso stradale. '
-        'Dati: '+link(DATA,"Open GTA 6 Map (CC BY 4.0)")+'. Il pin indica il garage, non l’ingresso esatto.</small></section>')
-
-
-def _article(base, title, lead, facts_data, area, steps_data, sources, more, spoiler=""):
+def _article(base, route, title, lead, facts_data, steps_data, sources, more, spoiler=""):
     from garage_guides_v1 import PATH, REGISTER, facts, internal, steps_with_sources, source_index
     credits=''.join('<li id="garage-source-'+str(n)+'">'+link(target,label)+'</li>'
                     for target,(n,label) in source_index(sources).items())
+    map_step=3 if route==SCUTTLE else 2
+    map_jump='<p class="vc-check"><a href="#mappa">Vai alla mappa del garage nel passaggio '+str(map_step)+' ↓</a></p>'
     return (
         '<article class="vc-article garage-guide" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'
         +internal(base,PATH+"#garage-extra","Garage EXTRA")+'</nav>'
         '<header class="vc-article-hero"><span class="vc-eyebrow">GTA VI · GARAGE EXTRA</span><h1>'+e(title)+'</h1>'
-        '<p>'+e(lead)+'</p></header>'+facts(facts_data)+area+spoiler+steps_with_sources(steps_data,sources)+more+
+        '<p>'+e(lead)+'</p></header>'+facts(facts_data)+map_jump+spoiler+
+        steps_with_sources(steps_data,sources,route=route,map_aliases={map_step:'extra-map-title'})+more+
         '<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2><ol class="vc-source-list">'+credits+'</ol>'
         '<p>Gameplay originale presso gli autori, aperto solo su clic. Le illustrazioni e le mappe non provano lo sblocco.</p></section>'
         '<nav class="vc-related" aria-label="Guide correlate"><h2>Continua con</h2>'+
@@ -79,9 +52,6 @@ def _article(base, title, lead, facts_data, area, steps_data, sources, more, spo
 
 def scuttle(base):
     from garage_guides_v1 import internal
-    area=orientation("Scuttlebutt Drive", "garage-015", "Key Lento · Sunbelt",
-        "Cerca il garage dietro il noleggio di canoe e kayak. Non andare qui per il primo ritiro: l’auto ti aspetta da Joey, più a sud-ovest.",
-        (436.4375,693.625), (("Noleggio kayak",439.3,691.2,"right"),), 31, (250,185))
     sources=[("EtalonGame · pesca e cinque record di Cal",FISH),
              ("Leonida Motor Club · ritiro della Phoenix e indirizzo di Cal",PHOENIX),
              ("KeenGamer · sblocco e posizione",KEEN),("Open GTA 6 Map · posizioni, CC BY 4.0",DATA),
@@ -100,15 +70,12 @@ def scuttle(base):
           link(CROWNED+"13s","Verifica del posto nel gioco (0:13)")+'</li></ul><p>'+
           internal(base,"trofei/trofeo-20-esca-preparata/","La prima vittoria vale il trofeo Esca preparata")+
           ', non il garage. Scuttlebutt è un premio: non conta tra gli otto acquisti di Posto riservato.</p></section>')
-    return _article(base,SCUTTLE_TITLE,"Il garage è gratuito, ma l’auto si ritira altrove. Vinci le sfide di Cal con Jason, passa da Joey e segui il messaggio che arriva dopo il ritiro.",
-        (("Personaggio","Jason"),("Sblocco","Sfide di Cal, a partire dal Capitolo 1"),("Capienza","1 posto auto"),("Ricompensa","’77 Imponte Blazin’ Phoenix"),("Acquisto","Nessuno")),area,steps,sources,more)
+    return _article(base,SCUTTLE,SCUTTLE_TITLE,"Il garage è gratuito, ma l’auto si ritira altrove. Vinci le sfide di Cal con Jason, passa da Joey e segui il messaggio che arriva dopo il ritiro.",
+        (("Personaggio","Jason"),("Sblocco","Sfide di Cal, a partire dal Capitolo 1"),("Capienza","1 posto auto"),("Ricompensa","’77 Imponte Blazin’ Phoenix"),("Acquisto","Nessuno")),steps,sources,more)
 
 
 def mcclane(base):
     from garage_guides_v1 import GARAGES
-    area=orientation("McClane Garage", "garage-021", "Hamlet est · Palmetto Avenue",
-        "Usa Big Shots come riferimento. Guardando l’ingresso del negozio dalla strada, prendi il vicolo sulla sinistra e cerca la serranda in fondo.",
-        (438.71875,619.15625), (("Big Shots",439.8,618.3,"right"),), 51, (264,185))
     sources=[("VICE · posizione fotografata e recupero dopo il finale",VICE),
              ("Hold To Reset · vicolo, ritiro e garage di proprietà",HTR),
              ("KeenGamer · garage ricevuto al recupero del veicolo",KEEN),
@@ -131,8 +98,8 @@ def mcclane(base):
         'Le fonti non documentano tutte le combinazioni di edizione e finale.</p><p>'+
         link(CROWNED+"832s","Guarda la scheda del posto nel video di CROWNED (13:52)")+' · '+
         link(VICE,"Vedi la mappa e le foto originali di VICE")+'</p></section>')
-    return _article(base,MCCLANE_TITLE,"Il percorso documentato passa dal gioco libero dopo il finale. Cerca il vicolo a sinistra di Big Shots, recupera il pickup con Jason e verifica che compaia anche il posto auto.",
-        (("Personaggio consigliato","Jason"),("Quando","Dopo il Capitolo 5"),("Capienza documentata","1 posto auto"),("Ricompensa","’70 Vapid Ganado, se disponibile"),("Acquisto","Nessuno")),area,steps,sources,more,spoiler)
+    return _article(base,MCCLANE,MCCLANE_TITLE,"Il percorso documentato passa dal gioco libero dopo il finale. Cerca il vicolo a sinistra di Big Shots, recupera il pickup con Jason e verifica che compaia anche il posto auto.",
+        (("Personaggio consigliato","Jason"),("Quando","Dopo il Capitolo 5"),("Capienza documentata","1 posto auto"),("Ricompensa","’70 Vapid Ganado, se disponibile"),("Acquisto","Nessuno")),steps,sources,more,spoiler)
 
 
 def pages(base):

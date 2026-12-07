@@ -527,19 +527,10 @@ def browser(root=ROOT):
                     assert not any("platform.twitter.com/widgets.js" in url for url in remote),path
                 from garage_orientation_v1 import STOCK_305_PATH
                 assert page.goto(origin+STOCK_305_PATH).status==200
-                focused=page.locator('[data-focused-garage-map="stock-305"]')
-                svg=focused.get_by_role("img")
-                assert svg.is_visible() and svg.get_attribute("viewBox")=="0 0 640 420"
-                assert focused.locator("[data-map-pin]").count()==1
-                assert focused.locator("[data-map-pin]").get_attribute("data-map-pin")=="clothing-001"
-                zoom=focused.get_by_role("button",name="Vicino al negozio")
-                zoom.press("Enter")
-                assert svg.get_attribute("viewBox")=="128 84 384 252"
-                assert zoom.get_attribute("aria-pressed")=="true"
-                area=focused.get_by_role("button",name="Vista zona")
-                area.press("Enter")
-                assert svg.get_attribute("viewBox")=="0 0 640 420"
-                assert area.get_attribute("aria-pressed")=="true"
+                focused=page.locator('[data-editorial-step="3"] [data-open-gta-guide-map="clothing-001"]')
+                assert focused.locator(".ogm-legend").is_visible()
+                assert focused.get_attribute("data-start-zoom")=="2"
+                assert focused.locator('a[href$="?id=clothing-001"]').is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
                 focused.screenshot(path=str(shots/("stock-305-orientation-"+str(width)+".png")))
                 context.close()

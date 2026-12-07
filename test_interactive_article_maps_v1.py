@@ -96,7 +96,7 @@ class EmbedMapTests(unittest.TestCase):
             self.assertIn('non è un pin esatto verificato',body)
         domestic=domestic_body(BASE)
         self.assertIn(VEHICLE_MAP_ARTICLES[DOMESTIC]["source"],domestic)
-        self.assertIn('data-map-pin="garage-018"',domestic)
+        self.assertIn('data-open-gta-guide-map="garage-018"',domestic)
         self.assertNotIn('data-vi-map ',domestic)
         self.assertNotIn('<iframe',domestic)
         with self.assertRaises(KeyError):
@@ -194,7 +194,9 @@ class EmbedMapTests(unittest.TestCase):
             self.assertIn("mappa-interattiva",html)
         for path in LOCAL_GARAGE_ARTICLES:
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")
-            self.assertEqual(html.count("data-map-pin="),1,path)
+            self.assertEqual(html.count("data-open-gta-guide-map="),3 if path.endswith("/thompson-court/") else 1,path)
+            self.assertIn("open-gta-guide-map.js?v=",html)
+            self.assertNotIn("data-map-pin=",html)
             self.assertNotIn("data-vi-map ",html)
             self.assertNotIn("<iframe src=",html)
         south=(ROOT/"garage-gratuiti/southside-storage/index.html").read_text(encoding="utf-8")

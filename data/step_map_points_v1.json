@@ -1,0 +1,775 @@
+{
+  "schema": "gta6-reviewed-step-map-points-v1",
+  "revision": "912310a6f6d29a2c3e7480da03c0372f0767b1e3",
+  "routes": {
+    "articoli/wyman-transgressor/": [
+      {
+        "step": 1,
+        "id": "wyman-car-003",
+        "match": "Dirt Merchants",
+        "name": "Retro di Dirt Merchants",
+        "x": 311.0625,
+        "y": 427.446875,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 2,
+        "id": "wyman-car-001",
+        "match": "Sarena’s Bargain Store",
+        "name": "Campo di roulotte a nord di Sarena’s",
+        "x": 308.55625,
+        "y": 394.4625,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 3,
+        "id": "wyman-car-002",
+        "match": "Kolt & Associates",
+        "name": "Garage dietro la casa col girasole",
+        "x": 311.1875,
+        "y": 375.934375,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      }
+    ],
+    "articoli/wyman-riata/": [
+      {
+        "step": 1,
+        "id": "wyman-car-004",
+        "match": "Key Lento Mini Mart",
+        "name": "Relitto sulla strada a nord di Key Lento",
+        "x": 424.709375,
+        "y": 705.825,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 2,
+        "id": "wyman-car-005",
+        "match": "Southwind",
+        "name": "Relitto vicino alla costa di Southwind",
+        "x": 315.896875,
+        "y": 712.375,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 3,
+        "id": "wyman-car-006",
+        "match": "Grassrivers Cafe & Deli",
+        "name": "Vecchia stazione di servizio",
+        "x": 431.21875,
+        "y": 653.259375,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      }
+    ],
+    "articoli/wyman-mamba-gt/": [
+      {
+        "step": 1,
+        "id": "wyman-car-007",
+        "match": "prigione",
+        "name": "Fattoria a nord della prigione",
+        "x": 356.5,
+        "y": 436.9375,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 2,
+        "id": "wyman-car-008",
+        "match": "Ambrosia",
+        "name": "Garage nel vicolo presso la Xero",
+        "x": 429.9875,
+        "y": 384.03125,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 3,
+        "id": "wyman-car-010",
+        "match": "Thrillbillies Mud Club",
+        "name": "Pozza accanto alla pista sterrata",
+        "x": 390.928125,
+        "y": 366.3125,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 4,
+        "id": "wyman-car-009",
+        "match": "Bonanza",
+        "name": "Ponte di legno interrotto",
+        "x": 405.371875,
+        "y": 251.125,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      }
+    ],
+    "articoli/wyman-kit-car/": [
+      {
+        "step": 1,
+        "id": "wyman-car-011",
+        "match": "Willie’s Service Center",
+        "name": "Willie’s Service Center",
+        "x": 467.55,
+        "y": 529.24375,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 2,
+        "id": "wyman-car-012",
+        "match": "Casanova Island",
+        "name": "Casa a nord di Casanova Island",
+        "x": 538.25,
+        "y": 468.778125,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 3,
+        "id": "wyman-car-014",
+        "match": "Donnie’s Auto Repair",
+        "name": "Vicolo dietro Donnie’s Auto Repair",
+        "x": 357.171875,
+        "y": 619.40625,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 4,
+        "id": "wyman-car-015",
+        "match": "Capri",
+        "name": "Garage della casa a nord-ovest di Capri",
+        "x": 279.721875,
+        "y": 493.31875,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      },
+      {
+        "step": 5,
+        "id": "wyman-car-013",
+        "match": "Wild Hog Point",
+        "name": "Container a Wild Hog Point",
+        "x": 269.721875,
+        "y": 413.01875,
+        "icon": "wreck",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/"
+      }
+    ],
+    "articoli/squalo-ultimate-washington-beach/": [
+      {
+        "step": 2,
+        "id": "marina-002",
+        "match": "raggiungi la riva",
+        "name": "Marina di Washington Beach",
+        "x": 565.3,
+        "y": 453,
+        "icon": "dock",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "note": "Il pin indica il pontile, non il punto esatto del motoscafo."
+      }
+    ],
+    "articoli/ultimate-officine-rideout-one-eyed-willie/": [
+      {
+        "step": 2,
+        "id": "vehicle-mod-shop-001",
+        "match": "Rideout Customs",
+        "name": "Rideout Customs",
+        "x": 484.9,
+        "y": 481.9,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
+      },
+      {
+        "step": 3,
+        "id": "vehicle-mod-shop-015",
+        "match": "One-Eyed Willie’s",
+        "name": "One-Eyed Willie’s",
+        "x": 454.3,
+        "y": 335.2,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
+      }
+    ],
+    "articoli/stock-305-negozio-ultimate/": [
+      {
+        "step": 3,
+        "id": "clothing-001",
+        "match": "Cerca Stock 305",
+        "name": "Stock 305",
+        "x": 501.5,
+        "y": 456.8,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "anchor": "stock-305-orientation-title",
+        "note": "A Stockyard cerca l’insegna STOCK 305, subito a nord del garage di NE 15th Street."
+      }
+    ],
+    "articoli/ultimate-sara-electric-fang/": [
+      {
+        "step": 1,
+        "id": "haircut-001",
+        "match": "Sara’s Unisex Salon",
+        "name": "Sara’s Unisex Salon",
+        "x": 431.9,
+        "y": 618.3,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "anchor": "saras-unisex-salon-orientation-title",
+        "note": "A Hamlet, cerca il salone nel filtro Style → Hair & Beauty."
+      },
+      {
+        "step": 3,
+        "id": "tattoo-001",
+        "match": "Electric Fang",
+        "name": "Electric Fang",
+        "x": 500.2,
+        "y": 454.5,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/",
+        "anchor": "electric-fang-orientation-title",
+        "note": "In Stockyard, il tatuatore è a nord-ovest di Stock 305."
+      }
+    ],
+    "articoli/gta-vi-ultimate-edition-auto-garage/": [
+      {
+        "step": 1,
+        "id": "safehouse-001",
+        "match": "A casa di Jason",
+        "name": "Casa di Jason",
+        "x": 438.4,
+        "y": 684.9,
+        "icon": "home",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
+      },
+      {
+        "step": 2,
+        "id": "vehicle-mod-shop-006",
+        "match": "Da Joey",
+        "name": "Coastal Auto Care",
+        "x": 415.6,
+        "y": 718.6,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
+      }
+    ],
+    "articoli/the-final-flush-resistenza/": [
+      {
+        "step": 3,
+        "id": "food-and-drink-018",
+        "match": "Vai al ristorante",
+        "name": "Frank’s Waffles a Tequesta",
+        "x": 474.3,
+        "y": 550.4,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/"
+      }
+    ],
+    "articoli/kyle-mckittrick-fragola/": [
+      {
+        "step": 1,
+        "id": "safehouse-003",
+        "match": "Starlet Motel",
+        "name": "Starlet Motel",
+        "x": 344.7,
+        "y": 403.8,
+        "icon": "home",
+        "precision": "place",
+        "source": "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough",
+        "note": "Cerca il volantino davanti alla reception; il pin indica il motel."
+      },
+      {
+        "step": 2,
+        "id": "random-event-105",
+        "match": "Completa il lavoro in aereo",
+        "name": "Pista di McKittrick Farm",
+        "x": 385.75,
+        "y": 385.09375,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.pushsquare.com/guides/gta-6-check-out-mckittrick-farm-kyle-walkthrough"
+      }
+    ],
+    "articoli/mushroom-trip-lago-tallaloko/": [
+      {
+        "step": 1,
+        "id": "random-event-174",
+        "match": "Trova il campo",
+        "name": "Campo sulla sponda sud-est del lago Tallaloko",
+        "x": 352.09375,
+        "y": 622.625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.gtaboss.gg/gta-6/guides/gta-6-mushroom-trip",
+        "note": "Nel campo cerca i tre container; il pin non indica il banco al loro interno."
+      }
+    ],
+    "articoli/mill-station-radar-base/": [
+      {
+        "step": 1,
+        "id": "gang-operation-041",
+        "match": "Segui la strada verso nord",
+        "name": "Mill Station Radar Base",
+        "x": 357.4,
+        "y": 591.6,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations",
+        "note": "Il pin indica il complesso, non la scala o la botola."
+      }
+    ],
+    "articoli/president-russo-project-rumba/": [
+      {
+        "step": 1,
+        "id": "easter-egg-149",
+        "match": "Dal memoriale a Little Cuba",
+        "name": "Appartamento di Jose a Little Cuba",
+        "x": 475.65625,
+        "y": 518.875,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/",
+        "note": "Questo è l’appartamento, seconda tappa del passaggio dopo il memoriale."
+      },
+      {
+        "step": 2,
+        "id": "easter-egg-151",
+        "match": "Sharktooth Island",
+        "name": "Bunker di Sharktooth Island",
+        "x": 516.1875,
+        "y": 346.15625,
+        "icon": "place",
+        "precision": "exact",
+        "source": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/"
+      }
+    ],
+    "articoli/quest-alieni-ufo/": [
+      {
+        "step": 1,
+        "id": "safehouse-003",
+        "match": "Starlet Motel",
+        "name": "Starlet Motel",
+        "x": 344.7,
+        "y": 403.8,
+        "icon": "home",
+        "precision": "place",
+        "source": "https://www.pushsquare.com/guides/gta-6-ufo-walkthrough",
+        "note": "Punto di partenza per orientarti. Il pin è il motel, non il luogo esatto dell’incontro."
+      }
+    ],
+    "garage-gratuiti/domestic-timbers/": [
+      {
+        "step": 6,
+        "id": "garage-018",
+        "match": "Collect the Tempesta",
+        "name": "Domestic Timbers",
+        "x": 455.265625,
+        "y": 498.190625,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.gtabase.com/gta-6/properties/domestic-timbers",
+        "anchor": "domestic-timbers-orientation-title",
+        "note": "A Balsero, segui il segnaposto della missione a sud-est del lago."
+      }
+    ],
+    "garage-gratuiti/garage-storia/port-gellhorn/": [
+      {
+        "step": 2,
+        "id": "garage-010",
+        "match": "Controlla il nuovo garage",
+        "name": "Port Gellhorn Station Garage",
+        "x": 304.9,
+        "y": 397.8,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "anchor": "port-gellhorn-orientation-title"
+      }
+    ],
+    "garage-gratuiti/garage-storia/thompson-court/": [
+      {
+        "step": 1,
+        "id": "safehouse-004",
+        "match": "Inizia al Y Hotel",
+        "name": "The Y Hotel",
+        "x": 573.2,
+        "y": 462.3,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.gtabase.com/gta-6/missions/company-cars",
+        "note": "Raggiungi la hall e parla con Santino. Il pin indica l’hotel, non la camera privata."
+      },
+      {
+        "step": 2,
+        "id": "car-dealership-001",
+        "match": "Status Auto Imports",
+        "name": "Status Auto Imports",
+        "x": 494.8125,
+        "y": 466.625,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.gtabase.com/gta-6/missions/company-cars",
+        "note": "È la concessionaria dove scegli le due auto. Puoi usare il servizio auto dell’hotel."
+      },
+      {
+        "step": 3,
+        "id": "garage-011",
+        "match": "Segui il segnaposto",
+        "name": "Thompson Court Garage",
+        "x": 564.1,
+        "y": 498.2,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "anchor": "thompson-court-map-title",
+        "note": "Indica il garage: per la serranda segui il segnaposto del messaggio di Valentina."
+      }
+    ],
+    "garage-gratuiti/garage-storia/ne-15th-street/": [
+      {
+        "step": 2,
+        "id": "garage-012",
+        "match": "Controlla il nuovo garage",
+        "name": "NE 15th Street Garage",
+        "x": 501.5,
+        "y": 458.6,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "anchor": "ne-15th-street-orientation-title"
+      }
+    ],
+    "garage-gratuiti/garage-storia/pegassi-residences/": [
+      {
+        "step": 2,
+        "id": "garage-013",
+        "match": "Controlla il nuovo garage",
+        "name": "Pegassi Residences Garage",
+        "x": 512.1,
+        "y": 543.3,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-garage-locations/",
+        "anchor": "pegassi-residences-orientation-title"
+      }
+    ],
+    "articoli/store-n-bolt-garage-extra/": [
+      {
+        "step": 3,
+        "id": "garage-009",
+        "match": "Compra e controlla",
+        "name": "Store n’ Bolt",
+        "x": 420.9,
+        "y": 380.2,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://leonidamotorclub.com/gta-6/cars/how-to-get-more-garages/",
+        "anchor": "mappa",
+        "note": "Per usarlo, cerca l’insegna sopra le serrande di Ambrosia nord."
+      }
+    ],
+    "articoli/scuttlebutt-drive-garage-extra/": [
+      {
+        "step": 2,
+        "id": "vehicle-mod-shop-006",
+        "match": "Ritira l’auto da Joey",
+        "name": "Coastal Auto Care",
+        "x": 415.6,
+        "y": 718.6,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://leonidamotorclub.com/gta-6/cars/blazin-phoenix/"
+      },
+      {
+        "step": 3,
+        "id": "garage-015",
+        "match": "raggiungi Scuttlebutt Drive",
+        "name": "Scuttlebutt Drive",
+        "x": 436.4375,
+        "y": 693.625,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.youtube.com/watch?v=4Sq6mZ-_zPI&t=13s",
+        "anchor": "mappa",
+        "note": "Il deposito è dietro al noleggio kayak, non all’officina di Joey."
+      }
+    ],
+    "articoli/mcclane-garage-extra/": [
+      {
+        "step": 2,
+        "id": "garage-021",
+        "match": "serranda accanto a Big Shots",
+        "name": "McClane Garage",
+        "x": 438.71875,
+        "y": 619.15625,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://www.vice.com/en/article/gta-6-jasons-vapid-ganado-after-chapter-1/",
+        "anchor": "mappa",
+        "note": "Indica il garage. Per la serranda, imbocca il vicolo a sinistra di Big Shots."
+      }
+    ],
+    "guide-e-tutorial/soldi-facili-capitolo-1/": [
+      {
+        "step": 1,
+        "id": "liquor-store-002",
+        "match": "Three Sheets Liquor",
+        "name": "Three Sheets Liquor",
+        "x": 434.6,
+        "y": 698.7,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://insider-gaming.com/gta-6-early-game-locations-make-money/",
+        "note": "Il pin indica il negozio, non il generatore o il nascondiglio."
+      },
+      {
+        "step": 2,
+        "id": "gang-operation-003",
+        "match": "Manatee Motel",
+        "name": "Manatee Motel",
+        "x": 417.9,
+        "y": 640.7,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://insider-gaming.com/gta-6-early-game-locations-make-money/",
+        "note": "Il pin indica il motel, non il punto in cui compare il bottino."
+      }
+    ],
+    "guide-e-tutorial/soldi-2500-three-sheets-liquor/": [
+      {
+        "step": 1,
+        "id": "liquor-store-002",
+        "match": "Three Sheets Liquor",
+        "name": "Three Sheets Liquor",
+        "x": 434.6,
+        "y": 698.7,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://insider-gaming.com/how-to-complete-strange-noises-in-gta-6-shirley-house-liquor-store-location-guide/",
+        "note": "Torna nello stesso negozio quando parte Strange Noises. Il pin è il negozio, non il nascondiglio."
+      }
+    ],
+    "guide-e-tutorial/meditazione-capitolo-1/": [
+      {
+        "step": 1,
+        "id": "safehouse-001",
+        "match": "casa di Jason",
+        "name": "Casa di Jason a Key Lento",
+        "x": 438.4,
+        "y": 684.9,
+        "icon": "home",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+        "note": "Il pin indica la casa. In gioco parla con Lucia in cucina."
+      },
+      {
+        "step": 6,
+        "id": "meditation-010",
+        "match": "Ascent Mountain",
+        "name": "Meditazione in vetta a Mount Kalaga",
+        "x": 405.71875,
+        "y": 314.1875,
+        "icon": "place",
+        "precision": "exact",
+        "source": "https://www.powerpyx.com/gta-6-all-meditation-spot-locations/",
+        "note": "Il punto finale compare nel gioco solo dopo gli altri luoghi di meditazione."
+      }
+    ],
+    "guide-e-tutorial/poligoni-concentrazione/": [
+      {
+        "step": 4,
+        "id": "shooting-range-002",
+        "match": "Market Range",
+        "name": "Market Range a Rodgers Ranch",
+        "x": 324.6,
+        "y": 369.5,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://allthings.how/gta-6-griffin-shooting-range-rodgers-ranch-location/",
+        "note": "Nel complesso cerca il cartello «COLD RANGE BEHIND RED LINE»."
+      }
+    ],
+    "articoli/sfida-iguane-port-gellhorn/": [
+      {
+        "step": 1,
+        "id": "random-event-062",
+        "match": "cantiere stradale",
+        "name": "Zona della sfida delle iguane",
+        "x": 323.6875,
+        "y": 393.65625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.dexerto.com/wikis/gta-6/npc-encounters/animal-encounters/iguana-shooting-contest/",
+        "note": "Il pin indica il luogo documentato, non garantisce che l’incontro sia attivo."
+      }
+    ],
+    "salvare-auto/": [
+      {
+        "step": 1,
+        "id": "fence-007",
+        "match": "Watkins Auto Parts",
+        "name": "Watkins Auto Parts · Moses",
+        "x": 310.6,
+        "y": 409.4,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-moses-take-a-vehicle-to-moses-walkthrough/",
+        "note": "Il pin indica l’officina di Moses. Nel gioco segui il marcatore MW dopo Girl’s Trip."
+      }
+    ],
+    "veicoli/declasse-applesauce-bobcat/": [
+      {
+        "step": 1,
+        "id": "standout-vehicle-294",
+        "match": "Red Apple Orchard",
+        "name": "Garage di Red Apple Orchard",
+        "x": 328.15625,
+        "y": 348.3125,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.gtabase.com/gta-6/vehicles/applesauce-bobcat",
+        "note": "Cerca la serranda bianca: il pin non indica il tastierino."
+      }
+    ],
+    "veicoli/invetero-spiderweb-coquette/": [
+      {
+        "step": 1,
+        "id": "standout-vehicle-107",
+        "match": "Dolphin Drive",
+        "name": "Casa della festa su Dolphin Drive",
+        "x": 453.59375,
+        "y": 678.875,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gta6.house/guides/gta-6-spiderweb-coquette-garage-code",
+        "note": "Cerca la cassetta postale a forma di foca. Il pin indica la casa, non il tastierino."
+      }
+    ],
+    "veicoli/vapid-rocket-slamvan/": [
+      {
+        "step": 1,
+        "id": "standout-vehicle-282",
+        "match": "porticciolo di Watson Bay",
+        "name": "Porticciolo di Watson Bay",
+        "x": 368.878125,
+        "y": 612.78125,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://getvicekeys.com/guides/gta-6-rocket-slamvan-watson-bay-marina",
+        "note": "Cerca l’officina con l’insegna Rollock Outboards; il pin non garantisce la presenza del pickup."
+      }
+    ],
+    "veicoli/annis-drifter-elegy/": [
+      {
+        "step": 2,
+        "id": "standout-vehicle-116",
+        "match": "Qwick-Fix",
+        "name": "Qwick-Fix al Gellhorn International Raceway",
+        "x": 301.375,
+        "y": 433.90625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gta6-japan.com/en/guides/annis-drifter-elegy-gellhorn-raceway/",
+        "note": "Il pin ti porta all’officina, non alla porta pedonale."
+      }
+    ],
+    "veicoli/maibatsu-penumbra-ff-verde/": [
+      {
+        "step": 2,
+        "id": "standout-vehicle-086",
+        "match": "villa bianca",
+        "name": "Villa bianca a Vespucci Island",
+        "x": 529.5,
+        "y": 472,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.gtabites.com/guides/gta-6-paul-walker-fast-furious-car",
+        "note": "Cerca la villa sul lato nord della strada principale. Il pin indica l’edificio."
+      }
+    ],
+    "veicoli/moses-sultan/": [
+      {
+        "step": 3,
+        "id": "standout-vehicle-200",
+        "match": "piccolo garage",
+        "name": "Garage accanto all’officina di Moses",
+        "x": 310.971875,
+        "y": 409.625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-collect-moses-gift-walkthrough/",
+        "note": "Segui il messaggio di Moses dopo le consegne. Il pin indica il garage, non un’auto sempre presente."
+      }
+    ],
+    "veicoli/karin-futo/": [
+      {
+        "step": 1,
+        "id": "vehicle-request-003",
+        "match": "moli a sud di Draper Island",
+        "name": "Moli a sud di Draper Island",
+        "x": 272.3,
+        "y": 365.8,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+        "note": "Il pin serve a raggiungere la zona della richiesta. Segui il marcatore nel gioco."
+      }
+    ],
+    "veicoli/annis-hellion/": [
+      {
+        "step": 1,
+        "id": "vehicle-request-009",
+        "match": "Orchard Avenue",
+        "name": "Orchard Avenue nella zona sud di Port Gellhorn",
+        "x": 308.8,
+        "y": 422.9,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/",
+        "note": "Il pin indica dove cercare durante la richiesta; segui il marcatore nel gioco."
+      }
+    ],
+    "veicoli/pfister-vanessas-growler/": [
+      {
+        "step": 1,
+        "id": "safehouse-002",
+        "match": "Nell’appartamento del capitolo 3",
+        "name": "Bayside Apartments",
+        "x": 497.2,
+        "y": 473.9,
+        "icon": "home",
+        "precision": "place",
+        "source": "https://www.gtaboom.com/gta-6-vanessas-garage-and-pink-growler-7339/",
+        "note": "Il pin indica il complesso. Il laptop è dentro l’appartamento del Capitolo 3, non all’ingresso."
+      }
+    ]
+  }
+}

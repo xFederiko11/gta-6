@@ -132,7 +132,7 @@ class EditorialTests(unittest.TestCase):
                 self.assertEqual(article.count('<h1'),1)
                 self.assertRegex(article,r'<link rel="canonical" href="[^"]*'+re.escape(path)+r'"')
                 procedure=article.split('id="procedura"',1)[1].split('</section>',1)[0]
-                self.assertEqual(procedure.count('<li><h3>'),len(row['steps']))
+                self.assertEqual(procedure.count('data-boost-step='),len(row['steps']))
                 self.assertIn('<details><summary>',procedure)
                 from html import escape
                 for field in ('who','recipient','repeat'):
