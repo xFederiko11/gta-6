@@ -38,7 +38,7 @@ def render():
         'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
         '<circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>'
         '<circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'
-        '<span>Centra obiettivo</span></button>'
+        '<span>Centra</span></button>'
         '</div>'
         '<div class="ogm-controls" data-ogm-controls inert aria-label="Controlli della mappa">'
         '<button type="button" data-ogm-action="out" aria-label="Riduci lo zoom">−</button>'

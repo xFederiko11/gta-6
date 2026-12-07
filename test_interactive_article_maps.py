@@ -169,7 +169,7 @@ class NativeMapTests(TestCase):
         self.assertIn("Il nostro segnaposto indica il cortile, non il tastierino.",html)
         self.assertIn('href="#passo-garage-del-rio"',html)
         self.assertIn("CC BY 4.0",html)
-        self.assertIn("Centra obiettivo",html)
+        self.assertIn("Centra",html)
         self.assertEqual(int(section["data-start-zoom"]),5)
         self.assertEqual([(p["id"],p["x"],p["y"]) for p in json.loads(section["data-landmarks"])],
                          [("tattoo-008",479.3,468.4),("clothing-068",480.4,467.3)])
@@ -378,7 +378,7 @@ def browser():
                 # A wider initial view than the previous zoom 6 leaves two steps to street detail.
                 minus.click()
                 assert landmarks.count()==0
-                stage.get_by_role("button",name="Centra obiettivo").click()
+                stage.get_by_role("button",name="Centra",exact=True).click()
                 assert landmarks.count()==2
                 plus.click()
                 assert not plus.is_disabled()
@@ -395,7 +395,7 @@ def browser():
                     const map=document.querySelector('[data-ogm-canvas]').getBoundingClientRect();
                     return Math.abs(pin.x+22-map.x-map.width/2)>20;
                 }""")
-                recenter=stage.get_by_role("button",name="Centra obiettivo")
+                recenter=stage.get_by_role("button",name="Centra",exact=True)
                 assert recenter.is_visible()
                 hit=recenter.bounding_box()
                 assert hit["height"]>=44 and hit["width"]>=44
@@ -440,7 +440,7 @@ def browser():
                 after=position()
                 assert all(abs(a-b)<=1 for a,b in zip(before,after)), (width,"tiles",before,after)
                 assert page.locator("[data-ogm-controls] button").last.is_enabled()
-                assert page.get_by_role("button",name="Centra obiettivo").is_visible()
+                assert page.get_by_role("button",name="Centra",exact=True).is_visible()
                 print("OPEN_GTA_DEL_RIO_STEP_STABLE",width,before,after,flush=True)
                 ctx.close()
             ctx,page=prepared(390)

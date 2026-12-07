@@ -75,7 +75,7 @@ il cortile di garage-016 (481.4375, 468.875), non la serranda o il tastierino.
 Aggiungiamo solo due icone più discrete: Twa Ponya Tattoo (tattoo-008) e
 Aline’s Thrift Store (clothing-068), i riferimenti del passaggio 4. Le coordinate
 vengono dalla revisione indicata, nello spazio CRS.Simple (latitudine = -y).
-All’apertura e con «Centra obiettivo» si vede il quartiere prima del dettaglio.
+All’apertura e con «Centra» si vede il quartiere prima del dettaglio.
 Con poca scala le icone secondarie spariscono invece di sovrapporsi. Su touch
 si avvicina con due dita o +/−; con un mouse la rotellina parte dopo un clic e
 smette di catturare lo scorrimento uscendo dalla mappa. Le istruzioni e il link
