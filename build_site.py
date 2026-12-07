@@ -118,6 +118,11 @@ def layout(title, desc, path, body, section=None, image=None, robots="index,foll
         from interactive_article_maps_v1 import native_assets
         map_css,map_script=native_assets(url)
         extra_styles+=map_css
+    if 'data-open-gta-guide-map="' in body:
+        from open_gta_guide_map import asset_tags as open_gta_asset_tags
+        map_css,guide_map_script=open_gta_asset_tags(url)
+        extra_styles+=map_css
+        map_script+=guide_map_script
     meta=news_meta(title,desc,canonical,image,robots=robots,structured=structured,modified=modified)
     info=page_meta(canonical,path)
     return (f'<!doctype html><html lang="it"><head>{meta}{extra_styles}</head><body>'

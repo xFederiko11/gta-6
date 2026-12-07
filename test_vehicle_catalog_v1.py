@@ -64,8 +64,8 @@ class VehicleCatalogTests(unittest.TestCase):
         self.assertEqual(body.count("https://alcasthq.com/"),1)
         self.assertIn('https://www.youtube.com/watch?v=4Sq6mZ-_zPI&amp;t=628s',end)
         self.assertNotIn("prima di tentare il furto",body)
-        self.assertEqual(body.count("<img "),1)
-        self.assertIn("data-vim-native-preview-img",body)
+        self.assertNotIn("<img ",body)
+        self.assertIn('data-open-gta-guide-map="garage-016"',body)
         self.assertNotIn("<iframe",body)
         other=next(x for x in ITEMS if x["slug"]=="pfister-growler")
         self.assertNotIn("4Sq6mZ-_zPI",article_body(other,BASE,ITEMS))
@@ -158,11 +158,9 @@ class VehicleCatalogTests(unittest.TestCase):
                 self.assertIn(car["additional_source"],html.replace("&amp;","&"))
                 self.assertIn("Controllo finale",html)
                 self.assertIn(BASE+"salvare-auto/",html)
-                if car["slug"]=="pfister-vanessas-growler":
-                    self.assertEqual(html.count("<img "),1)
-                    self.assertIn("data-vim-native-preview-img",html)
-                else:
-                    self.assertNotIn("<img ",html)
+                self.assertNotIn("<img ",html)
+                self.assertEqual('data-open-gta-guide-map="garage-016"' in html,
+                                 car["slug"]=="pfister-vanessas-growler")
                 self.assertNotIn("<iframe",html)
                 if car.get("video_url"):
                     self.assertIn('data-vc-load-video',html)
@@ -186,11 +184,9 @@ class VehicleCatalogTests(unittest.TestCase):
             self.assertIn("non verificata da noi direttamente",html)
             self.assertIn("diritti di riutilizzo da documentare",html)
             self.assertNotIn("intent/tweet",html)
-            if car["slug"]=="pfister-vanessas-growler":
-                self.assertEqual(html.count("<img "),1)
-                self.assertIn("data-vim-native-preview-img",html)
-            else:
-                self.assertNotIn("<img ",html)
+            self.assertNotIn("<img ",html)
+            self.assertEqual('data-open-gta-guide-map="garage-016"' in html,
+                             car["slug"]=="pfister-vanessas-growler")
 
     def test_new_hidden_cars_map_and_source_distinctions(self):
         for slug,clue in (("invetero-spiderweb-coquette","092319"),("declasse-applesauce-bobcat","360782"),("pfister-vanessas-growler","92665"),("maibatsu-penumbra-ff-verde","Vespucci Island")):

@@ -39,7 +39,7 @@ python -m playwright install chromium
 python test_interactive_article_maps.py --browser
 ```
 
-Dopo l'integrazione del redesign, `python build_site.py --production` esegue il build completo in un solo passo. Le dipendenze documentate sono di build/test: nel browser la mappa non contatta servizi esterni.
+Dopo l'integrazione del redesign, `python build_site.py --production` esegue il build completo in un solo passo. Le dipendenze documentate sono di build/test: la mappa dell’atlante non contatta servizi esterni. Solo il pilota Del Rio carica le tessere dall’host del progetto originale.
 
 I test controllano asset condizionali, assenza di 404 locali nel percorso testato, geometria stabile, lettura senza JS, e fallimento gestito del vendor. Non sono un punteggio Lighthouse o una garanzia per tutti i dispositivi.
 
@@ -67,10 +67,15 @@ La normale build non scarica asset e non dipende da Pillow per la nuova mappa.
 
 ### Pilota nella guida: Del Rio Boulevard
 
-L’atlante geografico mostra solo nomi delle tappe, senza perimetri colorati.
-La guida della Growler è l’unica a usare, per questa prova, un ritaglio ad
-alta leggibilità della stessa base. Ha un solo segnaposto per il cortile da
-garage-016; Aline’s e Twa Ponya sono etichette, non altri obiettivi.
-L’ingresso preciso si trova con i riferimenti della guida e il gameplay
-collegato, non da una coordinata attribuita alla serranda o al tastierino.
-Rigenerazione: python tools/render_del_rio_map.py /path/to/gta6-open.
+Nella scheda della Growler, la base carica direttamente le
+[tessere originali documentate](https://github.com/fbritoferreira/gta6#use-the-data)
+di Open GTA 6 Map, senza copie, ritagli o ridisegni. La richiesta non
+scarica le categorie o le icone del progetto: l’unico elemento sovrapposto
+è il nostro segnaposto SVG. Leaflet usa CRS.Simple, con latitudine = -y;
+la coordinata è quella di garage-016 (481.4375, 468.875), riesaminata
+rispetto alla revisione citata e al dato pubblico corrente. È la posizione
+del cortile, non della serranda o del tastierino. Le istruzioni e il link
+al sito originale sono sempre presenti, anche se le tessere non si caricano.
+La mappa non invia il referrer alle richieste delle tessere. Il test CI
+usa una fixture per le richieste esterne; usa OPEN_GTA_LIVE_TILES=1 per provarle
+con immagini originali. Nessun'altra guida cambia.
