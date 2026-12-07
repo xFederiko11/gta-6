@@ -1,6 +1,7 @@
 .ogm-guide{margin:clamp(1.25rem,3vw,2.25rem) 0;padding:clamp(.85rem,2.3vw,1.55rem);border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);border-radius:1.15rem;scroll-margin-top:6rem}
 .ogm-guide h2{margin-block:0 .45rem}
 .ogm-guide [hidden]{display:none}
+.ogm-hint[inert]{visibility:hidden}
 /* Keep the control row in flow before the central tile is ready. */
 .ogm-controls[inert]{visibility:hidden}
 .ogm-stage{position:relative;block-size:clamp(20rem,45vw,32rem);margin-block:.85rem .55rem;border-radius:.9rem;overflow:hidden;isolation:isolate;background:#101c2c;color:#f3f3fa}
@@ -19,3 +20,10 @@
 .ogm-pin svg{display:block;width:44px;height:48px;filter:drop-shadow(0 2px 3px #10131d)}
 .ogm-pin:focus-visible{outline:2px solid white;outline-offset:1px}
 .ogm-credit{font-size:.875rem}
+
+.ogm-landmark{display:grid!important;place-items:center;background:transparent;border:0}
+.ogm-landmark svg{box-sizing:border-box;width:24px;height:24px;padding:3px;border:1px solid #e8ebfa;border-radius:7px;background:#1e2538;color:#f3f3fa;box-shadow:0 1px 5px #10131d}
+.ogm-landmark:focus-visible svg{outline:2px solid #4deeea;outline-offset:2px}
+.ogm-hint{margin-block:.45rem .65rem;font-size:.875rem}
+.ogm-mouse-tip{display:none}
+@media (hover:hover) and (pointer:fine){.ogm-mouse-tip{display:inline}.ogm-touch-tip{display:none}}

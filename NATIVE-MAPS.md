@@ -70,12 +70,16 @@ La normale build non scarica asset e non dipende da Pillow per la nuova mappa.
 Nella scheda della Growler, la base carica direttamente le
 [tessere originali documentate](https://github.com/fbritoferreira/gta6#use-the-data)
 di Open GTA 6 Map, senza copie, ritagli o ridisegni. La richiesta non
-scarica le categorie o le icone del progetto: l’unico elemento sovrapposto
-è il nostro segnaposto SVG. Leaflet usa CRS.Simple, con latitudine = -y;
-la coordinata è quella di garage-016 (481.4375, 468.875), riesaminata
-rispetto alla revisione citata e al dato pubblico corrente. È la posizione
-del cortile, non della serranda o del tastierino. Le istruzioni e il link
-al sito originale sono sempre presenti, anche se le tessere non si caricano.
+scarica le categorie o le icone del progetto. Il nostro SVG azzurro indica
+il cortile di garage-016 (481.4375, 468.875), non la serranda o il tastierino.
+Aggiungiamo solo due icone più discrete: Twa Ponya Tattoo (tattoo-008) e
+Aline’s Thrift Store (clothing-068), i riferimenti del passaggio 4. Le coordinate
+vengono dalla revisione indicata, nello spazio CRS.Simple (latitudine = -y).
+All’apertura e con «Centra» si vede il quartiere prima del dettaglio.
+Con poca scala le icone secondarie spariscono invece di sovrapporsi. Su touch
+si avvicina con due dita o +/−; con un mouse la rotellina parte dopo un clic e
+smette di catturare lo scorrimento uscendo dalla mappa. Le istruzioni e il link
+al sito originale restano disponibili anche se non si caricano le tessere.
 La mappa non invia il referrer alle richieste delle tessere. Il test CI
 usa una fixture per le richieste esterne; usa OPEN_GTA_LIVE_TILES=1 per provarle
 con immagini originali. Nessun'altra guida cambia.
