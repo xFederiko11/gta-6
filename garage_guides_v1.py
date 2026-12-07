@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import json
 from garage_codes_v1 import code_field
-from garage_orientation_v1 import MAPS, render as render_orientation
+from garage_orientation_v1 import MAPS
 from southside_step_maps_v1 import SOUTH_POINTS, render_step as render_southside_step_map
 from open_gta_guide_map import REVIEWED_COORDINATES
 import garage_extra_routes_v1 as garage_extra
@@ -180,12 +180,21 @@ def citation(index, link, label=None):
             (e(label)+' ' if label else '')+'['+str(number)+']</a>')
 
 
-def steps_with_sources(rows,sources):
+def steps_with_sources(rows,sources,*,route="",map_aliases=None,step_links=None):
+    """Put reviewed location cards inside the physical step; no map on menu-only steps."""
+    from step_guide_maps_v1 import render_for
+
     index=source_index(sources)
     result=['<section class="vc-instructions" id="procedura"><h2>Come sbloccarlo: '+str(len(rows))+' passaggi</h2><ol>']
     for n,(title,action,check,source) in enumerate(rows,1):
         source_note=citation(index,source)
-        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span><div><h3>'+e(title)+'</h3><p>'+e(action)+'</p><p><strong>Controllo:</strong> '+e(check)+' '+source_note+'</p></div></li>')
+        card=render_for(route,n,title+" "+action) if route else ""
+        alias=(map_aliases or {}).get(n)
+        alias_attr=' id="'+e(alias)+'"' if alias and card else ""
+        links=(step_links or {}).get(n,"")
+        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span>'
+                      '<div'+alias_attr+'><h3>'+e(title)+'</h3><p>'+e(action)+'</p>'
+                      '<p><strong>Controllo:</strong> '+e(check)+' '+source_note+'</p>'+links+'</div>'+card+'</li>')
     return ''.join(result)+'</ol></section>'
 
 
@@ -233,30 +242,13 @@ def store_body(base):
           'comprato tutto ciò che è in vendita in quel momento. Store n’ Bolt è l’acquisto di Ambrosia da ricontrollare nel Capitolo 3.</p></header>')
     body+=facts([("Zona","Ambrosia nord, Kelly County"),("Tipo","Acquistabile, non gratuito"),("Capienza","1 posto auto"),
                  ("Prezzo","21.000 GTA$ a listino; 16.800 GTA$ con BuckMe Gold"),("Trofeo","Conta per Posto riservato (Little Boxes)")])
-    body+=(
-        '<section class="vc-garage-map" id="mappa" aria-labelledby="store-map-title"><h2 id="store-map-title">Dove andare: Ambrosia nord</h2>'
-        '<p>Cerca l’insegna Store n’ Bolt sopra le serrande. Sulla mappa il deposito è a ovest della centrale di polizia e a nord-ovest di Wyatt Motors. Seleziona la scheda del garage per impostare il percorso.</p>'
-        '<div class="vc-focused-map-view"><svg viewBox="0 0 640 330" role="img" aria-labelledby="store-plot-title store-plot-desc">'
-        '<title id="store-plot-title">Store n’ Bolt a nord-ovest di Wyatt Motors</title>'
-        '<desc id="store-plot-desc">Schema di orientamento: un pin sul garage e due riferimenti, la centrale e Wyatt Motors. Il nord è in alto.</desc>'
-        '<rect width="640" height="330" rx="18" fill="#222b3c"/>'
-        '<path d="M56 100V53M45 67l11-14 11 14" fill="none" stroke="#fff" stroke-width="4"/>'
-        '<g fill="#fff" font-family="system-ui,sans-serif" font-weight="600"><text x="56" y="40" font-size="26" text-anchor="middle">N</text>'
-        '<path d="M195 130L281 76M195 130L461 284" stroke="#a8bacd" fill="none" stroke-width="2" stroke-dasharray="6 8"/>'
-        '<path d="M274 70h14v14h-14zM454 277h14v14h-14z" fill="#a8bacd"/>'
-        '<text x="298" y="68" font-size="27">Centrale di polizia</text>'
-        '<text x="478" y="293" font-size="24">Wyatt Motors</text>'
-        '<g data-map-pin="garage-009" transform="translate(195 130)">'
-        '<path d="M0 0c-8-12-19-24-19-37a19 19 0 0 1 38 0C19-24 8-12 0 0Z" fill="#ff75bd" stroke="#181925" stroke-width="3"/>'
-        '<circle cy="-36" r="6.5" fill="#181925"/></g><text x="134" y="161" font-size="30">Store n’ Bolt</text></g></svg></div>'
-        '<p>'+ref(STORE_PIN,"Apri la mappa interattiva sul garage ↗")+' · '+ref(STORE_VIDEO,"Guarda il punto nel gioco (CROWNED, 11:11) ↗")+'</p>'
-        '<small>Schema di orientamento, non percorso stradale. Dati: '+ref(STORE_DATA,"Open GTA 6 Map (CC BY 4.0)")+
-        '. Le linee collegano i riferimenti in linea d’aria.</small></section>')
+    body+='<p class="vc-check"><a href="#mappa">Vai alla mappa del garage nel passaggio 3 ↓</a></p>'
     body+=steps_with_sources((
         ("Apri l’app immobiliare","Completa Daily Driver per Moses nel Capitolo 2. Quando compare Vice City Real Estate sul telefono di gioco, aprila. Se non trovi subito Store n’ Bolt, non cercare un codice: è un garage da acquistare.","L’app immobiliare è disponibile sul telefono.",GARAGES),
         ("Finisci Dubious Provenance","Nel Capitolo 3 completa la storia di Halifax fino all’ultima parte, non solo il primo incontro al negozio di antiquariato. Poi riapri l’app e cerca la scheda di Ambrosia.","La scheda Store n’ Bolt mostra il prezzo e 1 posto auto.",STORE_TRIGGER),
-        ("Compra e controlla i due risultati","Acquista Store n’ Bolt nell’app. Per usarlo, controlla il posto disponibile e registra separatamente il veicolo che vuoi conservare.","La scheda mostra «Posseduta». Se era l’ultimo degli otto acquisti, scatta «Posto riservato». I garage premio non contano.",GARAGES),
-    ),sources)
+        ("Compra e controlla i due risultati","Acquista Store n’ Bolt nell’app. Per raggiungerlo, cerca l’insegna sopra le serrande di Ambrosia nord: a ovest della centrale di polizia e a nord-ovest di Wyatt Motors. Controlla il posto disponibile e registra separatamente il veicolo che vuoi conservare.","La scheda mostra «Posseduta». Se era l’ultimo degli otto acquisti, scatta «Posto riservato». I garage premio non contano.",GARAGES),
+    ),sources,route=STORE,map_aliases={3:"store-map-title"},step_links={
+        3:"<p>"+citation(source_index(sources),STORE_VIDEO,"Guarda il punto nel gioco (CROWNED, 11:11)")+"</p>"})
     body+='<section id="store-n-bolt-non-compare"><h2>Store n’ Bolt non compare?</h2>'
     body+='<p>Se hai già completato tutte e tre le parti di Dubious Provenance, prova a dormire fino al mattino e riapri Vice City Real Estate. Ha funzionato in alcune partite, non in tutte.</p>'
     body+='<p>Se manca ancora, torna alla serranda in Ambrosia. Solo se vedi il cartello di vendita con il QR, scansionalo con WAiNK: può portarti alla scheda di acquisto. Controlla che la scheda sia Store n’ Bolt, non Wyatt Motors. Senza il cartello, questo tentativo non è disponibile.</p>'
@@ -332,8 +324,8 @@ def domestic_body(base):
         ("PowerPyx · missione Delivery Day",DELIVERY),("PowerPyx · ritiro della Tempesta",COLLECT),
         ("GTABase · scheda e posizione di Domestic Timbers",TEMP_MAP),
         ("Push Square · ritiro e registrazione automatica nella sua prova","https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations")]
-    body+=render_orientation(base,"domestic-timbers")
-    body+='<p class="vc-check">Non vendere la variante speciale per sbaglio. Il trofeo arriva con Delivery Day, non con il ritiro successivo. Nessuna soglia di consegne garantita: segui i messaggi di Randy.</p>'+steps_with_sources(DOMESTIC_STEPS,sources)
+    body+='<p class="vc-check"><a href="#domestic-timbers-orientation-title">Vai alla mappa del garage nel passaggio 6 ↓</a></p>'
+    body+='<p class="vc-check">Non vendere la variante speciale per sbaglio. Il trofeo arriva con Delivery Day, non con il ritiro successivo. Nessuna soglia di consegne garantita: segui i messaggi di Randy.</p>'+steps_with_sources(DOMESTIC_STEPS,sources,route=DOMESTIC,map_aliases={6:"domestic-timbers-orientation"})
     body+='<section><h2>Lista auto e Key Cloner</h2><p>'+internal(base,RANDY,"Posizioni delle auto di Randy e consegne →")+' · '+internal(base,"guide-e-tutorial/key-cloner/","Guida Key Cloner in italiano")+'</p></section>'
     return body+end_with_sources(base,sources)
 def story_body(base):
@@ -383,10 +375,10 @@ def story_detail(base,row):
                     ("PowerPyx · segnaposto viola e rampa",PEGASSI_RAMP),
                     ("Push Square · ingresso, ascensore e parcheggio B1",PEGASSI_B1)]
     result="Compare "+name+" con "+str(spots)+(" posto." if spots==1 else " posti.")
+    step_links={}
     if ident=="thompson-court":
         mission_ref="https://www.gtabase.com/gta-6/missions/company-cars"
         pin_ref="https://allthings.how/gta-6-company-cars-walkthrough/#how-you-know-company-cars-is-complete"
-        map_link="https://fbritoferreira.github.io/gta6/?id=garage-011"
         map_ref="https://github.com/fbritoferreira/gta6"
         capture_ref="https://alcasthq.com/gta-6-garages/#thompson-court-garage"
         walkthrough_ref="https://www.youtube.com/watch?v=jlSCwbYUfpM&t=810s"
@@ -399,56 +391,27 @@ def story_detail(base,row):
                     ("CROWNED · accesso al garage dal vicolo, 11:44",entrance_ref)]
         index=source_index(sources)
         body+='<p class="vc-check"><strong>Sulla mappa:</strong> dopo Company Cars, apri il messaggio di Valentina. Il segnaposto «Thompson Court Garage» indica il garage a Ocean Beach. '+citation(index,pin_ref)+'</p>'
-        body+=('<section class="vc-garage-map" data-focused-garage-map="thompson-court" aria-labelledby="thompson-court-map-title">'
-               '<h2 id="thompson-court-map-title">Dov’è Thompson Court</h2>'
-               '<p><strong>Prima trova Vice Beach:</strong> è la striscia di terra tra la baia e l’Atlantico. '
-               'In Ocean Beach, il garage è all’interno, non sul lungomare: circa a nord-ovest di Ocean Beach Liquor secondo la mappa community. '
-               +citation(index,map_ref)+'</p>'
-               '<div class="vc-focused-map-view">'
-               '<svg id="thompson-court-map" viewBox="0 0 780 520" role="img" aria-labelledby="thompson-map-label thompson-map-desc">'
-               '<title id="thompson-map-label">Thompson Court Garage nella zona di Ocean Beach</title>'
-               '<desc id="thompson-map-desc">A sinistra la baia e i ponti verso Vice Beach; a destra la spiaggia e l’Atlantico. '
-               'L’unico pin indica il garage nell’entroterra di Ocean Beach.</desc>'
-               '<image width="780" height="520" href="'+e(base+'assets/thompson-ocean-beach-context.svg')+'"/>'
-               '<g class="vc-map-geography" aria-hidden="true">'
-               '<text x="284" y="185" text-anchor="middle" class="vc-map-water-label">Baia</text>'
-               '<text x="626" y="216" class="vc-map-water-label">Atlantico</text>'
-               '<text x="437" y="115" text-anchor="middle">Vice Beach</text>'
-               '<text x="455" y="401" text-anchor="middle">Ocean Beach</text>'
-               '<path d="M75 111v-43m-12 15 12-15 12 15" fill="none" stroke="#fff" stroke-width="4"/>'
-               '<text x="75" y="54" text-anchor="middle">N</text></g>'
-               '<g data-map-pin="garage-011" transform="translate(470 310)" aria-hidden="true">'
-               '<circle r="21" fill="#181925" fill-opacity=".52"/>'
-               '<path d="M0 0c-8-12-19-24-19-37a19 19 0 0 1 38 0C19-24 8-12 0 0Z" fill="#ff75bd" stroke="#181925" stroke-width="3"/>'
-               '<circle cy="-36" r="6.5" fill="#181925"/></g></svg>'
-               '</div><p class="vc-map-place"><span aria-hidden="true"></span> Thompson Court Garage</p>'
-               '<div class="vc-map-controls" role="group" aria-label="Vista della mappa di Thompson Court" data-focus-controls hidden>'
-               '<button type="button" data-map-view="area" aria-controls="thompson-court-map" aria-pressed="true">Vista zona</button>'
-               '<button type="button" data-map-view="detail" aria-controls="thompson-court-map" aria-pressed="false">Vicino al garage</button></div>'
-               '<p><strong>Per arrivare:</strong> apri il messaggio di Valentina e imposta il percorso sul pin nel gioco. '
-               'La mappa indica l’isolato, non la serranda esatta. '+citation(index,pin_ref)+'</p>'
-               '<p>'+ref(map_link,"Apri la mappa completa sul sito originale")+' · '+citation(index,capture_ref,"Vedi il segnaposto nel gioco")+' · '+
-               citation(index,entrance_ref,"Vedi l’ingresso nel gioco, 11:44")+'</p>'
-               '<small>Dati di Open GTA 6 Map (fbritoferreira), ritagliati e ridisegnati; '
-               '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. '
-               +citation(index,map_ref)+'</small></section>')
+        body+='<p class="vc-check"><a href="#thompson-court-map-title">Vai alla mappa del garage nel passaggio 3 ↓</a></p>'
+        step_links={3:'<p>'+citation(index,capture_ref,"Vedi il segnaposto nel gioco")+' · '+
+                    citation(index,entrance_ref,"Vedi l’ingresso nel gioco, 11:44")+'</p>'}
+        aliases={3:"thompson-court-map"}
         rows=(
             ("Inizia al Y Hotel","Quando compare l’obiettivo di parlare al concierge nel Capitolo 4, vai nella hall e parla con Santino.","Parte la missione Company Cars.",mission_ref),
             ("Scegli le due auto","Da Status Auto Imports scegli un’auto per Lucia e una per Jason. Poi torna al Y Hotel.","La missione si chiude al ritorno in hotel.",mission_ref),
-            ("Segui il segnaposto del garage","Apri il messaggio di Valentina e segui il pin Thompson Court Garage. Il garage è un premio della missione, non devi acquistarlo.",result,pin_ref),
+            ("Segui il segnaposto del garage","Apri il messaggio di Valentina e segui il pin Thompson Court Garage. In Ocean Beach, il garage è all’interno, non sul lungomare: circa a nord-ovest di Ocean Beach Liquor, tra la baia e l’Atlantico. La mappa indica l’isolato, non la serranda esatta. Il garage è un premio della missione, non devi acquistarlo.",result,pin_ref),
         )
     else:
-        if ident in MAPS:
-            body+=render_orientation(base,ident)
+        aliases={2:ident+"-orientation"}
+        body+='<p class="vc-check"><a href="#'+e(ident)+'-orientation-title">Vai alla mappa del garage nel passaggio 2 ↓</a></p>'
         sources.append(("GTABase · guida allo sblocco dei garage",PROPERTIES))
         index=source_index(sources)
         body+='<p class="vc-check"><strong>Sulla mappa:</strong> a missione conclusa, cerca «'+e(name)+'» tra le proprietà. Per orientarti, confronta la zona con la '+citation(index,map_url,"scheda della posizione")+'.</p>'
         rows=(
             ("Completa la missione","Prosegui la storia fino a "+mission+" nel Capitolo "+chapter+". Completa gli obiettivi indicati dal gioco.","La missione è conclusa.",GARAGES),
-            ("Controlla il nuovo garage","Dopo la missione, controlla le proprietà e i posti disponibili. Non acquistare un secondo garage per questo sblocco.",result,map_url),
+            ("Controlla il nuovo garage","Dopo la missione, controlla le proprietà e i posti disponibili. Non acquistare un secondo garage per questo sblocco. "+MAPS[ident][5],result,map_url),
             ("Conserva i veicoli","Prima di lasciare un’auto speciale, verifica che sia registrata e che esista un posto libero.","Il veicolo risulta registrato e il garage utilizzabile.",PROPERTIES),
         )
-    body+=steps_with_sources(rows,sources)
+    body+=steps_with_sources(rows,sources,route=STORY+ident+"/",map_aliases=aliases,step_links=step_links)
     if ident==PEGASSI:
         body+='<p class="vc-check">I tre posti sono il premio della missione. Questo garage non sostituisce gli otto acquisti del trofeo Little Boxes.</p>'
         body+=pegassi_cheetah(base,sources)

@@ -57,9 +57,10 @@ def render_style_step(base, n):
     return _render(base, slug, entry, label, step_panel=True, related=related)
 
 
-def style_map_source():
+def style_map_source(*, original_tiles=False):
+    base = "tessere originali inalterate" if original_tiles else "ritaglio redazionale"
     return ('<li><a href="'+MAP_DATA+'">Open GTA 6 Map · dati dei segnaposti di Hamlet e Stockyard</a>'
-            ' · CC BY 4.0, ritaglio redazionale. Pin della community, non indirizzi d’ingresso verificati.</li>')
+            ' · CC BY 4.0, '+base+'. Pin della community, non indirizzi d’ingresso verificati.</li>')
 
 
 def _render(base, slug, entry, detail_label, *, step_panel=False, related=""):

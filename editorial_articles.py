@@ -108,11 +108,13 @@ def figure(section, row, url, *, eager=False):
             'Apri originale 4K ↗</a></figcaption></figure>')
 
 
-def field_guide(guide, images, url):
+def field_guide(guide, images, url, *, path=""):
     """Render a practical route without repackaging the original promo media."""
+    from step_guide_maps_v1 import render_for as step_map
+
     ident = escape(guide['id'], quote=True)
     steps = []
-    for step in guide['steps']:
+    for n, step in enumerate(guide['steps'],1):
         pin_url = 'https://fbritoferreira.github.io/gta6/?id=' + step['map_id']
         menu = '<p><strong>'+escape(step['menu'])+'</strong></p>' if step.get('menu') else ''
         photos = []
@@ -128,9 +130,10 @@ def field_guide(guide, images, url):
                 '</figcaption></figure>'
             )
         steps.append(
-            '<li><h3>'+escape(step['title'])+'</h3><p>'+escape(step['text'])+'</p>'+menu+
-            '<p><a href="'+escape(pin_url, quote=True)+'" target="_blank" rel="noopener noreferrer">'+
-            escape(step['map_label'])+' ↗</a></p>'+''.join(photos)+'</li>'
+            f'<li data-field-step="{n}"><h3>'+escape(step['title'])+'</h3><p>'+escape(step['text'])+'</p>'+menu+
+            (step_map(path, n, step['title']) or
+             '<p><a href="'+escape(pin_url, quote=True)+'" target="_blank" rel="noopener noreferrer">'+
+             escape(step['map_label'])+' ↗</a></p>')+''.join(photos)+'</li>'
         )
     return (
         '<section class="ed-section" id="'+ident+'" aria-labelledby="'+ident+'-titolo">'
@@ -191,7 +194,7 @@ def build(write, layout, url, crumbs):
         if 'boost' in article:
             body += boosts.procedure(article)
         if guide:
-            body += field_guide(guide, images, url)
+            body += field_guide(guide, images, url, path=path)
         related=article.get('related', [{'path':'mappe-guide/','label':'Mappe delle guide'},
                                       {'path':'collezionabili/percorsi/','label':'Percorsi collezionabili'}])
         related_html=''.join('<a href="'+url(r['path'])+'">'+escape(r['label'])+' →</a>' for r in related)

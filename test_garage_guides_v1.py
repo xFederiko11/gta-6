@@ -30,7 +30,6 @@ class GarageGuidesTests(unittest.TestCase):
         for path,_,_,body,_ in pages(BASE):
             if path!=SOUTH:
                 self.assertNotIn("data-southside-map-pin",body)
-                self.assertNotIn('class="ogm-legend"',body)
 
     def test_source_only_and_distinct_unlocks(self):
         result={path:body for path,_,_,body,_ in pages(BASE)}
@@ -160,9 +159,17 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn("16.800 GTA$ con BuckMe Gold",lead)
         self.assertIn("Acquistabile, non gratuito",lead)
         self.assertIn("0 proprietà disponibili",lead)
-        self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',lead),["garage-009"])
-        for text in ("Centrale di polizia","Wyatt Motors",STORE_PIN,STORE_VIDEO.replace("&","&amp;")):
-            self.assertIn(text,lead)
+        self.assertNotIn("data-open-gta-guide-map=",lead)
+        third=story.split('<li data-garage-step="3">',1)[1].split('</li>',1)[0]
+        self.assertEqual(re.findall(r'data-open-gta-guide-map="([^"]+)"',third),["garage-009"])
+        self.assertIn('id="mappa"',third)
+        self.assertIn('id="store-map-title"',third)
+        self.assertIn('aria-label="Legenda della mappa"',third)
+        self.assertIn('href="#mappa"',lead)
+        for text in ("centrale di polizia","Wyatt Motors",STORE_PIN):
+            self.assertIn(text,third)
+        self.assertIn(STORE_VIDEO.replace("&","&amp;"),story)
+        self.assertNotIn("data-map-pin=",story)
         self.assertNotIn("<iframe",story)
         self.assertNotIn("<img",story)
         self.assertEqual(story.count('data-garage-step='),3)
@@ -180,10 +187,18 @@ class GarageGuidesTests(unittest.TestCase):
     def test_hidden_routes_distinguish_ownership_and_destinations(self):
         from garage_extra_routes_v1 import SCUTTLE,MCCLANE
         result={path:body for path,_,_,body,_ in pages(BASE)}
-        for path,pin in ((SCUTTLE,"garage-015"),(MCCLANE,"garage-021")):
+        for path,targets in ((SCUTTLE,{2:"vehicle-mod-shop-006",3:"garage-015"}),(MCCLANE,{2:"garage-021"})):
             page=result[path]
-            self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',page),[pin])
+            parts=re.split(r'<li data-garage-step="(\d+)">',page)
+            self.assertNotIn("data-open-gta-guide-map=",parts[0])
             self.assertEqual(page.count('data-garage-step='),3)
+            for n,body in zip(parts[1::2],parts[2::2],strict=True):
+                expected=[targets[int(n)]] if int(n) in targets else []
+                step=body.split('</li>',1)[0]
+                self.assertEqual(re.findall(r'data-open-gta-guide-map="([^"]+)"',step),expected)
+            self.assertEqual(page.count('id="mappa"'),1)
+            self.assertEqual(page.count('id="extra-map-title"'),1)
+            self.assertNotIn("data-map-pin=",page)
             self.assertNotIn("<iframe",page)
             self.assertIn(BASE+path,result[PATH])
         self.assertIn("Coastal Auto Care",result[SCUTTLE])
@@ -193,38 +208,45 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn('<details class="vc-source" id="scelta-finale">',result[MCCLANE])
         self.assertIn("Non è chiaro se l’altra scelta",result[MCCLANE])
 
-    def test_thompson_map_starts_visible_with_only_one_pin(self):
+    def test_thompson_map_stays_inside_the_destination_step(self):
         path=STORY+"thompson-court/"
         rendered=next(body for page,_,_,body,_ in pages(BASE) if page==path)
         top=rendered.split('id="procedura"',1)[0]
+        third=rendered.split('<li data-garage-step="3">',1)[1].split('</li>',1)[0]
         self.assertIn("Ocean Beach, Vice Beach",top)
         self.assertIn("messaggio di Valentina",top)
         self.assertIn("Thompson Court Garage»",top)
-        self.assertIn('data-focused-garage-map="thompson-court"',top)
-        self.assertIn('id="thompson-court-map" viewBox="0 0 780 520"',top)
-        self.assertIn('href="'+BASE+'assets/thompson-ocean-beach-context.svg"',top)
-        self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',top),['garage-011'])
-        self.assertIn('data-focus-controls hidden',top)
-        self.assertIn('data-map-view="area"',top)
-        self.assertIn('Atlantico',top)
-        self.assertIn('Ocean Beach Liquor',top)
-        self.assertIn('translate(470 310)',top)
-        self.assertIn('data-map-view="detail"',top)
-        self.assertIn("CC BY 4.0",top)
-        self.assertIn("non la serranda esatta",top)
-        self.assertIn("ritagliati e ridisegnati",top)
+        self.assertIn('href="#thompson-court-map-title"',top)
+        self.assertNotIn("data-open-gta-guide-map=",top)
+        for anchor in ("thompson-court-map","thompson-court-map-title"):
+            self.assertEqual(rendered.count(f'id="{anchor}"'),1)
+            self.assertIn(f'id="{anchor}"',third)
+        steps = {1:"safehouse-004",2:"car-dealership-001",3:"garage-011"}
+        self.assertEqual(re.findall(r'data-open-gta-guide-map="([^"]+)"',rendered),list(steps.values()))
+        for n,pin in steps.items():
+            step=rendered.split(f'<li data-garage-step="{n}">',1)[1].split('</li>',1)[0]
+            self.assertEqual(re.findall(r'data-open-gta-guide-map="([^"]+)"',step),[pin])
+        self.assertIn('data-open-gta-guide-map="garage-011"',third)
+        self.assertIn('data-map-precision="place"',third)
+        self.assertIn('data-start-zoom="2"',third)
+        self.assertIn("Atlantico",third)
+        self.assertIn("Ocean Beach Liquor",third)
+        self.assertIn("CC BY 4.0",third)
+        self.assertIn("non la serranda esatta",third)
+        self.assertNotIn("data-map-pin=",rendered)
+        self.assertNotIn("thompson-ocean-beach-context.svg",rendered)
         self.assertNotIn("Foto originale",rendered)
         self.assertNotIn('data-vc-code-value',rendered)
         self.assertIn("Status Auto Imports",rendered)
         self.assertIn("Santino",rendered)
         refs=rendered.split('id="fonti"',1)[1]
-        self.assertIn("https://fbritoferreira.github.io/gta6/?id=garage-011",top)
+        self.assertIn("https://fbritoferreira.github.io/gta6/?id=garage-011",third)
         self.assertIn("https://github.com/fbritoferreira/gta6",refs)
-        self.assertEqual(top.count("https://fbritoferreira.github.io"),1)
+        self.assertEqual(third.count("https://fbritoferreira.github.io/gta6/?id="),1)
         self.assertIn("https://alcasthq.com/gta-6-garages/#thompson-court-garage",refs)
         self.assertIn("https://www.gtabase.com/gta-6/missions/company-cars",refs)
         self.assertIn("watch?v=jlSCwbYUfpM&amp;t=810s",refs)
-        self.assertIn("Vedi l’ingresso nel gioco, 11:44",top)
+        self.assertIn("Vedi l’ingresso nel gioco, 11:44",third)
         self.assertIn("watch?v=4Sq6mZ-_zPI&amp;t=704s",refs)
         self.assertNotIn("<iframe",rendered)
         self.assertNotIn("embed=1",rendered)
@@ -240,24 +262,25 @@ class GarageGuidesTests(unittest.TestCase):
             self.assertIn(node.tag.rsplit('}',1)[-1],{'rect','path'})
             self.assertFalse(any('href' in key for key in node.attrib))
 
-    def test_each_new_garage_map_has_one_sourced_pin_and_a_local_asset(self):
-        import xml.etree.ElementTree as ET
+    def test_each_story_garage_map_has_one_destination_and_preserves_old_anchors(self):
         from garage_orientation_v1 import MAPS
-        from build_visual_site import url
         parts={path:body for path,_,_,body,_ in pages(BASE)}
         for slug,(pin,*_) in MAPS.items():
             path=DOMESTIC if slug=="domestic-timbers" else STORY+slug+"/"
             with self.subTest(path=path):
-                source=Path('site/assets/garage-orientation')/(slug+'.svg')
-                self.assertLess(source.stat().st_size,185_000)
-                element=ET.parse(source).getroot()
-                self.assertEqual(element.attrib['viewBox'],'0 0 64 42')
-                self.assertTrue(all(node.tag.rsplit('}',1)[-1] in {'rect','path'} for node in element))
                 page=parts[path]
-                self.assertEqual(re.findall(r'data-map-pin="([^"]+)"',page),[pin])
-                self.assertIn('href="'+url('assets/garage-orientation/'+slug+'.svg')+'"',page)
-                self.assertIn('data-map-view="detail"',page)
-                self.assertIn('non la porta esatta',page)
+                target=6 if path==DOMESTIC else 2
+                step=page.split(f'<li data-garage-step="{target}">',1)[1].split('</li>',1)[0]
+                self.assertEqual(re.findall(r'data-open-gta-guide-map="([^"]+)"',page),[pin])
+                self.assertIn(f'data-open-gta-guide-map="{pin}"',step)
+                self.assertIn('data-map-precision="place"',step)
+                self.assertIn('data-start-zoom="2"',step)
+                for anchor in (slug+"-orientation",slug+"-orientation-title"):
+                    self.assertIn(f'id="{anchor}"',step)
+                    self.assertEqual(page.count(f'id="{anchor}"'),1)
+                self.assertIn('aria-label="Legenda della mappa"',step)
+                self.assertNotIn('assets/garage-orientation/',page)
+                self.assertNotIn('data-map-pin=',page)
                 self.assertNotIn('<iframe',page)
                 self.assertNotIn('data-vi-map ',page)
 
@@ -307,10 +330,10 @@ class Stock305OrientationTests(unittest.TestCase):
         if not path.exists():
             self.skipTest("build not generated")
         html = path.read_text()
-        self.assertIn('data-map-pin="clothing-001"', html)
-        self.assertLess(html.index('data-map-pin="clothing-001"'), html.index('<h2>Passaggi</h2>'))
-        self.assertIn('vehicle-finder-v1.js', html)
-        self.assertIn('vehicle-finder-v1.css', html)
+        self.assertIn('data-open-gta-guide-map="clothing-001"', html)
+        self.assertGreater(html.index('data-open-gta-guide-map="clothing-001"'), html.index('<li data-editorial-step="3">'))
+        self.assertIn('open-gta-guide-map.js?v=', html)
+        self.assertIn('open-gta-guide-map.css?v=', html)
         self.assertIn('class="ed-photo-link"', html)
         self.assertNotIn('clothing-001', (root/"articoli/squalo-ultimate-washington-beach/index.html").read_text())
 
@@ -351,15 +374,15 @@ class UltimateStyleOrientationTests(unittest.TestCase):
         for path,body in zip(paths,(sara,stock),strict=True):
             editorial.verify_page(body,editorial.release_at(path))
             editorial.verify_sitemap((ROOT/'sitemap.xml').read_text(),editorial.release_at(path))
-        self.assertIn('vehicle-finder-v1.js',sara)
-        self.assertIn('vehicle-finder-v1.css',sara)
+        self.assertIn('open-gta-guide-map.js?v=',sara)
+        self.assertIn('open-gta-guide-map.css?v=',sara)
         steps=sara.split('data-style-places>',1)[1].split('</ol>',1)[0].split('</li>')
-        self.assertLess(steps[0].index('data-map-pin="haircut-001"'),steps[0].index('ed-photo-link'))
-        self.assertNotIn('data-map-pin',steps[1])
-        self.assertLess(steps[2].index('data-map-pin="tattoo-001"'),steps[2].index('ed-photo-link'))
+        self.assertLess(steps[0].index('data-open-gta-guide-map="haircut-001"'),steps[0].index('ed-photo-link'))
+        self.assertNotIn('data-open-gta-guide-map',steps[1])
+        self.assertLess(steps[2].index('data-open-gta-guide-map="tattoo-001"'),steps[2].index('ed-photo-link'))
         self.assertIn(BASE+STOCK_305_PATH+'#stock-305-orientation-title',steps[2])
         self.assertIn(BASE+STYLE_PLACES_PATH+'#electric-fang-orientation-title',stock)
-        self.assertEqual(stock.count('data-map-pin='),1)
+        self.assertEqual(stock.count('data-open-gta-guide-map='),1)
         footer=sara.split('class="ed-sources"',1)[1].split('</ul>',1)[0]
         self.assertEqual(footer.count('Open GTA 6 Map'),1)
         self.assertIn('Archivio fotografico Rockstar Games',footer)
