@@ -125,6 +125,17 @@ def _render(base, available, trophy, free, register, store):
         '<section id="nascosti"><h2>Garage EXTRA: nascosti o ricompense opzionali</h2>'
         '<p>Non li compri nell’app. Per Del Rio e Southside conviene leggere le guide mentre sei ancora nel Capitolo 3.</p>'
         '<div class="vc-grid" role="list">'+_rows(base,EXTRAS,"extra",available)+'</div></section>'
+        '<section id="garage-non-si-sblocca"><h2>Se un garage non si sblocca</h2>'
+        '<p><strong>Southside Storage:</strong> cerca 0/5 in Esplorazione prima di fare il giro. Il codice non basta. '
+        +a(base+"garage-gratuiti/southside-storage/#southside-non-si-sblocca","Controlli per post, foto e tastierino")+'.</p>'
+        '<p><strong>Del Rio Boulevard:</strong> nel Capitolo 3, prima di The Cartel Heist, esamina gli indizi, accedi al portatile di Vanessa e salva il messaggio con il codice. '
+        'Se il tastierino non risponde, torna al portatile: conoscere 92665 non basta. Prima di uscire, verifica sia il garage sia il veicolo.</p>'
+        '<p><strong>Domestic Timbers e Scuttlebutt Drive:</strong> fai l’ultimo passaggio, non solo il primo incarico. Per Randy aspetta Collect the Tempesta dopo Delivery Day. '
+        'Per Cal verifica tutti e cinque i record e ritira la Phoenix da Joey prima di cercare il messaggio del garage.</p>'
+        '<p><strong>Store n’ Bolt:</strong> se nell’app mancano posti da comprare, ricontrolla dopo Dubious Provenance. '
+        '<strong>McClane:</strong> torna con Jason dopo il finale e verifica il posto separatamente dalla Ganado.</p>'
+        '<p>Per i quattro garage della storia non serve un post Snapmatic. Controlla la missione indicata, il messaggio e la scheda nella mappa. '
+        'Per i bonus, verifica prima edizione o abbonamento: non sono necessari per il trofeo.</p></section>'
         '<section id="bonus"><h2>Garage inclusi in bonus</h2>'
         '<p>Controlla i contenuti che possiedi già. Nessuno di questi serve per il trofeo.</p>'
         '<div class="vc-grid" role="list">'+''.join(bonuses)+'</div></section>'
@@ -137,6 +148,7 @@ def _render(base, available, trophy, free, register, store):
         external(VIDEO,"CROWNED · video di gameplay e schede dei garage")+'</li><li>'+
         external(APP,"Leonida Motor Club · raffronto fra app, prezzi e sblocchi")+'</li><li>'+
         external(POWER,"PowerPyx · requisiti e ricompense")+'</li><li>'+
+        external("https://rarethief.com/gta-vi-vanessas-pink-growler-and-laptop-password-guide/","Rare Thief · passaggi del portatile di Vanessa")+'</li><li>'+
         external(MAP_DATA,"Open GTA 6 Map · pin (CC BY 4.0)")+
         '. I pin indicano la posizione; le etichette della community non provano proprietà o sblocco.</li><li>'+
         external(ULTIMATE,"Rockstar · Ultimate Edition")+' · '+external(VINTAGE,"Rockstar · Vintage Vice City Pack")+
