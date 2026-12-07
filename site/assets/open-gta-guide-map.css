@@ -2,7 +2,7 @@
 .ogm-guide h2{margin-block:0 .45rem}
 .ogm-guide [hidden]{display:none}
 .ogm-hint[inert]{visibility:hidden}
-/* Keep the control row in flow before the central tile is ready. */
+/* Keep controls out of the interaction until the central tile is ready. */
 .ogm-controls[inert]{visibility:hidden}
 .ogm-stage{position:relative;block-size:clamp(20rem,45vw,32rem);margin-block:.85rem .55rem;border-radius:.9rem;overflow:hidden;isolation:isolate;background:#101c2c;color:#f3f3fa}
 .ogm-canvas{position:absolute;inset:0;background:#101c2c}
@@ -28,3 +28,21 @@
 .ogm-hint{margin-block:.45rem .65rem;font-size:.875rem}
 .ogm-mouse-tip{display:none}
 @media (hover:hover) and (pointer:fine){.ogm-mouse-tip{display:inline}.ogm-touch-tip{display:none}}
+
+.ogm-guide--step{margin:.75rem 0 1rem;padding:clamp(.45rem,1.3vw,.8rem);min-inline-size:0}
+.ogm-guide--step .ogm-stage{block-size:clamp(16rem,42vw,29rem);margin-block:0 .45rem}
+.ogm-guide--step .ogm-center b,.ogm-guide--step .ogm-touch-tip,.ogm-guide--step .ogm-mouse-tip{font-weight:inherit}
+.ogm-guide--step .ogm-center{font-size:.82rem}
+.ogm-legend{display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin-block:.1rem .35rem}
+.ogm-key{display:inline-flex;align-items:center;gap:.28rem;font-size:.81rem;font-weight:600;line-height:1.25}
+.ogm-key svg{box-sizing:content-box;flex:none;padding:2px;border-radius:4px}
+.ogm-key--objective svg{background:#4deeea;color:#10131d}
+.ogm-key--reference svg{background:#1e2538;color:#f3f3fa}
+.ogm-guide--step .ogm-links{gap:.15rem .55rem;margin:0}
+.ogm-guide--step .ogm-links a{padding:.2rem .15rem}
+.ogm-guide--step .ogm-credit{font-size:.78rem}
+.ogm-guide--step .leaflet-popup-content div{margin:0;color:#10131d}
+.southside-map-index{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .8rem;margin-block:.85rem}
+.southside-map-index a{min-block-size:44px;display:inline-flex;align-items:center}
+.vc-instructions li[data-garage-step]>:is(.ogm-guide--step,.southside-step-video){grid-column:1/-1;min-inline-size:0}
+html[data-theme] .vc-article[data-garage-guide] .vc-instructions li[data-garage-step] .ogm-guide--step :is(.ogm-hint,.ogm-step-note,.ogm-links){font-size:.875rem;line-height:1.45}

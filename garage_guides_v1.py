@@ -5,7 +5,8 @@ from urllib.parse import urlsplit
 import json
 from garage_codes_v1 import code_field
 from garage_orientation_v1 import MAPS, render as render_orientation
-from interactive_article_maps_v1 import render as render_interactive_map
+from southside_step_maps_v1 import SOUTH_POINTS, render_step as render_southside_step_map
+from open_gta_guide_map import REVIEWED_COORDINATES
 import garage_extra_routes_v1 as garage_extra
 
 PATH="garage-gratuiti/"
@@ -124,17 +125,6 @@ def _load_media_registry():
 MEDIA_REGISTRY, SOUTH_MEDIA = _load_media_registry()
 
 
-def map_reference(record_id, *, note):
-    row=SOUTH_MEDIA[record_id]
-    return ('<aside class="v-map-reference" data-southside-map-pin="'+e(record_id)+'" aria-label="Riferimento mappa: '+e(row["label"])+'">'
-            '<span aria-hidden="true">⌖</span><div><strong>'+e(row["label"])+'</strong>'
-            '<p>'+e(note)+'</p>'
-            '<a href="'+e(row["source_url"])+'" target="_blank" rel="noopener noreferrer">'
-            'Apri il riferimento sulla mappa community ↗</a>'
-            '<small>Fonte: GTA Town; dati base Open GTA 6 Map (fbritoferreira), CC BY 4.0. Link alla fonte, nessuna mappa o schermata copiata.</small>'
-            '</div></aside>')
-
-
 def video_reference(title,seconds,source):
     video=SOUTH_MEDIA["southside-powerpyx-video"]
     if seconds not in video["timestamps_seconds"].values():
@@ -164,9 +154,14 @@ def steps(rows,video_chapters=None,map_refs=None):
     result=['<section class="vc-instructions" id="procedura"><h2>Come sbloccarlo: '+str(len(rows))+' passaggi</h2><ol>']
     for n,(title,action,check,source) in enumerate(rows,1):
         video=video_reference(title,*video_chapters[n]) if video_chapters and n in video_chapters else ""
-        map_card=map_reference(map_refs[n],note="Pin cartografico del luogo; il punto da cui fotografare è descritto separatamente nel passaggio.") if map_refs and n in map_refs else ""
+        map_card=render_southside_step_map(n,map_refs[n],SOUTH_MEDIA[map_refs[n]]["source_url"]) if map_refs and n in map_refs else ""
         source_card="" if map_refs and n in map_refs else '<p>'+ref(source,"Fonte e dettagli originali ↗")+'</p>'
-        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span><div><h3>'+e(title)+'</h3><p>'+e(action)+'</p><p><strong>Controllo:</strong> '+e(check)+'</p>'+map_card+source_card+video+'</div></li>')
+        instruction='<div><h3>'+e(title)+'</h3><p>'+e(action)+'</p><p><strong>Controllo:</strong> '+e(check)+'</p>'
+        if map_card:
+            content=instruction+'</div>'+map_card+('<div class="southside-step-video">'+video+'</div>' if video else '')
+        else:
+            content=instruction+source_card+video+'</div>'
+        result.append('<li data-garage-step="'+str(n)+'"><span aria-hidden="true">'+str(n)+'</span>'+content+'</li>')
     return ''.join(result)+'</ol></section>'
 def end(base,refs,extra=""):
     return ('<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2>'+''.join(ref(u,n) for n,u in refs)+
@@ -298,12 +293,9 @@ def south_body(base):
     body+='<h3>La foto non conta</h3><p>Controlla prima il contatore in Esplorazione. Se la caccia è attiva, sali sul segno di 1010 e usa la Fotocamera del telefono, non WAiNK. Conta solo se arriva la conferma in WhatUp e il numero sale. A Crosstown aspetta il treno dipinto fermo. Se «Apri in Snapmatic» mostra un’immagine diversa, segui il nome ancora in Esplorazione e il punto sulla mappa: in una prova di Rare Thief quattro indizi su cinque rimandavano a un altro murale. Quando la foto conta, il nome sparisce dall’elenco.</p>'
     body+='<h3>Il tastierino non risponde</h3><p>Verifica 5/5 e apri il messaggio finale di 1010 in WhatUp. Poi cerca la serranda a nord di Slator Towing: il tastierino è a destra della porta. Il codice 1010 non sostituisce la caccia. Le note Rockstar della 930.087.001 non indicano una correzione specifica per questo blocco.</p>'
     body+='<h3>Lo slot c’è, ma l’auto non risulta tua</h3><p>Il garage è gratuito. La Cheetah va registrata a parte: nel test di Rare Thief costava 32.750 GTA$. Controlla il prezzo nella tua partita prima di pagare.</p></section>'
-    map_points=[]
-    for ident in ("southside-map-loophole","southside-map-compliance","southside-map-extraction","southside-map-privatized","southside-map-terms","southside-map-garage"):
-        row=SOUTH_MEDIA[ident]
-        map_points.append({"name":row["label"],"where":row["where"],"precision":"described"})
-    body+=render_interactive_map("Southside Storage e i cinque murales 1010",map_points,
-        id_suffix="southside-storage",page_label="guida")
+    body+='<nav class="southside-map-index" id="mappa-interattiva" aria-label="Mappe dei passaggi"><strong>Vai a una mappa:</strong> '
+    body+=' '.join(f'<a href="#mappa-southside-{n}">{e(point[1])}</a>' for n,point in SOUTH_POINTS.items())
+    body+='</nav>'
     body+=code_field("1010","Codice Southside Storage")
     body+='<p class="vc-check">Ordine e verifica: usa la fotocamera del telefono, non WAiNK; riapri Progressi → Collezioni dopo ogni foto. Il completamento dei cinque murales dà l’indizio del garage, ma non è richiesto per il 100%.</p>'
     body+=steps(SOUTH_STEPS,
@@ -319,6 +311,7 @@ def south_body(base):
         ("VICE — test del post e tentativi di recupero","https://www.vice.com/en/article/gta-6-1010-murals-locations/"),
         ("Rare Thief — conferme, treno e costo auto","https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/"),
         ("Rockstar — note 930.087.001","https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"),
+        ("Open GTA 6 Map — coordinate cartografiche verificate", REVIEWED_COORDINATES),
         ("GTA Town — mappa e raccolta 1010", "https://gtatown.com/collectibles/1010-murals"),
         ("GTA Town — Loophole Architecture","https://gtatown.com/locations/1010-mural-1-loophole-architecture-rockridge"),
         ("GTA Town — Compliance Theater","https://gtatown.com/locations/1010-mural-2-compliance-theater-downtown"),
@@ -329,7 +322,7 @@ def south_body(base):
         ("GTA Town — licenze dei dati mappa","https://gtatown.com/credits"),
         ("YouTube Help — incorporare video", "https://support.google.com/youtube/answer/171780?hl=en")]
     return body+end(base,sources,
-        '<p class="v-rights-note"><strong>Media:</strong> i video vengono caricati dal player YouTube solo su richiesta; non sono state copiate anteprime o schermate. I riferimenti mappa aprono la fonte e sono registrati con il relativo ambito d’uso in <code>editorial_media_registry_v1.json</code>.</p>')
+        '<p class="v-rights-note"><strong>Media:</strong> i video vengono caricati dal player YouTube solo su richiesta; non sono state copiate anteprime o schermate. Le schede esterne dei luoghi sono registrate con il relativo ambito d’uso in <code>editorial_media_registry_v1.json</code>.</p>')
 def domestic_body(base):
     body=start(base,"Domestic Timbers: garage gratuito e Raul’s Tempesta","Avvia la catena di Randy nel Capitolo 3; prosegui fino a Collect the Tempesta. Le fonti divergono sul capitolo di sblocco di Dale Mamba.","7 dicembre 2026")
     body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Balsero, Vice City"),("Prerequisito","Delivery Day conclusa, poi messaggio di Randy"),("Capitolo","PowerPyx: 3; non garantito per tutte le progressioni"),("Personaggi","Jason o Lucia"),("Veicolo","Raul’s Tempesta"),("Prezzi indicativi","11.600 GTA$ solo se il gioco propone la registrazione; circa 27.150 GTA$ vendita in buone condizioni")])

@@ -1,4 +1,4 @@
-"""One reviewed guide point on the unmodified Open GTA 6 Map base tiles."""
+"""Guide maps for reviewed points on the unmodified Open GTA 6 Map tiles."""
 
 from hashlib import sha256
 from html import escape
@@ -28,6 +28,28 @@ DEL_RIO_LANDMARKS = (
     {"id": "garage-013", "name": "Garage Pegassi Residences", "icon": "garage", "x": 512.1, "y": 543.3, "minZoom": 5},
 )
 
+def _viewport(label, *, inline=False):
+    caption = "<b>Centra</b>" if inline else "<span>Centra</span>"
+    status_tag = "div" if inline else "p"
+    return (
+        '<div class="ogm-stage" data-ogm-stage>'
+        f'<div class="ogm-canvas" data-ogm-canvas inert role="region" aria-label="{escape(label)}"></div>'
+        f'<{status_tag} class="ogm-status" data-ogm-status role="status">'
+        f'Se la mappa non compare, usa le indicazioni qui sotto o aprila sul sito originale.</{status_tag}>'
+        '<button class="ogm-center" type="button" data-ogm-center hidden>'
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>'
+        '<circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'
+        f'{caption}</button>'
+        '<div class="ogm-controls" data-ogm-controls inert aria-label="Controlli della mappa">'
+        '<button type="button" data-ogm-action="out" aria-label="Riduci lo zoom">−</button>'
+        '<button type="button" data-ogm-action="in" aria-label="Aumenta lo zoom">+</button>'
+        '</div>'
+        '</div>'
+    )
+
+
 def render():
     x, y = DEL_RIO_XY
     landmarks = escape(json.dumps(DEL_RIO_LANDMARKS, ensure_ascii=False))
@@ -38,20 +60,7 @@ def render():
         'id="mappa-garage-del-rio" aria-labelledby="titolo-mappa-del-rio">'
         '<h2 id="titolo-mappa-del-rio">Dove entrare: garage di Del Rio Boulevard</h2>'
         '<p><strong>La Perle, Vice City.</strong> Il nostro segnaposto indica il cortile, non il tastierino.</p>'
-        '<div class="ogm-stage" data-ogm-stage>'
-        '<div class="ogm-canvas" data-ogm-canvas inert role="region" aria-label="Mappa interattiva del cortile"></div>'
-        '<p class="ogm-status" data-ogm-status role="status">Se la mappa non compare, usa le indicazioni qui sotto o aprila sul sito originale.</p>'
-        '<button class="ogm-center" type="button" data-ogm-center hidden>'
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-        'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
-        '<circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>'
-        '<circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'
-        '<span>Centra</span></button>'
-        '<div class="ogm-controls" data-ogm-controls inert aria-label="Controlli della mappa">'
-        '<button type="button" data-ogm-action="out" aria-label="Riduci lo zoom">−</button>'
-        '<button type="button" data-ogm-action="in" aria-label="Aumenta lo zoom">+</button>'
-        '</div>'
-        '</div>'
+        + _viewport("Mappa interattiva del cortile") +
         '<p class="ogm-hint" data-ogm-hint inert>'
         '<span class="ogm-touch-tip">Usa due dita oppure + e − per lo zoom.</span>'
         '<span class="ogm-mouse-tip">Clicca sulla mappa, poi usa la rotellina per lo zoom.</span>'

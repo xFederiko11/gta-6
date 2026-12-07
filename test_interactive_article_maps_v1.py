@@ -183,7 +183,7 @@ class EmbedMapTests(unittest.TestCase):
         self.assertEqual(json.loads(as_json(report)),report)
         self.assertEqual(report["pages_with_interactive_map"],76)
         g,t=article_paths(guides,trophies)
-        for path in [*g,*t,"collezionabili/percorsi/","mappe-guide/","garage-gratuiti/southside-storage/",*LEGACY_MAP_ARTICLES]:
+        for path in [*g,*t,"collezionabili/percorsi/","mappe-guide/",*LEGACY_MAP_ARTICLES]:
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")
             self.assertEqual(html.count("data-vi-map "),1,path)
             self.assertIn("interactive-map-v1.css?v=",html)
@@ -198,10 +198,12 @@ class EmbedMapTests(unittest.TestCase):
             self.assertNotIn("data-vi-map ",html)
             self.assertNotIn("<iframe src=",html)
         south=(ROOT/"garage-gratuiti/southside-storage/index.html").read_text(encoding="utf-8")
-        self.assertEqual(south.count("data-vi-map "),1)
+        self.assertNotIn("data-vi-map ",south)
+        self.assertEqual(south.count("data-open-gta-guide-map="),6)
         self.assertEqual(south.count("data-southside-map-pin="),6)
         self.assertEqual(south.count('data-youtube-id="mu_VCQKeXvM"'),6)
-        self.assertIn("interactive-map-v1.js?v=",south)
+        self.assertIn("open-gta-guide-map.js?v=",south)
+        self.assertNotIn("interactive-map-v1.js?v=",south)
         collect=(ROOT/"collezionabili/percorsi/index.html").read_text(encoding="utf-8")
         self.assertEqual(collect.count('data-vim-map-search='),157)
         self.assertIn("Kenton",collect)
