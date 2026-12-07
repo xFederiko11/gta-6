@@ -168,7 +168,8 @@ class NativeMapTests(TestCase):
         self.assertEqual((float(section["data-x"]),float(section["data-y"])),(481.4375,468.875))
         self.assertEqual(section["data-tile-url"],"https://fbritoferreira.github.io/gta6/tiles/night/{z}/{z},{y},{x}.webp")
         self.assertIn("Il nostro segnaposto indica il cortile, non il tastierino.",html)
-        self.assertIn('href="#passo-garage-del-rio"',html)
+        self.assertIn('aria-label="Legenda della mappa"',html)
+        self.assertNotIn("Usa due dita",html)
         self.assertIn("CC BY 4.0",html)
         self.assertIn("Centra",html)
         self.assertEqual(int(section["data-start-zoom"]),2)
@@ -204,8 +205,14 @@ class NativeMapTests(TestCase):
         self.assertFalse((root/"assets/rockstar/gta-vi/originals").exists())
         self.assertTrue((root/"assets/vendor/leaflet-1.9.4/LICENSE").is_file())
         guide=(root/DEL_RIO/"index.html").read_text()
-        self.assertEqual(guide.count('data-open-gta-guide-map="'),1)
-        self.assertLess(guide.index('data-open-gta-guide-map="'),guide.index('id="passo-garage-del-rio"'))
+        self.assertEqual(guide.count('data-open-gta-guide-map="'),2)
+        apartment=guide.split('<li data-vehicle-step="1">',1)[1].split('</li>',1)[0]
+        self.assertIn('data-open-gta-guide-map="safehouse-002"',apartment)
+        self.assertIn("Il pin indica il complesso",apartment)
+        step = guide.split('id="passo-garage-del-rio"',1)[1].split('</li>',1)[0]
+        self.assertIn('data-open-gta-guide-map="garage-016"',step)
+        self.assertIn('id="mappa-garage-del-rio"',step)
+        self.assertIn('aria-label="Legenda della mappa"',step)
         self.assertIn("open-gta-guide-map.js?v=",guide)
         self.assertNotIn("native-leonida-map-v1.js",guide)
         self.assertIn("Vedi il cortile sulla mappa",guide)
@@ -359,7 +366,7 @@ def browser():
                 page.on("request",lambda r: requested.append(r.url) if r.url.startswith(original.TILE_ROOT) else None)
                 ctx.route(tile_re,tile_route)
                 assert page.goto(origin+DEL_RIO).status==200
-                section=page.locator("[data-open-gta-guide-map]")
+                section=page.locator("#mappa-garage-del-rio")
                 section.scroll_into_view_if_needed()
                 stage=section.locator("[data-ogm-stage][data-ogm-ready]")
                 stage.wait_for(timeout=20000)
@@ -393,15 +400,15 @@ def browser():
                 if width>=1024:
                     canvas.click(position={"x":75,"y":30})
                     page.mouse.wheel(0,260)
-                    page.wait_for_function("!document.querySelector('[data-ogm-action=in]').disabled")
+                    page.wait_for_function("!document.querySelector('#mappa-garage-del-rio [data-ogm-action=in]').disabled")
                     for _ in range(5):
                         if plus.is_disabled(): break
                         plus.click()
                     assert plus.is_disabled()
                 canvas.press("ArrowRight")
                 page.wait_for_function("""() => {
-                    const pin=document.querySelector('.ogm-pin').getBoundingClientRect();
-                    const map=document.querySelector('[data-ogm-canvas]').getBoundingClientRect();
+                    const pin=document.querySelector('#mappa-garage-del-rio .ogm-pin').getBoundingClientRect();
+                    const map=document.querySelector('#mappa-garage-del-rio [data-ogm-canvas]').getBoundingClientRect();
                     return Math.abs(pin.x+22-map.x-map.width/2)>20;
                 }""")
                 recenter=stage.get_by_role("button",name="Centra",exact=True)
@@ -418,7 +425,7 @@ def browser():
                 if width<1024: reference.tap()
                 else: reference.click()
                 assert "Appartamento a Bayside" in canvas.locator(".leaflet-popup-content").inner_text()
-                assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
+                assert page.locator('a[href="#mappa-garage-del-rio"]').is_visible()
                 ctx.close()
                 print("OPEN_GTA_DEL_RIO_GUIDE_OK",width,"live" if live else "fixture",flush=True)
             # The six maps belong to their steps; do not activate any other map on zoom/reset.
@@ -469,6 +476,33 @@ def browser():
                 assert not page.locator('iframe').count()
                 ctx.close()
                 print("OPEN_GTA_SOUTHSIDE_STEPS_OK",width,"six independent maps/legends",flush=True)
+            # A daily article uses the same component, inside its original
+            # instructions, without mounting maps that are not in view.
+            for width in (320,1440):
+                ctx,page=prepared(width,hold_guide=True)
+                observed=[]
+                def record_step_tiles(route):
+                    observed.append(route.request.url)
+                    tile_route(route)
+                ctx.route(tile_re,record_step_tiles)
+                assert page.goto(origin+"articoli/wyman-transgressor/").status==200
+                assert not observed
+                assert page.evaluate("window.__mapIntersection.length")==3
+                for n,ident in enumerate(("wyman-car-003","wyman-car-001","wyman-car-002"),1):
+                    panel=page.locator(f'[data-editorial-step="{n}"] [data-open-gta-guide-map="{ident}"]')
+                    panel.scroll_into_view_if_needed()
+                    page.evaluate("(i)=>window.__mapIntersection[i]()",n-1)
+                    panel.locator("[data-ogm-ready]").wait_for(timeout=15000)
+                    assert page.locator("[data-ogm-ready]").count()==n
+                    assert panel.locator(".ogm-pin").count()==1
+                    assert panel.locator(".ogm-legend").get_by_text("Relitto da scansionare").is_visible()
+                    assert panel.locator(".ogm-hint").is_visible()==(width==1440)
+                    assert panel.get_by_role("button",name="Aumenta lo zoom").is_enabled()
+                    assert panel.get_by_role("button",name="Centra",exact=True).is_visible()
+                    assert panel.locator('a[href$="?id='+ident+'"]').is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
+                ctx.close()
+                print("OPEN_GTA_WYMAN_STEP_MAPS_OK",width,flush=True)
             ctx,page=prepared(390,hold_guide=True)
             def selective_tiles(route):
                 if route.request.url.endswith("/2/2,7,8.webp"):
@@ -505,41 +539,44 @@ def browser():
                 def position():
                     return step.evaluate("(el) => {const y=el.getBoundingClientRect().top; return [y, y+window.scrollY]}")
                 before=position()
-                page.evaluate("window.__mapIntersection.forEach(f=>f())")
-                page.wait_for_function("document.querySelector('[data-ogm-canvas]').classList.contains('leaflet-container')")
+                section=page.locator("#mappa-garage-del-rio")
+                assert page.evaluate("window.__mapIntersection.length")==2
+                page.evaluate("window.__mapIntersection[1]()")
+                page.wait_for_function("document.querySelector('#mappa-garage-del-rio [data-ogm-canvas]').classList.contains('leaflet-container')")
                 loading=position()
                 assert all(abs(a-b)<=1 for a,b in zip(before,loading)), (width,"init",before,loading)
-                page.wait_for_function("document.querySelectorAll('.leaflet-tile').length > 0")
-                central=page.locator('.leaflet-tile[src$="/2/2,7,7.webp"]').get_attribute("src")
+                page.wait_for_function("document.querySelectorAll('#mappa-garage-del-rio .leaflet-tile').length > 0")
+                central=section.locator('.leaflet-tile[src$="/2/2,7,7.webp"]').get_attribute("src")
                 for _ in range(10):
                     if any(r.request.url==central for r in delayed):
                         break
                     page.wait_for_timeout(50)
                 assert any(r.request.url==central for r in delayed),central
                 for route in delayed: tile_route(route)
-                page.locator("[data-ogm-stage][data-ogm-ready]").wait_for()
+                section.locator("[data-ogm-stage][data-ogm-ready]").wait_for()
                 after=position()
                 assert all(abs(a-b)<=1 for a,b in zip(before,after)), (width,"tiles",before,after)
-                assert page.locator("[data-ogm-controls] button").last.is_enabled()
-                assert page.get_by_role("button",name="Centra",exact=True).is_visible()
+                assert section.locator("[data-ogm-controls] button").last.is_enabled()
+                assert section.get_by_role("button",name="Centra",exact=True).is_visible()
+                assert not page.locator("#mappa-passo-1 .leaflet-container").count()
                 print("OPEN_GTA_DEL_RIO_STEP_STABLE",width,before,after,flush=True)
                 ctx.close()
             ctx,page=prepared(390)
             page.goto(origin+DEL_RIO)
-            section=page.locator("[data-open-gta-guide-map]")
+            section=page.locator("#mappa-garage-del-rio")
             section.scroll_into_view_if_needed()
             section.get_by_text("La mappa non è disponibile",exact=False).wait_for(timeout=5000)
-            assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
+            assert page.locator('a[href="#mappa-garage-del-rio"]').is_visible()
             assert section.get_by_role("link",name="Apri la mappa completa",exact=False).is_visible()
             ctx.close()
             ctx,page=prepared(390,js=False)
             page.goto(origin+DEL_RIO)
-            section=page.locator("[data-open-gta-guide-map]")
+            section=page.locator("#mappa-garage-del-rio")
             assert section.locator("[data-ogm-stage]").is_visible()
             assert section.locator("[data-ogm-status]").is_visible()
             assert section.locator("[data-ogm-controls] button").last.is_hidden()
             assert section.locator("[data-ogm-center]").is_hidden()
-            assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
+            assert page.locator('a[href="#mappa-garage-del-rio"]').is_visible()
             ctx.close()
             ctx,page=prepared(390,js=False)
             page.goto(origin+PILOT)

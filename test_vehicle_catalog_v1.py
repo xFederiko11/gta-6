@@ -70,6 +70,29 @@ class VehicleCatalogTests(unittest.TestCase):
         other=next(x for x in ITEMS if x["slug"]=="pfister-growler")
         self.assertNotIn("4Sq6mZ-_zPI",article_body(other,BASE,ITEMS))
 
+    def test_reviewed_vehicle_maps_render_only_inside_the_location_step(self):
+        from step_guide_maps_v1 import registry
+
+        routes,_=registry()
+        checked=0
+        for car in ITEMS:
+            route="veicoli/"+car["slug"]+"/"
+            points=routes.get(route,{})
+            if not points:
+                continue
+            with self.subTest(route=route):
+                body=article_body(car,BASE,ITEMS)
+                self.assertEqual(body.count('data-reviewed-step-map='),len(points))
+                self.assertNotIn('data-open-gta-guide-map=',body.split('id="procedura"',1)[0])
+                for n,point in points.items():
+                    step=body.split(f'<li data-vehicle-step="{n}">',1)[1].split('</li>',1)[0]
+                    self.assertIn(f'data-open-gta-guide-map="{point["id"]}"',step)
+                    self.assertIn('data-map-precision="place"',step)
+                    self.assertIn('aria-label="Legenda della mappa"',step)
+                self.assertNotIn('<iframe',body)
+                checked+=1
+        self.assertGreaterEqual(checked,8)
+
     def test_orientation_before_steps_and_one_link_per_source(self):
         for car in ITEMS:
             with self.subTest(slug=car["slug"]):

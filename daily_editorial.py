@@ -343,8 +343,8 @@ def persist(candidate, published, expected, slot=""):
 def build(write, layout, url, crumbs):
     from article_tags_v1 import with_visual_topics
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
-    from garage_orientation_v1 import (STOCK_305_PATH, STYLE_PLACES_PATH, render_stock_305,
-        render_style_step, stock_305_style_link, style_map_source)
+    from garage_orientation_v1 import STOCK_305_PATH, STYLE_PLACES_PATH, stock_305_style_link, style_map_source
+    from step_guide_maps_v1 import render_for as step_map
     from wyman_reader_v1 import START, enrich, navigation, render_step_reference
     paths = []
     history = releases()
@@ -376,12 +376,14 @@ def build(write, layout, url, crumbs):
                 "<dt>" + label + "</dt><dd>" + escape(guide[key]) + "</dd>"
                 for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
                                    ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
-            if path == STOCK_305_PATH:
-                body += render_stock_305(url()) + stock_305_style_link(url())
             step_scope = ' data-style-places' if path == STYLE_PLACES_PATH else ''
             body += '<h2>Passaggi</h2><ol class="ed-section"'+step_scope+'>' + "".join(
-                "<li><strong>" + escape(step["action"]) + "</strong><p>" + escape(step["check"]) + "</p>"
-                + (render_style_step(url(), i) if path == STYLE_PLACES_PATH else "")
+                f'<li data-editorial-step="{i}"><strong>' + escape(step["action"]) + "</strong><p>"
+                + escape(step["check"]) + "</p>"
+                + step_map(path, i, step["action"])
+                + (stock_305_style_link(url()) if path == STOCK_305_PATH and i == 3 else "")
+                + ('<p>Se cerchi i vestiti, <a href="' + escape(url(STOCK_305_PATH)+"#stock-305-orientation-title")
+                   + '">apri la mappa di Stock 305</a>.</p>' if path == STYLE_PLACES_PATH and i == 3 else "")
                 + render_step_reference(step) + photo_link(visuals.get(i), url) + "</li>"
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         body += "".join(render_section(section) for section in sections)
@@ -391,7 +393,7 @@ def build(write, layout, url, crumbs):
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
                              'consultata il ' + escape(row["verified"])) + '</li>'
                            for source in row["sources"]) + (photo_source(url) if visuals else "")
-                 + (style_map_source() if path == STYLE_PLACES_PATH else "") + '</ul></section>'
+                 + (style_map_source(original_tiles=True) if path == STYLE_PLACES_PATH else "") + '</ul></section>'
                  + '<nav class="ed-related" aria-label="Articoli correlati">'
                  + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
                            + '</a>' for target in row["related"]) + '</nav></article>')

@@ -39,7 +39,7 @@ python -m playwright install chromium
 python test_interactive_article_maps.py --browser
 ```
 
-Dopo l'integrazione del redesign, `python build_site.py --production` esegue il build completo in un solo passo. Le dipendenze documentate sono di build/test: la mappa dell’atlante non contatta servizi esterni. Solo il pilota Del Rio carica le tessere dall’host del progetto originale.
+Dopo l'integrazione del redesign, `python build_site.py --production` esegue il build completo in un solo passo. Le dipendenze documentate sono di build/test: la mappa dell’atlante non contatta servizi esterni. Le mappe operative caricano le tessere dall’host del progetto originale, separatamente dalla carta panoramica.
 
 I test controllano asset condizionali, assenza di 404 locali nel percorso testato, geometria stabile, lettura senza JS, e fallimento gestito del vendor. Non sono un punteggio Lighthouse o una garanzia per tutti i dispositivi.
 
@@ -96,3 +96,29 @@ Ogni mappa conserva il link originale anche senza JavaScript, parte allo
 zoom minimo e viene inizializzata quando entra vicino alla finestra. Leaflet
 e gli asset comuni vengono inclusi una volta per pagina. La legenda indica
 solo l’obiettivo e i tipi di riferimenti di storia mostrati nella tappa.
+
+## Mappe nei passaggi delle guide
+
+Il registro `data/step_map_points_v1.json` collega permalink, numero del
+passaggio, testo di conferma e ID nella revisione dichiarata di Open GTA 6 Map.
+Ogni scheda conserva le direzioni e il link originale. Il componente
+`step_guide_maps_v1.py` non accetta zone o coordinate approssimate come pin:
+`exact` identifica un oggetto o luogo puntuale, `place` identifica un edificio,
+complesso o pontile documentato, non la porta, l'oggetto o il punto di spawn.
+Ogni riga deve avere una fonte indipendente per la corrispondenza con l’azione.
+Le verifiche sul build segnalano tappe spostate, ID doppi e assenza di asset.
+
+Si riusano le tessere originali senza scaricare il catalogo dei POI a runtime.
+Si parte a zoom 2 e si torna lì con **Centra**; ogni mappa si attiva vicino
+alla vista, ha un solo obiettivo, eventuali riferimenti di storia non
+sovrapposti, e una legenda coerente. Su touch non compare la riga di aiuto
+desktop. Fonti e indicazioni restano usabili anche se le tessere non arrivano.
+Nei percorsi con spoiler la mappa resta dentro il pannello che li protegge.
+
+Non applicare questo registro indiscriminatamente a news, checklist,
+macro-regioni, spawn variabili o a un percorso che ha solo un link di categoria.
+Sul Transgressor l’ordine sud → nord della guida è 003, 001, 002, non
+l'ordine del catalogo. Non aggiungere un pin per il ripristino dell'auto senza
+riscontro sul luogo preciso. Nei quattro luoghi facili del Capitolo 1, Three
+Sheets e Manatee sono punti dell'edificio; le altre due tappe restano
+descritte finché non si può verificare un pin specifico.
