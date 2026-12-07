@@ -146,6 +146,8 @@ jobs:
         run: |
           node --check site/assets/cinematic-v3.js
           node --check site/assets/hero-slideshow.js
+          node --check site/assets/ui-core.js
+          python -m unittest -q test_leonida_shell_v1
           node --check site/assets/creator-video-hub-v1.js
           node test_hero_slideshow.js
           python -m unittest -q test_editorial_articles.py test_cinematic_site.py
@@ -213,6 +215,7 @@ jobs:
           python test_reader_experience.py --browser
           python cloux_preview_v1.py browser
           python sunset_blog_v1.py browser
+          python test_leonida_shell_v1.py --browser
       - name: Keep reader screenshots and test report
         if: always() && (github.event_name == 'pull_request' || steps.daily_reader_qa.outputs.enabled == 'true')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

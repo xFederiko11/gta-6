@@ -139,6 +139,18 @@ class NativeMapTests(TestCase):
         self.assertEqual({a["href"] for t,a in p.tags if t=="a" and "gtamap.io" in a["href"]},
                          {EXTERNAL_ALLOWED["key-lento"],EXTERNAL_ALLOWED["port-gellhorn-garages"]})
 
+    def test_vendored_leaflet_integrity_on_checkout_and_build(self):
+        from hashlib import sha256
+        expected={
+            "leaflet.js":"db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+            "leaflet.css":"a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+        }
+        for root in (Path("site"),Path("_site")):
+            if root.name=="_site" and not (root/"index.html").is_file(): continue
+            for name,digest in expected.items():
+                with self.subTest(root=root,name=name):
+                    self.assertEqual(sha256((root/"assets/vendor/leaflet-1.9.4"/name).read_bytes()).hexdigest(),digest)
+
     def test_built_article_selectively_loads_local_map_assets(self):
         root=Path("_site")
         if not (root/PILOT/"index.html").exists(): self.skipTest("Run the visual build first")

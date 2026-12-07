@@ -92,11 +92,22 @@ def render(manifest=None):
         ratio=round(480*x["height"]/x["width"])
         group=family(x)
         label=(x["title"] if group=="Ultimate Edition" else x["subject"]+" · "+x["title"].split(" ")[-1])
+        # Open the largest derivative actually present, never the bundled raw archive.
+        stem=Path(x["preview"]).stem.removesuffix("-480")
+        candidates=[(w,f"previews/{stem}-{w}.webp") for w in (480,960,1600)]
+        variants=[(w,f"/gta-6/assets/rockstar/gta-vi/{file}") for w,file in candidates if (ROOT/file).is_file()]
+        large=variants[-1][1]
+        srcset=", ".join(f"{file} {w}w" for w,file in variants)
+        credit=f"{group} · {x['width']} × {x['height']} px nell’archivio · © Rockstar Games"
         parts.append(
             '<figure class="rg-card" data-rg-card data-rg-group="'+escape(group,quote=True)+'"'
             ' data-rg-keywords="'+escape((x["title"]+" "+x["subject"]+" "+group).casefold(),quote=True)+'">'
+            '<a class="le-gallery-open" href="'+escape(large,quote=True)+'" data-le-photo'
+            ' data-le-src="'+escape(large,quote=True)+'" data-le-title="'+escape(label,quote=True)+'"'
+            ' data-le-credit="'+escape(credit,quote=True)+'" aria-label="Ingrandisci '+escape(label,quote=True)+'">'
             '<img src="/gta-6/'+escape(preview,quote=True)+'" loading="lazy" decoding="async"'
-            ' width="480" height="'+str(ratio)+'" alt="'+escape(alt,quote=True)+'">'
+            ' srcset="'+escape(srcset,quote=True)+'" sizes="(max-width: 550px) 50vw, (max-width: 1023px) 33vw, 25vw"'
+            ' width="480" height="'+str(ratio)+'" alt="'+escape(alt,quote=True)+'"></a>'
             '<figcaption><strong>'+escape(label)+'</strong>'
             '<small>'+escape(group)+' · Immagine promozionale</small>'
             '<a href="'+REFERENCE+'" target="_blank" rel="noopener noreferrer"'

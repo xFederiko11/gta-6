@@ -17,7 +17,7 @@ Per aggiungere un articolo illustrato, usa il suo `id` esatto in `data/articles.
 
 Il diagramma della prima mappa non misura distanze, confini o posizione dello scatto. La coppia `center` centra il disegno; `coords` è vietato per macro-aree. Il raster opzionale richiede un file sotto `site/assets/maps/`, SHA-256, licenza collegata e prova per ciascun punto preciso o poligono su raster. La CSS e Leaflet non trasformano una foto in prova cartografica.
 
-Leaflet upstream: [tag v1.9.4](https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4) e [CRS.Simple](https://leafletjs.com/examples-v1/crs-simple/crs-simple.html). Tarball npm SHA-256 `84c65a256e50657896f54c33bd857b6849ebe94c817803be818bf32a3dde0b77`; `leaflet.js` SHA-256 `db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a`; `leaflet.css` SHA-256 `a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6`. Il loader verifica l'integrità dei due asset runtime. Non cambiare la versione o le impronte senza rinnovare la verifica.
+Leaflet upstream: [tag v1.9.4](https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4) e [CRS.Simple](https://leafletjs.com/examples-v1/crs-simple/crs-simple.html). Tarball npm SHA-256 `84c65a256e50657896f54c33bd857b6849ebe94c817803be818bf32a3dde0b77`; `leaflet.js` SHA-256 `db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a`; `leaflet.css` SHA-256 `a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6`. Il loader verifica l'integrità dei due asset runtime. Non cambiare la versione o le impronte senza rinnovare la verifica. Il CSS ufficiale usa CRLF: conserva i byte originali con gli attributi Git e con upload binario. Il test confronta entrambe le impronte nel checkout e nell’output.
 
 ## Comandi
 

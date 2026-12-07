@@ -626,4 +626,35 @@ def main():
         ET.SubElement(record,"loc").text=url(path)
     write("sitemap.xml",ET.tostring(sitemap,encoding="unicode",xml_declaration=True))
     print("BUILT GTA6 PORTAL:",len(trophies),"trofei,",len(guides),"guide,",len(hdr_paths),"HDR paths,",len(xml_urls),"indexable urls")
-if __name__=="__main__":main()
+def production_build():
+    """Run the same local build stages as GitHub Pages, without fetching media."""
+    import os
+    from reader_experience import build_base, main as add_reader
+    from social_cards_v2 import publish as add_social_cards
+    from editorial_feed_v1 import build as add_feed
+    from article_chronology_v1 import decorate as add_chronology
+    from sunset_blog_v1 import apply as add_shell
+    from media_quality_v1 import audit as audit_media
+
+    # Do not let tag pages from a previous build become early social-card inputs.
+    # This directory contains generated output only; reject other directories.
+    if OUT.is_symlink() or (OUT.exists() and not (OUT / ".nojekyll").is_file()):
+        raise RuntimeError("The output directory is not a recognized _site build")
+    if OUT.is_dir():
+        shutil.rmtree(OUT)
+    os.environ.setdefault("GTA6_FETCH_ROCKSTAR_ART", "false")
+    build_base()
+    add_reader()
+    add_social_cards()
+    add_feed()
+    add_chronology()
+    add_shell()
+    audit_media()
+
+
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description="Build GTA VI Italia into _site/")
+    parser.add_argument("--production", action="store_true",
+                        help="include all visuals, editorial indexes and the Leonida shell")
+    production_build() if parser.parse_args().production else main()

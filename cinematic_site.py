@@ -140,23 +140,65 @@ def magazine_hero(url, first_guide):
         'stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg>'
         '<span>'+label+'</span><span class="mag-route-arrow" aria-hidden="true">↗</span></a>'
         for label,path,icon in TASKS)
+    initial=(MAGAZINE_HERO, "Vice City dopo il tramonto", "58% 50%")
+    featured=[initial,*HERO_SLIDES[1:]]
+    slides=json.dumps([{
+        "src":url("assets/cinematic/"+media_name(name,960)),
+        "srcset":", ".join((url("assets/rockstar/gta-vi/"+ROWS[name]["preview"])+" 480w",
+                            url("assets/cinematic/"+media_name(name,960))+" 960w",
+                            url("assets/cinematic/"+media_name(name,1600))+" 1600w")),
+        "alt":label+" — immagine ufficiale Rockstar Games",
+        "label":label,"position":position,
+    } for name,label,position in featured],ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return (
-        '<section class="mag-landing" data-magazine-hero aria-labelledby="mag-title">'
-        '<div class="mag-frame">'
-        '<figure class="mag-cover">'+image(MAGAZINE_HERO,url,eager=True,css='mag-cover-image',
-                                           sizes='(max-width: 720px) 100vw, 65vw')+
-        '<figcaption><strong>Vice City dopo il tramonto</strong>'
-        '<a href="'+MAGAZINE_SOURCE+'" rel="noopener noreferrer">Immagine promozionale: © Rockstar Games / Take-Two Interactive</a>'
-        '</figcaption></figure>'
-        '<div class="mag-intro"><p class="mag-kicker"><span></span> GUIDE INDIPENDENTI <b>·</b> PS5</p>'
-        '<h1 id="mag-title">GTA VI Italia <span>Gioca a modo tuo.</span></h1>'
-        '<p>Trova quello che ti serve per la prossima partita: guide semplici, passaggi chiari e fonti da controllare.</p>'
-        '<a class="mag-latest" href="#ultimi-articoli">Leggi le novità <span aria-hidden="true">↓</span></a>'
-        '</div></div></section>'
+        '<section class="le-hero" data-le-hero data-magazine-hero aria-labelledby="mag-title">'
+        '<div class="le-hero-media">'+image(MAGAZINE_HERO,url,eager=True,css='le-hero-image',
+                                          sizes='max(100vw, 178svh)').replace('<img ', '<img data-le-hero-image ', 1)+'</div>'
+        '<div class="le-hero-copy"><span class="le-eyebrow">LEONIDA / GUIDA INDIPENDENTE</span>'
+        '<h1 id="mag-title">GTA VI Italia<span>Gioca a modo tuo.</span></h1>'
+        '<p>La prossima partita inizia qui. Guide in italiano, mappe e trofei, spiegati passo per passo.</p>'
+        '<div class="le-hero-actions"><a href="'+url('guide-e-tutorial/')+'">Esplora le guide</a>'
+        '<a href="#ultimi-articoli">Leggi le novità <span aria-hidden="true">↓</span></a></div></div>'
+        '<div class="le-hero-controls" aria-label="Comandi delle immagini di apertura">'
+        '<div class="le-hero-credit"><span data-le-hero-label>'+escape(initial[1])+'</span>'
+        '<a href="'+MAGAZINE_SOURCE+'" rel="noopener noreferrer">Immagine promozionale: © Rockstar Games / Take-Two Interactive</a></div>'
+        '<div class="le-hero-buttons" data-le-hero-buttons hidden><button type="button" data-le-hero-prev aria-label="Scena precedente">←</button>'
+        '<progress class="le-hero-progress" data-le-hero-progress value="1" max="'+str(len(featured))+'" aria-label="Scena corrente"></progress>'
+        '<button type="button" data-le-hero-toggle aria-label="Metti in pausa la rotazione" aria-pressed="false">Pausa</button>'
+        '<button type="button" data-le-hero-next aria-label="Scena successiva">→</button></div></div>'
+        '<script type="application/json" data-le-scenes>'+slides+'</script></section>'
+        + hub(url) +
         '<section class="mag-start ci-shell" aria-label="Vai dritto al punto">'
         '<p>VAI DRITTO AL PUNTO</p><nav class="mag-routes" aria-label="Scorciatoie per giocare">'
         +route_links+'</nav><div class="mag-first-guide">Una delle guide più utili: '
         '<a href="'+url(first_guide)+'">Come salvare un’auto in GTA 6</a></div></section>')
+
+
+def hub(url):
+    trophies=json.loads(Path("data/trofei.json").read_text(encoding="utf-8"))["trophies"]
+    points=json.loads(Path("data/collectible_routes_v4.json").read_text(encoding="utf-8"))["points"]
+    ids=json.dumps([row["number"] for row in trophies],separators=(",",":"))
+    n=len(trophies)
+    routes=(
+        ("01", "Trofei", "Segna quelli ottenuti e trova quello che ti manca.", "trofei/", "pink"),
+        ("02", "Roadmap Platino", "Segui un ordine di gioco e tieni d’occhio cosa puoi perdere.", "trofei/roadmap-platino/", "amber"),
+        ("03", "Guide pratiche", "Garage, veicoli e missioni con passaggi numerati.", "guide-e-tutorial/", "cyan"),
+        ("04", "Trucchi PS5", "Sequenze DualSense e avvisi prima di usarle.", "trucchi/", "pink"),
+        ("05", "HDR OLED", "Impostazioni spiegate per il tuo schermo.", "hdr-oled/", "amber"),
+        ("06", "Atlante collezionabili", f"{len(points)} checkpoint documentati, divisi per regione.", "collezionabili/percorsi/", "cyan"),
+    )
+    cards=[]
+    for number,title,desc,path,accent in routes:
+        progress=(f'<span class="le-bento-progress"><strong data-le-trophy-count>0 / {n}</strong> · in questo browser</span>'
+                  f'<progress data-le-trophy-progress value="0" max="{n}" aria-label="Trofei ottenuti"></progress>') if number=="01" else ""
+        cards.append(f'<a class="le-bento-card" data-accent="{accent}" href="{url(path)}">'
+                     f'<span class="le-eyebrow">{number} / LEONIDA</span><strong>{title}</strong>'
+                     f'<span>{desc}</span>{progress}<span class="le-bento-arrow" aria-hidden="true">↗</span></a>')
+    return ('<section class="le-bento-section ci-shell" aria-labelledby="le-bento-title">'
+            '<span class="le-eyebrow">INDICE RAPIDO</span><h2 id="le-bento-title">Scegli cosa fare</h2>'
+            '<nav class="le-bento" aria-label="Sezioni principali">'+''.join(cards)+'</nav>'
+            '<script type="application/json" data-le-trophy-ids>'+ids+'</script></section>')
+
 
 
 def photo_gallery(url):

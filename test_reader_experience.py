@@ -155,7 +155,9 @@ class ReaderTests(unittest.TestCase):
     def test_all_pages_initialize_responsive_theme_before_stylesheets(self):
         for file in ROOT.rglob('*.html'):
             text=file.read_text(encoding='utf-8')
-            self.assertIn('<html lang="it" data-theme="auto">',text,str(file))
+            root_tag=re.search(r'<html\b[^>]*>',text).group(0)
+            self.assertIn('lang="it"',root_tag,str(file))
+            self.assertIn('data-theme="auto"',root_tag,str(file))
             self.assertIn('id="reader-theme-boot"',text,str(file))
             self.assertLess(text.index('id="reader-theme-boot"'),text.index('rel="stylesheet"'),str(file))
             self.assertNotIn('<meta name="color-scheme" content="light">',text)
@@ -453,13 +455,16 @@ def browser_qa():
                         if width in (390,1440):
                             page.screenshot(path=str(out/('patch-'+path.strip('/').replace('/','-')+'-'+str(width)+'.png')),full_page=True,animations='disabled')
                     if path=='' and width in (320,390,1440):
-                        # The cover is a single credited picture; the lower album is manual.
-                        cover=page.locator('[data-magazine-hero] img.mag-cover-image')
+                        # First scene is still the credited day-one cover. The
+                        # redesigned hero fills a full small viewport without scaling the picture via transforms.
+                        hero=page.locator('[data-magazine-hero][data-le-hero]')
+                        cover=hero.locator('img[data-le-hero-image]')
                         assert cover.count()==1 and cover.is_visible()
                         assert 'f0725fd61298ccfe7de3' in cover.get_attribute('src')
-                        assert cover.evaluate('(img) => getComputedStyle(img).objectPosition')==(
-                            '50% 43%' if width==1440 else '43% 46%')
+                        assert cover.evaluate('(img) => getComputedStyle(img).objectFit')=='cover'
                         assert cover.evaluate('(img) => getComputedStyle(img).transform')=='none'
+                        assert hero.bounding_box()['height']>=page.viewport_size['height']-1
+                        assert hero.locator('[data-le-hero-progress]').get_attribute('max')=='20'
                         route=page.locator('.mag-routes > a')
                         assert route.count()==4 and all(l.bounding_box()['height']>=44 for l in route.all())
                         for label in ('Guide','Garage','Collezionabili','Trofei'):
