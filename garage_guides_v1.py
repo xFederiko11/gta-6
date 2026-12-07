@@ -61,12 +61,12 @@ STORY_ROWS=(
  ("pegassi-residences","Pegassi Residences","5","Operation Savage Glory","Tequesta Retreat, Vice City",3),
 )
 SOUTH_STEPS=(
- ("Controlla requisito e registro","Il capitolo minimo non è documentato. Le fonti descrivono il challenge Snapmatic 1010 come open world. Apri Progressi → Collezioni; se 1010 Murals non compare, prova un primo scatto valido con la fotocamera del telefono (non WAiNK), poi riapri il registro.","Il registro 1010 Murals compare e mostra i soggetti acquisiti. I cinque murales non contano nel 100% né nelle 100 scansioni WAiNK.",MURALS),
+ ("Attiva la caccia prima di scattare","All’inizio del Capitolo 3, appena finita Dealer’s Choice, apri Snapmatic, scheda con l’occhio. Cerca New 1010 X Grotti Collab di @1010, apri i commenti e leggi le istruzioni dell’autore. Salva in uno slot separato quando la caccia compare.","In Esplorazione compare la voce dei murales con 0/5. Un like o un segno a terra non bastano a dimostrare lo sblocco.",MURALS),
  ("Rockridge — Loophole Architecture","Il murale è sul tetto del Rockridge Blood Center. Raggiungi il tetto di fronte, indicato come Parlor Apartments; cerca il cerchio 1010, fermati sul segno, guarda la grafica circolare sul tetto opposto e scatta con la fotocamera del telefono.","La voce Loophole Architecture risulta acquisita nel registro 1010 Murals.",MURALS),
  ("Downtown — Compliance Theater","Raggiungi il grattacielo vicino a SE 2nd Ave. Sali sul tetto con ascensore e scala di manutenzione; raggiungi l’antenna del palazzo accanto. Cerca il cerchio 1010 e, dal segno, inquadra il tetto dipinto sottostante.","La voce Compliance Theater è registrata. Usa il segno sul tetto come punto di scatto, non il tetto dipinto come punto di partenza.",MURALS),
  ("Downtown — Extraction Service","Vai al tetto dell’edificio residenziale vicino al parco, in zona SE 1st Ave. Il punto di scatto è sul tetto adiacente: cerca il cerchio 1010 presso l’angolo nord-ovest e guarda verso la grafica sul tetto della torre accanto.","La voce Extraction Service compare nel registro. La mappa esterna marca il murale; il punto di scatto è sul tetto vicino.",MURALS),
  ("Ocean Beach — Privatized Pains Socialized Gains","Il murale è dipinto sul fianco del parcheggio pubblico nella zona nord-occidentale di Ocean Beach/Vice Beach. Raggiungi il marciapiede di Barlow St, individua il cerchio 1010 a livello strada e, dal segno, punta verso il murale sul lato del garage.","La voce Privatized Pains Socialized Gains è registrata. Il pin esterno indica il murale; non sostituisce il punto di scatto sul marciapiede.",MURALS),
- ("Crosstown — You Signed the Terms & Conditions","Raggiungi a livello strada il cavalcavia ferroviario della Mule City Line, sul lato sud di NE 2nd Ave. Cerca il cerchio 1010 sul margine erboso, fermati sul segno e fotografa la grafica sul lato del cavalcavia con la fotocamera del telefono. Le fonti non concordano se il soggetto sia un treno o il cavalcavia: segui il video e il marcatore visibile, senza aspettare un treno in fermata come requisito certo.","Il registro mostra cinque voci e compare l’indizio per Southside Storage. Se la grafica non corrisponde, riapri il riferimento video e verifica il registro prima di proseguire.",MURALS_ALT),
+ ("Crosstown — You Signed the Terms & Conditions","Vai sul marciapiede a sud della stazione della Mule City Line, su NE 2nd Ave. Fermati sul segno di 1010 vicino alla recinzione. Inquadra la stazione con il treno dipinto fermo al binario: la stazione vuota non basta.","La foto viene inviata a 1010 e il contatore avanza. Se non succede, aspetta che si fermi la carrozza dipinta e riprova dallo stesso segno.",MURALS),
  ("Apri Southside Storage","Dopo aver fotografato tutti e cinque i murales, guida fino alla punta meridionale di Salton, a nord di Slator Towing. Il garage è una rimessa con serranda. Interagisci con il tastierino montato sulla parete e inserisci 1010; entra e prendi la ’95 Grotti Cheetah.","La serranda si apre e la Cheetah è disponibile all’interno. Il garage gratuito e il veicolo sono due ricompense distinte.",SOUTH_MAP),
  ("Registra la Cheetah","La Cheetah non diventa automaticamente un veicolo personale registrato quando entri nel garage. Se vuoi conservarla, portala a un servizio di registrazione auto disponibile nel gioco e conferma il prezzo mostrato prima di procedere.","Controlla separatamente il garage di proprietà e la Cheetah nella lista dei veicoli personali; non confermare un acquisto se vuoi solo sbloccare il garage.",MURALS),
 )
@@ -77,7 +77,7 @@ DOMESTIC_STEPS=(
  ("Mansion Thrax","Termina le consegne richieste e attendi il contatto. Vai a Dalton Island; cerca la Thrax nell'area del club, presso Spa Splendido, poi segui la destinazione di consegna.","Randy accetta la Thrax.",THRAX),
  ("Delivery Day","Torna al concessionario dopo il messaggio di Randy. Segui la missione fino al porto, proteggendo la consegna secondo gli obiettivi del gioco.","Verifica il trofeo Supply & Demand (Bronzo) e il premio di 25.000 GTA$ riportato da PowerPyx, separati dal ritiro dell’auto.",DELIVERY),
  ("Collect the Tempesta","Attendi un ulteriore messaggio di Randy e segui il nuovo indicatore verso il garage a Balsero. Recupera Raul’s Tempesta.","Domestic Timbers compare tra i garage utilizzabili, con un posto: è un garage premio, non uno degli otto acquisti Little Boxes.",COLLECT),
- ("Decidi se conservarla","Controlla il costo di registrazione e il ricavo proposto prima di confermare. Per una collezione di varianti speciali, conserva l'auto.","La Tempesta è registrata, oppure la vendita è confermata; il garage è un premio distinto.",TEMP_MAP),
+ ("Decidi se conservarla","Prima di pagare, controlla se la Tempesta è già nei veicoli personali. Push Square l’ha trovata già registrata; PowerPyx indica anche l’opzione a pagamento. Se risulta tua, non pagare di nuovo.","La Tempesta è registrata, oppure la vendita è confermata; il garage è un premio distinto.",TEMP_MAP),
 )
 def e(value):return escape(str(value),quote=True)
 def ref(target,label):return '<a href="'+e(target)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'
@@ -156,8 +156,8 @@ def video_reference(title,seconds,source):
             '</div></details>')
 def banner(base):
     return '<p class="v-guide-video-crosslink"><strong>Garage gratis e segreti:</strong> '+internal(base,PATH,"scopri tutti gli sblocchi, i codici e le ricompense →")+'</p>'
-def start(base,title,desc):
-    return '<article class="vc-article garage-guide" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'+internal(base,PATH,"Garage gratuiti")+'</nav><section class="vc-article-hero"><span class="vc-eyebrow">GTA VI · PS5 / PS5 PRO</span><h1>'+e(title)+'</h1><p>'+e(desc)+'</p><p>Verifica delle fonti: 27 novembre 2026. Patch di gioco non verificata direttamente; possibili spoiler.</p></section>'
+def start(base,title,desc,verified='27 novembre 2026'):
+    return '<article class="vc-article garage-guide" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'+internal(base,PATH,"Garage gratuiti")+'</nav><section class="vc-article-hero"><span class="vc-eyebrow">GTA VI · PS5 / PS5 PRO</span><h1>'+e(title)+'</h1><p>'+e(desc)+'</p><p>Verifica delle fonti: '+e(verified)+'. Patch di gioco non verificata direttamente; possibili spoiler.</p></section>'
 def facts(rows):
     return '<section class="vc-facts"><h2>Risposta immediata</h2><dl>'+''.join('<div><dt>'+e(k)+'</dt><dd>'+e(v)+'</dd></div>' for k,v in rows)+'</dl></section>'
 def steps(rows,video_chapters=None,map_refs=None):
@@ -284,8 +284,13 @@ def index_body(base):
     body+='<section><h2>Platino: otto acquisti separati</h2><p>Little Boxes richiede tutti gli otto garage acquistabili tramite Vice City Real Estate. I bonus gratuiti, di storia o di edizione non li sostituiscono. Non sommare varianti di cataloghi discordanti come totale definitivo dei garage.</p>'+internal(base,BUY,"Requisito del trofeo →")+' · '+internal(base,STORE,"Garage EXTRA: Store n’ Bolt ad Ambrosia →")+'</section>'
     return body+end(base,[("PowerPyx — garage",GARAGES),("GTABase — sblocco garage",PROPERTIES),("GTABase — Southside",SOUTH_MAP),("GTABase — Domestic Timbers",TEMP_MAP),("PowerPyx — Tempesta",COLLECT),("VICE — Del Rio mancabile",MISSED),("GTA Companion — codici",CODES)])
 def south_body(base):
-    body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni tappa distingue posizione del murale, punto di scatto e verifica.")
-    body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Salton, a nord di Slator Towing"),("Codice tastierino","1010"),("Auto","’95 Grotti Cheetah: registrazione separata"),("Capitolo minimo","Non documentato dalle fonti; il challenge è descritto come open world")])
+    body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni tappa distingue posizione del murale, punto di scatto e verifica.","7 dicembre 2026")
+    body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Salton, a nord di Slator Towing"),("Codice tastierino","1010"),("Auto","’95 Grotti Cheetah: registrazione separata"),("Quando iniziare","Inizio Capitolo 3, dopo Dealer’s Choice")])
+    body+='<section id="southside-non-si-sblocca"><h2>Non si sblocca? Controlla dove ti sei fermato</h2>'
+    body+='<h3>Il post @1010 non c’è</h3><p>Se sei ancora nel Capitolo 3, prova a passare davanti a Southside Storage, a nord di Slator Towing, e ricontrolla la scheda con l’occhio. Ad alcuni giocatori è bastato, ad altri no. Non c’è una percentuale storia affidabile. Se non compare e hai un salvataggio di inizio capitolo, salva la partita attuale in un altro slot prima di provare quello vecchio. Non è confermato un recupero affidabile nei capitoli successivi.</p>'
+    body+='<h3>La foto non conta</h3><p>Controlla prima il contatore in Esplorazione. Se la caccia è attiva, sali sul segno di 1010 e usa la Fotocamera del telefono, non WAiNK. Conta solo se arriva la conferma in WhatUp e il numero sale. A Crosstown aspetta il treno dipinto fermo.</p>'
+    body+='<h3>Il tastierino non risponde</h3><p>Verifica 5/5 e apri il messaggio finale di 1010 in WhatUp. Poi cerca la serranda a nord di Slator Towing: il tastierino è a destra della porta. Il codice 1010 non sostituisce la caccia. Le note Rockstar della 930.087.001 non indicano una correzione specifica per questo blocco.</p>'
+    body+='<h3>Lo slot c’è, ma l’auto non risulta tua</h3><p>Il garage è gratuito. La Cheetah va registrata a parte: nel test di Rare Thief costava 32.750 GTA$. Controlla il prezzo nella tua partita prima di pagare.</p></section>'
     map_points=[]
     for ident in ("southside-map-loophole","southside-map-compliance","southside-map-extraction","southside-map-privatized","southside-map-terms","southside-map-garage"):
         row=SOUTH_MEDIA[ident]
@@ -304,6 +309,9 @@ def south_body(base):
         {2:"southside-map-loophole",3:"southside-map-compliance",4:"southside-map-extraction",
          5:"southside-map-privatized",6:"southside-map-terms",7:"southside-map-garage"})
     sources=[("PowerPyx — guida dei cinque murales",MURALS),
+        ("VICE — test del post e tentativi di recupero","https://www.vice.com/en/article/gta-6-1010-murals-locations/"),
+        ("Rare Thief — conferme, treno e costo auto","https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/"),
+        ("Rockstar — note 930.087.001","https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"),
         ("GTA Town — mappa e raccolta 1010", "https://gtatown.com/collectibles/1010-murals"),
         ("GTA Town — Loophole Architecture","https://gtatown.com/locations/1010-mural-1-loophole-architecture-rockridge"),
         ("GTA Town — Compliance Theater","https://gtatown.com/locations/1010-mural-2-compliance-theater-downtown"),
@@ -316,13 +324,14 @@ def south_body(base):
     return body+end(base,sources,
         '<p class="v-rights-note"><strong>Media:</strong> i video vengono caricati dal player YouTube solo su richiesta; non sono state copiate anteprime o schermate. I riferimenti mappa aprono la fonte e sono registrati con il relativo ambito d’uso in <code>editorial_media_registry_v1.json</code>.</p>')
 def domestic_body(base):
-    body=start(base,"Domestic Timbers: garage gratuito e Raul’s Tempesta","Avvia la catena di Randy nel Capitolo 3; prosegui fino a Collect the Tempesta. Le fonti divergono sul capitolo di sblocco di Dale Mamba.")
-    body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Balsero, Vice City"),("Prerequisito","Delivery Day conclusa, poi messaggio di Randy"),("Capitolo","PowerPyx: 3; non garantito per tutte le progressioni"),("Personaggi","Jason o Lucia"),("Veicolo","Raul’s Tempesta"),("Prezzi indicativi","11.600 GTA$ registrazione; circa 27.150 GTA$ vendita in buone condizioni")])
+    body=start(base,"Domestic Timbers: garage gratuito e Raul’s Tempesta","Avvia la catena di Randy nel Capitolo 3; prosegui fino a Collect the Tempesta. Le fonti divergono sul capitolo di sblocco di Dale Mamba.","7 dicembre 2026")
+    body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Balsero, Vice City"),("Prerequisito","Delivery Day conclusa, poi messaggio di Randy"),("Capitolo","PowerPyx: 3; non garantito per tutte le progressioni"),("Personaggi","Jason o Lucia"),("Veicolo","Raul’s Tempesta"),("Prezzi indicativi","11.600 GTA$ solo se il gioco propone la registrazione; circa 27.150 GTA$ vendita in buone condizioni")])
     sources=[
         ("PowerPyx · Key Cloner di Randy",CLONER),("PowerPyx · richieste e consegne di Randy",WISH),
         ("PowerPyx · missione Dale Mamba",MAMBA),("PowerPyx · missione Mansion Thrax",THRAX),
         ("PowerPyx · missione Delivery Day",DELIVERY),("PowerPyx · ritiro della Tempesta",COLLECT),
-        ("GTABase · scheda e posizione di Domestic Timbers",TEMP_MAP)]
+        ("GTABase · scheda e posizione di Domestic Timbers",TEMP_MAP),
+        ("Push Square · ritiro e registrazione automatica nella sua prova","https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations")]
     body+=render_orientation(base,"domestic-timbers")
     body+='<p class="vc-check">Non vendere la variante speciale per sbaglio. Il trofeo arriva con Delivery Day, non con il ritiro successivo. Nessuna soglia di consegne garantita: segui i messaggi di Randy.</p>'+steps_with_sources(DOMESTIC_STEPS,sources)
     body+='<section><h2>Lista auto e Key Cloner</h2><p>'+internal(base,RANDY,"Posizioni delle auto di Randy e consegne →")+' · '+internal(base,"guide-e-tutorial/key-cloner/","Guida Key Cloner in italiano")+'</p></section>'
