@@ -228,6 +228,8 @@ def store_body(base):
         ("CROWNED · mappa nel gameplay (11:11)",STORE_VIDEO),
         ("Open GTA 6 Map · dati originali dei tre riferimenti (CC BY 4.0)",STORE_DATA),
         ("PowerPyx · garage acquistabili e requisito trofeo",GARAGES),
+        ("Pizza Fria · tentativo con la targa QR","https://pizzafria.ig.com.br/artigos/gta-vi-garagem-secreta-halifax-ambrosia/"),
+        ("r/GTA · prove dei giocatori dopo la missione","https://www.reddit.com/r/GTA/comments/1y67x41/has_anyone_had_trouble_buying_the_store_n_bolt/"),
     ]
     body=('<article class="vc-article garage-guide" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'
           +internal(base,PATH,"Garage gratuiti e segreti")+' › <span>Garage EXTRA</span></nav>'
@@ -260,6 +262,11 @@ def store_body(base):
         ("Finisci Dubious Provenance","Nel Capitolo 3 completa la storia di Halifax fino all’ultima parte, non solo il primo incontro al negozio di antiquariato. Poi riapri l’app e cerca la scheda di Ambrosia.","La scheda Store n’ Bolt mostra il prezzo e 1 posto auto.",STORE_TRIGGER),
         ("Compra e controlla i due risultati","Acquista Store n’ Bolt nell’app. Per usarlo, controlla il posto disponibile e registra separatamente il veicolo che vuoi conservare.","La scheda mostra «Posseduta». Se era l’ultimo degli otto acquisti, scatta «Posto riservato». I garage premio non contano.",GARAGES),
     ),sources)
+    body+='<section id="store-n-bolt-non-compare"><h2>Store n’ Bolt non compare?</h2>'
+    body+='<p>Se hai già completato tutte e tre le parti di Dubious Provenance, prova a dormire fino al mattino e riapri Vice City Real Estate. Ha funzionato in alcune partite, non in tutte.</p>'
+    body+='<p>Se manca ancora, torna alla serranda in Ambrosia. Solo se vedi il cartello di vendita con il QR, scansionalo con WAiNK: può portarti alla scheda di acquisto. Controlla che la scheda sia Store n’ Bolt, non Wyatt Motors. Senza il cartello, questo tentativo non è disponibile.</p>'
+    body+='<details class="vc-source"><summary>Spoiler Capitolo 3: come continuare con Halifax</summary>'
+    body+='<p>Se all’inizio hai rifiutato di consegnargli la statua, l’obiettivo facoltativo per richiamarlo scade a fine Capitolo 3. Nella seconda parte, al motel, fidarti di Halifax è la scelta che nel percorso documentato fa proseguire alla terza parte. Se devi provare un salvataggio vecchio, prima salva quello attuale in un altro slot.</p></details></section>'
     body+=garage_extras(base)
     return body+end_with_sources(base,sources,
         '<p>Le guide generali parlano del Capitolo 2 per l’app; la verifica specifica di Store n’ Bolt indica il Capitolo 3. '
@@ -288,7 +295,7 @@ def south_body(base):
     body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Salton, a nord di Slator Towing"),("Codice tastierino","1010"),("Auto","’95 Grotti Cheetah: registrazione separata"),("Quando iniziare","Inizio Capitolo 3, dopo Dealer’s Choice")])
     body+='<section id="southside-non-si-sblocca"><h2>Non si sblocca? Controlla dove ti sei fermato</h2>'
     body+='<h3>Il post @1010 non c’è</h3><p>Se sei ancora nel Capitolo 3, prova a passare davanti a Southside Storage, a nord di Slator Towing, e ricontrolla la scheda con l’occhio. Ad alcuni giocatori è bastato, ad altri no. Non c’è una percentuale storia affidabile. Se non compare e hai un salvataggio di inizio capitolo, salva la partita attuale in un altro slot prima di provare quello vecchio. Non è confermato un recupero affidabile nei capitoli successivi.</p>'
-    body+='<h3>La foto non conta</h3><p>Controlla prima il contatore in Esplorazione. Se la caccia è attiva, sali sul segno di 1010 e usa la Fotocamera del telefono, non WAiNK. Conta solo se arriva la conferma in WhatUp e il numero sale. A Crosstown aspetta il treno dipinto fermo.</p>'
+    body+='<h3>La foto non conta</h3><p>Controlla prima il contatore in Esplorazione. Se la caccia è attiva, sali sul segno di 1010 e usa la Fotocamera del telefono, non WAiNK. Conta solo se arriva la conferma in WhatUp e il numero sale. A Crosstown aspetta il treno dipinto fermo. Se «Apri in Snapmatic» mostra un’immagine diversa, segui il nome ancora in Esplorazione e il punto sulla mappa: in una prova di Rare Thief quattro indizi su cinque rimandavano a un altro murale. Quando la foto conta, il nome sparisce dall’elenco.</p>'
     body+='<h3>Il tastierino non risponde</h3><p>Verifica 5/5 e apri il messaggio finale di 1010 in WhatUp. Poi cerca la serranda a nord di Slator Towing: il tastierino è a destra della porta. Il codice 1010 non sostituisce la caccia. Le note Rockstar della 930.087.001 non indicano una correzione specifica per questo blocco.</p>'
     body+='<h3>Lo slot c’è, ma l’auto non risulta tua</h3><p>Il garage è gratuito. La Cheetah va registrata a parte: nel test di Rare Thief costava 32.750 GTA$. Controlla il prezzo nella tua partita prima di pagare.</p></section>'
     map_points=[]
