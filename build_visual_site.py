@@ -150,7 +150,8 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
         if native_row:=native_for_route(path):
             if 'data-vi-map' in body or 'data-focused-garage-map' in body:
                 raise ValueError(f"{path}: migrate the existing map explicitly instead of rendering two maps")
-            body+=render_native(native_row,url)
+            if 'data-vim-native="'+native_row["map_id"]+'"' not in body:
+                body+=render_native(native_row,url)
     page=ORIGINAL_LAYOUT(title,desc,path,body,section,image,robots,structured)
     page=re.sub(r'<header class="site-header">.*?</header>',lambda _:header(path),page,count=1,flags=re.S)
     page=re.sub(r'<footer class="footer">.*?</footer>',lambda _:footer(),page,count=1,flags=re.S)

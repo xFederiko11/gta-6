@@ -174,6 +174,12 @@ def article_body(car,base,all_cars):
     if car["kind"]=="Esplorazione":
         intro="Cerca questa variante nel mondo libero e confronta il riferimento visivo con la fonte. La posizione è documentata da guide esterne, non verificata da noi direttamente nel gioco."
     vanessa=slug==VANESSA_SLUG
+    native_map=""
+    if vanessa:
+        from interactive_article_maps_v1 import native_for_route, render_native
+        if row:=native_for_route(PATH+slug+"/"):
+            native_map=render_native(row,lambda path:base+path)
+
     original=SOURCE_LABELS[urlsplit(car["source_url"]).hostname]
     second=SOURCE_LABELS[urlsplit(car["additional_source"]).hostname]
     source_rows=[(car["source_url"],"Fonte della procedura: "+original),
@@ -185,6 +191,8 @@ def article_body(car,base,all_cars):
         source_rows.extend([
             (VANESSA_SCREENSHOT_SOURCE,"AlcastHQ: schermata dell’ingresso e del tastierino"),
             (VANESSA_VIDEO_SOURCE,"CROWNED: ingresso del garage, dal minuto 10:28"),
+            ("https://leonidamotorclub.com/gta-6/map/del-rio-boulevard-garage/",
+             "Leonida Motor Club: strada, varco e tenda rossa (gameplay)"),
         ])
     source_list={}
     for url,label in source_rows:
@@ -200,10 +208,12 @@ def article_body(car,base,all_cars):
     def step_content(n,step):
         if not (vanessa and n==4):
             return f'<li><span aria-hidden="true">{n:02d}</span><p>{e(step)}</p></li>'
-        step="A La Perle cerca l’insegna Auntie’s Place. Alla sua destra trovi una serranda grigia con un fiocco rosa. Il tastierino è accanto alla serranda: inserisci 92665."
+        step="Metti il waypoint su Twa Ponya Tattoo, sul lato ovest di Del Rio Boulevard. Attraversa il viale verso est ed entra nel varco tra i negozi, prima di Aline’s. Nel cortile cerca la tenda rossa di Auntie’s Place: la serranda grigia è sulla destra. Sul tastierino sotto il fiocco rosa inserisci 92665."
         note=(cite(VANESSA_SCREENSHOT_SOURCE,"Schermata della serranda e del tastierino")+' · '+
               cite(VANESSA_VIDEO_SOURCE,"Video dell’ingresso, 10:28"))
-        return f'<li><span aria-hidden="true">{n:02d}</span><div><p>{e(step)}</p><p>{note}</p></div></li>'
+        if native_map:
+            note='<a href="#mappa-garage-del-rio">Torna alla mappa del cortile ↑</a> · '+note
+        return f'<li id="passo-garage-del-rio"><span aria-hidden="true">{n:02d}</span><div><p>{e(step)}</p><p>{note}</p></div></li>'
 
     steps="".join(step_content(n,step) for n,step in enumerate(car["steps"],1))
     sources="".join(
@@ -268,9 +278,11 @@ def article_body(car,base,all_cars):
         reward,
         '</dl>',
         code_field(CODES[slug],"Codice garage") if slug in CODES else "",
-        (f'<p class="vc-map">{cite(map_url,"Riferimento mappa GTABase")}</p>' if map_url else ''),
+        ('<p class="vc-map"><a href="#mappa-garage-del-rio">Vedi il cortile sulla mappa ↓</a></p>' if native_map else
+         f'<p class="vc-map">{cite(map_url,"Riferimento mappa GTABase")}</p>' if map_url else ''),
         '<p class="vc-safety"><strong>Attenzione:</strong> ',
         e(warning if car["kind"]!="Esplorazione" else "Posizione documentata, non spawn garantito. Controlla disponibilità e requisiti nel gioco."),'</p></section>',
+        native_map,
         '<section class="vc-instructions" id="procedura">',
         f'<h2>Come ottenerla: {len(car["steps"])} passaggi</h2><ol>',
         steps,'</ol><p class="vc-check"><strong>✓ Controllo finale:</strong> ',

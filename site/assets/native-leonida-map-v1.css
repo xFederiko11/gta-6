@@ -630,13 +630,6 @@ html[data-theme="light"] [data-vim-native] {
   object-fit: contain;
   pointer-events: none;
 }
-.vnm-geographic-zones polygon {
-  fill: #affffa17;
-  stroke: #b7fff5bc;
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-}
-.vnm-geographic-zones polygon[data-map-selected="true"] { fill: #affffa50; }
 .vnm-root .leaflet-tooltip.vnm-geo-label {
   pointer-events: none;
   border: 0;
@@ -700,4 +693,32 @@ html[data-theme="light"] [data-vim-native] {
     height: 1.15rem;
     min-inline-size: 0;
   }
+}
+
+/* The atlas presents place names, not coloured approximations of boundaries. */
+[data-vim-native-geographic] .leaflet-tooltip.vnm-geo-label { pointer-events: auto; cursor: pointer; }
+[data-vim-native-geographic] .leaflet-tooltip.vnm-geo-label--selected,
+[data-vim-native-geographic] .leaflet-tooltip.vnm-geo-label:hover { background: #e5faff; color: #172b42; }
+[data-vim-native-geographic] .vnm-area { pointer-events: fill; stroke-opacity: 0 !important; fill-opacity: 0 !important; }
+[data-vim-native-guide] .vnm-marker--exact svg { width: 44px; height: 44px; overflow: visible; }
+[data-vim-native-guide] .vnm-marker--exact path { fill: #79f3ed; stroke: #132d3d; stroke-width: 2; }
+[data-vim-native-guide] .vnm-route-pin { fill: #79f3ed; stroke: #132d3d; stroke-width: 1.5; }
+.vnm-root .leaflet-tooltip.vnm-context-label {
+  background: #122335ea;
+  border: 0;
+  box-shadow: none;
+  padding: .16rem .3rem;
+  color: #e6f4f3;
+  font: 650 .67rem/1.26 system-ui,sans-serif;
+  max-width: 5.2rem;
+  white-space: normal;
+  text-align: center;
+}
+.vnm-root .leaflet-tooltip.vnm-context-label::before { display: none; }
+[data-vim-native-guide] .vnm-geographic-zones text { stroke-width: 13px; }
+[data-vim-native-guide] .vnm-stage { block-size: auto; aspect-ratio: 1; }
+[data-vim-native-guide] .leaflet-tooltip.vnm-context-label {
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
 }

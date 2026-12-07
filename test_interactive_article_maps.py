@@ -13,6 +13,7 @@ from interactive_article_maps_v1 import EXTERNAL_ALLOWED
 
 PILOT="articoli/gta-vi-leonida-sei-luoghi/"
 BASE="https://xfederiko11.github.io/gta-6/"
+DEL_RIO="veicoli/pfister-vanessas-growler/"
 IDS=("vice-city","leonida-keys","grassrivers","port-gellhorn","ambrosia","mount-kalaga")
 
 
@@ -81,6 +82,7 @@ class NativeMapTests(TestCase):
             data=(native.MEDIA/self.manifest["assets"][0]["preview"]).read_bytes()
             raster.write_bytes(data)
             row=self.doc["maps"][0]
+            self.doc["maps"]=[row]
             row["backdrop_id"]="fixture"
             point=row["places"][0]
             point.pop("schematic_slot")
@@ -128,7 +130,8 @@ class NativeMapTests(TestCase):
         self.assertEqual(sum("data-vim-native-preview-place" in a for _,a in p.tags),6)
         self.assertTrue(any("data-vim-native-canvas" in a and "hidden" in a for _,a in p.tags))
         self.assertIn("data-vim-native-fallback",html)
-        self.assertIn("zone sono indicative, non confini",html)
+        self.assertIn("I nomi servono a orientarsi",html)
+        self.assertNotIn('<polygon data-vim-native-preview-place',html)
         self.assertIn("Open GTA 6 Map",html)
         self.assertIn("data-vim-native-preview-img",html)
         self.assertNotIn("<iframe",html)
@@ -155,6 +158,17 @@ class NativeMapTests(TestCase):
                 with self.subTest(root=root,name=name):
                     self.assertEqual(sha256((root/"assets/vendor/leaflet-1.9.4"/name).read_bytes()).hexdigest(),digest)
 
+    def test_del_rio_shows_only_a_sourced_courtyard_point(self):
+        row=self.validate()[DEL_RIO]
+        self.assertEqual(len(row["places"]),1)
+        p=row["places"][0]
+        self.assertEqual((p["name"],p["precision"],p["geometry"]["coords"]),("Cortile del garage","exact",[1144,988]))
+        self.assertEqual([x["name"] for x in row["backdrop"]["landmarks"]],["Twa Ponya Tattoo","Aline’s"])
+        html=native.render(row,lambda p:BASE+p)
+        self.assertIn("Il segnaposto indica il cortile, non il tastierino.",html)
+        self.assertIn('href="#passo-garage-del-rio"',html)
+        self.assertNotIn("data-vim-native-search",html)
+
     def test_geographic_preview_cannot_bypass_review(self):
         for key in ("sha256","path"):
             assets=deepcopy(self.assets)
@@ -175,7 +189,12 @@ class NativeMapTests(TestCase):
         self.assertNotIn("/rockstar/gta-vi/originals/",map_html)
         self.assertFalse((root/"assets/rockstar/gta-vi/originals").exists())
         self.assertTrue((root/"assets/vendor/leaflet-1.9.4/LICENSE").is_file())
-        for path in ("","trofei/","mappe-guide/"):
+        guide=(root/DEL_RIO/"index.html").read_text()
+        self.assertEqual(guide.count("data-vim-native=\""),1)
+        self.assertLess(guide.index("data-vim-native=\""),guide.index('id="passo-garage-del-rio"'))
+        self.assertIn("Vedi il cortile sulla mappa",guide)
+        self.assertNotIn('data-vi-map',guide)
+        for path in ("","trofei/","mappe-guide/","veicoli/pfister-growler/"):
             other=(root/path/"index.html").read_text()
             self.assertNotIn("native-leonida-map-v1.js",other)
             self.assertNotIn("data-vim-leaflet-js",other)
@@ -210,7 +229,8 @@ def browser():
     try:
         with sync_playwright() as pw:
             binary=os.environ.get("LEONIDA_CHROMIUM")
-            app=pw.chromium.launch(**({"executable_path":binary} if binary else {}))
+            engine=os.environ.get("LEONIDA_ENGINE","chromium")
+            app=getattr(pw,engine).launch(**({"executable_path":binary} if binary and engine=="chromium" else {}))
             def prepared(width, js=True, block=False, theme="dark"):
                 ctx=app.new_context(viewport={"width":width,"height":920},has_touch=width<1024,
                                     java_script_enabled=js,reduced_motion="reduce")
@@ -254,6 +274,8 @@ def browser():
                     page.locator("[data-vim-native-ready]").wait_for()
                     assert abs(stage.bounding_box()["height"]-before)<1
                     assert canvas.locator(".vnm-area").count()==6
+                    assert canvas.locator(".vnm-area").evaluate_all(
+                        "paths=>paths.every(p=>getComputedStyle(p).strokeOpacity==='0'&&getComputedStyle(p).fillOpacity==='0')")
                     assert canvas.locator(".vnm-marker--exact").count()==0
                     assert len(vendors)==2,vendors
                     assert stage.locator('[data-vim-native-preview-img]').is_hidden()
@@ -295,6 +317,26 @@ def browser():
                     assert not errors and not broken,(width,theme,errors,broken)
                     ctx.close()
                 print("NATIVE_LEONIDA_MAP_BROWSER_OK",width,"light/dark",flush=True)
+            for width in (320,390,1440):
+                ctx,page=prepared(width)
+                assert page.goto(origin+DEL_RIO).status==200
+                stage=page.locator("[data-vim-native-stage]")
+                stage.scroll_into_view_if_needed()
+                page.evaluate("window.__mapIntersection.forEach(f=>f())")
+                canvas=page.locator("[data-vim-native-canvas]")
+                canvas.wait_for()
+                assert canvas.locator(".vnm-area").count()==0
+                assert canvas.locator(".vnm-marker--exact").count()==1
+                assert canvas.locator(".vnm-context-label").count()==2
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
+                shots=os.environ.get("LEONIDA_MAP_SCREENSHOTS")
+                if shots and width==390:
+                    stage.screenshot(path=f"{shots}/del-rio-390.png",animations="disabled")
+                page.locator('#mappa-garage-del-rio-card-cortile-del-rio [data-map-focus]').click()
+                assert "Cortile del garage" in canvas.locator(".leaflet-popup-content").inner_text()
+                assert page.locator('a[href="#passo-garage-del-rio"]').is_visible()
+                ctx.close()
+                print("NATIVE_DEL_RIO_GUIDE_OK",width,flush=True)
             ctx,page=prepared(390,js=False)
             page.goto(origin+PILOT)
             assert page.locator("[data-vim-native-schematic]").is_visible()

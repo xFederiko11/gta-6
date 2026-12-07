@@ -106,7 +106,11 @@ def render(repo, root):
         "exact_places":{},"area_shapes":area,"frame":[W,H],"preview":asset(preview),
         "changes":"Costa e strade ridisegnate con la nostra grafica; zone evidenziate a scopo orientativo.",
     }]}
-    write_json(root/"data/article_map_assets_v1.json",registry)
+    path=root/"data/article_map_assets_v1.json"
+    if path.exists():
+        existing=json.loads(path.read_text(encoding="utf-8"))
+        registry["approved"] += [asset for asset in existing["approved"] if asset["id"]!="leonida-geografia"]
+    write_json(path,registry)
     print(f"Overview {preview.stat().st_size} B, detail {detail.stat().st_size} B")
 
 
