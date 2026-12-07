@@ -1,0 +1,16 @@
+.ogm-guide{margin:clamp(1.25rem,3vw,2.25rem) 0;padding:clamp(.85rem,2.3vw,1.55rem);border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);border-radius:1.15rem;scroll-margin-top:6rem}
+.ogm-guide h2{margin-block:0 .45rem}
+.ogm-guide [hidden]{display:none}
+.ogm-stage{position:relative;block-size:clamp(20rem,45vw,32rem);margin-block:.85rem .55rem;border-radius:.9rem;overflow:hidden;isolation:isolate;background:#101c2c;color:#f3f3fa}
+.ogm-canvas{position:absolute;inset:0;background:#101c2c}
+.ogm-canvas.leaflet-container{touch-action:pan-y}
+.ogm-status{position:absolute;inset:0;display:grid;place-items:center;z-index:500;margin:0;padding:1.2rem;background:#101c2c;text-align:center;pointer-events:none}
+.ogm-controls,.ogm-links{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem}
+.ogm-controls button,.ogm-links a{min-block-size:44px;min-inline-size:44px;display:inline-grid;place-items:center;padding:.3rem .6rem;border-radius:.65rem}
+.ogm-controls button{border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.ogm-controls button:disabled{opacity:.55;cursor:default}
+.ogm-guide :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ogm-pin{background:none;border:0;color:#10131d;text-align:center}
+.ogm-pin svg{display:block;width:44px;height:48px;filter:drop-shadow(0 2px 3px #10131d)}
+.ogm-pin:focus-visible{outline:2px solid white;outline-offset:1px}
+.ogm-credit{font-size:.875rem}

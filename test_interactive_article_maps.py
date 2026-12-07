@@ -9,6 +9,7 @@ import sys
 import unittest
 
 import native_article_maps_v1 as native
+import open_gta_guide_map as original
 from interactive_article_maps_v1 import EXTERNAL_ALLOWED
 
 PILOT="articoli/gta-vi-leonida-sei-luoghi/"
@@ -158,16 +159,18 @@ class NativeMapTests(TestCase):
                 with self.subTest(root=root,name=name):
                     self.assertEqual(sha256((root/"assets/vendor/leaflet-1.9.4"/name).read_bytes()).hexdigest(),digest)
 
-    def test_del_rio_shows_only_a_sourced_courtyard_point(self):
-        row=self.validate()[DEL_RIO]
-        self.assertEqual(len(row["places"]),1)
-        p=row["places"][0]
-        self.assertEqual((p["name"],p["precision"],p["geometry"]["coords"]),("Cortile del garage","exact",[1144,988]))
-        self.assertEqual([x["name"] for x in row["backdrop"]["landmarks"]],["Twa Ponya Tattoo","Aline’s"])
-        html=native.render(row,lambda p:BASE+p)
-        self.assertIn("Il segnaposto indica il cortile, non il tastierino.",html)
+    def test_del_rio_uses_unmodified_tiles_and_reviewed_coordinates(self):
+        self.assertNotIn(DEL_RIO,self.validate())
+        html=original.render()
+        section=Markup(html).tags[0][1]
+        self.assertEqual(section["data-open-gta-guide-map"],"garage-016")
+        self.assertEqual((float(section["data-x"]),float(section["data-y"])),(481.4375,468.875))
+        self.assertEqual(section["data-tile-url"],"https://fbritoferreira.github.io/gta6/tiles/night/{z}/{z},{y},{x}.webp")
+        self.assertIn("Il nostro segnaposto indica il cortile, non il tastierino.",html)
         self.assertIn('href="#passo-garage-del-rio"',html)
-        self.assertNotIn("data-vim-native-search",html)
+        self.assertIn("CC BY 4.0",html)
+        self.assertNotIn("<iframe",html)
+        self.assertNotIn("leonida-la-perle",html)
 
     def test_geographic_preview_cannot_bypass_review(self):
         for key in ("sha256","path"):
@@ -190,13 +193,16 @@ class NativeMapTests(TestCase):
         self.assertFalse((root/"assets/rockstar/gta-vi/originals").exists())
         self.assertTrue((root/"assets/vendor/leaflet-1.9.4/LICENSE").is_file())
         guide=(root/DEL_RIO/"index.html").read_text()
-        self.assertEqual(guide.count("data-vim-native=\""),1)
-        self.assertLess(guide.index("data-vim-native=\""),guide.index('id="passo-garage-del-rio"'))
+        self.assertEqual(guide.count('data-open-gta-guide-map="'),1)
+        self.assertLess(guide.index('data-open-gta-guide-map="'),guide.index('id="passo-garage-del-rio"'))
+        self.assertIn("open-gta-guide-map.js?v=",guide)
+        self.assertNotIn("native-leonida-map-v1.js",guide)
         self.assertIn("Vedi il cortile sulla mappa",guide)
         self.assertNotIn('data-vi-map',guide)
         for path in ("","trofei/","mappe-guide/","veicoli/pfister-growler/"):
             other=(root/path/"index.html").read_text()
             self.assertNotIn("native-leonida-map-v1.js",other)
+            self.assertNotIn("open-gta-guide-map.js",other)
             self.assertNotIn("data-vim-leaflet-js",other)
 
 
@@ -206,6 +212,8 @@ def browser():
     from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
     from threading import Thread
     from urllib.parse import urlsplit,unquote
+    from urllib.request import urlopen
+    from base64 import b64decode
     from playwright.sync_api import sync_playwright
     root=Path("_site").resolve()
     class Serve(SimpleHTTPRequestHandler):
@@ -317,26 +325,66 @@ def browser():
                     assert not errors and not broken,(width,theme,errors,broken)
                     ctx.close()
                 print("NATIVE_LEONIDA_MAP_BROWSER_OK",width,"light/dark",flush=True)
+            # CI is hermetic by default; local visual smoke tests can fetch untouched original bytes.
+            tile_re=re.compile(r"https://fbritoferreira[.]github[.]io/gta6/tiles/night/(\d)/\1,\d+,\d+[.]webp$")
+            fixture=b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=")
+            live=os.environ.get("OPEN_GTA_LIVE_TILES")=="1"
+            cached={}
+            def tile_route(route):
+                url=route.request.url
+                assert tile_re.fullmatch(url),url
+                if live:
+                    if url not in cached:
+                        with urlopen(url,timeout=15) as result:
+                            assert result.status==200 and result.headers.get_content_type()=="image/webp",url
+                            cached[url]=result.read()
+                    route.fulfill(status=200,content_type="image/webp",body=cached[url])
+                else:
+                    route.fulfill(status=200,content_type="image/png",body=fixture)
             for width in (320,390,1440):
                 ctx,page=prepared(width)
+                requested=[]
+                page.on("request",lambda r: requested.append(r.url) if r.url.startswith(original.TILE_ROOT) else None)
+                ctx.route(tile_re,tile_route)
                 assert page.goto(origin+DEL_RIO).status==200
-                stage=page.locator("[data-vim-native-stage]")
-                stage.scroll_into_view_if_needed()
-                page.evaluate("window.__mapIntersection.forEach(f=>f())")
-                canvas=page.locator("[data-vim-native-canvas]")
-                canvas.wait_for()
-                assert canvas.locator(".vnm-area").count()==0
-                assert canvas.locator(".vnm-marker--exact").count()==1
-                assert canvas.locator(".vnm-context-label").count()==2
+                section=page.locator("[data-open-gta-guide-map]")
+                section.scroll_into_view_if_needed()
+                stage=section.locator("[data-ogm-stage][data-ogm-ready]")
+                stage.wait_for(timeout=20000)
+                canvas=stage.locator("[data-ogm-canvas]")
+                pin=canvas.locator(".ogm-pin")
+                assert pin.count()==1
+                assert canvas.locator(".leaflet-marker-icon").count()==1
+                assert len(requested)>1 and any(x.endswith("/5/5,58,60.webp") for x in requested),requested
+                assert all(tile_re.fullmatch(x) for x in requested),requested
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
                 shots=os.environ.get("LEONIDA_MAP_SCREENSHOTS")
                 if shots and width==390:
-                    stage.screenshot(path=f"{shots}/del-rio-390.png",animations="disabled")
-                page.locator('#mappa-garage-del-rio-card-cortile-del-rio [data-map-focus]').click()
+                    stage.screenshot(path=f"{shots}/del-rio-original-390.png",animations="disabled")
+                # Pin is anchored at the verified point on initial load and after zooming.
+                assert abs(pin.bounding_box()["x"]+22-canvas.bounding_box()["x"]-canvas.bounding_box()["width"]/2)<=2
+                pin.press("Enter")
                 assert "Cortile del garage" in canvas.locator(".leaflet-popup-content").inner_text()
-                assert page.locator('a[href="#passo-garage-del-rio"]').is_visible()
+                section.locator('[data-ogm-action="out"]').click()
+                section.locator('[data-ogm-action="home"]').click()
+                assert "Cortile del garage" in canvas.locator(".leaflet-popup-content").inner_text()
+                assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
                 ctx.close()
-                print("NATIVE_DEL_RIO_GUIDE_OK",width,flush=True)
+                print("OPEN_GTA_DEL_RIO_GUIDE_OK",width,"live" if live else "fixture",flush=True)
+            ctx,page=prepared(390)
+            page.goto(origin+DEL_RIO)
+            section=page.locator("[data-open-gta-guide-map]")
+            section.scroll_into_view_if_needed()
+            section.get_by_text("La mappa non è disponibile",exact=False).wait_for(timeout=5000)
+            assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
+            assert section.get_by_role("link",name="Apri la mappa completa",exact=False).is_visible()
+            ctx.close()
+            ctx,page=prepared(390,js=False)
+            page.goto(origin+DEL_RIO)
+            section=page.locator("[data-open-gta-guide-map]")
+            assert section.locator("[data-ogm-stage]").is_hidden()
+            assert section.locator('a[href="#passo-garage-del-rio"]').is_visible()
+            ctx.close()
             ctx,page=prepared(390,js=False)
             page.goto(origin+PILOT)
             assert page.locator("[data-vim-native-schematic]").is_visible()

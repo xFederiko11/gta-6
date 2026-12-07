@@ -328,8 +328,6 @@ def render(row,url):
             thumb=(f'<img class="vnm-photo" src="{e(url("assets/rockstar/gta-vi/"+photo["preview"]))}" '
                    f'width="480" height="{ratio}" alt="" loading="lazy" decoding="async" data-promotional-media="rockstar">')
         card_links=[]
-        if guide and row["map_id"]=="mappa-garage-del-rio":
-            card_links.append('<a href="#passo-garage-del-rio">Vai al passaggio 4</a>')
         if p["section_id"]:
             card_links.append(f'<a href="#{e(p["section_id"])}">Leggi la tappa</a>')
         if p["related_guide_url"]:
@@ -357,7 +355,7 @@ def render(row,url):
     intro=("Carta di Leonida: ingrandisci strade e coste o scegli una tappa. I nomi servono a orientarsi."
            if geographic else shape["basis"])
     if guide:
-        intro="Il segnaposto indica il cortile, non il tastierino. Usa i nomi dei negozi per riconoscere il varco."
+        intro="Usa il segnaposto e i riferimenti della guida per orientarti."
     fallback=("La carta e l’elenco restano consultabili anche senza JavaScript." if geographic else
               "Puoi consultare lo schema e aprire i luoghi anche senza JavaScript.")
     search=('<div class="vnm-search" hidden data-vim-native-search><label>Cerca una tappa'
@@ -407,8 +405,6 @@ def verify_output(root=Path("_site")):
         require(page.is_file(),f"Native map points to unpublished route: {route}")
         html=page.read_text(encoding="utf-8")
         require(html.count('data-vim-native="'+row["map_id"]+'"')==1,f"Missing or duplicate native map: {route}")
-        if route=="veicoli/pfister-vanessas-growler/":
-            require('id="passo-garage-del-rio"' in html,"Missing Del Rio guide step")
         for p in row["places"]:
             if guide:=p["related_guide_url"]:
                 u=urlsplit(guide)

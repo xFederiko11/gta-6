@@ -174,11 +174,8 @@ def article_body(car,base,all_cars):
     if car["kind"]=="Esplorazione":
         intro="Cerca questa variante nel mondo libero e confronta il riferimento visivo con la fonte. La posizione è documentata da guide esterne, non verificata da noi direttamente nel gioco."
     vanessa=slug==VANESSA_SLUG
-    native_map=""
-    if vanessa:
-        from interactive_article_maps_v1 import native_for_route, render_native
-        if row:=native_for_route(PATH+slug+"/"):
-            native_map=render_native(row,lambda path:base+path)
+    from open_gta_guide_map import render as render_open_gta_map
+    native_map=render_open_gta_map() if vanessa else ""
 
     original=SOURCE_LABELS[urlsplit(car["source_url"]).hostname]
     second=SOURCE_LABELS[urlsplit(car["additional_source"]).hostname]

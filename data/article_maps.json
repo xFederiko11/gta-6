@@ -335,37 +335,6 @@
           "external_ref_id": null
         }
       ]
-    },
-    {
-      "map_id": "mappa-garage-del-rio",
-      "article_id": null,
-      "route": "veicoli/pfister-vanessas-growler/",
-      "title": "Dove entrare: garage di Del Rio Boulevard",
-      "source_url": "https://leonidamotorclub.com/gta-6/map/del-rio-boulevard-garage/",
-      "source_label": "Leonida Motor Club: accesso filmato",
-      "center": [
-        1050,
-        1050
-      ],
-      "zoom": -2,
-      "backdrop_id": "leonida-la-perle",
-      "places": [
-        {
-          "id": "cortile-del-rio",
-          "name": "Cortile del garage",
-          "region": "La Perle · Del Rio Boulevard",
-          "precision": "exact",
-          "summary": "Parti da Twa Ponya Tattoo. Attraversa il viale verso est ed entra nel varco prima di Aline’s. Nel cortile riconosci la tenda rossa di Auntie’s Place; guarda a destra per la serranda grigia con il fiocco.",
-          "section_id": null,
-          "image_ref": null,
-          "related_guide_url": null,
-          "external_ref_id": null,
-          "coords": [
-            1144,
-            988
-          ]
-        }
-      ]
     }
   ]
 }
