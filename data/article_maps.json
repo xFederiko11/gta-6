@@ -252,15 +252,15 @@
       "map_id": "leonida-sei-regioni",
       "article_id": "gta-vi-leonida-sei-luoghi",
       "route": "articoli/gta-vi-leonida-sei-luoghi/",
-      "title": "Le sei tappe di Leonida",
+      "title": "Esplora la mappa di Leonida",
       "source_url": "https://www.rockstargames.com/VI/media/screenshots",
       "source_label": "Rockstar Games · nomi e immagini ufficiali",
       "center": [
-        500,
-        310
+        208,
+        292
       ],
       "zoom": 0,
-      "backdrop_id": null,
+      "backdrop_id": "leonida-geografia",
       "places": [
         {
           "id": "vice-city",

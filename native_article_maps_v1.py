@@ -79,23 +79,34 @@ def polygon(shape, w, h):
             and abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(shape,shape[1:]+shape[:1])))>=400)
 
 
+def check_webp(item, site, budget):
+    require(isinstance(item["path"],str) and WEBP.fullmatch(item["path"]), "Only reviewed local map WebP")
+    require(isinstance(item["sha256"],str) and DIGEST.fullmatch(item["sha256"]), "Missing map asset digest")
+    path=site/item["path"]
+    require(path.is_file() and path.resolve().is_relative_to((site/"assets/maps").resolve()),"Missing/nonlocal map asset")
+    require(12 <= path.stat().st_size <= budget, "Map raster exceeds budget")
+    data=path.read_bytes()
+    require(data[:4]==b"RIFF" and data[8:12]==b"WEBP" and sha256(data).hexdigest()==item["sha256"],"Map asset bytes do not match review")
+
+
 def licensed_backdrops(registry, site=Path("site")):
     require(registry.get("schema")=="gta6-native-map-assets-v1","Unreviewed map asset registry")
     require(isinstance(registry.get("approved"),list),"Missing approved map assets")
     assets={}
     for item in registry["approved"]:
-        require(set(item)=={"id","path","sha256","license","source_url","rights_url","credit","exact_places","area_shapes"}, "Invalid map asset fields")
+        core={"id","path","sha256","license","source_url","rights_url","credit","exact_places","area_shapes"}
+        require(set(item) in (core,core|{"frame","preview","changes"}), "Invalid map asset fields")
         key=item["id"]
         require(slug(key) and key not in assets,"Duplicate map asset")
-        require(isinstance(item["path"],str) and WEBP.fullmatch(item["path"]), "Only reviewed local map WebP")
-        require(isinstance(item["sha256"],str) and DIGEST.fullmatch(item["sha256"]), "Missing map asset digest")
         require(isinstance(item["license"],str) and item["license"] in LICENSES and text(item["credit"],140)
                 and safe_https(item["source_url"]) and safe_https(item["rights_url"]), "Map asset needs actual license/proof and attribution")
-        path=(site/item["path"])
-        require(path.is_file() and path.resolve().is_relative_to((site/"assets/maps").resolve()),"Missing/nonlocal map asset")
-        require(12 <= path.stat().st_size <= 1_500_000, "Map raster exceeds budget")
-        data=path.read_bytes()
-        require(data[:4]==b"RIFF" and data[8:12]==b"WEBP" and sha256(data).hexdigest()==item["sha256"],"Map asset bytes do not match review")
+        check_webp(item,site,1_500_000)
+        if "frame" in item:
+            require(coordinate(item["frame"],4096,4096) and min(item["frame"])>=200, "Broken cartographic frame")
+            require(isinstance(item["preview"],dict) and set(item["preview"])=={"path","sha256"}
+                    and text(item["changes"],200), "Missing map preview or attribution")
+            require(item["preview"]["path"]!=item["path"], "Preview must be separately budgeted")
+            check_webp(item["preview"],site,75_000)
         require(isinstance(item["exact_places"],dict),"Exact places must have separate reviewed evidence")
         for place, proof in item["exact_places"].items():
             require(slug(place) and isinstance(proof,dict) and set(proof)=={"coords","evidence_url"}
@@ -136,7 +147,6 @@ def validate(document, articles, manifest, external, allowed_external, asset_reg
         maps.add(ident)
         require(text(row["title"],120) and text(row["source_label"],140) and
                 safe_https(row["source_url"],{"www.rockstargames.com","gtamap.io"}), "Missing reviewed source")
-        require(coordinate(row["center"],w,h) and type(row["zoom"]) is int and -2<=row["zoom"]<=2, "Invalid map camera")
         entry=None
         if row["article_id"] is not None:
             require(slug(row["article_id"]),"Invalid article ID")
@@ -148,6 +158,8 @@ def validate(document, articles, manifest, external, allowed_external, asset_reg
         backdrop_id=row["backdrop_id"]
         require(backdrop_id is None or (slug(backdrop_id) and backdrop_id in assets),"Map backdrop still needs review")
         backdrop=assets.get(backdrop_id)
+        fw,fh=backdrop.get("frame",(w,h)) if backdrop else (w,h)
+        require(coordinate(row["center"],fw,fh) and type(row["zoom"]) is int and -2<=row["zoom"]<=2, "Invalid map camera")
         require(isinstance(row["places"],list) and 1<=len(row["places"])<=24,"Invalid place list")
         places=[]
         place_ids=set()
@@ -187,7 +199,7 @@ def validate(document, articles, manifest, external, allowed_external, asset_reg
             diagram=None
             if precision=="exact":
                 proof=backdrop["exact_places"].get(key) if backdrop else None
-                require(proof and coordinate(place["coords"],w,h) and place["coords"]==proof["coords"],
+                require(proof and coordinate(place["coords"],fw,fh) and place["coords"]==proof["coords"],
                         "Exact marker requires a matching, separately reviewed backdrop and coordinate proof")
                 geometry={"coords":place["coords"]}
             else:
@@ -195,12 +207,12 @@ def validate(document, articles, manifest, external, allowed_external, asset_reg
                 diagram={"shape":slots[place["schematic_slot"]]["shape"],"label":slots[place["schematic_slot"]]["label"]}
                 if backdrop:
                     area=backdrop["area_shapes"].get(key)
-                    require(area and polygon(area["shape"],w,h),"Schematic area cannot be overlaid on geographical raster")
+                    require(area and polygon(area["shape"],fw,fh),"Schematic area cannot be overlaid on geographical raster")
                     geometry={"shape":area["shape"]}
                 else:
                     geometry=diagram
             places.append(dict(place,geometry=geometry,diagram=diagram,photo=photo,external=ref))
-        routes[route]=dict(row,places=places,schematic=schema,backdrop=backdrop)
+        routes[route]=dict(row,places=places,schematic=schema,backdrop=backdrop,frame=(fw,fh))
     return routes
 
 
@@ -252,17 +264,40 @@ def _svg(row):
             '<text x="34" y="46" class="vnm-schematic-label vnm-schematic-kicker">LEONIDA / ATLANTE</text></svg>')
 
 
+def geographic_preview(row,url):
+    asset=row["backdrop"]
+    w,h=row["frame"]
+    areas=[]
+    labels=[]
+    for p in row["places"]:
+        if not (points:=p["geometry"].get("shape")):
+            continue
+        coords=" ".join(f"{x},{y}" for x,y in points)
+        areas.append(f'<polygon data-vim-native-preview-place data-place-id="{e(p["id"])}" points="{coords}"/>')
+        x=round((min(q[0] for q in points)+max(q[0] for q in points))/2)
+        y=round((min(q[1] for q in points)+max(q[1] for q in points))/2)
+        labels.append(f'<text x="{x}" y="{y}" text-anchor="middle">{e(p["name"])}</text>')
+    return (f'<img class="vnm-geography-preview" data-vim-native-preview-img src="{e(url(asset["preview"]["path"]))}" '
+            f'width="{w}" height="{h}" alt="Costa, isole e strade principali di Leonida" loading="lazy" decoding="async">'
+            f'<svg class="vnm-schematic vnm-geographic-zones" data-vim-native-schematic aria-hidden="true" '
+            f'viewBox="0 0 {w} {h}">{"".join(areas)}{"".join(labels)}</svg>')
+
+
 def render(row,url):
     mid=e(row["map_id"])
     head=f'{mid}-titolo'
     source=e(row["source_url"])
     shape=row["schematic"]
-    payload=dict(width=shape["width"],height=shape["height"],center=row["center"],zoom=row["zoom"],backdrop=None,
+    w,h=row["frame"]
+    geographic=bool(row["backdrop"] and "frame" in row["backdrop"])
+    payload=dict(width=w,height=h,center=row["center"],zoom=row["zoom"],backdrop=None,
                  places=[dict({k:p[k] for k in ("id","name","region","precision","summary")},**p["geometry"])
                          for p in row["places"]])
     if row["backdrop"]:
         asset=row["backdrop"]
-        payload["backdrop"]={"src":url(asset["path"]),"bounds":[0,0,shape["width"],shape["height"]],"sourceLabel":asset["credit"]}
+        payload["backdrop"]={"src":url(asset["path"]),"bounds":[0,0,w,h],"sourceLabel":asset["credit"]}
+        if geographic:
+            payload["backdrop"]["overview"]=url(asset["preview"]["path"])
     raw=json.dumps(payload,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     cards=[];refs={}
     for p in row["places"]:
@@ -296,22 +331,39 @@ def render(row,url):
         attribution=(f' Base cartografica: <a href="{e(asset["source_url"])}" target="_blank" rel="noopener noreferrer">'
                      f'{e(asset["credit"])}</a> · <a href="{e(asset["rights_url"])}" target="_blank" rel="noopener noreferrer">'
                      f'{e(asset["license"])}</a>.')
-    return (f'<section class="vnm-root" data-vim-native="{mid}" id="{mid}" aria-labelledby="{head}" '
+    if geographic:
+        attribution+=' '+e(row["backdrop"]["changes"])
+    intro=("Carta di Leonida: ingrandisci strade e coste o scegli una tappa. Le zone sono indicative, non confini."
+           if geographic else shape["basis"])
+    fallback=("La carta e l’elenco restano consultabili anche senza JavaScript." if geographic else
+              "Puoi consultare lo schema e aprire i luoghi anche senza JavaScript.")
+    search=('<div class="vnm-search" hidden data-vim-native-search><label>Cerca una tappa'
+            '<input type="search" autocomplete="off" placeholder="Es. Vice City"></label>'
+            '<span data-vim-native-results aria-live="polite"></span></div>') if geographic else ""
+    service_links=('<p class="vnm-map-links"><span>Altre mappe complete:</span> '
+                   '<a href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener noreferrer">GTABase ↗</a> · '
+                   '<a href="https://www.ign.com/maps/gta-6/leonida" target="_blank" rel="noopener noreferrer">IGN ↗</a> · '
+                   '<a href="https://map.stateofleonida.net/en/" target="_blank" rel="noopener noreferrer">State of Leonida ↗</a></p>') if geographic else ""
+    variant=' data-vim-native-geographic' if geographic else ''
+    credit='Carta GTA VI Italia' if geographic else 'Schema originale GTA VI Italia'
+    column='<div class="vnm-map-column">' if geographic else ''
+    toolbar=('<div class="vnm-controls" data-vim-native-controls hidden aria-label="Comandi mappa">'
+             '<button type="button" data-vim-native-zoom-in aria-label="Ingrandisci">+</button>'
+             '<button type="button" data-vim-native-zoom-out aria-label="Riduci">−</button>'
+             '<button type="button" data-vim-native-reset>Vista d’insieme</button>'
+             '<button type="button" data-vim-native-touch aria-pressed="false">Gesti</button></div>')
+    return (f'<section class="vnm-root" data-vim-native="{mid}"{variant} id="{mid}" aria-labelledby="{head}" '
             f'data-vim-leaflet-js="{e(url(VENDOR+"leaflet.js"))}" data-vim-leaflet-css="{e(url(VENDOR+"leaflet.css"))}">'
             '<header class="vnm-head"><span class="v-kicker">ATLANTE / LEONIDA</span>'
-            f'<h2 id="{head}">{e(row["title"])}</h2><p>{e(shape["basis"])} Le foto promozionali non provano dove siano state scattate.</p></header>'
-            '<div class="vnm-split"><div class="vnm-stage" data-vim-native-stage>'
-            +_svg(row)+
+            f'<h2 id="{head}">{e(row["title"])}</h2><p>{e(intro)} Le foto promozionali non provano dove siano state scattate.</p></header>'
+            +search+'<div class="vnm-split">'+column+'<div class="vnm-stage" data-vim-native-stage>'
+            +(geographic_preview(row,url) if geographic else _svg(row))+
             '<div class="vnm-map" data-vim-native-canvas role="region" aria-label="Mappa interattiva locale" hidden></div>'
-            '<div class="vnm-controls" data-vim-native-controls hidden aria-label="Comandi mappa">'
-            '<button type="button" data-vim-native-zoom-in aria-label="Ingrandisci">+</button>'
-            '<button type="button" data-vim-native-zoom-out aria-label="Riduci">−</button>'
-            '<button type="button" data-vim-native-reset>Vista d’insieme</button>'
-            '<button type="button" data-vim-native-touch aria-pressed="false">Attiva gesti</button></div></div>'
+            +('</div>'+toolbar+'</div>' if geographic else toolbar+'</div>')+
             '<ul class="vnm-list" data-vim-native-list aria-label="Luoghi citati">'+''.join(cards)+'</ul></div>'
             '<p class="vnm-status" data-vim-native-status role="status" aria-live="polite"></p>'
-            '<p class="vnm-fallback-note" data-vim-native-fallback>Puoi consultare lo schema e aprire i luoghi anche senza JavaScript.</p>'
-            +external+f'<p class="vnm-credit">Schema originale GTA VI Italia · <a href="{source}" target="_blank" rel="noopener noreferrer">'
+            f'<p class="vnm-fallback-note" data-vim-native-fallback>{fallback}</p>'
+            +external+service_links+f'<p class="vnm-credit">{credit} · <a href="{source}" target="_blank" rel="noopener noreferrer">'
             f'{e(row["source_label"])}</a>. Foto promozionali: © Rockstar Games.'+attribution+
             ' <a href="https://www.rockstargames.com/VI/media" target="_blank" rel="noopener noreferrer">Raccolta e mappa ufficiale Rockstar ↗</a></p>'
             f'<script type="application/json" data-vim-native-data>{raw}</script></section>')
