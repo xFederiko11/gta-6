@@ -157,6 +157,15 @@
       "first_verified_at": "2026-12-08T16:12:14.024627+01:00",
       "source_commit": "19e2429eb7f5c586faa0a471c10e8353d43e350c",
       "state": "PUBLISHED_SITE"
+    },
+    "c5ea16a63ef65b80109193dc20c82903aea575852b0c211650a97e53003d6df3": {
+      "id": "gta-vi-tenebrae-lux-primo-puzzle-feng-shui",
+      "revision": "c5ea16a63ef65b80109193dc20c82903aea575852b0c211650a97e53003d6df3",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-tenebrae-lux-primo-puzzle-feng-shui/",
+      "cover_sha256": null,
+      "first_verified_at": "2026-12-08T19:46:14.140897+01:00",
+      "source_commit": "ee328ea09d74f6c4e5249e830e8763c0359dcd85",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
