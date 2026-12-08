@@ -467,7 +467,14 @@ def build(write, layout, url, crumbs):
 
 def cover_name(path):
     from social_cards_v2 import cover_key
-    return cover_key(path) + ".jpg"
+    from presentation_covers_v1 import public_name
+    return public_name(path, cover_key(path))
+
+
+def displayed_cover_digest(row):
+    from presentation_covers_v1 import public_cover
+
+    return (public_cover(path_for(row), row) or row["cover"])["sha256"]
 
 
 def verify_page(page, row):
@@ -532,7 +539,7 @@ def verify_local(candidate):
         if not (ROOT / target / "index.html").is_file():
             raise ValueError("related page not present in final artifact")
     card = ROOT / "assets/social-cards" / cover_name(path)
-    if sha256(card.read_bytes()).hexdigest() != row["cover"]["sha256"]:
+    if sha256(card.read_bytes()).hexdigest() != displayed_cover_digest(row):
         raise ValueError("deployed cover differs from reviewed bytes")
     browser_check(path)
     print("DAILY_EDITORIAL_QA_OK", path)
@@ -550,7 +557,7 @@ def verify_live(candidate):
             verify_page(get(BASE + path, 2_000_000).decode("utf-8"), latest)
             verify_sitemap(get(BASE + "sitemap.xml", 500_000), latest)
             photo = get(BASE + "assets/social-cards/" + cover_name(path), 1_600_000)
-            if sha256(photo).hexdigest() != latest["cover"]["sha256"]:
+            if sha256(photo).hexdigest() != displayed_cover_digest(latest):
                 raise ValueError("live cover differs from reviewed bytes")
             print("DAILY_EDITORIAL_PUBLIC_OK", BASE + path)
             if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
