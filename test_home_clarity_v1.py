@@ -143,6 +143,22 @@ class SimpleHomeTests(unittest.TestCase):
         self.assertIn('href="'+BASE+'articoli/categoria/veicoli/"',guide)
         print("MAGAZINE_SEO_METADATA_OK",len(titles))
 
+    def test_saving_a_car_has_its_own_search_landing_page(self):
+        from article_chronology_v1 import BASE
+        target = BASE+"salvare-auto/"
+        home = (SITE/"index.html").read_text(encoding="utf-8")
+        auto = (SITE/"auto-speciali/index.html").read_text(encoding="utf-8")
+        guide = (SITE/"salvare-auto/index.html").read_text(encoding="utf-8")
+        for html in (home,auto):
+            self.assertIn('href="'+target+'"', html)
+        self.assertIn('href="'+target+'">Come salvare e registrare un’auto in GTA 6', auto)
+        self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)"',guide),[target])
+        self.assertIn('<meta name="robots" content="index,follow">',guide)
+        description=lambda page: re.search(r'<meta name="description" content="([^"]+)">',page).group(1).casefold()
+        self.assertNotIn('salvare',description(home))
+        self.assertIn('salvare auto',description(guide))
+        self.assertEqual((SITE/"sitemap.xml").read_text(encoding="utf-8").count('<loc>'+target+'</loc>'),1)
+
     def test_real_popularity_and_photo_first_layout(self):
         from datetime import date
         from magazine_popular_v1 import validate, popular_panel

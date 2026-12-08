@@ -507,6 +507,8 @@ def directory(guides,kind='all'):
         body+=('<aside class="v-cash-safety"><strong>🚘 Cerchi un modello preciso?</strong>'
                '<p>Apri il <a href="'+url('veicoli/')+'">catalogo veicoli GTA VI</a>: '
                'posizioni documentate, passaggi per ottenerli, fonti e modelli in verifica.</p>'
+               '<p>Hai già trovato il veicolo che vuoi tenere? '
+               '<a href="'+url('salvare-auto/')+'">Come salvare e registrare un’auto in GTA 6 →</a></p>'
                '</aside>')
     if kind=='soldi':
         body+=('<aside class="v-cash-safety" role="note"><strong>⚠️ Non farmare alla cieca nel Capitolo 1.</strong>'
@@ -992,7 +994,7 @@ def main():
         roadmap_title,roadmap_desc,ROADMAP_PATH,roadmap_body,'trofei',
         structured=roadmap_schema))
     title='GTA 6 Italia: guide PS5, auto, soldi e platino'
-    desc='Guide GTA 6 in italiano: come salvare e registrare auto, trovare soldi, sbloccare garage e ottenere il platino. News, patch e HDR OLED per PS5.'
+    desc='GTA 6 Italia è il punto di partenza per guide PS5, mappe di Leonida, collezionabili e trofei. Esplora i percorsi, le patch e gli ultimi articoli.'
     legacy.write('index.html',layout(title,desc,'',home(guides),'home',structured={'@context':'https://schema.org','@type':'WebSite','name':'GTA 6 Italia','url':url(),'inLanguage':'it-IT'}))
     map_title='Mappe GTA 6 PS5: garage, negozi e luoghi delle guide'
     map_desc=('Mappe GTA VI in italiano: garage, negozi e guide con riferimenti alle posizioni, '
