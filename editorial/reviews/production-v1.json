@@ -155,6 +155,15 @@
       "platform": "Xbox One via cloud; Xbox Series X|S e dispositivi compatibili.",
       "game_version": "Funzionalità di servizio documentata da Xbox; nessuna build testata direttamente.",
       "verification_method": "Lettura e riscontro diretto di due pagine Xbox Wire; istruzioni ufficiali, non un test di rete o hardware."
+    },
+    "gta-vi-tenebrae-lux-primo-puzzle-feng-shui": {
+      "fingerprint": "effde1ebc9415a3f82a63b7b04a611827b1900839de75a07c9acfa07a82ede51",
+      "reviewer": "GTA VI Italia · confronto gameplay e fonti",
+      "independent_structure": "Prima riconoscimento del tabellone, poi azione e verifica breve per ciascuna mossa, infine distinzione missione, trofeo e 100%.",
+      "value_added": "Spiega quando non copiare la sequenza e dove verificare obiettivi diversi; separa l’introduzione con Cal dalla partita completa e offre video originali senza ricaricarli.",
+      "platform": "Riferimenti visivi di gioco presentati su PlayStation 5; nessuna verifica diretta di Xbox.",
+      "game_version": "Build non dichiarata dai creator; Community, non Working e non conferma sulla patch dell’8 dicembre.",
+      "verification_method": "Confronto fra walkthrough YouTube originali di Ferro_r e Sadot The Gamer, guida del primo tabellone di Insider Gaming e guida al trofeo di PowerPyx. Conteggio YouTube di Ferro_r dal player nativo."
     }
   }
 }
