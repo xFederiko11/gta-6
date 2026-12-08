@@ -13,6 +13,10 @@ MAP_DATA = "https://github.com/fbritoferreira/gta6/blob/b57d65c20db2596eb3304372
 VINTAGE = "https://www.rockstargames.com/VI/add-ons/vintage-vice-city"
 ULTIMATE = "https://www.rockstargames.com/VI/editions/ultimate-edition"
 PLUS = "https://www.rockstargames.com/VI/gta-plus"
+DEL_RIO_GUIDE = "veicoli/pfister-vanessas-growler/"
+SOUTHSIDE_GUIDE = "garage-gratuiti/southside-storage/"
+DEL_RIO_SOURCE = "https://rarethief.com/gta-vi-vanessas-pink-growler-and-laptop-password-guide/"
+SOUTHSIDE_SOURCE = "https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/"
 
 # Slug, named pin suffix, label, base price, BuckMe Gold price, visual context, original video second.
 BUY = (
@@ -35,8 +39,8 @@ STORY = (
 )
 EXTRAS = (
     ("scuttlebutt-drive","015","Scuttlebutt Drive",1,"Con Jason, batti i record di pesca di Cal. Ritira la ’77 Phoenix da Joey a Coastal Auto Care, poi usa il messaggio per il garage dietro il noleggio di kayak.","articoli/scuttlebutt-drive-garage-extra/",VIDEO+"&t=13s"),
-    ("del-rio-boulevard","016","Del Rio Boulevard",1,"Nel Capitolo 3, prima di The Cartel Heist, segui gli indizi del portatile di Vanessa. Il garage accanto ad Auntie’s Place contiene la Growler rosa.","veicoli/pfister-vanessas-growler/",VIDEO),
-    ("southside-storage","017","Southside Storage",1,"Nel Capitolo 3 apri il post 1010 su Snapmatic prima di scattare. Completa i cinque murales per il garage e la Cheetah.","garage-gratuiti/southside-storage/",VIDEO),
+    ("del-rio-boulevard","016","Del Rio Boulevard",1,"Nel Capitolo 3, prima di The Cartel Heist, segui gli indizi del portatile di Vanessa. Il garage accanto ad Auntie’s Place contiene la Growler rosa.",DEL_RIO_GUIDE,VIDEO),
+    ("southside-storage","017","Southside Storage",1,"Nel Capitolo 3 apri il post 1010 su Snapmatic prima di scattare. Completa i cinque murales per il garage e la Cheetah.",SOUTHSIDE_GUIDE,VIDEO),
     ("domestic-timbers","018","Domestic Timbers",1,"Completa la catena di Randy e segui il suo messaggio per ritirare la Tempesta a Balsero.","garage-gratuiti/domestic-timbers/",VIDEO),
     ("mcclane","021","McClane Garage",1,"Dopo il finale, torna con Jason nel vicolo accanto a Big Shots, a Hamlet est. Verifica separatamente pickup e garage; la guida dedicata spiega il ramo del finale sotto spoiler.","articoli/mcclane-garage-extra/",VIDEO+"&t=832s"),
 )
@@ -83,9 +87,9 @@ def _map_links(base, route, pin, available):
     point_id = "garage-" + pin
     anchor = next((point["anchor"] for point in reviewed.get(route, {}).values()
                    if point["id"] == point_id), None)
-    if route == "veicoli/pfister-vanessas-growler/" and point_id == DEL_RIO_ID:
+    if route == DEL_RIO_GUIDE and point_id == DEL_RIO_ID:
         anchor = "mappa-garage-del-rio"
-    elif route == "garage-gratuiti/southside-storage/":
+    elif route == SOUTHSIDE_GUIDE:
         anchor = next(("mappa-southside-" + str(step) for step, point in SOUTH_POINTS.items()
                        if point[0] == point_id), None)
     return [a(base + route + "#" + anchor, "Mappa nel passaggio"), original] if anchor else [original]
@@ -103,6 +107,20 @@ def _rows(base, group, category, available):
 def gateway(base):
     return ('<p class="v-guide-video-crosslink"><strong>Vuoi confrontare tutti i garage?</strong> '+
             a(base+PATH,"Apri l’indice: acquisti, missioni, nascosti e bonus →")+'</p>')
+
+
+def _chapter_three_priority(base, available):
+    del_rio = base + DEL_RIO_GUIDE + "#procedura" if DEL_RIO_GUIDE in available else "#del-rio-boulevard"
+    southside = base + SOUTHSIDE_GUIDE + "#southside-post-mancante" if SOUTHSIDE_GUIDE in available else "#southside-storage"
+    return (
+        '<aside class="vc-facts" id="garage-capitolo-3" aria-labelledby="garage-capitolo-3-title">'
+        '<h2 id="garage-capitolo-3-title">Capitolo 3: quali garage fare prima?</h2><dl>'
+        '<div><dt>Del Rio Boulevard</dt><dd>Risolvi il portatile e ritira la Growler prima di avviare '
+        '<strong>The Cartel Heist</strong>. '+a(del_rio,"Indizi e passaggi per Del Rio")+'</dd></div>'
+        '<div><dt>Southside Storage</dt><dd>Cerca <strong>@1010</strong> su Snapmatic già dopo Dealer’s Choice '
+        'e apri i commenti appena compare. Se vedi i murales in <strong>Mappa → Esplorazione</strong>, anche a 0/5, '
+        'la caccia è già attiva. Non aspettare il colpo: non c’è una scadenza precisa confermata. '+
+        a(southside,"Controlli per Southside")+'</dd></div></dl></aside>')
 
 
 def render(base, available):
@@ -131,6 +149,7 @@ def _render(base, available, trophy, free, register, store):
         '<span class="vc-eyebrow">GTA VI · MODALITÀ STORIA</span><h1>'+e(TITLE)+'</h1>'
         '<p>Se vuoi un posto subito, completa Daily Driver: Moses ti dà il primo garage e sblocca l’app immobiliare. '
         'Se invece punti al trofeo <strong>Posto riservato</strong>, contano solo gli otto acquisti.</p></header>'
+        +_chapter_three_priority(base,available)+
         '<nav class="vc-related" aria-label="Tipi di garage"><a href="#acquistabili">8 Acquistabili</a>'
         '<a href="#missioni">4 Missioni principali</a><a href="#nascosti">5 Nascosti o opzionali</a>'
         '<a href="#bonus">3 Bonus</a><a href="#da-verificare">Da verificare</a></nav>'
@@ -185,7 +204,8 @@ def _render(base, available, trophy, free, register, store):
         external("https://support.rockstargames.com/articles/1tnvcdbUMG0v1yJ1SVn0WU/claiming-ultimate-edition-bonuses-in-grand-theft-auto-vi","Rockstar · verifica bonus Ultimate Edition")+' · '+
         external("https://support.rockstargames.com/articles/6jNu7A4boeV6E2GHuEuNuv/claiming-vintage-vice-city-pack-pre-order-bonuses-in-grand-theft-auto-vi","Rockstar · bonus Vintage Vice City")+' · '+
         external("https://support.rockstargames.com/articles/xnog5TdRlbJNQosdltLFS/claiming-gta-benefits-in-grand-theft-auto-vi","Rockstar · bonus GTA+")+'</li><li>'+
-        external("https://rarethief.com/gta-vi-vanessas-pink-growler-and-laptop-password-guide/","Rare Thief · passaggi del portatile di Vanessa")+'</li><li>'+
+        external(DEL_RIO_SOURCE,"Rare Thief · passaggi del portatile di Vanessa")+' · '+
+        external(SOUTHSIDE_SOURCE,"Rare Thief · verifica del post 1010 in tre salvataggi")+'</li><li>'+
         external(MAP_DATA,"Open GTA 6 Map · pin (CC BY 4.0)")+
         '. I pin indicano la posizione; le etichette della community non provano proprietà o sblocco.</li><li>'+
         external(ULTIMATE,"Rockstar · Ultimate Edition")+' · '+external(VINTAGE,"Rockstar · Vintage Vice City Pack")+

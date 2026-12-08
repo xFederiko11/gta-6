@@ -60,6 +60,21 @@
       ],
       "spoiler": true
     },
+    "richiamo-scooter-bros-concon": {
+      "youtube_id": "7N4DYyKM9vI",
+      "start_seconds": 215,
+      "title": "Richiamare il veicolo nel Capitolo 2",
+      "creator": "ConCon",
+      "why": "Il capitolo dichiarato dal creator a 3:35 riguarda la consegna di un’auto già registrata nel Capitolo 2. Non documenta costi garantiti o veicoli con tracker.",
+      "context_source": "https://www.youtube.com/watch?v=7N4DYyKM9vI",
+      "chapters": [
+        {
+          "at": 215,
+          "label": "3:35 · Richiamare il veicolo"
+        }
+      ],
+      "spoiler": false
+    },
     "prima-persona-glitch-ps5": {
       "youtube_id": "CJi2DWXxsoQ",
       "start_seconds": 0,

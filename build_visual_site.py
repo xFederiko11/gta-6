@@ -933,8 +933,8 @@ def validate(guides):
 
 
 def add_editorial_sitemap_dates(root, ns, editorial_paths):
-    """Report only page-specific, documented dates, not shared build revisions."""
-    dated_urls = {url(path): path for path in editorial_paths}
+    """Date reviewed releases and verified guide updates, not shared builds."""
+    dated_urls = {url(path): path for path in (*editorial_paths, *site_info.VERIFIED_GUIDE_UPDATES)}
     for row in root.findall(ns+'url'):
         path = dated_urls.get(row.findtext(ns+'loc'))
         if path is None:

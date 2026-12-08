@@ -97,6 +97,25 @@ class GroupThreeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(guides,altered,refs)
 
+    def test_concon_is_link_only_on_scooter_bros_step(self):
+        _,guides,refs,data=fixtures()
+        target='https://www.youtube.com/watch?v=7N4DYyKM9vI&amp;t=215s'
+        owner='registrare-auto-personale'
+        uses=[]
+        for guide in guides:
+            for index in range(len(guide['steps'])):
+                step=step_render(guide,index,data,refs)
+                if target not in step:
+                    continue
+                uses.append((guide['id'],index))
+                self.assertIn('ConCon',step)
+                self.assertIn('3:35',step)
+                self.assertIn('controlla la tariffa',step)
+                self.assertIn('rel="noopener noreferrer"',step)
+                for forbidden in ('<iframe','<img','data-step-video-id','data-step-video-open'):
+                    self.assertNotIn(forbidden,step)
+        self.assertEqual(uses,[(owner,6)])
+
     def test_generated_page_and_guide_integration(self):
         if not (ROOT/"index.html").is_file():
             self.skipTest("Production build is not present yet")
@@ -124,6 +143,14 @@ class GroupThreeTests(unittest.TestCase):
         self.assertEqual(article.count('data-step-video-id="1GtrjKhSwzM"'),2)
         self.assertNotIn("<iframe",article)
         self.assertIn("step-video-opt-in-v1.js?v=",article)
+        car=(ROOT/"salvare-auto/index.html").read_text(encoding="utf-8")
+        target='https://www.youtube.com/watch?v=7N4DYyKM9vI&amp;t=215s'
+        recall=car.split('id="passaggio-7"',1)[1].split('</li>',1)[0]
+        self.assertIn(target,recall)
+        self.assertEqual(car.count(target),1)
+        self.assertNotIn('data-step-video-id="7N4DYyKM9vI"',car)
+        self.assertNotIn('<iframe',recall)
+        self.assertIn('<link rel="canonical" href="https://xfederiko11.github.io/gta-6/salvare-auto/">',car)
         listing=(ROOT/"sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(ROADMAP_PATH,listing)
 
