@@ -1712,5 +1712,140 @@
     ],
     "published": "2026-12-08",
     "release_slot": "2026-12-08T19:42:58.124161+01:00"
+  },
+  {
+    "id": "gta-vi-dwnply-schutzen-stockyard",
+    "topic": "dwnply-schutzen",
+    "kind": "evergreen",
+    "category": "Veicoli",
+    "status": "Community",
+    "verified": "2026-12-08",
+    "reviewer": "GTA VI Italia · confronto fonti e catture",
+    "title": "GTA 6: dove trovare la Schutzen rosa di DWNPLY a Stockyard",
+    "description": "Dove cercare la Benefactor Schutzen rosa di DWNPLY, come riconoscere la variante di Stockyard e cosa controllare prima di registrarla.",
+    "answer": "Cerca la Schutzen fucsia di DWNPLY a Stockyard, nel cortile di servizio vicino al Pay ’n’ Spray. Entra dal passaggio coperto accanto a Wholesale Footwear e guarda a sinistra. Controlla che l’auto abbia le scritte dorate e che il gioco mostri il nome DWNPLY.",
+    "value": "Distingue l’auto firmata da quella della missione Ride or Die e dalla Schutzen standard. Spiega perché leggere il secondo avviso prima di registrarla.",
+    "procedure": {
+      "where": "Stockyard, vicino al Pay ’n’ Spray. Il passaggio coperto è accanto a Wholesale Footwear.",
+      "requirements": "Modalità Storia, in esplorazione libera. Se hai concluso Headliners nel Capitolo 4, quello è un momento documentato per provare a cercarla.",
+      "result": "Riconosci la variante associata a DWNPLY prima di decidere se registrarla.",
+      "warnings": "Non è uno spawn garantito. Non è confermato il primo momento in cui compare né se, dopo la registrazione, la livrea rimane uguale.",
+      "done": "Il nome di DWNPLY nel riquadro del veicolo distingue questa versione dalla Schutzen standard.",
+      "steps": [
+        {
+          "action": "Raggiungi il Pay ’n’ Spray di Stockyard e cerca l’insegna Wholesale Footwear sullo stesso isolato.",
+          "check": "Cerca il passaggio coperto accanto all’insegna, non un cancello di una villa.",
+          "video_ref": {
+            "id": "rkkmFjf-AVc",
+            "start": 2,
+            "label": "Perfect Score · svolta e ingresso del cortile (0:02)"
+          }
+        },
+        {
+          "action": "Attraversa il passaggio e guarda lungo la parete a sinistra.",
+          "check": "Cerca una decappottabile fucsia con cerchi e scritte dorate. Se il cortile è vuoto, non sei necessariamente nel posto sbagliato.",
+          "video_ref": {
+            "id": "RmuvXUffzPM",
+            "start": 364,
+            "label": "CROWNED · capitolo dedicato alla Schutzen di DWNPLY (6:04)"
+          }
+        },
+        {
+          "action": "Controlla come il gioco identifica la vettura prima di portarla via.",
+          "check": "Quando entri, cerca il nome DWNPLY nel riquadro del veicolo. Il colore rosa da solo non distingue l’esemplare della missione dalla variante firmata.",
+          "video_ref": {
+            "id": "rkkmFjf-AVc",
+            "start": 38,
+            "label": "Perfect Score · riferimento al nome del veicolo (0:38)"
+          }
+        },
+        {
+          "action": "Se vuoi registrarla, leggi la conferma in officina prima di accettare.",
+          "check": "Leonida Motor Club segnala che il filmato di Perfect Score mostra un avviso sulla rimozione del nome unico. Controlla il tuo avviso, senza dare per scontati costo o livrea.",
+          "video_ref": {
+            "id": "rkkmFjf-AVc",
+            "start": 47,
+            "label": "Perfect Score · menu di registrazione, punto indicato da Leonida Motor Club (0:47)"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Headliners è un momento per controllare, non una soglia certa",
+        "text": "AltChar indica di tornare a Stockyard dopo Headliners. ActuGaming riferisce di aver ritrovato l’esemplare decorato qualche tempo dopo Cooties. Le due indicazioni non stabiliscono quale missione lo faccia comparire per la prima volta. Se non c’è, evita di ricaricare un vecchio salvataggio soltanto per questo."
+      },
+      {
+        "title": "Tre Schutzen da non confondere",
+        "text": "In Ride or Die compare una Schutzen rosa con il cofano ancora senza le scritte. Quella di questa guida è la versione firmata del cortile di Stockyard, riconoscibile anche dal nome nel riquadro. La Schutzen standard è un’altra variante: trovarne una dietro il cancello di una villa non conferma di aver trovato questa."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.gtabase.com/gta-6/vehicles/dwnplys-schutzen",
+        "name": "GTABase · modello e zona Stockyard",
+        "date": null,
+        "evidence": "Benefactor Schutzen owned by Vice City rapper DWNPLY. Found outside a Pay 'n' Spray in Stockyard."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RmuvXUffzPM",
+        "name": "CROWNED · capitolo sulla Schutzen di DWNPLY",
+        "date": "2026-11-25",
+        "evidence": "06:04 Benefactor DWNPLY's Schutzen"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=rkkmFjf-AVc",
+        "name": "Perfect Score · guida originale a Stockyard e registrazione",
+        "date": "2026-11-26",
+        "evidence": "In this quick guide I'll show you the exact location outside the Pay 'n' Spray in Stockyard where you can find DWNPLY's custom Vision Mercedes-Maybach 6 Cabriolet"
+      }
+    ],
+    "related": [
+      "salvare-auto/",
+      "guide-e-tutorial/scansionare-veicoli/"
+    ],
+    "tags": [
+      "gta-vi",
+      "veicoli-speciali",
+      "capitolo-4"
+    ],
+    "cover": null,
+    "publish_after": "2026-12-08T21:00:00+01:00",
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-08",
+        "note": "La guida originale di Perfect Score indica Stockyard e una cattura indipendente di ActuGaming mostra la Schutzen decorata e il nome nel gioco. CROWNED documenta la variante in un capitolo con lo stesso nome. Nessuna prova sulla build attuale.",
+        "claim_id": "dwnply-schutzen-rosa-stockyard",
+        "sources": [
+          "https://www.youtube.com/watch?v=RmuvXUffzPM",
+          "https://www.youtube.com/watch?v=rkkmFjf-AVc"
+        ],
+        "reports": [
+          {
+            "claim_id": "dwnply-schutzen-rosa-stockyard",
+            "url": "https://www.youtube.com/watch?v=RmuvXUffzPM",
+            "author_id": "youtube-crowned",
+            "origin_id": "youtube-RmuvXUffzPM",
+            "firsthand": true
+          },
+          {
+            "claim_id": "dwnply-schutzen-rosa-stockyard",
+            "url": "https://www.youtube.com/watch?v=rkkmFjf-AVc",
+            "author_id": "youtube-perfect-score",
+            "origin_id": "youtube-rkkmFjf-AVc",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 55416,
+          "url": "https://www.youtube.com/watch?v=rkkmFjf-AVc",
+          "observed_utc": "2026-12-08T20:04:01Z"
+        }
+      }
+    ],
+    "published": "2026-12-08",
+    "release_slot": "2026-12-08T21:35:25.479016+01:00"
   }
 ]
