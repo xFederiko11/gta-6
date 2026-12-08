@@ -255,7 +255,10 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
             f'<link rel="stylesheet" href="{BASE}assets/operational-guide-v1.css?v={version}"></head>',1)
     from jack_of_hearts_guide_v1 import GUIDE_PATH as JACK_VIDEO_PATH
     is_jack = '<link rel="canonical" href="'+BASE+JACK_VIDEO_PATH+'"' in page
-    if is_jack or 'data-step-video-id="' in page:
+    from mask_step_media_v1 import PATH as MASKS, validate_page as validate_mask_players
+    mask_canonical = BASE + MASKS
+    is_masks = '<link rel="canonical" href="'+mask_canonical+'"' in page
+    if is_jack or is_masks or 'data-step-video-id="' in page:
         # Only these explicitly reviewed articles can load a third-party
         # player inside numbered actions or their optional source references.
         reviewed_video_paths = ('salvare-auto/',
@@ -269,6 +272,8 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
                                 'guide-e-tutorial/key-cloner/')
         if is_jack:
             validate_jack_step_videos(page)
+        elif is_masks:
+            validate_mask_players(page, mask_canonical)
         elif not any('<link rel="canonical" href="'+BASE+path+'"' in page
                      for path in reviewed_video_paths):
             raise ValueError('Unexpected video player outside reviewed guides')

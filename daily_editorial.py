@@ -386,6 +386,7 @@ def build(write, layout, url, crumbs):
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
     from garage_orientation_v1 import STOCK_305_PATH, STYLE_PLACES_PATH, stock_305_style_link, style_map_source
     from step_guide_maps_v1 import render_for as step_map
+    from mask_step_media_v1 import PATH as MASKS, render as mask_media
     from wyman_reader_v1 import START, enrich, navigation, render_step_reference
     paths = []
     history = releases()
@@ -438,7 +439,7 @@ def build(write, layout, url, crumbs):
                 + (stock_305_style_link(url()) if path == STOCK_305_PATH and i == 3 else "")
                 + ('<p>Se cerchi i vestiti, <a href="' + escape(url(STOCK_305_PATH)+"#stock-305-orientation-title")
                    + '">apri la mappa di Stock 305</a>.</p>' if path == STYLE_PLACES_PATH and i == 3 else "")
-                + step_video(step) + render_step_reference(step) + photo_link(visuals.get(i), url) + "</li>"
+                + (mask_media(step, i) if path == MASKS else step_video(step)) + render_step_reference(step) + photo_link(visuals.get(i), url) + "</li>"
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         body += "".join(render_section(section) for section in sections)
         body += navigation(row["id"], url)
