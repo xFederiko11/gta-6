@@ -37,6 +37,9 @@ PROPERTIES="https://www.gtabase.com/gta-6/articles/how-to-unlock-garages-in-gta-
 MURALS="https://www.powerpyx.com/gta-6-all-1010-mural-locations"
 MURALS_ALT="https://www.gta-companion.com/guides/1010-murals"
 SOUTH_MAP="https://www.gtabase.com/gta-6/properties/southside-storage"
+SOUTH_RARE="https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/"
+SOUTH_COMMUNITY_FEED="https://www.reddit.com/r/GTA6/comments/1ybbhnm/anybody_else_just_completely_give_up_looking_for/"
+SOUTH_COMMUNITY_PS5="https://www.reddit.com/r/GTA6unmoderated/comments/1yayu2i/1010_post_never_appeared_has_anyone_tried_the/"
 COLLECT="https://www.powerpyx.com/gta-6-collect-the-tempesta-walkthrough/"
 TEMP_MAP="https://www.gtabase.com/gta-6/properties/domestic-timbers"
 WISH="https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"
@@ -278,10 +281,45 @@ def index_body(base):
     body+='<section><h2>Platino: otto acquisti separati</h2><p>Little Boxes richiede tutti gli otto garage acquistabili tramite Vice City Real Estate. I bonus gratuiti, di storia o di edizione non li sostituiscono. Non sommare varianti di cataloghi discordanti come totale definitivo dei garage.</p>'+internal(base,BUY,"Requisito del trofeo →")+' · '+internal(base,STORE,"Garage EXTRA: Store n’ Bolt ad Ambrosia →")+'</section>'
     return body+end(base,[("PowerPyx — garage",GARAGES),("GTABase — sblocco garage",PROPERTIES),("GTABase — Southside",SOUTH_MAP),("GTABase — Domestic Timbers",TEMP_MAP),("PowerPyx — Tempesta",COLLECT),("VICE — Del Rio mancabile",MISSED),("GTA Companion — codici",CODES)])
 def south_body(base):
-    body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni tappa distingue posizione del murale, punto di scatto e verifica.","7 dicembre 2026")
+    sources=[("PowerPyx — guida dei cinque murales",MURALS),
+        ("VICE — test del post e tentativi di recupero","https://www.vice.com/en/article/gta-6-1010-murals-locations/"),
+        ("Rare Thief — conferme, treno e costo auto",SOUTH_RARE),
+        ("Rockstar — note 930.087.001","https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"),
+        ("Open GTA 6 Map — coordinate cartografiche verificate", REVIEWED_COORDINATES),
+        ("GTA Town — mappa e raccolta 1010", "https://gtatown.com/collectibles/1010-murals"),
+        ("GTA Town — Loophole Architecture","https://gtatown.com/locations/1010-mural-1-loophole-architecture-rockridge"),
+        ("GTA Town — Compliance Theater","https://gtatown.com/locations/1010-mural-2-compliance-theater-downtown"),
+        ("GTA Town — Extraction Service","https://gtatown.com/locations/1010-mural-3-extraction-service-downtown"),
+        ("GTA Town — Terms & Conditions","https://gtatown.com/locations/1010-mural-4-terms-and-conditions-crosstown-overpass"),
+        ("GTA Town — Privatized Pains","https://gtatown.com/locations/1010-mural-5-privatized-pains-vice-beach-garage"),
+        ("GTA Town — Southside e Grotti Cheetah","https://gtatown.com/locations/1010-murals-reward-cheetah-southside-storage-garage"),
+        ("GTA Town — licenze dei dati mappa","https://gtatown.com/credits"),
+        ("YouTube Help — incorporare video", "https://support.google.com/youtube/answer/171780?hl=en"),
+        ("Reddit r/GTA6 — ricerca del post nel proprio feed", SOUTH_COMMUNITY_FEED),
+        ("Reddit r/GTA6unmoderated — caso PS5 nel Capitolo 3", SOUTH_COMMUNITY_PS5)]
+    index=source_index(sources)
+    body=start(base,"Southside Storage: mappa dei cinque murales e codice 1010","Segui i cinque punti 1010, apri il garage gratuito a Southside e trova la ’95 Grotti Cheetah. Ogni tappa distingue posizione del murale, punto di scatto e verifica.","8 dicembre 2026")
     body+=facts([("Garage","Gratuito, 1 posto"),("Zona","Salton, a nord di Slator Towing"),("Codice tastierino","1010"),("Auto","’95 Grotti Cheetah: registrazione separata"),("Quando iniziare","Inizio Capitolo 3, dopo Dealer’s Choice")])
+    body+=('<nav class="southside-map-index" aria-label="Scorciatoie Southside Storage">'
+           '<a href="#southside-post-mancante">Non trovo il post @1010</a>'
+           '<a href="#mappa-interattiva">Vai alle mappe dei murales</a>'
+           '<a href="#mappa-southside-7">Vai al garage</a></nav>')
     body+='<section id="southside-non-si-sblocca"><h2>Non si sblocca? Controlla dove ti sei fermato</h2>'
-    body+='<h3>Il post @1010 non c’è</h3><p>Se sei ancora nel Capitolo 3, prova a passare davanti a Southside Storage, a nord di Slator Towing, e ricontrolla la scheda con l’occhio. Ad alcuni giocatori è bastato, ad altri no. Non c’è una percentuale storia affidabile. Se non compare e hai un salvataggio di inizio capitolo, salva la partita attuale in un altro slot prima di provare quello vecchio. Non è confermato un recupero affidabile nei capitoli successivi.</p>'
+    body+=('<div class="southside-feed-check" id="southside-post-mancante"><h3>Il post @1010 non c’è</h3>'
+           '<p><strong>Community · 8 dicembre 2026.</strong> Due giocatori hanno raccontato di non aver trovato '
+           'il post dopo aver cercato nel proprio feed. Uno era nel Capitolo 3 su PS5 (930.087.001). '
+           'Sono due segnalazioni, non una conferma Rockstar. '+citation(index,SOUTH_COMMUNITY_FEED)+' '+
+           citation(index,SOUTH_COMMUNITY_PS5)+'</p>'
+           '<ol><li><strong>Apri Mappa → Esplorazione.</strong> Se vedi già la voce dei murales, anche a 0/5, '
+           'la caccia è attiva. Non serve ritrovare il post: vai alle mappe qui sotto.</li>'
+           '<li><strong>Se la voce non c’è, ricontrolla Snapmatic.</strong> Apri la scheda con l’occhio e cerca '
+           '«New 1010 X Grotti Collab» di @1010. Nella prova di Rare Thief la foto era il retro '
+           'di un’auto rosa e viola; aprendo i commenti è apparsa la notifica di aggiornamento della mappa. '+
+           citation(index,SOUTH_RARE,"Guarda i riferimenti visivi originali")+' Altri giocatori hanno provato a '
+           'passare davanti a Southside Storage e ricontrollare il feed, con esiti diversi.</li>'
+           '<li><strong>Solo se vuoi riprovare una partita precedente:</strong> salva prima la partita attuale '
+           'in un altro slot. Alcuni ci sono riusciti da un salvataggio precedente del Capitolo 3, '
+           'ma non è una soluzione garantita. Non sovrascrivere il salvataggio attuale.</li></ol></div>')
     body+='<h3>La foto non conta</h3><p>Controlla prima il contatore in Esplorazione. Se la caccia è attiva, sali sul segno di 1010 e usa la Fotocamera del telefono, non WAiNK. Conta solo se arriva la conferma in WhatUp e il numero sale. A Crosstown aspetta il treno dipinto fermo. Se «Apri in Snapmatic» mostra un’immagine diversa, segui il nome ancora in Esplorazione e il punto sulla mappa: in una prova di Rare Thief quattro indizi su cinque rimandavano a un altro murale. Quando la foto conta, il nome sparisce dall’elenco.</p>'
     body+='<h3>Il tastierino non risponde</h3><p>Verifica 5/5 e apri il messaggio finale di 1010 in WhatUp. Poi cerca la serranda a nord di Slator Towing: il tastierino è a destra della porta. Il codice 1010 non sostituisce la caccia. Le note Rockstar della 930.087.001 non indicano una correzione specifica per questo blocco.</p>'
     body+='<h3>Lo slot c’è, ma l’auto non risulta tua</h3><p>Il garage è gratuito. La Cheetah va registrata a parte: nel test di Rare Thief costava 32.750 GTA$. Controlla il prezzo nella tua partita prima di pagare.</p></section>'
@@ -299,21 +337,7 @@ def south_body(base):
          7:(323,"https://gtatown.com/locations/1010-murals-reward-cheetah-southside-storage-garage")},
         {2:"southside-map-loophole",3:"southside-map-compliance",4:"southside-map-extraction",
          5:"southside-map-privatized",6:"southside-map-terms",7:"southside-map-garage"})
-    sources=[("PowerPyx — guida dei cinque murales",MURALS),
-        ("VICE — test del post e tentativi di recupero","https://www.vice.com/en/article/gta-6-1010-murals-locations/"),
-        ("Rare Thief — conferme, treno e costo auto","https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/"),
-        ("Rockstar — note 930.087.001","https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"),
-        ("Open GTA 6 Map — coordinate cartografiche verificate", REVIEWED_COORDINATES),
-        ("GTA Town — mappa e raccolta 1010", "https://gtatown.com/collectibles/1010-murals"),
-        ("GTA Town — Loophole Architecture","https://gtatown.com/locations/1010-mural-1-loophole-architecture-rockridge"),
-        ("GTA Town — Compliance Theater","https://gtatown.com/locations/1010-mural-2-compliance-theater-downtown"),
-        ("GTA Town — Extraction Service","https://gtatown.com/locations/1010-mural-3-extraction-service-downtown"),
-        ("GTA Town — Terms & Conditions","https://gtatown.com/locations/1010-mural-4-terms-and-conditions-crosstown-overpass"),
-        ("GTA Town — Privatized Pains","https://gtatown.com/locations/1010-mural-5-privatized-pains-vice-beach-garage"),
-        ("GTA Town — Southside e Grotti Cheetah","https://gtatown.com/locations/1010-murals-reward-cheetah-southside-storage-garage"),
-        ("GTA Town — licenze dei dati mappa","https://gtatown.com/credits"),
-        ("YouTube Help — incorporare video", "https://support.google.com/youtube/answer/171780?hl=en")]
-    return body+end(base,sources,
+    return body+end_with_sources(base,sources,
         '<p class="v-rights-note"><strong>Media:</strong> i video vengono caricati dal player YouTube solo su richiesta; non sono state copiate anteprime o schermate. Le schede esterne dei luoghi sono registrate con il relativo ambito d’uso in <code>editorial_media_registry_v1.json</code>.</p>')
 def domestic_body(base):
     body=start(base,"Domestic Timbers: garage gratuito e Raul’s Tempesta","Avvia la catena di Randy nel Capitolo 3; prosegui fino a Collect the Tempesta. Le fonti divergono sul capitolo di sblocco di Dale Mamba.","7 dicembre 2026")
@@ -420,7 +444,7 @@ def story_detail(base,row):
     return body+end_with_sources(base,sources,'<p>'+internal(base,STORY,"Tutti i quattro garage della storia")+'</p>')
 def pages(base):
     result=[(PATH,"Garage gratuiti GTA VI: sette sblocchi, codici e ricompense","Guida ai garage gratuiti GTA VI: Southside Storage, Domestic Timbers, Del Rio e ricompense della storia. Distinzione Little Boxes.",index_body(base),"CollectionPage"),
-            (SOUTH,"Southside Storage GTA VI: 5 murales e 1010 Cheetah","Sblocca il garage di Salton e la 1010 Cheetah: cinque posizioni, codice 1010 e registrazione del veicolo.",south_body(base),"Article"),
+            (SOUTH,"Southside Storage GTA VI: 5 murales e 1010 Cheetah","Dove trovare i cinque murales 1010, cosa fare se il post Snapmatic non appare e come aprire Southside Storage per recuperare la Cheetah.",south_body(base),"Article"),
             (DOMESTIC,"Domestic Timbers GTA VI: garage e Tempesta di Randy","Catena di Randy dal Key Cloner a Collect the Tempesta: garage gratuito, trofeo e costi indicativi.",domestic_body(base),"Article"),
             (STORY,"Garage gratuiti GTA VI: tutti gli sblocchi della storia","Port Gellhorn, Thompson Court, NE 15th Street e Pegassi Residences: missioni di sblocco e posti.",story_body(base),"Article")]
     result.append((STORE,STORE_TITLE,STORE_DESC,store_body(base),"Article"))

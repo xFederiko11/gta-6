@@ -31,6 +31,36 @@ class GarageGuidesTests(unittest.TestCase):
             if path!=SOUTH:
                 self.assertNotIn("data-southside-map-pin",body)
 
+    def test_southside_community_claim_is_scoped_and_original_sources_stay_links(self):
+        from garage_guides_v1 import SOUTH_COMMUNITY_FEED, SOUTH_COMMUNITY_PS5, SOUTH_RARE
+        result={path:body for path,_,_,body,_ in pages(BASE)}
+        south=result[SOUTH]
+        main, sources=south.split('id="fonti"',1)
+        scoped=main.split('id="southside-post-mancante"',1)[1].split('</div>',1)[0]
+        self.assertIn('href="#southside-post-mancante"',main)
+        self.assertIn('href="#mappa-interattiva"',main)
+        self.assertIn('href="#mappa-southside-7"',main)
+        self.assertIn('Community · 8 dicembre 2026',scoped)
+        self.assertIn('uno',scoped.lower())
+        self.assertIn('Capitolo 3 su PS5 (930.087.001)',scoped)
+        self.assertIn('non una conferma Rockstar',scoped)
+        self.assertLess(scoped.index('0/5'),scoped.index('salva prima la partita attuale'))
+        self.assertIn('in un altro slot',scoped)
+        self.assertIn('non è una soluzione garantita',scoped)
+        self.assertNotRegex(scoped,r'\d\s*%')
+        self.assertNotIn('<img',scoped)
+        self.assertNotIn('<iframe',scoped)
+        for link in (SOUTH_COMMUNITY_FEED,SOUTH_COMMUNITY_PS5,SOUTH_RARE):
+            self.assertNotIn(link,main)
+            source_id=re.search(r'<li id="(garage-source-\d+)"><a href="'+re.escape(link)+r'"',sources)
+            self.assertIsNotNone(source_id,link)
+            self.assertIn('href="#'+source_id[1]+'"',scoped)
+            self.assertEqual(sources.count(link),1)
+        for path, body in result.items():
+            if path!=SOUTH:
+                self.assertNotIn('southside-post-mancante',body)
+                self.assertNotIn(SOUTH_COMMUNITY_FEED,body)
+
     def test_source_only_and_distinct_unlocks(self):
         result={path:body for path,_,_,body,_ in pages(BASE)}
         self.assertEqual(len(result),11)

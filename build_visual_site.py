@@ -500,6 +500,7 @@ def directory(guides,kind='all'):
         body+=('<p class="v-guide-video-crosslink" data-editorial-route="salvare-auto">Vuoi conservare una macchina? '
                '<a href="'+url('salvare-auto/')+'">Come salvare e registrare un’auto in GTA 6 →</a> · '
                '<a href="'+url('articoli/categoria/veicoli/')+'">Tutte le guide su veicoli e garage</a></p>')
+        body+=garage_atlas.gateway(BASE+'/')
         body+=('<p class="v-guide-video-crosslink">🎬 Preferisci vedere il passaggio? '
                '<a href="'+url(CREATOR_VIDEO_PATH)+'">Vai ai video tutorial dei creator →</a></p>')
     if kind=='auto':
