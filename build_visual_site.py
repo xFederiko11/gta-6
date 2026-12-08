@@ -507,6 +507,8 @@ def directory(guides,kind='all'):
         body+=('<aside class="v-cash-safety"><strong>🚘 Cerchi un modello preciso?</strong>'
                '<p>Apri il <a href="'+url('veicoli/')+'">catalogo veicoli GTA VI</a>: '
                'posizioni documentate, passaggi per ottenerli, fonti e modelli in verifica.</p>'
+               '<p>Hai già trovato il veicolo che vuoi tenere? '
+               '<a href="'+url('salvare-auto/')+'">Come salvare e registrare un’auto in GTA 6 →</a></p>'
                '</aside>')
     if kind=='soldi':
         body+=('<aside class="v-cash-safety" role="note"><strong>⚠️ Non farmare alla cieca nel Capitolo 1.</strong>'
@@ -930,6 +932,19 @@ def validate(guides):
     return True
 
 
+def add_editorial_sitemap_dates(root, ns, editorial_paths):
+    """Report only page-specific, documented dates, not shared build revisions."""
+    dated_urls = {url(path): path for path in editorial_paths}
+    for row in root.findall(ns+'url'):
+        path = dated_urls.get(row.findtext(ns+'loc'))
+        if path is None:
+            continue
+        mod = row.find(ns+'lastmod')
+        if mod is None:
+            mod = ET.SubElement(row, ns+'lastmod')
+        mod.text = site_info.iso_modified(path)
+
+
 def main():
     global GUIDE_MAP_PATHS, MAP_RENDER_PATHS
     cinematic_site.prepare()
@@ -992,7 +1007,7 @@ def main():
         roadmap_title,roadmap_desc,ROADMAP_PATH,roadmap_body,'trofei',
         structured=roadmap_schema))
     title='GTA 6 Italia: guide PS5, auto, soldi e platino'
-    desc='Guide GTA 6 in italiano: come salvare e registrare auto, trovare soldi, sbloccare garage e ottenere il platino. News, patch e HDR OLED per PS5.'
+    desc='GTA 6 Italia è il punto di partenza per guide PS5, mappe di Leonida, collezionabili e trofei. Esplora i percorsi, le patch e gli ultimi articoli.'
     legacy.write('index.html',layout(title,desc,'',home(guides),'home',structured={'@context':'https://schema.org','@type':'WebSite','name':'GTA 6 Italia','url':url(),'inLanguage':'it-IT'}))
     map_title='Mappe GTA 6 PS5: garage, negozi e luoghi delle guide'
     map_desc=('Mappe GTA VI in italiano: garage, negozi e guide con riferimenti alle posizioni, '
@@ -1199,7 +1214,8 @@ def main():
         'rights_gate':'explicit consent + human review + local WebP + SHA-256'
     },ensure_ascii=False,indent=2)+'\n')
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
-    new_paths.extend(daily_editorial.build(legacy.write,layout,url,legacy.crumbs))
+    daily_paths=daily_editorial.build(legacy.write,layout,url,legacy.crumbs)
+    new_paths.extend(daily_paths)
     editorial_paths=editorial_articles.build(legacy.write,layout,url,legacy.crumbs)
     # The media library is browsable but intentionally excluded from the index.
     new_paths.extend(p for p in editorial_paths if p != editorial_articles.GALLERY_PATH)
@@ -1210,11 +1226,7 @@ def main():
     for path in new_paths:
         if url(path) not in existing:
             row=ET.SubElement(root,ns+'url'); ET.SubElement(row,ns+'loc').text=url(path); existing.add(url(path))
-    for row in root:
-        path=row.find(ns+'loc').text.removeprefix(BASE+'/')
-        mod=row.find(ns+'lastmod')
-        if mod is None: mod=ET.SubElement(row,ns+'lastmod')
-        mod.text=site_info.iso_modified(path)
+    add_editorial_sitemap_dates(root, ns, daily_paths)
     tree.write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     from native_article_maps_v1 import verify_output as verify_native_maps
     verify_native_maps(legacy.OUT)
