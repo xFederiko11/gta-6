@@ -166,6 +166,15 @@
       "first_verified_at": "2026-12-08T19:46:14.140897+01:00",
       "source_commit": "ee328ea09d74f6c4e5249e830e8763c0359dcd85",
       "state": "PUBLISHED_SITE"
+    },
+    "c9b07de743de20cc234231f425adad4f1360d2122cbc7f8995f4439266585cab": {
+      "id": "gta-vi-dwnply-schutzen-stockyard",
+      "revision": "c9b07de743de20cc234231f425adad4f1360d2122cbc7f8995f4439266585cab",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-dwnply-schutzen-stockyard/",
+      "cover_sha256": null,
+      "first_verified_at": "2026-12-08T21:39:10.695910+01:00",
+      "source_commit": "26b7fb6021cadaf7b678541faa4fb1347ad525f5",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
