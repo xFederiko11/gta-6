@@ -142,18 +142,19 @@ def feature(url, *, index=False):
 
 def procedure(row):
     from step_guide_maps_v1 import render_for as step_map
+    from reviewed_gameplay_v1 import CLIPS, render as gameplay
     players = row["players"]
     fields = (("Bonus", row["benefit"]), ("Quando", row["when"]), ("Dove", row["where"]),
               ("Chi può farla", players["who"]), ("Chi riceve il bonus", players["recipient"]),
               ("E per l’altro personaggio?", players["repeat"]))
     steps = []
     for i, step in enumerate(row["steps"]):
-        visual = step.get("visual") if i else None
+        visual = step.get("visual") if i and i+1 not in CLIPS.get(path(row), {}) else None
         link = ('<p><a href="' + e(visual["url"]) + '" target="_blank" rel="noopener noreferrer">' +
                 e(visual["label"]) + ' ↗</a></p>') if visual else ""
         steps.append(f'<li data-boost-step="{i+1}"><h3>' + e(step["title"]) + "</h3><p>"
                      + e(step["text"]) + "</p>" + step_map(path(row), i+1, step["title"]+" "+step["text"])
-                     + link + "</li>")
+                     + gameplay(path(row), i+1, step["title"]) + link + "</li>")
     overview = "".join("<dt><strong>" + label + "</strong></dt><dd>" + e(value) + "</dd>" for label, value in fields)
     visual = row["steps"][0].get("visual")
     map_link = ('<p><a href="' + e(visual["url"]) + '" target="_blank" rel="noopener noreferrer">' +

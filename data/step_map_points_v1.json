@@ -876,6 +876,34 @@
         "note": "Il pin indica la gioielleria, non il furgone e non un evento attivo. Se l’incontro non compare, non c’è un orario verificato da aspettare.",
         "source": "https://www.youtube.com/watch?v=RpjKt66qS2o"
       }
+    ],
+    "articoli/circles-of-hell/": [
+      {
+        "step": 1,
+        "id": "random-event-032",
+        "match": "Entra solo se riconosci il garage",
+        "name": "Garage Band · Gellhorn Avenue",
+        "x": 314.2,
+        "y": 375.5,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://dotesports.com/gta/guides/gta-6-hell-satan-port-gellhorn",
+        "note": "Il pin indica il garage illuminato di rosso dove incontri Dave e Beelzebub, non il luogo del falò."
+      }
+    ],
+    "articoli/vestiti-guardaroba-bagagliaio/": [
+      {
+        "step": 2,
+        "id": "clothing-070",
+        "match": "Seleziona il tipo di abbigliamento",
+        "name": "Bargain World · Port Gellhorn",
+        "x": 313.3,
+        "y": 425.1,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.youtube.com/watch?v=VzIIbgwlbYg&t=2095s",
+        "note": "Questo è un esempio di negozio dell’usato, non l’unico negozio di vestiti. Il video mostra assortimento e acquisto, non il cambio nel bagagliaio."
+      }
     ]
   }
 }
