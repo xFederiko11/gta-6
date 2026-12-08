@@ -1473,5 +1473,74 @@
         }
       }
     ]
+  },
+  {
+    "id": "gta-vi-xbox-cloud-remote-play",
+    "topic": "xbox-cloud-remote-play",
+    "kind": "evergreen",
+    "status": "Ufficiale",
+    "category": "Guide legittime",
+    "verified": "2026-12-08",
+    "title": "GTA 6 su Xbox: come scegliere tra Cloud Gaming e Remote Play",
+    "description": "GTA 6 su Xbox One, smartphone o PC? Scopri quando serve una Series X|S, cosa cambia tra cloud e Remote Play e come fare il primo collegamento.",
+    "answer": "Su Xbox One puoi giocare a GTA VI in streaming dal cloud, se il servizio è disponibile sul tuo account. Con Remote Play, invece, il gioco gira sulla tua Xbox Series X|S e lo schermo del telefono o del PC fa da display remoto. Scegli in base alla console che hai e al dispositivo da cui vuoi giocare.",
+    "value": "Ti aiuta a scegliere il collegamento giusto e a scoprire subito se il problema è l’accesso al cloud oppure il collegamento alla tua console.",
+    "reviewer": "GTA VI Italia · revisione fonti Xbox",
+    "sections": [
+      {
+        "title": "Hai una Xbox One? Controlla prima il cloud",
+        "text": "Xbox documenta lo streaming di GTA VI su Xbox One. Non stai installando il gioco sulla console: lo avvii dal catalogo cloud. Controlla che la scheda offra l’avvio sul tuo account e nella tua area. Per GTA VI il cloud usa le impostazioni grafiche di Series S, anche se ti colleghi da una Series X."
+      },
+      {
+        "title": "Hai una Series X|S con GTA VI installato? Prova Remote Play",
+        "text": "Qui lavori con la tua console, non con una copia avviata nel cloud. Attiva le funzioni remote sulla Series X|S. Poi selezionala dal browser sul telefono o dall’app Xbox sul PC. Se il collegamento parte, vedrai l’interfaccia della console prima di aprire il gioco."
+      },
+      {
+        "title": "Se lo streaming non parte",
+        "text": "Con il cloud, ricontrolla disponibilità e condizioni mostrate dal tuo account prima di acquistare abbonamenti o ore. Con Remote Play, torna sulla console, usa il test nelle funzioni remote e riprova sulla stessa rete. Una prova in casa aiuta a isolare i problemi prima di giocare da fuori."
+      }
+    ],
+    "procedure": {
+      "where": "Dal catalogo Xbox Cloud Gaming su un dispositivo compatibile, oppure dalla tua Xbox Series X|S con GTA VI installato.",
+      "requirements": "Un account Xbox, una connessione stabile e un controller compatibile se richiesto. Per il cloud, verifica che il tuo account abbia accesso al titolo; per Remote Play servono la console e le funzioni remote attive.",
+      "result": "Capisci da dove arriva lo streaming e avvii GTA VI usando il percorso adatto al tuo dispositivo.",
+      "warnings": "Catalogo, condizioni del piano e disponibilità possono variare. Le fonti documentano le funzioni; non abbiamo misurato la latenza sulla tua rete.",
+      "done": "Il cloud mostra il gioco in avvio dalla scheda del catalogo. Con Remote Play vedi prima la tua console, poi apri GTA VI come faresti davanti alla TV.",
+      "steps": [
+        {
+          "action": "Se usi Xbox One, cerca GTA VI nella sezione Cloud Gaming della console.",
+          "check": "Procedi solo se il tuo account mostra il pulsante per avviare il gioco in cloud: non cercare un download per Xbox One."
+        },
+        {
+          "action": "Per Remote Play, sulla Series X|S apri Impostazioni → Dispositivi e connessioni → Funzionalità remote.",
+          "check": "Abilita le funzioni remote e usa il test dal menu per controllare la connessione prima di uscire di casa."
+        },
+        {
+          "action": "Sul telefono apri xbox.com/remoteplay; sul PC apri l’app Xbox e cerca Accessori e gioco remoto.",
+          "check": "Scegli la tua console, verifica che si apra la sua interfaccia e avvia GTA VI dalla libreria."
+        }
+      ]
+    },
+    "tags": [
+      "gta-vi"
+    ],
+    "related": [
+      "articoli/gta-vi-ps5-remote-play-smartphone/"
+    ],
+    "sources": [
+      {
+        "url": "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/",
+        "name": "Xbox Wire · guida a Cloud Gaming e Remote Play per GTA VI",
+        "date": "2026-11-23",
+        "evidence": "The game uses XBOX Series S graphics settings when cloud-streamed with XBOX Cloud Gaming"
+      },
+      {
+        "url": "https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/",
+        "name": "Xbox Wire · disponibilità di GTA VI in cloud su Xbox One e Series X|S",
+        "date": "2026-11-10",
+        "evidence": "Grand Theft Auto VI Comes to XBOX One and XBOX Series X|S Through XBOX Cloud Gaming on November 19"
+      }
+    ],
+    "cover": null
   }
 ]
