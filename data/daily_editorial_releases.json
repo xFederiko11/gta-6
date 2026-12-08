@@ -1578,5 +1578,139 @@
     "cover": null,
     "published": "2026-12-08",
     "release_slot": "2026-12-08T16:09:45.268153+01:00"
+  },
+  {
+    "id": "gta-vi-tenebrae-lux-primo-puzzle-feng-shui",
+    "topic": "tenebrae-lux",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Community",
+    "verified": "2026-12-08",
+    "reviewer": "GTA VI Italia · confronto gameplay e fonti",
+    "title": "GTA 6: come superare il primo puzzle di Tenebrae Lux in Feng Shui",
+    "description": "La sequenza per il primo tabellone di Tenebrae Lux in GTA 6 e la differenza tra la prova di Feng Shui e il trofeo Smanettone.",
+    "answer": "Vuoi solo proseguire Feng Shui? Nel menu del minigioco scegli Exit Game: torni da Cal e passi a Street Trash III, senza abbandonare la missione né completare il trofeo. Se vuoi risolvere il primo tabellone, nella capanna a sinistra cerca quattro torri e due pezzi piatti: torre in basso a sinistra verso l’alto, torre centrale verso il basso, torre in alto a destra verso il basso.",
+    "value": "Distingue il puzzle della missione, la partita completa sulla JoySystem e il requisito del trofeo Smanettone, così non si ripete la missione per l’obiettivo sbagliato.",
+    "procedure": {
+      "where": "Casa di Jason, alla TV con Cal nel Capitolo 1. Dentro Tenebrae Lux, entra nella capanna a sinistra della spiaggia.",
+      "requirements": "Missione Feng Shui e tabellone iniziale con quattro torri e due pezzi piatti.",
+      "result": "Svuoti il primo tabellone della missione; questo da solo non completa il minigioco.",
+      "warnings": "Non copiare le tre mosse se la disposizione che hai davanti è diversa. Le sezioni successive della partita completa non sono spiegate qui.",
+      "done": "Per la missione verifica che la prova si sia conclusa. Per Smanettone, controlla il trofeo soltanto dopo avere completato un gioco arcade.",
+      "steps": [
+        {
+          "action": "Raggiungi la capanna sulla sinistra e guarda il tavolo all’interno.",
+          "check": "Riconosci lo schema iniziale: quattro torri e due pezzi bassi. Se non corrisponde, non applicare la sequenza alla cieca."
+        },
+        {
+          "action": "Spingi verso l’alto la torre in basso a sinistra.",
+          "check": "La prima mossa deve togliere due torri e uno dei pezzi piatti.",
+          "video_ref": {
+            "id": "TpbFYNhTkzo",
+            "start": 0,
+            "label": "Sadot The Gamer · dimostrazione dei tabelloni (spoiler puzzle)"
+          }
+        },
+        {
+          "action": "Sposta verso il basso la torre centrale.",
+          "check": "Controlla che scompaia l’ultimo pezzo piatto."
+        },
+        {
+          "action": "Sposta verso il basso la torre in alto a destra.",
+          "check": "Sul primo tabellone non deve restare alcun pezzo."
+        },
+        {
+          "action": "Se volevi finire tutto Tenebrae Lux, riaprilo dalla JoySystem di casa quando il menu è disponibile.",
+          "check": "Hai davanti altri enigmi. Il video di Ferro_r mostra il suo primo tabellone a 2:25: usalo per riconoscere il tipo di prova, non come soluzione universale.",
+          "video_ref": {
+            "id": "uidBwfWl7BM",
+            "start": 145,
+            "label": "Ferro_r · primo tabellone della partita completa (2:25; spoiler)"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Feng Shui non è tutta la partita",
+        "text": "La scena con Cal serve a introdurre il gioco. Usa Exit Game nel menu di Tenebrae Lux, non l’opzione per abbandonare Feng Shui. Dopo Tenebrae Lux puoi passare a Street Trash III anche senza avere vinto. Se la storia va avanti, hai superato quella parte della missione, non tutti i livelli di Tenebrae Lux. PowerPyx segnala che l’accesso dalla console di casa può essere temporaneamente sospeso nel Capitolo 2."
+      },
+      {
+        "title": "Se punti a Smanettone",
+        "text": "Per ottenere il trofeo devi finire almeno uno dei giochi arcade, non svuotare un singolo tabellone. Tenebrae Lux è una scelta possibile, ma puoi completare un altro arcade. Se invece stai controllando il 100% del gioco, PowerPyx indica che basta avviare ciascun minigioco una volta."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://insider-gaming.com/tenebrae-lux-gta-6/",
+        "name": "Insider Gaming · tabellone iniziale",
+        "date": "2026-11-18",
+        "evidence": "Make sure it’s a new game with all six objects on the board—consisting of four towers and two flat pieces."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-video-game-locations/",
+        "name": "PowerPyx · JoySystem e requisito arcade",
+        "date": "2026-11-18",
+        "evidence": "Finishing all levels of one game unlocks the Stick Fiddler trophy & achievement."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=uidBwfWl7BM",
+        "name": "Ferro_r · partita completa e tabelloni",
+        "date": "2026-11-20",
+        "evidence": "This video shows you the full gameplay on \"Tenebrae Lux\" videogame that you can play from the console on Jason's house."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=TpbFYNhTkzo",
+        "name": "Sadot The Gamer · soluzioni dei tabelloni",
+        "date": "2026-11-19",
+        "evidence": "Board puzzle walkthrough with gameplay"
+      }
+    ],
+    "related": [
+      "trofei/trofeo-21-smanettone/",
+      "trofei/100-percento/"
+    ],
+    "tags": [
+      "gta-vi",
+      "capitolo-1"
+    ],
+    "cover": null,
+    "publish_after": "2026-12-08T18:20:00+01:00",
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-08",
+        "note": "Due creator mostrano i tabelloni nel loro gameplay. La sequenza qui riguarda solo la disposizione iniziale descritta da Insider Gaming; non è una prova della build del giorno.",
+        "claim_id": "tenebrae-lux-tabelloni-prima-prova",
+        "sources": [
+          "https://www.youtube.com/watch?v=uidBwfWl7BM",
+          "https://www.youtube.com/watch?v=TpbFYNhTkzo"
+        ],
+        "reports": [
+          {
+            "claim_id": "tenebrae-lux-tabelloni-prima-prova",
+            "url": "https://www.youtube.com/watch?v=uidBwfWl7BM",
+            "author_id": "youtube-ferro-r",
+            "origin_id": "youtube-uidBwfWl7BM",
+            "firsthand": true
+          },
+          {
+            "claim_id": "tenebrae-lux-tabelloni-prima-prova",
+            "url": "https://www.youtube.com/watch?v=TpbFYNhTkzo",
+            "author_id": "youtube-sadot-the-gamer",
+            "origin_id": "youtube-TpbFYNhTkzo",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 56560,
+          "url": "https://www.youtube.com/watch?v=uidBwfWl7BM",
+          "observed_utc": "2026-12-08T17:20:00Z"
+        }
+      }
+    ],
+    "published": "2026-12-08",
+    "release_slot": "2026-12-08T19:42:58.124161+01:00"
   }
 ]
