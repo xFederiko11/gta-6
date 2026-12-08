@@ -471,7 +471,7 @@ def verified_cover_digest(page, row):
     # The generated editorial card is not gameplay evidence or a reviewed attachment.
     if '<meta name="gta6:cover-kind" content="editorial_text_preview">' not in page:
         raise ValueError("unreviewed article requires a labelled editorial preview")
-    values = re.findall(r\'<meta name="gta6:cover-sha256" content="([a-f0-9]{64})">\', page)
+    values = re.findall(r'<meta name="gta6:cover-sha256" content="([a-f0-9]{64})">', page)
     if len(values) != 1:
         raise ValueError("missing or ambiguous editorial preview digest")
     return values[0]
