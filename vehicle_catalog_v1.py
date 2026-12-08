@@ -288,7 +288,9 @@ def article_body(car,base,all_cars):
         '<section class="vc-facts" aria-label="Risposta immediata">',
         '<h2>Dove, quando, cosa ottenere</h2><dl>',
         f'<div><dt>Zona</dt><dd>{e(car["area"])}</dd></div>',
-        f'<div><dt>Dove cercare</dt><dd>{e(car["where"])}</dd></div>',
+        f'<div><dt>Dove cercare</dt><dd>{e(car["where"])}'
+        + (' ' + cite(car["source_url"], "Fonte per Casanova") if slug==BALLER_SLUG else '')
+        + '</dd></div>',
         f'<div><dt>Quando</dt><dd>{e(car["unlock"])}</dd></div>',
         f'<div><dt>Cosa cercare</dt><dd>{e(car["visual"])} {cite(BALLER_PHOTO_SOURCE if slug==BALLER_SLUG else car["source_url"])}</dd></div>',
         reward,
