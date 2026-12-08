@@ -152,6 +152,43 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertNotIn('href="'+BASE+atlas.EXTRAS[-1][5]+'"',html)
         self.assertNotIn("<iframe",html)
 
+    def test_atlas_missing_icon_links_to_existing_garage_objective(self):
+        import garage_atlas_v1 as atlas
+        from html.parser import HTMLParser
+        from open_gta_guide_map import render as del_rio_map
+
+        class MapElements(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.targets = {}
+
+            def handle_starttag(self, tag, attrs):
+                attributes = dict(attrs)
+                if attributes.get("data-open-gta-guide-map") and attributes.get("id"):
+                    self.targets[attributes["id"]] = attributes["data-open-gta-guide-map"]
+
+        guides = {route: body for route, _, _, body, _ in pages(BASE)}
+        guides[VANESSA] = del_rio_map()
+        html = atlas.render(BASE, set(guides))
+        anchors = re.findall(r'href="' + re.escape(BASE) + r'([^"#]+)#([^"]+)">Mappa nel passaggio</a>', html)
+        self.assertEqual(len(anchors), 10)
+        self.assertEqual(len(set(anchors)), 10)
+        wanted = {
+            route: "garage-" + pin
+            for _, pin, _, _, _, route, _ in atlas.STORY + atlas.EXTRAS
+        }
+        wanted["articoli/store-n-bolt-garage-extra/"] = "garage-009"
+        self.assertEqual({route for route, _ in anchors}, set(wanted))
+        for route, anchor in anchors:
+            with self.subTest(route=route):
+                parsed = MapElements()
+                parsed.feed(guides[route])
+                self.assertEqual(parsed.targets.get(anchor), wanted[route])
+        self.assertIn('id="garage-pin-mancante"', html)
+        self.assertIn("non fa ricomparire l’icona, non sblocca il garage", html)
+        self.assertEqual(len(re.findall(r"gta6/\?id=garage-\d+", html)), 20)
+        self.assertNotIn(">Mappa nel passaggio</a>", atlas.render(BASE, set()))
+
     def test_codes_preserve_digits_and_work_without_javascript(self):
         from garage_codes_v1 import CODES, code_field
         result={path:body for path,_,_,body,_ in pages(BASE)}
