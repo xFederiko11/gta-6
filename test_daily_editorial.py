@@ -99,6 +99,15 @@ class DailyEditorialTest(unittest.TestCase):
         self.assertIsNone(selected)
         self.assertIn("digest", reasons[0])
 
+    def test_verified_text_can_publish_without_cover(self):
+        row = deepcopy(self.row)
+        row.pop("cover")
+        selected, _ = editorial.select([row], [], self.known, set(), DAY, check=lambda row: None)
+        self.assertEqual(selected["id"], row["id"])
+        row["sources"] = []
+        selected, _ = editorial.select([row], [], self.known, set(), DAY, check=lambda row: None)
+        self.assertIsNone(selected)
+
     def test_persists_only_the_exact_approved_record(self):
         editorial.write_snapshot(editorial.QUEUE, [self.row])
         approved = {**self.row, "published": DAY.isoformat()}
