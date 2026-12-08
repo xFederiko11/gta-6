@@ -50,8 +50,13 @@ def _article(base, route, title, lead, facts_data, steps_data, sources, more, sp
                     for target,(n,label) in source_index(sources).items())
     map_step=3 if route==SCUTTLE else 2
     map_jump='<p class="vc-check"><a href="#mappa">Vai alla mappa del garage nel passaggio '+str(map_step)+' ↓</a></p>'
+    article_class = "vc-article garage-guide" + (" scuttle-guide" if route == SCUTTLE else "")
+    if route == SCUTTLE:
+        map_jump = ('<nav class="cal-jumps" aria-label="Scorciatoie della guida">'
+                    '<a href="#record-pesca-cal">I 5 record di pesca</a>'
+                    '<a href="#mappa">Mappa del garage</a></nav>')
     return (
-        '<article class="vc-article garage-guide" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'
+        '<article class="'+article_class+'" data-garage-guide><nav class="vc-crumb" aria-label="Percorso">'
         +internal(base,PATH+"#garage-extra","Garage EXTRA")+'</nav>'
         '<header class="vc-article-hero"><span class="vc-eyebrow">GTA VI · GARAGE EXTRA</span><h1>'+e(title)+'</h1>'
         '<p>'+e(lead)+'</p></header>'+facts(facts_data)+map_jump+spoiler+
@@ -67,26 +72,25 @@ def _fishing_records(sources):
     from garage_guides_v1 import citation, source_index
 
     index = source_index(sources)
-    parts = ['<section id="record-pesca-cal" aria-labelledby="titolo-record-pesca-cal">'
-             '<h4 id="titolo-record-pesca-cal">I cinque pesci: dove, peso ed esca</h4>'
-             '<p>Il peso deve essere <strong>superiore</strong> al record, non uguale. '
-             'Se giochi in kg, usa il valore dell’obiettivo sullo schermo: i kg nel video sono arrotondati. '
-             'Segui il segnalino viola della prova attiva sulla mappa di gioco.</p>']
+    parts = ['<section id="record-pesca-cal" class="cal-records" aria-labelledby="titolo-record-pesca-cal">'
+             '<h4 id="titolo-record-pesca-cal">I 5 record di Cal</h4>'
+             '<p>Segui il segnalino viola della prova attiva. Il peso deve essere <strong>superiore</strong> al record, non uguale. '
+             'Se giochi in kg, usa il valore indicato dal gioco.</p>'
+             '<p><strong>Prima di rilasciare il pesce:</strong> scegli «Take Photo for Cal». Se manca il comando, '
+             'controlla specie, peso e prova attiva. ' + citation(index, FISH_ALL) + '</p>'
+             '<ol class="cal-record-list" role="list">']
     for number, (fish, area, weight, lure, seconds) in enumerate(FISH_RECORDS, 1):
         stamp = f"{seconds // 60}:{seconds % 60:02d}"
-        parts.append(f'<p class="vc-check"><strong>{number}. {e(fish)}</strong><br>'
-                     f'{e(area)} · oltre <strong>{e(weight)}</strong><br>'
-                     f'<strong>Esca:</strong> {e(lure)} · ' +
-                     link(FISH_VIDEO + f"&t={seconds}s", f"Video {fish} ({stamp})") + '</p>')
-        if number == 2:
-            parts.append('<p><strong>Prima di partire:</strong> compra l’esca media da mare da Chuck’s Tackle &amp; Shot '
-                         'a Key Lento quando te la chiede Cal, poi avvisalo per ricevere il segnalino. '
-                         'Due giocatori riferiscono che «Buy a Fishing Lure» è rimasto attivo dopo un acquisto '
-                         'anticipato o fatto in un altro negozio. Non è confermato un rimedio. ' +
-                         citation(index, FISH_EARLY) + ' ' + citation(index, FISH_ELSEWHERE) + '</p>')
-    parts.append('<p><strong>Prima di rilasciare il pesce:</strong> controlla specie e peso e scegli '
-                 '«Take Photo for Cal» nella schermata della cattura. Se vedi solo l’opzione per rilasciarlo, '
-                 'verifica specie, peso e prova attiva. ' + citation(index, FISH_ALL) + '</p></section>')
+        parts.append(f'<li class="cal-record"><h5>{number}. {e(fish)}</h5>'
+                     f'<p><strong>Dove:</strong> {e(area)}</p>'
+                     f'<p><strong>Peso:</strong> oltre <strong>{e(weight)}</strong></p>'
+                     f'<p><strong>Esca:</strong> {e(lure)}</p>' +
+                     link(FISH_VIDEO + f"&t={seconds}s", f"Video {fish} ({stamp})") + '</li>')
+    parts.append('</ol><details class="cal-help"><summary>Bloccato sull’esca della prova 2?</summary>'
+                 '<p>Compra l’esca media da mare da Chuck’s Tackle &amp; Shot, a Key Lento, quando te la chiede Cal. '
+                 'Poi avvisalo per ricevere il segnalino. Due giocatori hanno avuto problemi dopo un acquisto '
+                 'anticipato o in un altro negozio. Non è confermato un rimedio. ' +
+                 citation(index, FISH_EARLY) + ' ' + citation(index, FISH_ELSEWHERE) + '</p></details></section>')
     return ''.join(parts)
 
 
@@ -104,7 +108,7 @@ def scuttle(base):
              ("Reddit · acquisto anticipato, segnalazione originale",FISH_EARLY),
              ("Reddit · acquisto in un altro negozio, segnalazione originale",FISH_ELSEWHERE)]
     steps=(
-        ("Batti i record di Cal con Jason","Nel Capitolo 1, dopo Feng Shui, apri il messaggio di Cal con Jason. Quando la prova è al largo, entra nella zona con la barca e cala l’ancora prima di lanciare.","Dopo aver mandato a Cal la foto della cobia, compare l’obiettivo per parlare con Joey. La prima vittoria di pesca da sola non basta.",FISH_FIRST),
+        ("Batti tutti e 5 i record di Cal","Dopo Feng Shui (Capitolo 1), apri il messaggio di Cal con Jason. Per le prove al largo, entra nella zona con la barca e cala l’ancora.","Manda a Cal la foto della cobia, l’ultima cattura. Quando compare l’obiettivo «Parla con Joey», passa al punto 2. Il primo record sblocca il trofeo, non il garage.",FISH_FIRST),
         ("Ritira l’auto da Joey, non al garage","Segui «Talk to Joey» fino a Coastal Auto Care, nel sud-ovest di Key Lento. Entra a piedi dalla porta piccola a destra della serranda verde. Parla con Joey, esci nel cortile e sali sulla Phoenix rossa con l’uccello dorato sul cofano.","Hai la Blazin’ Phoenix e puoi partire dal cortile.",PHOENIX),
         ("Apri il messaggio e raggiungi Scuttlebutt Drive","Dopo essere ripartito, apri la scheda che Cal ti manda e imposta il percorso. Ti porta al deposito dietro il noleggio di kayak su Sunbelt, non all’officina di Joey.","La scheda di Scuttlebutt mostra il posto auto e, se ci lasci la Phoenix, risulta occupato.",CROWNED+"13s"),
     )
@@ -115,7 +119,7 @@ def scuttle(base):
           link(CROWNED+"13s","Verifica del posto nel gioco (0:13)")+'</li></ul><p>'+
           internal(base,"trofei/trofeo-20-esca-preparata/","La prima vittoria vale il trofeo Esca preparata")+
           ', non il garage. Scuttlebutt è un premio: non conta tra gli otto acquisti di Posto riservato.</p></section>')
-    return _article(base,SCUTTLE,SCUTTLE_TITLE,"Il garage è gratuito, ma l’auto si ritira altrove. Vinci le sfide di Cal con Jason, passa da Joey e segui il messaggio che arriva dopo il ritiro.",
+    return _article(base,SCUTTLE,SCUTTLE_TITLE,"Il garage è gratuito, ma l’auto si ritira altrove. Batti tutti e 5 i record di Cal con Jason, ritira la Phoenix da Joey e apri il messaggio con l’indirizzo del garage.",
         (("Personaggio","Jason"),("Sblocco","Sfide di Cal, a partire dal Capitolo 1"),("Capienza","1 posto auto"),("Ricompensa","’77 Imponte Blazin’ Phoenix"),("Acquisto","Nessuno")),steps,sources,more,
         step_links={1: _fishing_records(sources)})
 
