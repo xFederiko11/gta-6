@@ -618,7 +618,7 @@ def browser_qa():
                         page.locator('[data-vc-load-video]').click()
                         assert page.locator('.vc-video-slot iframe').count()==1
                         assert 'start=101' in page.locator('.vc-video-slot iframe').get_attribute('src')
-                    randy_areas={'pegassi-toros':'Southside','pegassi-vitello':'Waning Sands','pegassi-infernus':'Crosstown','pegassi-tempesta':'Vespucci Island','buckingham-windsor-drop':'Bayside','ocelot-jagular':'Belville','buckingham-jubilee':'Bayside','grotti-itali-rsx':'Bayside','pfister-growler':'Southside','gallivanter-baller-st-d':'Casanova Island','ascot-paragon':'Bayside','bravado-gauntlet-hellfire':'Capri','piccia-furia':'Vespucci Island','benefactor-dubsta':'Bayside','bravado-banshee':'Southside'}
+                    randy_areas={'pegassi-toros':'Southside','pegassi-vitello':'Waning Sands','pegassi-infernus':'Crosstown','pegassi-tempesta':'Vespucci Island','buckingham-windsor-drop':'Bayside','ocelot-jagular':'Belville','buckingham-jubilee':'Bayside','grotti-itali-rsx':'Bayside','pfister-growler':'Southside','gallivanter-baller-st-d':'Southside / Casanova Island','ascot-paragon':'Bayside','bravado-gauntlet-hellfire':'Capri','piccia-furia':'Vespucci Island','benefactor-dubsta':'Bayside','bravado-banshee':'Southside'}
                     if path in tuple('veicoli/'+slug+'/' for slug in randy_areas):
                         slug=path.split('/')[1]
                         assert page.locator('[data-vc-detail="'+slug+'"]').count()==1

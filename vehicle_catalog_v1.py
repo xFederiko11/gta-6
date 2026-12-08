@@ -21,6 +21,10 @@ FIELDS={"name","slug","kind","category","area","where","visual","unlock","steps"
         "status","source_url","additional_source","spoiler","note"}
 SOURCE_LABELS={"www.powerpyx.com":"PowerPyx","www.gtabase.com":"GTABase","gta6gps.com":"GTA6GPS","www.pushsquare.com":"Push Square","www.gtaboom.com":"GTA BOOM","solucemode.com":"Soluce Mode","gta6-japan.com":"GTA VI Cheats & Guides","getvicekeys.com":"Vice Keys","gta6.house":"GTA6.house","gtami.com":"GTAMI","www.gtabites.com":"GTA Bites"}
 SOURCE_DOMAINS=set(SOURCE_LABELS)
+BALLER_SLUG="gallivanter-baller-st-d"
+BALLER_PHOTO_SOURCE="https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations#Gallivanter_Baller_STD_Locations"
+BALLER_SECOND_SOURCE="https://www.pcgamer.com/games/grand-theft-auto/gta-6-gallivanter-baller-std-location/"
+
 VANESSA_SLUG="pfister-vanessas-growler"
 VANESSA_SCREENSHOT_SOURCE=(
     "https://alcasthq.com/gta-6-vanessas-growler/"
@@ -185,6 +189,11 @@ def article_body(car,base,all_cars):
     map_url=car.get("map_url")
     if map_url:
         source_rows.append((map_url,"Riferimento mappa: GTABase"))
+    if slug==BALLER_SLUG:
+        source_rows.extend([
+            (BALLER_PHOTO_SOURCE,"Push Square: mappa e foto di gioco della fila di SUV a Southside"),
+            (BALLER_SECOND_SOURCE,"PC Gamer: dove cercare la Baller ST-D a Southside"),
+        ])
     if vanessa:
         source_rows.extend([
             (VANESSA_SCREENSHOT_SOURCE,"AlcastHQ: schermata dell’ingresso e del tastierino"),
@@ -206,8 +215,15 @@ def article_body(car,base,all_cars):
     def step_content(n,step):
         if not (vanessa and n==4):
             map_card=render_for(PATH+slug+"/",n,step)
+            visual_reference = (
+                '<p class="vc-map">' + cite(BALLER_PHOTO_SOURCE, "Vedi mappa e foto di gioco della fila di SUV") + '</p>'
+                if slug==BALLER_SLUG and n==2 else ""
+            )
+            paragraph = f'<p>{e(step)}</p>'
+            if visual_reference:
+                paragraph = f'<div>{paragraph}{visual_reference}</div>'
             return (f'<li data-vehicle-step="{n}"><span aria-hidden="true">{n:02d}</span>'
-                    f'<p>{e(step)}</p>{map_card}</li>')
+                    f'{paragraph}{map_card}</li>')
         step="Metti il waypoint su Twa Ponya Tattoo, sul lato ovest di Del Rio Boulevard. Attraversa il viale verso est ed entra nel varco tra i negozi, prima di Aline’s. Nel cortile cerca la tenda rossa di Auntie’s Place: la serranda grigia è sulla destra. Sul tastierino sotto il fiocco rosa inserisci 92665."
         note=(cite(VANESSA_SCREENSHOT_SOURCE,"Schermata della serranda e del tastierino")+' · '+
               cite(VANESSA_VIDEO_SOURCE,"Video dell’ingresso, 10:28"))
@@ -274,7 +290,7 @@ def article_body(car,base,all_cars):
         f'<div><dt>Zona</dt><dd>{e(car["area"])}</dd></div>',
         f'<div><dt>Dove cercare</dt><dd>{e(car["where"])}</dd></div>',
         f'<div><dt>Quando</dt><dd>{e(car["unlock"])}</dd></div>',
-        f'<div><dt>Cosa cercare</dt><dd>{e(car["visual"])} {cite(car["source_url"])}</dd></div>',
+        f'<div><dt>Cosa cercare</dt><dd>{e(car["visual"])} {cite(BALLER_PHOTO_SOURCE if slug==BALLER_SLUG else car["source_url"])}</dd></div>',
         reward,
         '</dl>',
         code_field(CODES[slug],"Codice garage") if slug in CODES else "",
