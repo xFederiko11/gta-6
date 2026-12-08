@@ -75,7 +75,7 @@ def record_events(batch):
   if row['id'] in baseline or key in events:continue
   if key not in cache:e.verify_live(row['id'])
   checked=cache.get(key,{}).get('checked_at',now);added+=1
-  events.setdefault(key,{'id':row['id'],'revision':key,'url':e.BASE+e.path_for(row),'cover_sha256':row['cover']['sha256'],
+  events.setdefault(key,{'id':row['id'],'revision':key,'url':e.BASE+e.path_for(row),'cover_sha256':(row.get('cover') or {}).get('sha256'),
                          'first_verified_at':checked,'source_commit':os.environ.get('GITHUB_SHA'),'state':'PUBLISHED_SITE'})
  if not added:return
  raw=json.dumps({'schema':'botx-publication-events-v1','baseline_release_ids':baseline,'events':events},ensure_ascii=False,indent=2).encode()

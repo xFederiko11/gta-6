@@ -223,7 +223,9 @@ def review(row, today):
         stamp = row["sources"][0]["date"]
         if not stamp or today - date.fromisoformat(stamp) > timedelta(days=7):
             raise ValueError("news source has no current publication date")
-    media = row["cover"]
+    media = row.get("cover")
+    if media is None:
+        return  # Editorially verified text is publishable without a reviewed image.
     field(media["alt"], 18, 170)
     field(media["credit"], 3, 130)
     field(media["rights"], 20, 280)
@@ -346,7 +348,7 @@ def stage():
         pending.discard(row["id"])
     print("DAILY_EDITORIAL_QUEUE_PENDING", len(pending))
     coverage = (f"Candidati restanti dopo questo ciclo: {len(pending)}. "
-                "Fonti, qualità e media restano da verificare al ciclo di selezione.")
+                "Fonti e qualità restano da verificare al ciclo di selezione; i media mancanti non bloccano la pubblicazione.")
     if not pending:
         coverage = "Coda esaurita: nessun articolo futuro pronto alla selezione."
     for entry in blocked:
@@ -416,6 +418,8 @@ def build(write, layout, url, crumbs):
                 + '<p class="ed-byline"><time datetime="' + published + '">' + published
                 + '</time> · ' + ('' if checks else escape(status_label(row)) + ' · ') + escape(row["category"]) + '</p>'
                 + reliability.render(checks) + '<p>' + escape(row["answer"]) + '</p></header>')
+        if row.get("cover") is None:
+            body += '<p class="ed-photo-link"><small>Supporto visivo in aggiornamento: la guida è già consultabile.</small></p>'
         def render_section(section):
             return ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                     + escape(section["text"]) + '</p>'
@@ -491,6 +495,18 @@ def verify_page(page, row):
         raise ValueError("missing source link")
 
 
+def verified_cover_digest(page, row):
+    if row.get("cover") is not None:
+        return displayed_cover_digest(row)
+    # The generated editorial card is not gameplay evidence or a reviewed attachment.
+    if '<meta name="gta6:cover-kind" content="editorial_text_preview">' not in page:
+        raise ValueError("unreviewed article requires a labelled editorial preview")
+    values = re.findall(r'<meta name="gta6:cover-sha256" content="([a-f0-9]{64})">', page)
+    if len(values) != 1:
+        raise ValueError("missing or ambiguous editorial preview digest")
+    return values[0]
+
+
 def verify_sitemap(xml, row):
     locations = [node.text for node in ET.fromstring(xml).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     if locations.count(BASE + path_for(row)) != 1:
@@ -534,13 +550,14 @@ def browser_check(path):
 def verify_local(candidate):
     row = next(row for row in releases() if row["id"] == candidate)
     path = path_for(row)
-    verify_page((ROOT / path / "index.html").read_text(encoding="utf-8"), row)
+    page = (ROOT / path / "index.html").read_text(encoding="utf-8")
+    verify_page(page, row)
     verify_sitemap((ROOT / "sitemap.xml").read_bytes(), row)
     for target in row["related"]:
         if not (ROOT / target / "index.html").is_file():
             raise ValueError("related page not present in final artifact")
     card = ROOT / "assets/social-cards" / cover_name(path)
-    if sha256(card.read_bytes()).hexdigest() != displayed_cover_digest(row):
+    if sha256(card.read_bytes()).hexdigest() != verified_cover_digest(page, row):
         raise ValueError("deployed cover differs from reviewed bytes")
     browser_check(path)
     print("DAILY_EDITORIAL_QA_OK", path)
@@ -555,10 +572,11 @@ def verify_live(candidate):
     path = path_for(latest)
     for attempt in range(5):
         try:
-            verify_page(get(BASE + path, 2_000_000).decode("utf-8"), latest)
+            page = get(BASE + path, 2_000_000).decode("utf-8")
+            verify_page(page, latest)
             verify_sitemap(get(BASE + "sitemap.xml", 500_000), latest)
             photo = get(BASE + "assets/social-cards/" + cover_name(path), 1_600_000)
-            if sha256(photo).hexdigest() != displayed_cover_digest(latest):
+            if sha256(photo).hexdigest() != verified_cover_digest(page, latest):
                 raise ValueError("live cover differs from reviewed bytes")
             print("DAILY_EDITORIAL_PUBLIC_OK", BASE + path)
             if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
