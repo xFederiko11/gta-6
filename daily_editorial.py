@@ -390,6 +390,24 @@ def persist(candidate, published, expected, slot=""):
     write_snapshot(LEDGER, [*history, row])
 
 
+PS5_LICENSE_ID = "gta-vi-ps5-lucchetto-ripristino-licenze"
+PS5_LICENSE_SOURCE = "https://www.playstation.com/it-it/support/games/gta-vi-game/"
+
+
+def ps5_license_shortcut(article_id, step):
+    if article_id != PS5_LICENSE_ID or step != 1:
+        return ""
+    return (
+        '<aside class="ed-photo-link" aria-label="Scorciatoia per ripristinare la licenza">'
+        '<p><strong>Prova prima dalla scheda del gioco</strong></p>'
+        '<p>Evidenzia GTA VI nella Home o nella Raccolta giochi, senza avviarlo. '
+        'Premi <kbd>OPTIONS</kbd> e scegli <strong>Ripristina licenza</strong>.</p>'
+        '<p><small>Schema del menu, non uno screenshot. Se la voce non compare, '
+        'segui il percorso dalle Impostazioni descritto qui sopra. '
+        '<a href="#fonte-ps5-licenza-rapida">Fonte: PlayStation</a>.</small></p></aside>'
+    )
+
+
 def build(write, layout, url, crumbs):
     from article_tags_v1 import with_visual_topics
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
@@ -453,6 +471,7 @@ def build(write, layout, url, crumbs):
                 + step_map(path, i, step["action"])
                 + inline_image(inline_steps.get(i), url)
                 + gameplay(path, i, step["action"])
+                + ps5_license_shortcut(row["id"], i)
                 + (stock_305_style_link(url()) if path == STOCK_305_PATH and i == 3 else "")
                 + ('<p>Se cerchi i vestiti, <a href="' + escape(url(STOCK_305_PATH)+"#stock-305-orientation-title")
                    + '">apri la mappa di Stock 305</a>.</p>' if path == STYLE_PLACES_PATH and i == 3 else "")
@@ -465,6 +484,9 @@ def build(write, layout, url, crumbs):
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
                              ('fonte di verifica' if source not in row["sources"] else 'consultata il ' + escape(row["verified"]))) + '</li>'
                            for source in cited) + (photo_source(url) if visuals else "")
+                 + (('<li id="fonte-ps5-licenza-rapida"><a href="' + PS5_LICENSE_SOURCE
+                     + '">PlayStation: scorciatoia dalla scheda di GTA VI</a></li>')
+                    if row["id"] == PS5_LICENSE_ID else "")
                  + (style_map_source(original_tiles=True) if path == STYLE_PLACES_PATH else "") + '</ul></section>'
                  + '<nav class="ed-related" aria-label="Articoli correlati">'
                  + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
@@ -476,7 +498,8 @@ def build(write, layout, url, crumbs):
                       "title": row["title"], "summary": row["description"], "path": path
                   }, row["tags"]),
                   "author": {"@type": "Organization", "name": "GTA VI Italia", "url": url()},
-                  "citation": [source["url"] for source in cited]}
+                  "citation": [source["url"] for source in cited] + ([PS5_LICENSE_SOURCE]
+                               if row["id"] == PS5_LICENSE_ID else [])}
         page = layout(row["title"], row["description"], path, body, "articles", card, structured=schema)
         write(path + "index.html", page)
         paths.append(path)

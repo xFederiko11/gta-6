@@ -571,14 +571,14 @@
       "slug": "gallivanter-baller-st-d",
       "kind": "Randy",
       "category": "Lista",
-      "area": "Casanova Island",
-      "where": "Vialetto della seconda abitazione a nord della strada centrale, nelle Rialto Islands",
-      "visual": "Riferimento geografico nel walkthrough PowerPyx; nessuno screenshot locale",
+      "area": "Southside / Casanova Island",
+      "where": "Concessionaria Gallivanter su El Joven Blvd a Southside; in alternativa il secondo vialetto a nord della strada centrale di Casanova Island",
+      "visual": "Cerca la fila di SUV davanti alla concessionaria e conferma la sigla ST-D con WAiNK",
       "unlock": "Randy’s Wish List, dopo Key Cloner",
       "steps": [
         "Dopo Clonin’ Keys, Makin’ Gs apri la lista Randy’s Wish List dalla sezione Rapine della mappa.",
-        "Raggiungi Casanova Island nelle Rialto Islands.",
-        "Cerca il vialetto della seconda casa a nord della strada centrale.",
+        "Vai alla concessionaria Gallivanter su El Joven Blvd, a Southside. Controlla la fila di SUV davanti al salone.",
+        "Se non la trovi lì, prova a Casanova Island, nelle Rialto Islands: controlla il vialetto della seconda casa a nord della strada centrale.",
         "Scansiona il modello con WAiNK e verifica la richiesta e il tracker.",
         "Usa il Key Cloner se richiesto dal gioco; se vuoi consegnare l’auto, portala da Randy e verifica l’accettazione."
       ],
@@ -587,8 +587,8 @@
       "source_url": "https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/",
       "additional_source": "https://www.powerpyx.com/gta-6-randy-kozlov-character/",
       "spoiler": false,
-      "tracker": "Le supercar possono avere un tracker Advanced; verifica sempre WAiNK e usa il Key Cloner quando richiesto.",
-      "note": "Avvistamento nel mondo libero documentato da PowerPyx. Controlla il modello esatto ST-D; nessuno spawn garantito."
+      "tracker": "La Baller ST-D è un SUV: leggi il nome esatto e il tipo di tracker in WAiNK.",
+      "note": "La presenza dell’auto non è garantita. Il Big Shot nero con cerchi oro è una variante distinta: non è il riferimento di questa guida."
     },
     {
       "name": "Invetero Coquette D10",
