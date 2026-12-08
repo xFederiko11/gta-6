@@ -11,3 +11,7 @@
 - Base Open GTA 6 Map, dati bloccati a `912310a6f6d29a2c3e7480da03c0372f0767b1e3`; stessi identificativi e coppie numeriche nel catalogo originale. Solo i due banchi di Capri sono punti di raccolta, riconoscibili nei filmati di DPJ. Per Hamlet il riferimento è il rimorchio vicino al ring.
 - Bargain World, Aline’s e Stock 305: il segnaposto indica il negozio, non lo scaffale. Per Credit Check Vice Vinyl è il riferimento di strada, non il citofono o il tavolo. Per la Senator Rococo Rich è il luogo dell’incontro casuale, non la posizione del furgone; la sua attivazione non è garantita.
 - Video a richiesta nei singoli passaggi, senza iframe e senza ricopiare fotogrammi. La tappa finale nella ruota oggetti non ha mappa.
+
+## Video nel passaggio e screenshot esterni
+
+Il player esistente si apre solo con un clic, al minuto già indicato nel passaggio; rimane il collegamento YouTube con il timestamp. I due screenshot pubblicati da Open GTA 6 Map mostrano il banco di legno e il banco rosso. Il progetto CC BY 4.0 autorizza i dati della mappa ma distingue gli screenshot di gioco, appartenenti ai rispettivi titolari: collegamento all’originale, senza rehosting, embedding dell’immagine o ritaglio.
