@@ -545,6 +545,8 @@ def publish():
         daily_article = daily.get(relative)
         if daily_article:
             art = preview = diagram = None
+            if daily_article.get("cover") is None:
+                photo = render_card(headline, relative, None)
         elif preview:
             row,screenshot=preview
             art=None
@@ -560,12 +562,15 @@ def publish():
             photo=render_card(headline,relative,art["image"] if art else None)
         cover_kind=("approved_gameplay" if preview else "official_game_photo" if art else "original_illustration")
         dest=path/(key+".jpg")
-        if daily_article:
+        if daily_article and daily_article.get("cover") is not None:
             data = (MEDIA / (daily_article["id"] + ".jpg")).read_bytes()
             if hashlib.sha256(data).hexdigest() != daily_article["cover"]["sha256"]:
                 raise ValueError("Reviewed daily cover digest mismatch: "+relative)
             cover_kind = daily_article["cover"]["kind"]
             dest.write_bytes(data)
+        elif daily_article:
+            cover_kind = "editorial_text_preview"
+            photo.save(dest,"JPEG",quality=83,optimize=True,progressive=True,subsampling=0)
         elif diagram:
             dest.write_bytes(inf.jpeg(diagram))
         else:
@@ -578,9 +583,12 @@ def publish():
             raise ValueError("Two canonical pages rendered same social image")
         digest.add(binary_hash)
         link=BASE+"assets/social-cards/"+key+".jpg"
-        if daily_article:
+        if daily_article and daily_article.get("cover") is not None:
             alt_text = daily_article["cover"]["alt"]
             credit = daily_article["cover"]["credit"]
+        elif daily_article:
+            alt_text = "Anteprima editoriale: "+headline+". Non screenshot di gameplay."
+            credit = "Anteprima editoriale · non mostra il gameplay"
         elif preview:
             alt_text="Screenshot di gameplay autorizzato: "+preview[0]["alt"]+" · Fonte: "+preview[0]["credit"]
             credit="Screenshot autorizzato · "+preview[0]["credit"]
@@ -602,7 +610,7 @@ def publish():
                      "&t="+str(preview[0]["source_second"])+"s") if preview and
                      preview[0].get("capture_kind")=="creator_supplied_video_frame" else
                     (preview[0].get("source_post") if preview else OFFICIAL_PAGE if art else None))
-        if daily_article:
+        if daily_article and daily_article.get("cover") is not None:
             source_url = daily_article["cover"]["source"]
         # Always replace generic previews AND source-image previews so X link
         # shares have one dedicated, reliably sized card for each URL.
