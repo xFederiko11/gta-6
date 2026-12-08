@@ -182,15 +182,15 @@ def review(row, today):
     evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
     for source in row["sources"]:
         host = web_url(source["url"], OFFICIAL | INDEPENDENT | evidence_hosts)
-        if host in evidence_hosts:
-            reliability.social_url(source["url"])
+        key = (reliability.social_url(source["url"]) if host in evidence_hosts
+               else source_key(source["url"]))
         field(source["name"], 3, 90)
         field(source["evidence"], 20, 165)
         published = date.fromisoformat(source["date"]) if source["date"] else None
         if published and published > date.fromisoformat(row["verified"]):
             raise ValueError("source date follows verification")
         hosts.add(host)
-        urls.add(source_key(source["url"]))
+        urls.add(key)
     if len(urls) != len(row["sources"]):
         raise ValueError("duplicate source")
     if row["status"] == "Ufficiale" and not hosts & OFFICIAL:
