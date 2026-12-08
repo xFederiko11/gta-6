@@ -124,6 +124,15 @@ class DailyEditorialTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate source"):
             editorial.review(row, day)
 
+    def test_step_video_is_click_only_and_accepts_only_reviewed_id_and_timestamp(self):
+        ref = {"id": "NomZIgsnB-Q", "start": 75, "label": "Guarda il furgone"}
+        rendered = editorial.step_video({"video_ref": ref})
+        self.assertIn("https://www.youtube.com/watch?v=NomZIgsnB-Q&amp;t=75s", rendered)
+        self.assertNotIn("iframe", rendered)
+        for changes in ({"id": "//evil.test"}, {"start": True}, {"start": -1}, {"start": 21601}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                editorial.step_video({"video_ref": {**ref, **changes}})
+
     def test_persists_only_the_exact_approved_record(self):
         editorial.write_snapshot(editorial.QUEUE, [self.row])
         approved = {**self.row, "published": DAY.isoformat()}

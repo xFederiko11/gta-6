@@ -1295,35 +1295,84 @@
       "steps": [
         {
           "action": "Capri: prendi la mascherina chirurgica al porto nord.",
-          "check": "Al molo di Caruso Quay cerca l’officina aperta con la scritta Land Ho. La mascherina azzurra è sul banco rosso. È documentata per entrambi."
+          "check": "Al molo di Caruso Quay cerca l’officina aperta con la scritta Land Ho. La mascherina azzurra è sul banco rosso. È documentata per entrambi.",
+          "video_ref": {
+            "id": "6n_NmMcxu-8",
+            "start": 88,
+            "label": "DPJ · riconosci l’officina Land Ho"
+          }
         },
         {
           "action": "Capri: usa Lucia per cercare la Half Respirator.",
-          "check": "Su Vela Rota Drive cerca la casa macchiata di vernice. Il banco è dietro casa, vicino alla piscina. Nel guardaroba di Lucia cerca Black Paint Stained."
+          "check": "Su Vela Rota Drive cerca la casa macchiata di vernice. Il banco è dietro casa, vicino alla piscina. Nel guardaroba di Lucia cerca Black Paint Stained.",
+          "video_ref": {
+            "id": "6n_NmMcxu-8",
+            "start": 28,
+            "label": "DPJ · riconosci la casa dipinta e il banco"
+          }
         },
         {
           "action": "Hamlet: raggiungi con Jason il ring nel cortile.",
-          "check": "Cerca il rimorchio accanto al ring. Bussa per avviare l’incontro, batti The Gentrifier e rientra nel rimorchio: la Luchador è sul tavolo, non si aggiunge da sola."
+          "check": "Cerca il rimorchio accanto al ring. Bussa per avviare l’incontro, batti The Gentrifier e rientra nel rimorchio: la Luchador è sul tavolo, non si aggiunge da sola.",
+          "video_ref": {
+            "id": "06Syk3Ymxdg",
+            "start": 0,
+            "label": "Gameplay originale · ring, incontro e maschera"
+          }
         },
         {
           "action": "Port Gellhorn: entra da Bargain World e apri Sports Masks.",
-          "check": "Il modello Cracked Earth è mostrato a 13 GTA$. Metallic Stars e Wings of Flame sono alternative documentate a 16 e 19 GTA$. Controlla il prezzo prima di pagare."
+          "check": "Il modello Cracked Earth è mostrato a 13 GTA$. Metallic Stars e Wings of Flame sono alternative documentate a 16 e 19 GTA$. Controlla il prezzo prima di pagare.",
+          "video_ref": {
+            "id": "FDb7ZiBc_TQ",
+            "start": 0,
+            "label": "How To Video Game · insegna e reparto Sports Masks"
+          }
         },
         {
-          "action": "La Perle o Stockyard: confronta i passamontagna prima di comprare.",
-          "check": "Aline’s Thrift Store ha stampe diverse per Jason e Lucia. Per i modelli esclusivi verifica l’accesso a Stock 305 (Ultimate Edition)."
+          "action": "La Perle: cerca i passamontagna stampati da Aline’s Thrift Store.",
+          "check": "Apri il reparto maschere con il personaggio a cui vuoi destinarla. Jason e Lucia non vedono esattamente gli stessi modelli.",
+          "video_ref": {
+            "id": "9qpu1Wh1SVo",
+            "start": 417,
+            "label": "Grand Theft Guides · reparto maschere da Aline’s"
+          }
         },
         {
-          "action": "Credit Check: scegli la coppia di maschere sul tavolo di Andrea.",
-          "check": "Nel Capitolo 3 il tavolo offre Old People o Caricature. È una scelta della missione, non un acquisto in negozio."
+          "action": "Stockyard: entra da Stock 305 se hai la Ultimate Edition.",
+          "check": "Controlla il reparto maschere, non gli outfit nel guardaroba. I prezzi e i modelli cambiano a seconda del personaggio.",
+          "video_ref": {
+            "id": "9qpu1Wh1SVo",
+            "start": 643,
+            "label": "Grand Theft Guides · modelli di Stock 305"
+          }
         },
         {
-          "action": "Ocean Beach: cerca la Senator solo se parte l’evento di Rococo Rich.",
-          "check": "Nei due video i rapinatori raggiungono un furgone. La maschera è sul retro del mezzo; il modello compare nel guardaroba di Jason. Non c’è un orario di spawn verificato."
+          "action": "Credit Check: raggiungi la base di Raul dietro Vice Vinyl e scegli la coppia di maschere.",
+          "check": "Nel Capitolo 3 segui l’indicatore della missione, suona al citofono e raggiungi Andrea al piano di sopra. Sul tavolo trovi Old People e Caricature.",
+          "video_ref": {
+            "id": "HJ-pW1mAuZA",
+            "start": 405,
+            "label": "ZeeRAJ Gaming · il tavolo di Andrea"
+          }
+        },
+        {
+          "action": "Senator: cerca l’evento casuale davanti alla gioielleria Rococo Rich.",
+          "check": "Nei video i rapinatori raggiungono un furgone. La maschera è sul retro del mezzo e si indossa con Jason. Il pin indica il negozio, non il furgone né un orario di comparsa.",
+          "video_ref": {
+            "id": "RpjKt66qS2o",
+            "start": 75,
+            "label": "Postmode · il retro del furgone"
+          }
         },
         {
           "action": "Su PS5 apri la ruota con L1, passa agli oggetti con R1 e seleziona la maschera.",
-          "check": "Segui il comando mostrato a schermo e guarda il volto. Per una bandana, la posizione al collo non equivale a coprire il viso."
+          "check": "Segui il comando mostrato a schermo e guarda il volto. Per una bandana, la posizione al collo non equivale a coprire il viso.",
+          "video_ref": {
+            "id": "9qpu1Wh1SVo",
+            "start": 717,
+            "label": "Grand Theft Guides · come indossarle dalla ruota"
+          }
         }
       ]
     },
@@ -1341,8 +1390,8 @@
         "text": "GosuNoob e Postmode mostrano separatamente l’evento e il recupero dal furgone. Per riconoscere il punto cerca l’insegna Rococo Rich, non un pin ricavato dall’indicazione generica Vice Beach. Se non succede nulla davanti al negozio, non aspettare a un orario inventato: rimanda la tappa. L’indicazione del furgone non vale per altre rapine."
       },
       {
-        "title": "Come usare i video per orientarti",
-        "text": "Tra le fonti, DPJ mostra la casa dipinta a 0:28 e il porto a 1:28. Nel video Grand Theft Guides trovi il ring a 0:45, il tavolo di Credit Check a 5:21, Aline’s a 6:57, Bargain World a 8:08 e Stock 305 a 10:43. Per la Senator, Postmode mostra l’insegna all’inizio e il retro del furgone a 1:15. Nessuna foto di terzi è stata ripubblicata."
+        "title": "Come organizzare il tragitto",
+        "text": "A Capri metti insieme le due soste: prima il banco rosso al porto di Caruso Quay, poi la casa dipinta su Vela Rota Drive. Se sei a Port Gellhorn, Bargain World è la sosta più semplice per comprare una maschera. Per confrontare i passamontagna a Vice City, fai La Perle e poi Stockyard, ma salta Stock 305 se hai la Standard Edition. Hamlet è una tappa a parte. A Rococo Rich passa solo se sei in zona: il pin non garantisce che l’evento parta."
       }
     ],
     "sources": [
