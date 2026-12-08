@@ -1553,7 +1553,7 @@
     "reviewer": "GTA VI Italia · confronto gameplay e fonti",
     "title": "GTA 6: come superare il primo puzzle di Tenebrae Lux in Feng Shui",
     "description": "La sequenza per il primo tabellone di Tenebrae Lux in GTA 6 e la differenza tra la prova di Feng Shui e il trofeo Smanettone.",
-    "answer": "In Feng Shui, entra nella capanna a sinistra e controlla che sul primo tabellone ci siano quattro torri e due pezzi piatti. Se la disposizione è quella iniziale, puoi liberarlo in tre mosse: torre in basso a sinistra verso l’alto, torre centrale verso il basso, torre in alto a destra verso il basso.",
+    "answer": "Vuoi solo proseguire Feng Shui? Nel menu del minigioco scegli Exit Game: torni da Cal e passi a Street Trash III, senza abbandonare la missione né completare il trofeo. Se vuoi risolvere il primo tabellone, nella capanna a sinistra cerca quattro torri e due pezzi piatti: torre in basso a sinistra verso l’alto, torre centrale verso il basso, torre in alto a destra verso il basso.",
     "value": "Distingue il puzzle della missione, la partita completa sulla JoySystem e il requisito del trofeo Smanettone, così non si ripete la missione per l’obiettivo sbagliato.",
     "procedure": {
       "where": "Casa di Jason, alla TV con Cal nel Capitolo 1. Dentro Tenebrae Lux, entra nella capanna a sinistra della spiaggia.",
@@ -1597,7 +1597,7 @@
     "sections": [
       {
         "title": "Feng Shui non è tutta la partita",
-        "text": "La scena con Cal serve a introdurre il gioco. Se la storia va avanti, hai superato quella parte della missione, non tutti i livelli di Tenebrae Lux. PowerPyx segnala che l’accesso dalla console di casa può essere temporaneamente sospeso nel Capitolo 2."
+        "text": "La scena con Cal serve a introdurre il gioco. Usa Exit Game nel menu di Tenebrae Lux, non l’opzione per abbandonare Feng Shui. Dopo Tenebrae Lux puoi passare a Street Trash III anche senza avere vinto. Se la storia va avanti, hai superato quella parte della missione, non tutti i livelli di Tenebrae Lux. PowerPyx segnala che l’accesso dalla console di casa può essere temporaneamente sospeso nel Capitolo 2."
       },
       {
         "title": "Se punti a Smanettone",
@@ -1631,8 +1631,8 @@
       }
     ],
     "related": [
-      "guide-e-tutorial/",
-      "trofei/trofeo-21-smanettone/"
+      "trofei/trofeo-21-smanettone/",
+      "trofei/100-percento/"
     ],
     "tags": [
       "gta-vi",
