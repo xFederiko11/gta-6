@@ -164,6 +164,15 @@
       "platform": "Riferimenti visivi di gioco presentati su PlayStation 5; nessuna verifica diretta di Xbox.",
       "game_version": "Build non dichiarata dai creator; Community, non Working e non conferma sulla patch dell’8 dicembre.",
       "verification_method": "Confronto fra walkthrough YouTube originali di Ferro_r e Sadot The Gamer, guida del primo tabellone di Insider Gaming e guida al trofeo di PowerPyx. Conteggio YouTube di Ferro_r dal player nativo. Per Exit Game: screenshot originale nel walkthrough hands-on GTA BOOM (https://www.gtaboom.com/gta-6-feng-shui-walkthrough-f85d/) e riscontro sulla prosecuzione a Street Trash III in https://www.powerpyx.com/gta-6-feng-shui-meet-cal-walkthrough/; nessuna immagine copiata."
+    },
+    "gta-vi-dwnply-schutzen-stockyard": {
+      "fingerprint": "d6fe03228fe2c9dc88ed62a43c81b76d4bed775c235d24d25feded37b2100c93",
+      "reviewer": "GTA VI Italia · confronto fonti e catture",
+      "independent_structure": "Prima orientamento dall’insegna e riconoscimento del modello, poi conferma del nome nel gioco e verifica separata prima della registrazione.",
+      "value_added": "Tiene distinti la Schutzen rosa della missione, quella standard e l’esemplare decorato. Spiega l’avviso che riguarda il nome senza inventare prezzo o conservazione della livrea.",
+      "platform": "La cattura indipendente presenta comandi PlayStation; piattaforma e build dei video non indicate nei metadati verificati.",
+      "game_version": "Versione non dichiarata. Classificato Community, senza verifica redazionale in gioco né conferma sulla patch dell’8 dicembre.",
+      "verification_method": "Metadati nativi dei video CROWNED e Perfect Score, autore, titolo, contatori e capitolo; non riprodotti i filmati. Esaminate direttamente le catture originali di Quentin (https://www.actugaming.net/voiture-dwnply-downplay-gta-6-835253/), che mostrano variante, nome francese e mappa; riscontro dell’area in GTABase. Minuti 0:02, 0:38 e 0:47 e avviso registrazione attribuiti a Leonida Motor Club (https://leonidamotorclub.com/gta-6/cars/dwnplys-schutzen/). Headliners è il punto di controllo descritto da AltChar, non un primo trigger certificato."
     }
   }
 }
