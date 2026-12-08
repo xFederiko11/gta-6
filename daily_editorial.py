@@ -24,6 +24,10 @@ MEDIA = Path("editorial/media")
 ROME = ZoneInfo("Europe/Rome")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 OFFICIAL = {"www.rockstargames.com", "support.rockstargames.com", "www.playstation.com"}
+OFFICIAL_REVIEWED_XBOX = {
+    "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/",
+    "https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/",
+}
 INDEPENDENT = {"www.powerpyx.com", "www.gtabase.com", "www.pcgamer.com", "gtaseries.com",
                "www.ign.com", "insider-gaming.com"}
 COMMUNITY = {"www.reddit.com", "x.com", "gtaforums.com", "gta.fandom.com"}
@@ -203,7 +207,9 @@ def review(row, today):
         raise ValueError("missing or too many sources")
     evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
     for source in row["sources"]:
-        host = web_url(source["url"], OFFICIAL | INDEPENDENT | evidence_hosts)
+        source_url = source["url"]
+        host = web_url(source_url, None if source_url in OFFICIAL_REVIEWED_XBOX
+                       else OFFICIAL | INDEPENDENT | evidence_hosts)
         key = (reliability.social_url(source["url"]) if host in evidence_hosts
                else source_key(source["url"]))
         field(source["name"], 3, 90)
@@ -215,7 +221,8 @@ def review(row, today):
         urls.add(key)
     if len(urls) != len(row["sources"]):
         raise ValueError("duplicate source")
-    if row["status"] == "Ufficiale" and not hosts & OFFICIAL:
+    if (row["status"] == "Ufficiale" and not hosts & OFFICIAL
+            and not any(source["url"] in OFFICIAL_REVIEWED_XBOX for source in row["sources"])):
         raise ValueError("official article requires a primary official source")
     if row["status"] == "Verificata" and len({host.removeprefix("www.").removeprefix("support.") for host in hosts}) < 2:
         raise ValueError("verified article requires two independent sources")

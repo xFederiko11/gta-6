@@ -932,6 +932,19 @@ def validate(guides):
     return True
 
 
+def add_editorial_sitemap_dates(root, ns, editorial_paths):
+    """Report only page-specific, documented dates, not shared build revisions."""
+    dated_urls = {url(path): path for path in editorial_paths}
+    for row in root.findall(ns+'url'):
+        path = dated_urls.get(row.findtext(ns+'loc'))
+        if path is None:
+            continue
+        mod = row.find(ns+'lastmod')
+        if mod is None:
+            mod = ET.SubElement(row, ns+'lastmod')
+        mod.text = site_info.iso_modified(path)
+
+
 def main():
     global GUIDE_MAP_PATHS, MAP_RENDER_PATHS
     cinematic_site.prepare()
@@ -1201,7 +1214,8 @@ def main():
         'rights_gate':'explicit consent + human review + local WebP + SHA-256'
     },ensure_ascii=False,indent=2)+'\n')
     ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
-    new_paths.extend(daily_editorial.build(legacy.write,layout,url,legacy.crumbs))
+    daily_paths=daily_editorial.build(legacy.write,layout,url,legacy.crumbs)
+    new_paths.extend(daily_paths)
     editorial_paths=editorial_articles.build(legacy.write,layout,url,legacy.crumbs)
     # The media library is browsable but intentionally excluded from the index.
     new_paths.extend(p for p in editorial_paths if p != editorial_articles.GALLERY_PATH)
@@ -1212,11 +1226,7 @@ def main():
     for path in new_paths:
         if url(path) not in existing:
             row=ET.SubElement(root,ns+'url'); ET.SubElement(row,ns+'loc').text=url(path); existing.add(url(path))
-    for row in root:
-        path=row.find(ns+'loc').text.removeprefix(BASE+'/')
-        mod=row.find(ns+'lastmod')
-        if mod is None: mod=ET.SubElement(row,ns+'lastmod')
-        mod.text=site_info.iso_modified(path)
+    add_editorial_sitemap_dates(root, ns, daily_paths)
     tree.write(OUT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
     from native_article_maps_v1 import verify_output as verify_native_maps
     verify_native_maps(legacy.OUT)

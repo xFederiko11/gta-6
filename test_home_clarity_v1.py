@@ -230,5 +230,29 @@ class SimpleHomeTests(unittest.TestCase):
             self.assertNotIn(private,home)
         self.assertNotIn('data-admin',home)
 
+
+
+class EditorialSitemapDatesTests(unittest.TestCase):
+    def test_only_reviewed_daily_paths_get_dates_without_changing_urls(self):
+        from unittest.mock import patch
+        from xml.etree import ElementTree as ET
+        from build_visual_site import add_editorial_sitemap_dates, url
+        NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        root = ET.Element(NS + "urlset")
+        paths = ("", "salvare-auto/", "articoli/not-a-daily/", "articoli/reviewed/")
+        for path in paths:
+            row = ET.SubElement(root, NS + "url")
+            ET.SubElement(row, NS + "loc").text = url(path)
+        # Replacing an explicit date on a registered article must not duplicate it.
+        ET.SubElement(root[-1], NS + "lastmod").text = "2026-12-01"
+        stamp = "2026-12-08T10:00:00+00:00"
+        with patch("build_visual_site.site_info.iso_modified", return_value=stamp) as date:
+            add_editorial_sitemap_dates(root, NS, ["articoli/reviewed/"])
+        date.assert_called_once_with("articoli/reviewed/")
+        self.assertEqual([row.findtext(NS + "loc") for row in root], [url(p) for p in paths])
+        self.assertEqual([row.findtext(NS + "lastmod") for row in root], [None, None, None, stamp])
+        self.assertEqual(len(root[-1].findall(NS + "lastmod")), 1)
+
+
 if __name__=="__main__":
     unittest.main()

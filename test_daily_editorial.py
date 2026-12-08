@@ -142,6 +142,18 @@ class DailyEditorialTest(unittest.TestCase):
         selected, _ = editorial.select([row], [], self.known, set(), DAY, check=lambda row: None)
         self.assertIsNone(selected)
 
+    def test_xbox_wire_admission_is_exact_and_allows_text_only(self):
+        row = deepcopy(self.row)
+        row.pop("cover")
+        row["status"] = "Ufficiale"
+        approved = "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/"
+        row["sources"] = [{**row["sources"][0], "url": approved}]
+        editorial.review(row, DAY)
+        for url in (approved.rstrip("/"), approved+"?ref=test", "https://news.xbox.com/en-us/other/"):
+            row["sources"][0]["url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "allowed sources"):
+                editorial.review(row, DAY)
+
     def test_persists_only_the_exact_approved_record(self):
         editorial.write_snapshot(editorial.QUEUE, [self.row])
         approved = {**self.row, "published": DAY.isoformat()}
