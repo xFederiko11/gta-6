@@ -74,21 +74,50 @@ class ReaderTests(unittest.TestCase):
     def test_new_gameplay_players_require_exact_route_step_and_time(self):
         from reviewed_gameplay_v1 import CLIPS, render
         for path, steps in CLIPS.items():
-            n, (action, ident, secs, author) = next(iter(steps.items()))
-            clip = render(path, n, action)
-            self.assertEqual(render(path, n, "Passaggio diverso"), "")
-            self.assertIn(f"watch?v={ident}&amp;t={secs}s", clip)
-            self.assertIn(author, clip)
-            self.assertNotIn("<iframe", clip)
-            def page(body, route=path):
-                return '<html lang="it"><head><link rel="canonical" href="'+BASE+route+'"></head><body>'+body+'</body></html>'
-            good = transform(page(clip), version="unit")
+            players = []
+            for n, (action, ident, secs, author) in steps.items():
+                clip = render(path, n, action)
+                self.assertEqual(render(path, n, "Passaggio diverso"), "")
+                self.assertIn(f"watch?v={ident}&amp;t={secs}s", clip)
+                self.assertIn(author, clip)
+                self.assertNotIn("<iframe", clip)
+                players.append(clip)
+            body = "".join(players)
+            def page(contents, route=path):
+                return '<html lang="it"><head><link rel="canonical" href="'+BASE+route+'"></head><body>'+contents+'</body></html>'
+            good = transform(page(body), version="unit")
             self.assertEqual(good.count("assets/step-video-opt-in-v1.js"), 1)
-            for bad in (page(clip, "articoli/non-revisionato/"),
-                        page(clip.replace(f'data-step-video-seconds="{secs}"', 'data-step-video-seconds="999"')),
-                        page(clip+'<iframe></iframe>'), page(clip+clip), page('')):
+            for bad in (page(body, "articoli/non-revisionato/"),
+                        page(re.sub(r'data-step-video-seconds="\d+"',
+                                    'data-step-video-seconds="999"', body, count=1)),
+                        page(body+'<iframe></iframe>'), page(body+players[0]), page('')):
                 with self.assertRaises(ValueError):
                     transform(bad, version="unit")
+            if len(players)>1:
+                with self.assertRaises(ValueError):
+                    transform(page("".join(reversed(players))), version="unit")
+
+    def test_permanent_boost_gameplay_stays_with_its_step_and_visual_sources(self):
+        from permanent_boosts_v1 import procedure, read
+        expected = {
+            "mill-station-radar-base": [(3, "pLGm-TSALdA", 280), (4, "pLGm-TSALdA", 350)],
+            "quest-alieni-ufo": [(2, "ffKJWBXieXE", 624), (6, "ffKJWBXieXE", 1948)],
+        }
+        for row in read():
+            if row["id"] not in expected:
+                continue
+            body = procedure(row)
+            for step, video, seconds in expected[row["id"]]:
+                item = body.split(f'<li data-boost-step="{step}">', 1)[1].split('</li>', 1)[0]
+                self.assertIn(f'data-step-video-id="{video}" data-step-video-seconds="{seconds}"', item)
+                self.assertIn("https://www.youtube.com/watch?v="+video,
+                              {source["url"] for source in row["sources"]})
+            self.assertNotIn("<iframe", body)
+            if row["id"]=="quest-alieni-ufo":
+                for step in (3, 5):
+                    item=body.split(f'<li data-boost-step="{step}">', 1)[1].split('</li>', 1)[0]
+                    self.assertIn('https://i0.wp.com/intoindiegames.com/', item)
+                    self.assertNotIn('data-step-video-id', item)
 
     def test_jack_player_allowlist_rejects_unreviewed_markup_and_scope(self):
         from reader_experience import validate_jack_step_videos

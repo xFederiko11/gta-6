@@ -8,6 +8,18 @@ CLIPS = {
         2: ("Parla con Dave e Beelzebub", "hFyY5FSCG4g", 25,
             "FP Good Game · i due personaggi nel garage"),
     },
+    "articoli/mill-station-radar-base/": {
+        3: ("Distingui i due obiettivi del colpo", "pLGm-TSALdA", 280,
+            "Maxemilio Gaming · capitolo dedicato alla cassaforte"),
+        4: ("Cerca la poltrona nella stanza accanto al laboratorio", "pLGm-TSALdA", 350,
+            "Maxemilio Gaming · capitolo dedicato al preparato"),
+    },
+    "articoli/quest-alieni-ufo/": {
+        2: ("Segui gli indizi e poi torna a dormire", "ffKJWBXieXE", 624,
+            "edepot · inizio del sogno con lo stesso protagonista"),
+        6: ("Riporta l’alieno all’ascensore", "ffKJWBXieXE", 1948,
+            "edepot · ritorno verso l’uscita, con spoiler"),
+    },
     "articoli/the-final-flush-resistenza/": {
         1: ("Trova il poster nel bagno pubblico", "PuzqPPd3gF0", 88,
             "DonanımNET · capitolo dedicato al poster di The Final Flush"),
