@@ -1,0 +1,28 @@
+{
+  "schema": "gta6-patch-glitch-rechecks-v1",
+  "rechecks": [
+    {
+      "patch_date": "2026-12-08",
+      "platform": "PS5",
+      "version": "1.003.001",
+      "checked": "2026-12-08",
+      "working": [],
+      "pending": [
+        {
+          "name": "Duplicazione del valore delle borse",
+          "detail": "Insider Gaming l’ha provata dopo l’aggiornamento del 30 novembre. Per l’8 dicembre circolano commenti sulla possibile correzione, ma non abbiamo una prova che mostri l’esito su PS5 con la versione 1.003.001. Non usare il test del 30 novembre come conferma per questa versione.",
+          "sources": [
+            {
+              "label": "Prova del 30 novembre · Insider Gaming",
+              "url": "https://insider-gaming.com/is-gta-6-money-glitch-fixed-gta-update/"
+            },
+            {
+              "label": "Discussione dell’8 dicembre · Reddit",
+              "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yfu4jf/new_patch_dropped/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
