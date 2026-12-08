@@ -73,7 +73,16 @@ class VisualSiteTests(unittest.TestCase):
         self.assertIn('Rockstar non indica in quella pagina il numero della versione PS5', new)
         for label in ('Power Play', 'The Cartel Heist', 'non cita una correzione per il post @1010'):
             self.assertIn(label, new)
-        self.assertNotIn('id="glitch-dopo-patch"', new)
+        marker = 'id="glitch-dopo-patch"'
+        self.assertEqual(new.count(marker), 1)
+        self.assertLess(new.index('id="correzioni-ufficiali"'), new.index(marker))
+        new_glitches = new.split(marker,1)[1].split('</section>',1)[0]
+        self.assertIn('Ancora funzionanti: 1.003.001 su PS5', new_glitches)
+        self.assertIn('Nessun glitch riconfermato', new_glitches)
+        self.assertIn('data-glitch-state="pending"', new_glitches)
+        self.assertNotIn('data-glitch-state="working"', new_glitches)
+        self.assertNotIn('id="duplicazione-borse"', new)
+        self.assertIn('id="duplicazione-borse"', page)
 
     def test_design_release_marker(self):
         release=json.loads((ROOT/'design-version.json').read_text())

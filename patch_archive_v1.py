@@ -120,9 +120,67 @@ def render_observations(snapshot, records, url):
     return body+'</ul></section>'
 
 
+def glitch_rechecks(records):
+    """Match editorial evidence by date and exact platform build, never support title."""
+    payload = json.loads(Path('data/patch-glitch-rechecks-v1.json').read_text(encoding='utf-8'))
+    if payload['schema'] != 'gta6-patch-glitch-rechecks-v1':
+        raise ValueError('Invalid glitch recheck schema')
+    expected = {(r['date'], r['headline_platform'], r['headline_version'])
+                for r in records if r.get('headline_version')}
+    results = {}
+    for review in payload['rechecks']:
+        key = review['patch_date'], review['platform'], review['version']
+        if key not in expected or key in results or date.fromisoformat(review['checked']) < date.fromisoformat(key[0]):
+            raise ValueError('Glitch recheck must match a single dated console build')
+        names = set()
+        for state in ('working', 'pending'):
+            for item in review[state]:
+                sources = item['sources']
+                links = {source['url'] for source in sources}
+                if (not item['name'].strip() or not item['detail'].strip() or item['name'] in names
+                        or len(links) != len(sources) or len(links) < (2 if state == 'working' else 1)
+                        or any(not source_ok(source['url']) or not source['label'].strip() for source in sources)):
+                    raise ValueError('Invalid glitch recheck evidence')
+                if state == 'working' and any(
+                    source.get('platform') != key[1] or source.get('version') != key[2]
+                    or not key[0] <= date.fromisoformat(source.get('tested', '')).isoformat() <= review['checked']
+                    for source in sources
+                ):
+                    raise ValueError('Working evidence must identify the post-patch console build')
+                names.add(item['name'])
+        results[key] = review
+    return results
+
+
+def render_glitch_recheck(row, review):
+    scope = row['headline_version']+' su '+row['headline_platform']
+    body = ('<section class="v-section" id="glitch-dopo-patch"><h2>Glitch dopo l’aggiornamento</h2>'
+            '<p>Solo modalità Storia. Controlliamo i glitch per versione e piattaforma: '
+            'il silenzio di Rockstar non dimostra che un metodo funzioni.</p>')
+    if review:
+        body += '<p>Ultima verifica delle fonti: <time datetime="'+e(review['checked'], quote=True)+'">'+display_date(review['checked'])+'</time>.</p>'
+    body += '<h3>Ancora funzionanti: '+e(scope)+'</h3>'
+    if not review or not review['working']:
+        body += '<p>Nessun glitch riconfermato su questa versione con prove verificabili. Non significa che siano stati tutti corretti.</p>'
+    for state, heading in (('working', ''), ('pending', 'Da verificare su questa versione')):
+        if not review or not review[state]:
+            continue
+        if heading:
+            body += '<h3>'+heading+'</h3>'
+        body += '<ul>'
+        for item in review[state]:
+            body += ('<li data-glitch-state="'+state+'"><strong>'+e(item['name'])+'</strong><p>'
+                     + e(item['detail'])+'</p><p>Fonti: '
+                     + ' · '.join(source_link(source['url'], source['label']) for source in item['sources'])
+                     + '</p></li>')
+        body += '</ul>'
+    return body+'</section>'
+
+
 def build(write, layout, url, crumbs):
     records = load()
     observations = load_observations()
+    rechecks = glitch_rechecks(records)
     paths = [PATH]
     index = (crumbs([('Patch GTA VI', PATH)]) +
              '<div class="ed-article"><section class="ed-intro"><h1>Patch e aggiornamenti GTA VI</h1>'
@@ -184,7 +242,9 @@ def build(write, layout, url, crumbs):
         for fix in row['fixes']:
             body += '<li data-patch-fix><strong>'+e(fix['title'])+'</strong> — '+e(fix['detail'])+'</li>'
         body += '</ul>'+('<p><strong>Numero nella scheda Rockstar: '+e(row['official_version'])+'</strong>. Sintesi per temi, non elenco integrale né prova in gioco.</p>' if row.get('official_version') else '')+('<p>'+e(row['limit'])+'</p>' if row.get('limit') else '')+'<p>Fonte primaria: '+source_link(row['official_source'], 'Rockstar Support – note ufficiali GTA VI')+'</p></section>'
-        if row.get('official_version') == '930.087.001':
+        if version:
+            body += render_glitch_recheck(row, rechecks.get((row['date'], row['headline_platform'], version)))
+        elif row.get('official_version') == '930.087.001':
             glitches=json.loads(Path('data/patch-glitches-v1.json').read_text(encoding='utf-8'))
             body+='<section id="glitch-dopo-patch"><h2>Glitch dopo la patch: cosa sappiamo</h2><p>Stato ricontrollato il '+e(glitches['checked'])+'. Verde significa segnalazione community, non garanzia. Il silenzio delle note non conferma un glitch. Effetti su salvataggi e trofei non verificati; solo single-player.</p>'
             if followups:
