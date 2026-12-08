@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 REGISTRY = Path("data/article-reliability-v1.json")
-THRESHOLDS = {"views": 50, "reposts": 10, "comments": 10, "likes": 15}
+THRESHOLDS = {"views": 50, "interactions": 10}
+INTERACTION_KINDS = {"reposts", "comments", "likes"}
 LABELS = {
     "community": ("Community", "Due testimonianze indipendenti. Il risultato non è ancora verificato da noi."),
     "working": ("Working", "Funziona nelle condizioni indicate. Dopo una patch serve una nuova prova."),
@@ -71,18 +72,47 @@ def day(value):
     return result
 
 
-def metric_passes(signal, urls, checked):
-    if not isinstance(signal, dict):
-        return False
-    kind, count = signal.get("kind"), signal.get("value")
-    if not isinstance(kind, str) or kind not in THRESHOLDS or type(count) is not int or count < THRESHOLDS[kind] or signal.get("url") not in urls:
-        return False
+def metric_stamp(item, urls, checked):
+    if (not isinstance(item, dict) or type(item.get("value")) is not int or item["value"] < 0
+            or not isinstance(item.get("url"), str) or item["url"] not in urls
+            or item.get("count_type") not in {None, "at_least"}):
+        return None
     try:
-        stamp = datetime.fromisoformat(signal["observed_utc"].replace("Z", "+00:00"))
+        stamp = datetime.fromisoformat(item["observed_utc"].replace("Z", "+00:00"))
     except (KeyError, AttributeError, ValueError):
+        return None
+    return stamp if (stamp.utcoffset() == timedelta(0)
+                     and timedelta(0) <= checked - stamp.astimezone(ZoneInfo("Europe/Rome")).date()
+                     <= timedelta(days=7)) else None
+
+
+def metric_passes(signal, urls, checked):
+    observed = metric_stamp(signal, urls, checked)
+    if observed is None or not isinstance(signal.get("kind"), str):
         return False
-    return (stamp.utcoffset() == timedelta(0)
-            and timedelta(0) <= checked - stamp.astimezone(ZoneInfo("Europe/Rome")).date() <= timedelta(days=7))
+    kind = signal["kind"]
+    if kind == "views":
+        return signal["value"] >= THRESHOLDS["views"] and "components" not in signal
+    if kind in INTERACTION_KINDS:
+        # Keep previously reviewed, single-metric evidence valid.
+        return signal["value"] >= THRESHOLDS["interactions"] and "components" not in signal
+    components = signal.get("components")
+    if kind != "interactions" or not isinstance(components, list) or not 1 <= len(components) <= 3:
+        return False
+    stamps, seen, total, bounds = [], set(), 0, False
+    for component in components:
+        stamped = metric_stamp(component, {signal["url"]}, checked)
+        if stamped is None:
+            return False
+        key = component.get("kind")
+        if not isinstance(key, str) or key not in INTERACTION_KINDS or key in seen:
+            return False
+        stamps.append(stamped)
+        seen.add(key)
+        total += component["value"]
+        bounds |= component.get("count_type") == "at_least"
+    return (observed == min(stamps) and total == signal["value"] >= THRESHOLDS["interactions"]
+            and (not bounds or signal.get("count_type") == "at_least"))
 
 
 def validate(history, *, citations, published, today, path):

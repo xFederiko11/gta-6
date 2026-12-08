@@ -39,8 +39,8 @@ class ReliabilityTest(unittest.TestCase):
         return reliability.validate(history, citations=citations or {A, B}, published=None,
                                     today=DAY, path="articoli/fixture/")
 
-    def test_each_signal_can_qualify_but_never_sum(self):
-        for kind, floor in {"views": 50, "reposts": 10, "comments": 10, "likes": 15}.items():
+    def test_each_individual_signal_can_qualify(self):
+        for kind, floor in {"views": 50, "reposts": 10, "comments": 10, "likes": 10}.items():
             with self.subTest(kind=kind):
                 data = community()
                 data["signal"].update(kind=kind, value=floor)
@@ -48,6 +48,34 @@ class ReliabilityTest(unittest.TestCase):
                 data["signal"]["value"] -= 1
                 with self.assertRaisesRegex(ValueError, "no qualifying"):
                     self.validate([data])
+
+    def test_mixed_interactions_same_post_and_no_views_in_the_total(self):
+        for issue in (None, "other_post", "duplicate_metric", "views", "tampered_total", "lower_bound_lost"):
+            with self.subTest(issue=issue):
+                data = community()
+                signal = data["signal"]
+                signal.update(kind="interactions", value=10, count_type="at_least")
+                signal["components"] = [
+                    {"kind": key, "value": value, "url": B, "observed_utc": signal["observed_utc"]}
+                    for key,value in (("reposts",3),("comments",5),("likes",2))
+                ]
+                signal["components"][1]["count_type"] = "at_least"
+                last = signal["components"][-1]
+                if issue == "other_post":
+                    last["url"] = A
+                elif issue == "duplicate_metric":
+                    last["kind"] = "comments"
+                elif issue == "views":
+                    last["kind"] = "views"
+                elif issue == "tampered_total":
+                    signal["value"] = 12
+                elif issue == "lower_bound_lost":
+                    del signal["count_type"]
+                if issue is None:
+                    self.assertEqual(self.validate([data])["state"], "community")
+                else:
+                    with self.assertRaisesRegex(ValueError, "no qualifying"):
+                        self.validate([data])
 
     def test_signal_cannot_belong_to_another_source_or_date(self):
         for change in ({"url": "https://x.com/other/status/999"}, {"value": True},
