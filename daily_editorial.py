@@ -393,6 +393,7 @@ def persist(candidate, published, expected, slot=""):
 def build(write, layout, url, crumbs):
     from article_tags_v1 import with_visual_topics
     from editorial_photo_links_v1 import load as photo_links, render as photo_link, source as photo_source
+    from editorial_inline_media_v1 import load as inline_media, render as inline_image
     from garage_orientation_v1 import STOCK_305_PATH, STYLE_PLACES_PATH, stock_305_style_link, style_map_source
     from step_guide_maps_v1 import render_for as step_map
     from mask_step_media_v1 import PATH as MASKS, render as mask_media
@@ -404,11 +405,13 @@ def build(write, layout, url, crumbs):
         raise ValueError("Unknown reviewed daily article path: " + ", ".join(sorted(unknown)))
     presented = [enrich(row) for row in history]
     references = photo_links(presented)
+    inline = inline_media(presented)
     for released, row in zip(history, presented, strict=True):
         path = path_for(row)
         published = escape(row["published"])
         title = escape(row["title"])
         visuals = references.get(row["id"], {})
+        inline_steps = inline.get(row["id"], {})
         checks = reliability.history_for(path, row.get("reliability"))
         cited = reliability.add_review_sources(checks, row["sources"])
         if checks is not None:
@@ -425,7 +428,7 @@ def build(write, layout, url, crumbs):
                 + '<p class="ed-byline"><time datetime="' + published + '">' + published
                 + '</time> · ' + ('' if checks else escape(status_label(row)) + ' · ') + escape(row["category"]) + '</p>'
                 + reliability.render(checks) + '<p>' + escape(row["answer"]) + '</p></header>')
-        if row.get("cover") is None:
+        if row.get("cover") is None and not inline_steps:
             body += '<p class="ed-photo-link"><small>Supporto visivo in aggiornamento: la guida è già consultabile.</small></p>'
         def render_section(section):
             return ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
@@ -447,6 +450,7 @@ def build(write, layout, url, crumbs):
                 f'<li data-editorial-step="{i}"><strong>' + escape(step["action"]) + "</strong><p>"
                 + escape(step["check"]) + "</p>"
                 + step_map(path, i, step["action"])
+                + inline_image(inline_steps.get(i), url)
                 + (stock_305_style_link(url()) if path == STOCK_305_PATH and i == 3 else "")
                 + ('<p>Se cerchi i vestiti, <a href="' + escape(url(STOCK_305_PATH)+"#stock-305-orientation-title")
                    + '">apri la mappa di Stock 305</a>.</p>' if path == STYLE_PLACES_PATH and i == 3 else "")
