@@ -2,6 +2,32 @@
   "schema": "gta6-reviewed-step-map-points-v1",
   "revision": "912310a6f6d29a2c3e7480da03c0372f0767b1e3",
   "routes": {
+    "articoli/gta-vi-orologi-lusso-capri/": [
+      {
+        "step": 1,
+        "id": "luxury-watch-016",
+        "match": "Ravella Drive",
+        "name": "Ravella Drive · villa del Chronograph",
+        "x": 304.09375,
+        "y": 519.71875,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/luxury-watch-016/",
+        "note": "Il pin indica la villa. Cerca l’orologio sul tavolino al piano superiore."
+      },
+      {
+        "step": 2,
+        "id": "luxury-watch-009",
+        "match": "Clovis Way",
+        "name": "Clovis Way · casa dell’Argonaut",
+        "x": 290.625,
+        "y": 498,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/luxury-watch-009/",
+        "note": "Il pin indica la casa. Controlla l’angolo del letto nella camera principale."
+      }
+    ],
     "articoli/wyman-transgressor/": [
       {
         "step": 1,

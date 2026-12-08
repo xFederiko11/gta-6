@@ -1807,5 +1807,139 @@
         }
       }
     ]
+  },
+  {
+    "id": "gta-vi-orologi-lusso-capri",
+    "topic": "orologi-lusso-capri",
+    "kind": "evergreen",
+    "category": "Collezionabili",
+    "status": "Community",
+    "verified": "2026-12-09",
+    "reviewer": "GTA VI Italia · confronto video e riferimenti",
+    "title": "GTA 6: dove trovare 4 orologi di lusso a Capri",
+    "description": "Quattro orologi di lusso di GTA 6 a Capri: riconosci le case di Ravella Drive, Clovis Way e Coconut Cove Court e trova il punto esatto con i video.",
+    "answer": "Per trovare quattro orologi a Capri, cerca il tavolino vicino alla finestra su Ravella Drive e l’angolo del letto su Clovis Way. A Coconut Cove Court sono due case diverse: il Croc-O-Dial è sul comodino, l’Ambassador sul mobile della TV.",
+    "value": "Raggruppa i quattro ritiri su tre strade e distingue le due abitazioni di Coconut Cove Court con un controllo visivo per ogni orologio.",
+    "procedure": {
+      "where": "Capri, nella contea di Mariana: Ravella Drive a sud, Clovis Way a nord-ovest e Coconut Cove Court sul lato ovest.",
+      "requirements": "Modalità Storia, quando puoi esplorare Capri e accedere alle abitazioni. I passaggi non richiedono un ordine.",
+      "result": "Quattro orologi di lusso in tre strade. Le stanze e l’arredo sono i riferimenti per riconoscere ogni punto.",
+      "warnings": "Non è un elenco di tutti i 34 orologi. I video sono riferimenti Community: la versione di gioco non è indicata e questo percorso non è stato riprovato dalla redazione.",
+      "done": "Confronta il nome dell’orologio nel guardaroba sotto Accessori. In Progressi → Collezioni → Esplorazione → Stili scoperti trovi il conteggio, non l’elenco per nome.",
+      "steps": [
+        {
+          "action": "Ravella Drive: Ark Royal Ashore Chronograph (Navy). Entra nella villa moderna su Ravella Drive, a sud di Capri Classic. Sali nella camera con le vetrate.",
+          "check": "Guarda sul tavolino rotondo vicino alla finestra. Questo è il Chronograph blu, non l’Ark Royal Quantum dell’incontro del giocatore in VR.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 166,
+            "label": "ViperMoose · Ark Royal Ashore Chronograph (Navy) (2:46)"
+          }
+        },
+        {
+          "action": "Clovis Way: Novak Laurent Argonaut (Steel). Nel nord-ovest di Capri, cerca la casa giallo chiaro con il vialetto circolare su Clovis Way. Entra nella camera principale.",
+          "check": "L’Argonaut è su un angolo del letto. Non aprire la cassaforte del guardaroba per cercare questo orologio.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 235,
+            "label": "ViperMoose · Novak Laurent Argonaut (Steel) (3:55)"
+          }
+        },
+        {
+          "action": "Coconut Cove Court: Ark Royal Ashore “Croc-O-Dial” (Seafoam). Cerca la villa moderna bianca e verde sull’acqua, nella parte ovest di Capri. Sali nella camera al piano superiore.",
+          "check": "Il Croc-O-Dial color verde acqua è sul comodino. Se lo cerchi sotto la TV, stai seguendo l’indizio dell’altro orologio.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 194,
+            "label": "ViperMoose · Ark Royal Ashore “Croc-O-Dial” (Seafoam) (3:14)"
+          }
+        },
+        {
+          "action": "Coconut Cove Court: Crowex Ambassador (Diamonds & Platinum). Vai alla casa bianca dalle vetrate turchesi in fondo a Coconut Cove Court. Sali nella camera che guarda l’acqua.",
+          "check": "Controlla il mobile della TV di fronte al letto. Cerca l’Ambassador in platino e diamanti, non il Croc-O-Dial del comodino.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 216,
+            "label": "ViperMoose · Crowex Ambassador (Diamonds & Platinum) (3:36)"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Due case sulla stessa strada",
+        "text": "Tieni distinti i due indizi di Coconut Cove Court: il comodino è nella villa bianca e verde, mentre il mobile della TV è nella casa in fondo alla strada. Un altro Ark Royal nella zona non è automaticamente la variante che ti manca. Confronta il nome completo nel guardaroba."
+      },
+      {
+        "title": "Quanti orologi servono per il 100%?",
+        "text": "PowerPyx conta 34 orologi di lusso in una delle quattro categorie degli Stili scoperti. Per il 100% servono 70 stili sui 79 complessivi, non tutti e 34 gli orologi. Un segnaposto in più su una mappa della community non aggiunge una voce al contatore del gioco."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+        "name": "PowerPyx · contatori e menu Stili scoperti",
+        "date": "2026-11-30",
+        "evidence": "any 70 of 79 across all 4 categories"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+        "name": "ViperMoose · capitoli del gameplay su PS5",
+        "date": "2026-12-02",
+        "evidence": "3:14 8. Ark Royal Ashore 'Croc-O-Dial' - Seafoam"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Dy1Br0RFk30",
+        "name": "Perfect Score · secondo percorso di gioco",
+        "date": null,
+        "evidence": "GTA 6 - All Luxury Watches Locations (Rolex, Patek Philippe & Audemars Piguet)"
+      }
+    ],
+    "related": [
+      "collezionabili/percorsi/",
+      "trofei/100-percento/"
+    ],
+    "tags": [
+      "gta-vi",
+      "collezionabili",
+      "cento-percento"
+    ],
+    "cover": null,
+    "publish_after": "2026-12-09T00:00:00+01:00",
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Confronto fra i capitoli di due gameplay originali e le descrizioni delle case. Nessuna prova diretta sulla versione attuale; i minutaggi rimandano alle riprese originali.",
+        "claim_id": "quattro-orologi-capri",
+        "sources": [
+          "https://www.youtube.com/watch?v=5jycXM-xi4g",
+          "https://www.youtube.com/watch?v=Dy1Br0RFk30"
+        ],
+        "reports": [
+          {
+            "claim_id": "quattro-orologi-capri",
+            "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+            "author_id": "youtube-vipermoose",
+            "origin_id": "youtube-5jycXM-xi4g",
+            "firsthand": true
+          },
+          {
+            "claim_id": "quattro-orologi-capri",
+            "url": "https://www.youtube.com/watch?v=Dy1Br0RFk30",
+            "author_id": "youtube-perfect-score",
+            "origin_id": "youtube-Dy1Br0RFk30",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 450,
+          "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+          "observed_utc": "2026-12-08T23:51:38Z",
+          "count_type": "at_least"
+        }
+      }
+    ]
   }
 ]
