@@ -194,3 +194,44 @@ class DailyEditorialTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InlineEditorialMediaTests(unittest.TestCase):
+    def test_scoped_webp_has_visible_license_and_does_not_change_fingerprint(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import editorial_inline_media_v1 as inline
+
+        row = {"id": "test", "kind": "evergreen", "category": "Guide legittime",
+               "cover": None, "procedure": {"steps": [{}, {}]}}
+        fingerprint = editorial.fingerprint(row)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            asset = root / inline.PUBLIC_DIR / "foto.webp"
+            asset.parent.mkdir(parents=True)
+            asset.write_bytes(b"fixture")
+            item = {"article": "test", "step": 2, "asset": asset.name,
+                    "sha256": hashlib.sha256(b"fixture").hexdigest(), "width": 720, "height": 720,
+                    "alt": "Console bianca", "caption": "Foto della console", "credit": "Autore",
+                    "source": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+                    "basis": "open_license", "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "label": "CC BY-SA 4.0", "changes": "Ridimensionata"}
+            registry = root / "registry.json"
+            registry.write_text(json.dumps([item]))
+            refs = inline.load([row], registry=registry, site_root=root)
+            self.assertEqual(list(refs["test"]), [2])
+            html = inline.render(refs["test"][2], lambda path: "/" + path)
+            self.assertIn('width="720" height="720" loading="lazy"', html)
+            self.assertIn('alt="Console bianca"', html)
+            self.assertIn("CC BY-SA 4.0", html)
+            self.assertIn(item["source"], html)
+            self.assertNotIn("data-article-cover", html)
+            self.assertEqual(inline.render(None, lambda path: path), "")
+            self.assertEqual(editorial.fingerprint(row), fingerprint)
+            for change in ({"step": 3}, {"basis": "credit_only"}, {"asset": "../foto.webp"},
+                           {"sha256": "0"*64}, {"terms": "javascript:alert(1)"}):
+                registry.write_text(json.dumps([{**item, **change}]))
+                with self.assertRaises(ValueError):
+                    inline.load([row], registry=registry, site_root=root)
