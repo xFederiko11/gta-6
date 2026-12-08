@@ -53,6 +53,24 @@ class VisualSiteTests(unittest.TestCase):
                 self.assertIn('id="versioni-segnalate"',text)
                 self.assertIn('fonti indipendenti',text)
 
+    def test_december_patch_notes_keep_november_canonical_and_history(self):
+        path = 'patch/2026-11-30/'
+        index = (ROOT/'patch/index.html').read_text(encoding='utf-8')
+        page, tags = parse(ROOT/path/'index.html')
+        anchor = 'note-2026-12-08'
+        self.assertIn(BASE+path+'#'+anchor, index)
+        self.assertFalse((ROOT/'patch/2026-12-08/index.html').exists())
+        self.assertIn(BASE+path, [a.get('href') for t,a in tags.tags if t=='link' and a.get('rel')=='canonical'])
+        self.assertLess(page.index('id="'+anchor+'"'), page.index('id="correzioni-ufficiali"'))
+        self.assertIn('Correzioni ufficiali del 30 novembre 2026', page)
+        section = page.split('id="'+anchor+'"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Power Play', section)
+        self.assertIn('The Cartel Heist', section)
+        self.assertIn('non un nuovo numero di build', section)
+        self.assertIn('non cita una correzione per il post @1010', section)
+        articles = [doc for doc in tags.scripts if doc.get('@type') == 'Article']
+        self.assertTrue(any(doc.get('dateModified', '')[:10] >= '2026-12-08' for doc in articles))
+
     def test_design_release_marker(self):
         release=json.loads((ROOT/'design-version.json').read_text())
         self.assertEqual(release['version'],'visual-v2-20261120')

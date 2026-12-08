@@ -77,6 +77,32 @@
       "reviewed": "2026-11-30",
       "published": "2026-11-30",
       "official_version": "930.087.001",
+      "followups": [
+        {
+          "date": "2026-12-08",
+          "reviewed": "2026-12-08",
+          "summary": "Rockstar ha aggiunto queste correzioni alla scheda 930.087.001 per PS5 e Xbox Series X|S. La data identifica la nuova sezione delle note, non un nuovo numero di build o l’ora in cui l’aggiornamento è arrivato sulla console.",
+          "fixes": [
+            {
+              "title": "Fully Catered",
+              "detail": "Rockstar indica di aver corretto la missione che compariva due volte nell’elenco e poteva far chiudere il gioco al completamento. Il riavvio era il rimedio indicato nelle note del 30 novembre."
+            },
+            {
+              "title": "Power Play",
+              "detail": "Corretto il blocco che impediva di fotografare gli oggetti richiesti o di girare la lavagna."
+            },
+            {
+              "title": "The Cartel Heist",
+              "detail": "Corretto il problema delle borse con gli esplosivi che sparivano dal furgone dopo essere morti durante la missione."
+            },
+            {
+              "title": "Autosalvataggi e Joey’s Mod Shop",
+              "detail": "Rockstar segnala interventi sugli autosalvataggi che non funzionavano come previsto e una correzione per chi restava bloccato nell’officina di Joey."
+            }
+          ],
+          "limit": "Non è un elenco completo né una prova in gioco. La sezione dell’8 dicembre non cita una correzione per il post @1010 di Southside Storage."
+        }
+      ],
       "platforms": [
         "PS5",
         "Xbox Series X|S"
