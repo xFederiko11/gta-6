@@ -191,13 +191,16 @@ class SocialCardTests(unittest.TestCase):
         self.assertLessEqual(obj['artwork_backed_cards'],1+len(selected))
         self.assertEqual(obj['approved_screenshot_backed_cards'],
                          sum(bool(row['approved_screenshot']) for row in obj['entries']))
+        from daily_editorial import path_for, releases
+        text_only = {path_for(row) for row in releases() if row.get("cover") is None}
         urls=set()
         for record in obj["entries"]:
-            name=c.cover_key(record["path"])
-            self.assertEqual(record["image"],c.BASE+"assets/social-cards/"+name+".jpg")
+            from presentation_covers_v1 import public_name
+            name=public_name(record["path"],c.cover_key(record["path"]))
+            self.assertEqual(record["image"],c.BASE+"assets/social-cards/"+name)
             self.assertNotIn(record["image"],urls)
             urls.add(record["image"])
-            image=c.ROOT/"assets/social-cards"/(name+".jpg")
+            image=c.ROOT/"assets/social-cards"/name
             self.assertTrue(image.is_file())
             self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(),record["sha256"])
             with Image.open(image) as opened:self.assertEqual(opened.size,(1200,630))
@@ -206,7 +209,8 @@ class SocialCardTests(unittest.TestCase):
             self.assertEqual(source.count('<meta property="og:image" content="'),1)
             self.assertEqual(source.count('<meta name="twitter:image" content="'),1)
             expected_kind = ('approved_gameplay' if record['approved_screenshot'] else
-                             'official_game_photo' if record['artwork'] else 'original_illustration')
+                             'official_game_photo' if record['artwork'] else
+                             'editorial_text_preview' if record['path'] in text_only else 'original_illustration')
             self.assertEqual(record['cover_kind'],expected_kind)
             self.assertIn(f'<meta name="gta6:cover-kind" content="{expected_kind}">',source)
             self.assertEqual(source.count('<meta name="gta6:cover-sha256" content="'),1)

@@ -66,9 +66,23 @@ class ReviewedStepTests(unittest.TestCase):
             self.skipTest("Generate the production site first")
         routes, rev = registry()
         sitemap = (root/"sitemap.xml").read_text()
+        from daily_editorial import QUEUE, path_for, releases, snapshot
+        pending = {path_for(row): row for row in snapshot(QUEUE)}
+        for row in releases():
+            pending.pop(path_for(row), None)
         for route, expected in routes.items():
             with self.subTest(route=route):
-                html = (root/route/"index.html").read_text()
+                page_file = root/route/"index.html"
+                if route in pending and not page_file.exists():
+                    row = pending[route]
+                    self.assertNotIn(BASE+route, sitemap)
+                    for n, point in expected.items():
+                        action = row["procedure"]["steps"][n-1]["action"]
+                        html = render_for(route, n, action)
+                        self.assertIn(f'data-open-gta-guide-map="{point["id"]}"', html)
+                        self.assertIn("Centra", html)
+                    continue
+                html = page_file.read_text()
                 page = Page(html)
                 self.assertIn(f'<link rel="canonical" href="{BASE}{route}"', html)
                 self.assertIn(BASE+route, sitemap)

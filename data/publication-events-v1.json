@@ -139,6 +139,15 @@
       "first_verified_at": "2026-12-06T18:46:31.548411+01:00",
       "source_commit": "7b0592f481fb4e63bd6e46e5475b7b64035fb941",
       "state": "PUBLISHED_SITE"
+    },
+    "0efe8e6412b61afac66e98f19886df6e37379886ba44e7adf4b9ab6b7d99ed9e": {
+      "id": "gta-vi-maschere-ps5-come-indossarle",
+      "revision": "0efe8e6412b61afac66e98f19886df6e37379886ba44e7adf4b9ab6b7d99ed9e",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-maschere-ps5-come-indossarle/",
+      "cover_sha256": "fe899f570d921b766ed9fd2e519c0cb0242772e2077b8020b8d31c02fc08b04a",
+      "first_verified_at": "2026-12-08T13:58:08.221286+01:00",
+      "source_commit": "d7939ddea0d57746322ba68eaf31471884f1e1a8",
+      "state": "PUBLISHED_SITE"
     }
   }
 }

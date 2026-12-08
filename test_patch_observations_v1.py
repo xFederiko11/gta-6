@@ -71,7 +71,7 @@ class PatchObservationTests(unittest.TestCase):
         html = render_observations(result, [], lambda path: path)
         self.assertIn(release["source_url"], html)
 
-    def test_same_version_two_dates_link_to_one_reviewed_article(self):
+    def test_same_notes_identifier_keeps_dates_and_points_to_platform_article(self):
         from patch_archive_v1 import load as load_archive
 
         first = self.standalone()
@@ -85,8 +85,8 @@ class PatchObservationTests(unittest.TestCase):
         self.assertEqual([row["date"] for row in result["observations"]], ["2026-12-08", "2026-11-30"])
         self.assertEqual([row["content_sha256"] for row in result["observations"]], ["b"*64, "a"*64])
         html = render_observations(result, load_archive(), lambda path: path)
-        self.assertIn('href="patch/2026-11-30/#note-2026-12-08"', html)
-        self.assertNotIn('href="patch/2026-12-08/"', html)
+        self.assertNotIn('href="patch/2026-11-30/#note-2026-12-08"', html)
+        self.assertIn('href="patch/2026-12-08/"', html)
 
     def test_standalone_cannot_broaden_sources_or_smuggle_version(self):
         good = self.standalone()

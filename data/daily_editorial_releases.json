@@ -1305,5 +1305,207 @@
     },
     "published": "2026-12-06",
     "release_slot": "2026-12-06T18:39:40.441742+01:00"
+  },
+  {
+    "id": "gta-vi-maschere-ps5-come-indossarle",
+    "topic": "gta-vi-maschere-storia-negozi-gratis",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Community",
+    "verified": "2026-12-08",
+    "reviewer": "GTA VI Italia · confronto video e menu",
+    "title": "GTA 6: dove trovare le maschere gratis e quali comprare su PS5",
+    "description": "Tre maschere gratis tra Capri e Hamlet, la Senator, i modelli da 13 GTA$ a Port Gellhorn, le maschere di Credit Check e come indossarle su PS5.",
+    "answer": "Se vuoi spendere poco, a Bargain World la prima maschera da hockey costa 13 GTA$. Se la vuoi gratis, parti dai due banchi di Capri. A Hamlet la Luchador è una ricompensa; la Senator dipende invece da un evento casuale.",
+    "value": "Separa i ritiri gratuiti, gli acquisti e le scelte di storia. Per ogni tappa indica cosa riconoscere sul posto e quando usare Jason o Lucia.",
+    "procedure": {
+      "where": "Capri, Hamlet, Port Gellhorn e Vice City. Puoi scegliere una sola tappa: non è necessario seguire tutto l’itinerario.",
+      "requirements": "Modalità Storia. Cambia personaggio per controllare i modelli riservati; Stock 305 richiede la Ultimate Edition. Credit Check si svolge nel Capitolo 3.",
+      "result": "Trovi il modello che cerchi e controlli che sia sul volto, non soltanto nel guardaroba o nella ruota.",
+      "warnings": "Fonti video, non test della redazione sulla build attuale. Prezzi in GTA$. L’evento della Senator non ha una finestra di comparsa confermata.",
+      "done": "Hai finito quando vedi la maschera sul volto del personaggio. Se non compare, controlla il suo guardaroba prima di ripetere il percorso.",
+      "steps": [
+        {
+          "action": "Capri: prendi la mascherina chirurgica al porto nord.",
+          "check": "Al molo di Caruso Quay cerca l’officina aperta con la scritta Land Ho. La mascherina azzurra è sul banco rosso. È documentata per entrambi.",
+          "video_ref": {
+            "id": "6n_NmMcxu-8",
+            "start": 88,
+            "label": "DPJ · riconosci l’officina Land Ho"
+          }
+        },
+        {
+          "action": "Capri: usa Lucia per cercare la Half Respirator.",
+          "check": "Su Vela Rota Drive cerca la casa macchiata di vernice. Il banco è dietro casa, vicino alla piscina. Nel guardaroba di Lucia cerca Black Paint Stained.",
+          "video_ref": {
+            "id": "6n_NmMcxu-8",
+            "start": 28,
+            "label": "DPJ · riconosci la casa dipinta e il banco"
+          }
+        },
+        {
+          "action": "Hamlet: raggiungi con Jason il ring nel cortile.",
+          "check": "Cerca il rimorchio accanto al ring. Bussa per avviare l’incontro, batti The Gentrifier e rientra nel rimorchio: la Luchador è sul tavolo, non si aggiunge da sola.",
+          "video_ref": {
+            "id": "06Syk3Ymxdg",
+            "start": 0,
+            "label": "Gameplay originale · ring, incontro e maschera"
+          }
+        },
+        {
+          "action": "Port Gellhorn: entra da Bargain World e apri Sports Masks.",
+          "check": "Il modello Cracked Earth è mostrato a 13 GTA$. Metallic Stars e Wings of Flame sono alternative documentate a 16 e 19 GTA$. Controlla il prezzo prima di pagare.",
+          "video_ref": {
+            "id": "FDb7ZiBc_TQ",
+            "start": 0,
+            "label": "How To Video Game · insegna e reparto Sports Masks"
+          }
+        },
+        {
+          "action": "La Perle: cerca i passamontagna stampati da Aline’s Thrift Store.",
+          "check": "Apri il reparto maschere con il personaggio a cui vuoi destinarla. Jason e Lucia non vedono esattamente gli stessi modelli.",
+          "video_ref": {
+            "id": "9qpu1Wh1SVo",
+            "start": 417,
+            "label": "Grand Theft Guides · reparto maschere da Aline’s"
+          }
+        },
+        {
+          "action": "Stockyard: entra da Stock 305 se hai la Ultimate Edition.",
+          "check": "Controlla il reparto maschere, non gli outfit nel guardaroba. I prezzi e i modelli cambiano a seconda del personaggio.",
+          "video_ref": {
+            "id": "9qpu1Wh1SVo",
+            "start": 643,
+            "label": "Grand Theft Guides · modelli di Stock 305"
+          }
+        },
+        {
+          "action": "Credit Check: raggiungi la base di Raul dietro Vice Vinyl e scegli la coppia di maschere.",
+          "check": "Nel Capitolo 3 segui l’indicatore della missione, suona al citofono e raggiungi Andrea al piano di sopra. Sul tavolo trovi Old People e Caricature.",
+          "video_ref": {
+            "id": "HJ-pW1mAuZA",
+            "start": 405,
+            "label": "ZeeRAJ Gaming · il tavolo di Andrea"
+          }
+        },
+        {
+          "action": "Senator: cerca l’evento casuale davanti alla gioielleria Rococo Rich.",
+          "check": "Nei video i rapinatori raggiungono un furgone. La maschera è sul retro del mezzo e si indossa con Jason. Il pin indica il negozio, non il furgone né un orario di comparsa.",
+          "video_ref": {
+            "id": "RpjKt66qS2o",
+            "start": 75,
+            "label": "Postmode · il retro del furgone"
+          }
+        },
+        {
+          "action": "Su PS5 apri la ruota con L1, passa agli oggetti con R1 e seleziona la maschera.",
+          "check": "Segui il comando mostrato a schermo e guarda il volto. Per una bandana, la posizione al collo non equivale a coprire il viso.",
+          "video_ref": {
+            "id": "9qpu1Wh1SVo",
+            "start": 717,
+            "label": "Grand Theft Guides · come indossarle dalla ruota"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Lucia o Jason? Prima scegli il personaggio",
+        "text": "La mascherina chirurgica è la scelta semplice se vuoi usarla con entrambi. Per la Half Respirator parti con Lucia: le fonti non concordano su cosa può indossare Jason dopo il ritiro. La Luchador e la Senator sono mostrate nel guardaroba di Jason; non darle per condivise."
+      },
+      {
+        "title": "Tre negozi, tre budget",
+        "text": "Se vuoi un accessorio economico, vai a Bargain World. Se cerchi un passamontagna stampato senza Ultimate Edition, passa da Aline’s: i modelli mostrati vanno da 115 a 140 GTA$. A Stock 305 alcuni modelli di Jason arrivano a 205 GTA$, mentre il Tatiana Suarez viola e verde di Lucia è mostrato a 120 GTA$. Sono esempi dei menu osservati, non un listino completo."
+      },
+      {
+        "title": "Senator: il posto è documentato, la comparsa no",
+        "text": "GosuNoob e Postmode mostrano separatamente l’evento e il recupero dal furgone. Per riconoscere il punto cerca l’insegna Rococo Rich, non un pin ricavato dall’indicazione generica Vice Beach. Se non succede nulla davanti al negozio, non aspettare a un orario inventato: rimanda la tappa. L’indicazione del furgone non vale per altre rapine."
+      },
+      {
+        "title": "Come organizzare il tragitto",
+        "text": "A Capri metti insieme le due soste: prima il banco rosso al porto di Caruso Quay, poi la casa dipinta su Vela Rota Drive. Se sei a Port Gellhorn, Bargain World è la sosta più semplice per comprare una maschera. Per confrontare i passamontagna a Vice City, fai La Perle e poi Stockyard, ma salta Stock 305 se hai la Standard Edition. Hamlet è una tappa a parte. A Rococo Rich passa solo se sei in zona: il pin non garantisce che l’evento parta."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.youtube.com/watch?v=6n_NmMcxu-8",
+        "name": "DPJ · due banchi di Capri (gameplay originale)",
+        "date": "2026-12-06",
+        "evidence": "0:28 casa macchiata di vernice; 1:28 officina del porto con il banco rosso. I video documentano luoghi, non la versione attuale."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=9qpu1Wh1SVo",
+        "name": "Grand Theft Guides · ring, menu dei negozi e Credit Check",
+        "date": "2026-12-07",
+        "evidence": "Video con crediti ai creator dei filmati: 0:45 Hamlet, 5:21 missione, 6:57 Aline’s, 8:08 Bargain World, 10:43 Stock 305."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=NomZIgsnB-Q",
+        "name": "GosuNoob · Senator Mask (gameplay originale)",
+        "date": "2026-12-07",
+        "evidence": "Mostra attivazione, posizione, raccolta e anteprima della Senator Mask, indossabile da Jason."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=RpjKt66qS2o",
+        "name": "Postmode · Senator Mask (gameplay PS5 Pro originale)",
+        "date": "2026-12-08",
+        "evidence": "Mostra Rococo Rich, il furgone a 1:15 e la maschera nel guardaroba di Jason a 1:36. Build del gioco non dichiarata."
+      }
+    ],
+    "related": [
+      "articoli/stock-305-negozio-ultimate/",
+      "articoli/vestiti-guardaroba-bagagliaio/"
+    ],
+    "tags": [
+      "gta-vi",
+      "ps5-pro"
+    ],
+    "cover": {
+      "alt": "Schema editoriale originale per la guida alle maschere: negozio, acquisto e selezione; non è una schermata di gioco.",
+      "credit": "Schema tipografico originale · GTA VI Italia / BOT X",
+      "scope": "site-ongoing",
+      "kind": "original_illustration",
+      "review_by": "2027-01-31",
+      "rights": "Copertina originale del dossier C01-20261201-MASCHERE-01, autorizzata per questa guida. Testo, geometrie e DejaVu Sans; nessun asset di terzi.",
+      "source": "https://github.com/xFederiko11/federiko-gta-playstation-bot/blob/main/reviews/recovery-codex01-2026-12-01/media/provenance.json",
+      "sha256": "fe899f570d921b766ed9fd2e519c0cb0242772e2077b8020b8d31c02fc08b04a"
+    },
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-08",
+        "note": "Due riprese indipendenti documentano il furgone e la Senator Mask di Jason. L’orario di comparsa e il comportamento sulla build attuale non sono stati verificati dalla redazione.",
+        "sources": [
+          "https://www.youtube.com/watch?v=NomZIgsnB-Q",
+          "https://www.youtube.com/watch?v=RpjKt66qS2o"
+        ],
+        "claim_id": "senator-mask-jason-furgone-rococo-rich",
+        "reports": [
+          {
+            "url": "https://www.youtube.com/watch?v=NomZIgsnB-Q",
+            "author_id": "GosuNoob",
+            "origin_id": "youtube:NomZIgsnB-Q",
+            "claim_id": "senator-mask-jason-furgone-rococo-rich",
+            "firsthand": true
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=RpjKt66qS2o",
+            "author_id": "Postmode",
+            "origin_id": "youtube:RpjKt66qS2o",
+            "claim_id": "senator-mask-jason-furgone-rococo-rich",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 92,
+          "count_type": "at_least",
+          "observed_utc": "2026-12-08T12:25:00Z",
+          "url": "https://www.youtube.com/watch?v=NomZIgsnB-Q"
+        }
+      }
+    ],
+    "published": "2026-12-08",
+    "release_slot": "2026-12-08T13:56:06.631346+01:00"
   }
 ]

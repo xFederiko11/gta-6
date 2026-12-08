@@ -770,6 +770,112 @@
         "source": "https://www.gtaboom.com/gta-6-vanessas-garage-and-pink-growler-7339/",
         "note": "Il pin indica il complesso. Il laptop è dentro l’appartamento del Capitolo 3, non all’ingresso."
       }
+    ],
+    "articoli/gta-vi-maschere-ps5-come-indossarle/": [
+      {
+        "step": 1,
+        "id": "clothing-pickups-009",
+        "match": "porto nord",
+        "name": "Mascherina chirurgica · banco rosso di Caruso Quay",
+        "x": 303.53125,
+        "y": 493.0625,
+        "icon": "place",
+        "precision": "exact",
+        "anchor": "mappa-capri-mascherina-chirurgica",
+        "note": "Il pin indica il banco nell’officina aperta con la scritta Land Ho.",
+        "source": "https://www.youtube.com/watch?v=6n_NmMcxu-8&t=88s"
+      },
+      {
+        "step": 2,
+        "id": "clothing-pickups-006",
+        "match": "Half Respirator",
+        "name": "Half Respirator · banco vicino alla piscina",
+        "x": 287.09375,
+        "y": 492.625,
+        "icon": "place",
+        "precision": "exact",
+        "anchor": "mappa-capri-half-respirator",
+        "note": "Il pin indica il banco dietro la casa dipinta, non la porta di casa.",
+        "source": "https://www.youtube.com/watch?v=6n_NmMcxu-8&t=28s"
+      },
+      {
+        "step": 3,
+        "id": "hidden-package-085",
+        "match": "ring nel cortile",
+        "name": "Luchador · rimorchio vicino al ring di Hamlet",
+        "x": 423.59375,
+        "y": 616.09375,
+        "icon": "place",
+        "precision": "place",
+        "anchor": "mappa-hamlet-luchador",
+        "note": "Il pin indica il rimorchio. La maschera si prende dentro dopo l’incontro.",
+        "source": "https://www.youtube.com/watch?v=06Syk3Ymxdg"
+      },
+      {
+        "step": 4,
+        "id": "clothing-070",
+        "match": "Bargain World",
+        "name": "Bargain World · Port Gellhorn",
+        "x": 313.3,
+        "y": 425.1,
+        "icon": "shop",
+        "precision": "place",
+        "anchor": "mappa-port-gellhorn-bargain-world",
+        "note": "Il pin indica il negozio. Dentro cerca il reparto Sports Masks.",
+        "source": "https://www.youtube.com/watch?v=FDb7ZiBc_TQ"
+      },
+      {
+        "step": 5,
+        "id": "clothing-068",
+        "match": "Aline’s Thrift Store",
+        "name": "Aline’s Thrift Store · La Perle",
+        "x": 480.4,
+        "y": 467.3,
+        "icon": "shop",
+        "precision": "place",
+        "anchor": "mappa-la-perle-alines",
+        "note": "Il pin indica il negozio, non il reparto né l’ingresso esatto.",
+        "source": "https://www.youtube.com/watch?v=9qpu1Wh1SVo&t=417s"
+      },
+      {
+        "step": 6,
+        "id": "clothing-001",
+        "match": "Stock 305",
+        "name": "Stock 305 · Stockyard",
+        "x": 501.5,
+        "y": 456.8,
+        "icon": "shop",
+        "precision": "place",
+        "anchor": "mappa-stockyard-stock-305",
+        "note": "Il pin indica il negozio della Ultimate Edition.",
+        "source": "https://www.youtube.com/watch?v=9qpu1Wh1SVo&t=643s"
+      },
+      {
+        "step": 7,
+        "id": "landmark-026",
+        "match": "Vice Vinyl",
+        "name": "Vice Vinyl · riferimento per la base di Raul",
+        "x": 500.1,
+        "y": 459.8,
+        "icon": "place",
+        "precision": "place",
+        "anchor": "mappa-stockyard-credit-check",
+        "note": "Il pin è un riferimento stradale, non la porta di Raul né il tavolo di Andrea. Per trovare l’ingresso segui l’indicatore della missione.",
+        "source": "https://www.youtube.com/watch?v=9hKY1Yy-7Vg"
+      },
+      {
+        "step": 8,
+        "id": "smash-n-grab-028",
+        "match": "Rococo Rich",
+        "name": "Rococo Rich · punto di riferimento per la Senator",
+        "x": 567.6,
+        "y": 491.4,
+        "icon": "shop",
+        "precision": "place",
+        "anchor": "mappa-rococo-rich-senator",
+        "note": "Il pin indica la gioielleria, non il furgone e non un evento attivo. Se l’incontro non compare, non c’è un orario verificato da aspettare.",
+        "source": "https://www.youtube.com/watch?v=RpjKt66qS2o"
+      }
     ]
   }
 }

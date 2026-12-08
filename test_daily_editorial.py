@@ -99,6 +99,40 @@ class DailyEditorialTest(unittest.TestCase):
         self.assertIsNone(selected)
         self.assertIn("digest", reasons[0])
 
+    def test_review_distinguishes_youtube_videos_but_rejects_repeated_id(self):
+        day = date(2026, 12, 8)
+        row = deepcopy(self.row)
+        row.update(status="Community", verified=day.isoformat())
+        one = "https://www.youtube.com/watch?v=NomZIgsnB-Q"
+        two = "https://www.youtube.com/watch?v=RpjKt66qS2o"
+        claim = "two-different-originals"
+        row["sources"] = [
+            {"url": url, "name": label, "date": None, "evidence": "Representative firsthand test passage."}
+            for url, label in ((one, "First original"), (two, "Second original"))
+        ]
+        row["reliability"] = [{
+            "state": "community", "date": day.isoformat(), "note": "Second independent gameplay report.",
+            "sources": [one, two], "claim_id": claim,
+            "reports": [
+                {"url": url, "author_id": label, "origin_id": label, "claim_id": claim, "firsthand": True}
+                for url, label in ((one, "creator-one"), (two, "creator-two"))
+            ],
+            "signal": {"kind": "views", "value": 50, "observed_utc": "2026-12-08T11:00:00Z", "url": one}
+        }]
+        editorial.review(row, day)
+        row["sources"].append({**row["sources"][0], "url": "https://www.youtube.com/shorts/NomZIgsnB-Q"})
+        with self.assertRaisesRegex(ValueError, "duplicate source"):
+            editorial.review(row, day)
+
+    def test_step_video_is_click_only_and_accepts_only_reviewed_id_and_timestamp(self):
+        ref = {"id": "NomZIgsnB-Q", "start": 75, "label": "Guarda il furgone"}
+        rendered = editorial.step_video({"video_ref": ref})
+        self.assertIn("https://www.youtube.com/watch?v=NomZIgsnB-Q&amp;t=75s", rendered)
+        self.assertNotIn("iframe", rendered)
+        for changes in ({"id": "//evil.test"}, {"start": True}, {"start": -1}, {"start": 21601}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                editorial.step_video({"video_ref": {**ref, **changes}})
+
     def test_verified_text_can_publish_without_cover(self):
         row = deepcopy(self.row)
         row.pop("cover")
