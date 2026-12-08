@@ -148,6 +148,15 @@
       "first_verified_at": "2026-12-08T13:58:08.221286+01:00",
       "source_commit": "d7939ddea0d57746322ba68eaf31471884f1e1a8",
       "state": "PUBLISHED_SITE"
+    },
+    "cba2b796f6294797aa8a7ff71f5d4302846dbace2f13dc12a0a71db394a3c369": {
+      "id": "gta-vi-xbox-cloud-remote-play",
+      "revision": "cba2b796f6294797aa8a7ff71f5d4302846dbace2f13dc12a0a71db394a3c369",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-xbox-cloud-remote-play/",
+      "cover_sha256": null,
+      "first_verified_at": "2026-12-08T16:12:14.024627+01:00",
+      "source_commit": "19e2429eb7f5c586faa0a471c10e8353d43e350c",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
