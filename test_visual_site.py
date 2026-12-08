@@ -74,6 +74,20 @@ class VisualSiteTests(unittest.TestCase):
         self.assertEqual(text.count('class="focus-choice"'),3)
         self.assertNotIn('v-promo-no-media',text)
 
+    def test_guide_hub_links_the_garage_atlas_in_plain_html(self):
+        from garage_atlas_v1 import PATH
+        _, hub = parse(ROOT/'guide-e-tutorial/'/'index.html')
+        target = BASE+PATH
+        self.assertIn(target,[a.get('href') for t,a in hub.tags if t=='a'])
+        _, atlas = parse(ROOT/PATH/'index.html')
+        self.assertEqual([a.get('href') for t,a in atlas.tags if t=='link' and a.get('rel')=='canonical'],
+                         [target])
+        self.assertEqual([a.get('content') for t,a in atlas.tags if t=='meta' and a.get('name')=='robots'],
+                         ['index,follow'])
+        locs=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter(
+            '{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(locs.count(target),1)
+
     def test_sitemap_pages_exist_keep_canonicals_and_one_h1(self):
         root=ET.parse(ROOT/'sitemap.xml').getroot()
         locs=[x.text for x in root.iter() if x.tag.endswith('loc')]
