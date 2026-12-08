@@ -22,7 +22,12 @@ def render(step, index):
         raise ValueError("Mask video source or timestamp was not reviewed for this step")
     time = f"{start//60}:{start%60:02d}"
     url = f"https://www.youtube.com/watch?v={identifier}&t={start}s"
-    label = escape(video["label"])
+    # Match the uploader returned by YouTube for these two public IDs.
+    uploader_labels = {
+        "06Syk3Ymxdg": "Boss Fight Database · ring, incontro e maschera",
+        "FDb7ZiBc_TQ": "GTA 6 Fast Facts · insegna e reparto Sports Masks",
+    }
+    label = escape(uploader_labels.get(identifier, video["label"]))
     screenshot = SCREENSHOTS.get(index)
     return (
         f'<div class="v-step-video" data-mask-step-video="{index}" data-step-video-id="{identifier}" '
