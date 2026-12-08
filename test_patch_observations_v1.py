@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from patch_observations_v1 import extract, fetch, load, SOURCE, OFFICIAL_ARTICLE, MAX_BYTES
+from patch_observations_v1 import extract, fetch, load, validate_snapshot, SOURCE, OFFICIAL_ARTICLE, MAX_BYTES
 from patch_archive_v1 import render_observations
 
 NOW=datetime(2026,11,25,22,tzinfo=timezone.utc)
@@ -47,6 +47,50 @@ class PatchObservationTests(unittest.TestCase):
         self.assertNotIn("patch/2026-11-25/",html)
         self.assertIn("non conferma automaticamente",html)
         self.assertIn(OFFICIAL_ARTICLE,html)
+
+    def standalone(self):
+        record = copy.deepcopy(RECORD)
+        record.update(
+            source_url=("https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/"
+                        "gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s"),
+            version="930.087.001", occurred_at="2026-11-25",
+            first_observed_at="2026-11-25T10:01:00Z",
+        )
+        record["metadata"].update(entry_count=117, detail_count=7)
+        return record
+
+    def test_both_official_source_formats_import_and_keep_their_own_link(self):
+        release = self.standalone()
+        result = extract(payload([RECORD, release]), now=NOW)
+        validate_snapshot(result, now=NOW)
+        self.assertEqual([row["source"] for row in result["observations"]],
+                         [release["source_url"], OFFICIAL_ARTICLE])
+        self.assertEqual(result["observations"][0]["entry_count"], 117)
+        self.assertNotIn("detail_count", result["observations"][0])
+        self.assertNotIn("version", result["observations"][0])
+        html = render_observations(result, [], lambda path: path)
+        self.assertIn(release["source_url"], html)
+
+    def test_standalone_cannot_broaden_sources_or_smuggle_version(self):
+        good = self.standalone()
+        url = good["source_url"]
+        for changes in ({"version": "930.087.002"}, {"version": None},
+                        {"source_url": url+"?redirect=example"},
+                        {"source_url": url+"#fragment"},
+                        {"source_url": url.replace("https:", "http:")},
+                        {"source_url": url.replace("support.rockstargames.com", "support.rockstargames.com.example.org")},
+                        {"source_url": url.replace("gtavi-title-update-", "gta-v-title-update-")},
+                        {"source_url": url.replace("-ps5-", "-pc-")},
+                        {"source_tier": "secondary"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                extract(payload([{**good, **changes}]), now=NOW)
+        for details in (-1, True, 184):
+            with self.subTest(details=details), self.assertRaises(ValueError):
+                extract(payload([{**good, "metadata": {**good["metadata"], "detail_count": details}}]), now=NOW)
+        snap = extract(payload([good]), now=NOW)
+        snap["observations"][0]["source"] += "/"
+        with self.assertRaises(ValueError):
+            validate_snapshot(snap, now=NOW)
 
     def test_count_disagreement_and_revision_change_visible(self):
         rec=copy.deepcopy(RECORD)
