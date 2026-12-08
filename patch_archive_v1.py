@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
-from patch_observations_v1 import load as load_observations
+from patch_observations_v1 import load as load_observations, verified_source_version
 
 PATH = 'patch/'
 DATA = Path('data/patches_v1.json')
@@ -21,6 +21,7 @@ def load():
     if data['schema'] != 'gta6-official-patches-v1' or not data['records']:
         raise ValueError('Invalid patch archive schema')
     seen = set()
+    platform_versions = set()
     for row in data['records']:
         for key in ('date', 'reviewed', 'published'):
             if date.fromisoformat(row[key]).isoformat() != row[key]:
@@ -34,15 +35,36 @@ def load():
             raise ValueError('Empty official patch summary')
         if row['version_reports'] and not row['version_sources']:
             raise ValueError('Missing version evidence')
+        for report in row['version_reports']:
+            pair = (report['platform'], report['version'])
+            if pair in platform_versions or not re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,5}', pair[1]):
+                raise ValueError('Duplicate or invalid platform version')
+            platform_versions.add(pair)
+        if 'headline_version' in row:
+            pair = (row['headline_platform'], row['headline_version'])
+            if (pair not in {(x['platform'], x['version']) for x in row['version_reports']}
+                    or not re.fullmatch(r'[0-9]{3}\.[0-9]{3}\.[0-9]{3}', row['notes_identifier'])
+                    or row['notes_identifier'] != verified_source_version(row['official_source'])
+                    or row.get('official_version') or not row.get('limit', '').strip()):
+                raise ValueError('Unverified distinction between platform version and notes title')
         if any(not source_ok(s['url']) for s in row['version_sources']):
             raise ValueError('Invalid secondary source')
         if any(not re.fullmatch(r'(?:[a-z0-9-]+/)+', link['path']) for link in row['related']):
             raise ValueError('Invalid related path')
+    by_date = {row['date']: row for row in data['records']}
     for row in data['records']:
         for note in row.get('followups', []):
             for key in ('date', 'reviewed'):
                 if date.fromisoformat(note[key]).isoformat() != note[key]:
                     raise ValueError('Noncanonical Rockstar notes date')
+            if 'target_date' in note:
+                target = by_date.get(note['target_date'])
+                if (set(note) != {'date', 'reviewed', 'target_date'} or target is None
+                        or note['date'] != target['date'] or not row['date'] < note['date'] <= note['reviewed']
+                        or row['official_source'] != target['official_source']
+                        or row.get('official_version') != target.get('notes_identifier')):
+                    raise ValueError('Invalid link to a separately documented platform update')
+                continue
             if not row.get('official_version') or not row['date'] < note['date'] <= note['reviewed'] or note['date'] in seen:
                 raise ValueError('Duplicate or inconsistent Rockstar notes update')
             if not note['summary'].strip() or not note['limit'].strip() or not note['fixes'] or any(
@@ -68,7 +90,7 @@ def followup_anchor(day):
 
 def render_observations(snapshot, records, url):
     known = {row["date"]:row for row in records}
-    followups = {note["date"]: row for row in records for note in row.get("followups", [])}
+    followups = {note["date"]: row for row in records for note in row.get("followups", []) if "target_date" not in note}
     body = ('<section class="ed-section" id="osservazioni-ufficiali">'
             '<h2>Osservazioni automatiche delle note ufficiali</h2>'
             '<p>Il monitor registra le date e il numero delle voci effettivamente lette su Rockstar Support. '
@@ -90,7 +112,7 @@ def render_observations(snapshot, records, url):
             body += '<p><a href="'+url(target)+'">Leggi la sintesi di questa sezione</a> nello stesso articolo.</p>'
         elif day in known:
             body += '<p><a href="'+url(PATH+day+'/')+'">Riepilogo italiano già pubblicato</a>. La rilettura non conferma automaticamente la corrispondenza del testo redazionale.</p>'
-            if row["entry_count"] != len(known[day]["fixes"]):
+            if "headline_version" not in known[day] and row["entry_count"] != len(known[day]["fixes"]):
                 body += '<p><strong>Numero di voci diverso: riepilogo da ricontrollare.</strong></p>'
         else:
             body += '<p>Riepilogo italiano non ancora pubblicato.</p>'
@@ -110,24 +132,46 @@ def build(write, layout, url, crumbs):
              '<section class="ed-section"><h2>Ultimi aggiornamenti verificati</h2><ul>')
     for row in records:
         path = PATH+row['date']+'/'
-        title = 'Patch GTA VI '+(row['official_version']+' ' if row.get('official_version') else '')+'del '+display_date(row['date'])
-        desc = f"{len(row['fixes'])} correzioni ufficiali di GTA VI del {display_date(row['date'])}: riepilogo in italiano, piattaforme e fonte Rockstar."
+        version = row.get('headline_version')
+        title = ('GTA 6: aggiornamento '+version+' su '+row['headline_platform']
+                 +' del '+display_date(row['date']) if version else
+                 'Patch GTA VI '+(row['official_version']+' ' if row.get('official_version') else '')+'del '+display_date(row['date']))
+        desc = (f"Versione {version} segnalata su PS5 e note Rockstar dell’8 dicembre: correzioni a Fully Catered, Power Play, The Cartel Heist e autosalvataggi."
+                if version else
+                f"{len(row['fixes'])} correzioni ufficiali di GTA VI del {display_date(row['date'])}: riepilogo in italiano, piattaforme e fonte Rockstar.")
         followups = sorted(row.get('followups', []), key=lambda note: note['date'], reverse=True)
-        index += ('<li><a href="'+url(path)+'">'+e(title)+'</a> · '+str(len(row['fixes']))+' correzioni · Ufficiale')
-        if followups:
+        index += ('<li><a href="'+url(path)+'">'+e(title)+'</a> · '+str(len(row['fixes']))+
+                  (' voci riassunte · Numero PS5 segnalato' if version else ' correzioni · Ufficiale'))
+        inline = [note for note in followups if 'target_date' not in note]
+        if inline:
             index += '<ul>'+''.join(
                 '<li><a href="'+url(path)+'#'+followup_anchor(note['date'])+'">Note aggiornate il '
-                +display_date(note['date'])+'</a></li>' for note in followups
+                +display_date(note['date'])+'</a></li>' for note in inline
             )+'</ul>'
         index += '</li>'
         body = (crumbs([('Patch GTA VI', PATH), (display_date(row['date']), path)]) +
-                '<article class="ed-article"><header class="ed-intro" data-patch-intro><span class="ed-kicker">AGGIORNAMENTO · UFFICIALE</span>'
+                ('<article class="ed-article"><header class="ed-intro" data-patch-intro><span class="ed-kicker">'
+                 + ('NOTE UFFICIALI · NUMERO PS5 SEGNALATO' if version else 'AGGIORNAMENTO · UFFICIALE')+'</span>')+
                 '<h1>'+e(title)+'</h1><p>Data delle note Rockstar: <time datetime="'+row['date']+'">'+display_date(row['date'])+
                 '</time> · Fonte consultata il '+display_date(row['reviewed'])+'</p><p>'+
                 e('Piattaforme: '+', '.join(row['platforms']))+
                 '. Ecco cosa cambia secondo le note ufficiali; non abbiamo effettuato una prova indipendente nel gioco.</p></header>')
+        if version:
+            body += ('<section class="v-section" id="versione-console"><h2>Due numeri, due riferimenti</h2>'
+                     '<p><strong>'+e(version)+'</strong> è il numero della versione del gioco riportato su PS5. '
+                     '<strong>'+e(row['notes_identifier'])+'</strong> è il numero nel titolo della scheda di Rockstar Support, '
+                     'che raccoglie sia le note del 30 novembre sia quelle dell’8 dicembre. '
+                     'Rockstar non indica in quella pagina il numero della versione PS5 né conferma il codice del pacchetto Xbox.</p>'
+                     '<p>Per confrontarlo sulla tua PS5: evidenzia GTA VI, premi Options e apri Informazioni. '
+                     'Controlla la voce Versione del gioco, non la versione del software di sistema.</p></section>')
         for note in followups:
             day = note['date']
+            if 'target_date' in note:
+                body += ('<section class="v-section" id="'+followup_anchor(day)+'"><h2>Note aggiornate: '
+                         +display_date(day)+'</h2><p>Le correzioni di questa data sono raccolte nella '
+                         '<a href="'+url(PATH+note['target_date']+'/')+'">scheda dell’aggiornamento dell’8 dicembre</a>. '
+                         'Qui sotto restano le note del 30 novembre.</p></section>')
+                continue
             body += ('<section class="v-section" id="'+followup_anchor(day)+'"><h2>Note aggiornate: '
                      '<time datetime="'+day+'">'+display_date(day)+'</time></h2><p>'+e(note['summary'])+'</p><ul>')
             for fix in note['fixes']:
@@ -139,7 +183,7 @@ def build(write, layout, url, crumbs):
                  +(' del '+display_date(row['date']) if followups else '')+'</h2><ul>')
         for fix in row['fixes']:
             body += '<li data-patch-fix><strong>'+e(fix['title'])+'</strong> — '+e(fix['detail'])+'</li>'
-        body += '</ul>'+('<p><strong>Versione ufficiale: '+e(row['official_version'])+'</strong>. Sintesi per temi, non elenco integrale né prova in gioco.</p>' if row.get('official_version') else '')+'<p>Fonte primaria: '+source_link(row['official_source'], 'Rockstar Support – note ufficiali GTA VI')+'</p></section>'
+        body += '</ul>'+('<p><strong>Numero nella scheda Rockstar: '+e(row['official_version'])+'</strong>. Sintesi per temi, non elenco integrale né prova in gioco.</p>' if row.get('official_version') else '')+('<p>'+e(row['limit'])+'</p>' if row.get('limit') else '')+'<p>Fonte primaria: '+source_link(row['official_source'], 'Rockstar Support – note ufficiali GTA VI')+'</p></section>'
         if row.get('official_version') == '930.087.001':
             glitches=json.loads(Path('data/patch-glitches-v1.json').read_text(encoding='utf-8'))
             body+='<section id="glitch-dopo-patch"><h2>Glitch dopo la patch: cosa sappiamo</h2><p>Stato ricontrollato il '+e(glitches['checked'])+'. Verde significa segnalazione community, non garanzia. Il silenzio delle note non conferma un glitch. Effetti su salvataggi e trofei non verificati; solo single-player.</p>'

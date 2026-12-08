@@ -81,26 +81,7 @@
         {
           "date": "2026-12-08",
           "reviewed": "2026-12-08",
-          "summary": "Rockstar ha aggiunto queste correzioni alla scheda 930.087.001 per PS5 e Xbox Series X|S. La data identifica la nuova sezione delle note, non un nuovo numero di build o l’ora in cui l’aggiornamento è arrivato sulla console.",
-          "fixes": [
-            {
-              "title": "Fully Catered",
-              "detail": "Rockstar indica di aver corretto la missione che compariva due volte nell’elenco e poteva far chiudere il gioco al completamento. Il riavvio era il rimedio indicato nelle note del 30 novembre."
-            },
-            {
-              "title": "Power Play",
-              "detail": "Corretto il blocco che impediva di fotografare gli oggetti richiesti o di girare la lavagna."
-            },
-            {
-              "title": "The Cartel Heist",
-              "detail": "Corretto il problema delle borse con gli esplosivi che sparivano dal furgone dopo essere morti durante la missione."
-            },
-            {
-              "title": "Autosalvataggi e Joey’s Mod Shop",
-              "detail": "Rockstar segnala interventi sugli autosalvataggi che non funzionavano come previsto e una correzione per chi restava bloccato nell’officina di Joey."
-            }
-          ],
-          "limit": "Non è un elenco completo né una prova in gioco. La sezione dell’8 dicembre non cita una correzione per il post @1010 di Southside Storage."
+          "target_date": "2026-12-08"
         }
       ],
       "platforms": [
@@ -177,6 +158,65 @@
         "source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
         "sha256": "eb4a59292cf6fb583649858408db23d5778c9ec7e9026b51ae1d3715021d69e2"
       }
+    },
+    {
+      "id": "patch-gta-vi-2026-12-08",
+      "date": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "published": "2026-12-08",
+      "headline_version": "1.003.001",
+      "headline_platform": "PS5",
+      "notes_identifier": "930.087.001",
+      "platforms": [
+        "PS5 / PS5 Pro",
+        "Xbox Series X|S"
+      ],
+      "official_source": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s",
+      "fixes": [
+        {
+          "title": "Fully Catered",
+          "detail": "Rockstar indica di aver corretto la missione che compariva due volte nell’elenco e poteva far chiudere il gioco al completamento. Il riavvio era il rimedio indicato nelle note del 30 novembre."
+        },
+        {
+          "title": "Power Play",
+          "detail": "Corretto il blocco che impediva di fotografare gli oggetti richiesti o di girare la lavagna."
+        },
+        {
+          "title": "The Cartel Heist",
+          "detail": "Corretto il problema delle borse con gli esplosivi che sparivano dal furgone dopo essere morti durante la missione."
+        },
+        {
+          "title": "Autosalvataggi e Joey’s Mod Shop",
+          "detail": "Rockstar segnala interventi sugli autosalvataggi che non funzionavano come previsto e una correzione per chi restava bloccato nell’officina di Joey."
+        }
+      ],
+      "limit": "Non è un elenco integrale né una prova in gioco. La sezione dell’8 dicembre non cita una correzione per il post @1010 di Southside Storage.",
+      "version_reports": [
+        {
+          "platform": "PS5",
+          "version": "1.003.001"
+        }
+      ],
+      "version_sources": [
+        {
+          "name": "Prima segnalazione su PlayStation · Community",
+          "url": "https://www.reddit.com/r/GTA6unmoderated/comments/1yfu4jf/new_patch_dropped/"
+        },
+        {
+          "name": "Riepilogo della patch dell’8 dicembre · Community",
+          "url": "https://www.reddit.com/r/GTA6/comments/1y2vcq5/gta_6_common_issues_fixes/"
+        }
+      ],
+      "related": [
+        {
+          "label": "Note precedenti del 30 novembre",
+          "path": "patch/2026-11-30/"
+        },
+        {
+          "label": "Southside Storage",
+          "path": "garage-gratuiti/southside-storage/"
+        }
+      ]
     }
   ]
 }
