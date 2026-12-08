@@ -193,11 +193,12 @@ class SocialCardTests(unittest.TestCase):
                          sum(bool(row['approved_screenshot']) for row in obj['entries']))
         urls=set()
         for record in obj["entries"]:
-            name=c.cover_key(record["path"])
-            self.assertEqual(record["image"],c.BASE+"assets/social-cards/"+name+".jpg")
+            from presentation_covers_v1 import public_name
+            name=public_name(record["path"],c.cover_key(record["path"]))
+            self.assertEqual(record["image"],c.BASE+"assets/social-cards/"+name)
             self.assertNotIn(record["image"],urls)
             urls.add(record["image"])
-            image=c.ROOT/"assets/social-cards"/(name+".jpg")
+            image=c.ROOT/"assets/social-cards"/name
             self.assertTrue(image.is_file())
             self.assertEqual(hashlib.sha256(image.read_bytes()).hexdigest(),record["sha256"])
             with Image.open(image) as opened:self.assertEqual(opened.size,(1200,630))
