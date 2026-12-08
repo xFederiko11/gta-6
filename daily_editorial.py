@@ -115,6 +115,22 @@ def web_url(value, hosts=None):
     return parts.hostname
 
 
+def step_video(step):
+    video = step.get("video_ref")
+    if video is None:
+        return ""
+    if (not isinstance(video, dict) or set(video) != {"id", "start", "label"}
+            or not isinstance(video["id"], str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video["id"])
+            or type(video["start"]) is not int or not 0 <= video["start"] <= 21600):
+        raise ValueError("Invalid reviewed step video")
+    field(video["label"], 8, 105)
+    link = f"https://www.youtube.com/watch?v={video['id']}"
+    if video["start"]:
+        link += f"&t={video['start']}s"
+    return ('<p class="ed-photo-link"><a href="'+escape(link, quote=True)+'">'
+            'Guarda il passaggio: '+escape(video["label"])+' ↗</a></p>')
+
+
 def source_key(url):
     parts = urlsplit(url)
     return (parts.hostname.removeprefix("www."), parts.path.rstrip("/"))
@@ -159,6 +175,12 @@ def review(row, today):
         for step in guide["steps"]:
             field(step["action"], 10, 180)
             field(step["check"], 12, 220)
+            step_video(step)
+        from step_guide_maps_v1 import registry as map_registry
+        mapped = map_registry()[0].get(path_for(row), {})
+        for n, point in mapped.items():
+            if n > len(guide["steps"]) or point["match"].casefold() not in guide["steps"][n-1]["action"].casefold():
+                raise ValueError("Reviewed map must match the candidate step")
     for section in row["sections"]:
         field(section["title"], 8, 100)
         field(section["text"], 55, 900)
@@ -182,15 +204,15 @@ def review(row, today):
     evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
     for source in row["sources"]:
         host = web_url(source["url"], OFFICIAL | INDEPENDENT | evidence_hosts)
-        if host in evidence_hosts:
-            reliability.social_url(source["url"])
+        key = (reliability.social_url(source["url"]) if host in evidence_hosts
+               else source_key(source["url"]))
         field(source["name"], 3, 90)
         field(source["evidence"], 20, 165)
         published = date.fromisoformat(source["date"]) if source["date"] else None
         if published and published > date.fromisoformat(row["verified"]):
             raise ValueError("source date follows verification")
         hosts.add(host)
-        urls.add(source_key(source["url"]))
+        urls.add(key)
     if len(urls) != len(row["sources"]):
         raise ValueError("duplicate source")
     if row["status"] == "Ufficiale" and not hosts & OFFICIAL:
@@ -416,7 +438,7 @@ def build(write, layout, url, crumbs):
                 + (stock_305_style_link(url()) if path == STOCK_305_PATH and i == 3 else "")
                 + ('<p>Se cerchi i vestiti, <a href="' + escape(url(STOCK_305_PATH)+"#stock-305-orientation-title")
                    + '">apri la mappa di Stock 305</a>.</p>' if path == STYLE_PLACES_PATH and i == 3 else "")
-                + render_step_reference(step) + photo_link(visuals.get(i), url) + "</li>"
+                + step_video(step) + render_step_reference(step) + photo_link(visuals.get(i), url) + "</li>"
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         body += "".join(render_section(section) for section in sections)
         body += navigation(row["id"], url)
