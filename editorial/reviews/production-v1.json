@@ -146,6 +146,15 @@
       "platform": "PlayStation 5; video PS5 Pro per la Senator.",
       "game_version": "Non indicata nei video: Community, non Working.",
       "verification_method": "Confrontati due gameplay originali e indipendenti della Senator. Per Capri controllo dei riferimenti DPJ; per i negozi indicazioni dai menu mostrati. Nessun test attribuito alla redazione."
+    },
+    "gta-vi-xbox-cloud-remote-play": {
+      "fingerprint": "78e9b30bf531c71a28aecaca4698b616d8ed22a35ccd02d063c1fca154bd2424",
+      "reviewer": "GTA VI Italia · revisione fonti Xbox",
+      "independent_structure": "Scelta fra le due modalità, verifica iniziale e diagnosi distinte per ciascuna.",
+      "value_added": "Distingue Xbox One in cloud dalla console Series X|S che ospita la sessione remota; verifica dell’account prima di acquisti.",
+      "platform": "Xbox One via cloud; Xbox Series X|S e dispositivi compatibili.",
+      "game_version": "Funzionalità di servizio documentata da Xbox; nessuna build testata direttamente.",
+      "verification_method": "Lettura e riscontro diretto di due pagine Xbox Wire; istruzioni ufficiali, non un test di rete o hardware."
     }
   }
 }
