@@ -69,10 +69,32 @@ def card(slug, category, name, spots, body, links):
             '</strong></p><p>'+body+'</p><p>'+' · '.join(links)+'</p></div>')
 
 
+def _map_links(base, route, pin, available):
+    """Reuse the reviewed garage objective, never a precursor point."""
+    original = external(MAP + pin, "Apri il pin nella mappa originale")
+    if route not in available:
+        return [original]
+
+    from open_gta_guide_map import DEL_RIO_ID
+    from southside_step_maps_v1 import SOUTH_POINTS
+    from step_guide_maps_v1 import registry
+
+    reviewed, _ = registry()
+    point_id = "garage-" + pin
+    anchor = next((point["anchor"] for point in reviewed.get(route, {}).values()
+                   if point["id"] == point_id), None)
+    if route == "veicoli/pfister-vanessas-growler/" and point_id == DEL_RIO_ID:
+        anchor = "mappa-garage-del-rio"
+    elif route == "garage-gratuiti/southside-storage/":
+        anchor = next(("mappa-southside-" + str(step) for step, point in SOUTH_POINTS.items()
+                       if point[0] == point_id), None)
+    return [a(base + route + "#" + anchor, "Mappa nel passaggio"), original] if anchor else [original]
+
+
 def _rows(base, group, category, available):
     result=[]
     for slug,pin,name,slots,hint,route,source in group:
-        refs=[external(MAP+pin,"Apri il pin")]
+        refs=_map_links(base,route,pin,available)
         refs.append(a(base+route,"Guida passo per passo") if route in available else external(source,"Riferimento in gioco"))
         result.append(card(slug,category,name,slots,e(hint),refs))
     return ''.join(result)
@@ -91,14 +113,16 @@ def render(base, available):
 def _render(base, available, trophy, free, register, store):
     rows=[]
     for slug,pin,name,regular,gold,hint,second in BUY:
-        refs=[external(MAP+pin,"Apri il pin"),external(VIDEO+"&t="+str(second)+"s","Scheda di CROWNED")]
+        refs=_map_links(base,store if slug=="store-n-bolt" else None,pin,available)
+        refs.append(external(VIDEO+"&t="+str(second)+"s","Scheda di CROWNED"))
         if slug=="store-n-bolt":
             refs.append(a(base+store,"Guida allo sblocco tardivo"))
         rows.append(card(slug,"acquisto",name,1,e(hint)+' <strong>'+money(regular)+
                          ' GTA$</strong> a listino · <strong>'+money(gold)+' GTA$</strong> con BuckMe Gold.',refs))
     bonuses=[]
     for slug,pin,name,slots,hint,route,source,second in BONUS:
-        refs=[external(MAP+pin,"Apri il pin"),external(VIDEO+"&t="+str(second)+"s","Guarda la scheda"),external(source,"Dettagli Rockstar")]
+        refs=_map_links(base,route,pin,available)
+        refs.extend([external(VIDEO+"&t="+str(second)+"s","Guarda la scheda"),external(source,"Dettagli Rockstar")])
         if route in available:
             refs.append(a(base+route,"Guida al bonus"))
         bonuses.append(card(slug,"bonus",name,slots,e(hint),refs))
@@ -110,6 +134,12 @@ def _render(base, available, trophy, free, register, store):
         '<nav class="vc-related" aria-label="Tipi di garage"><a href="#acquistabili">8 Acquistabili</a>'
         '<a href="#missioni">4 Missioni principali</a><a href="#nascosti">5 Nascosti o opzionali</a>'
         '<a href="#bonus">3 Bonus</a><a href="#da-verificare">Da verificare</a></nav>'
+        '<aside class="vc-facts" id="garage-pin-mancante" aria-labelledby="garage-pin-mancante-title">'
+        '<h2 id="garage-pin-mancante-title">Il garage è tuo ma non vedi l’icona?</h2>'
+        '<p>Cerca qui sotto il garage per nome. Apri <strong>Mappa nel passaggio</strong>, se presente, '
+        'oppure il pin nella mappa originale. Confronta le strade e metti un segnalino a mano nel gioco.</p>'
+        '<p>La mappa ti aiuta ad arrivare al posto: non fa ricomparire l’icona, non sblocca il garage '
+        'e non recupera i veicoli.</p></aside>'
         '<section id="acquistabili"><h2>Acquistabili: dove spendere meno</h2>'
         '<ol><li><div><h3>Sblocca l’app</h3><p>Completa Daily Driver per Moses nel Capitolo 2. '
         'Apri Vice City Real Estate sul telefono di gioco. Il garage regalato da Moses è separato dagli acquisti.</p></div></li>'
