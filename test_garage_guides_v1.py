@@ -280,7 +280,11 @@ class GarageGuidesTests(unittest.TestCase):
         result={path:body for path,_,_,body,_ in pages(BASE)}
         page=result[SCUTTLE]
         first=page.split('<li data-garage-step="1">',1)[1].split('<li data-garage-step="2">',1)[0]
-        self.assertIn('id="record-pesca-cal"',first)
+        self.assertIn('id="record-pesca-cal" class="cal-records"',first)
+        self.assertIn('href="#record-pesca-cal"',page)
+        self.assertIn('Batti tutti e 5 i record di Cal',first)
+        self.assertEqual(first.count('<li class="cal-record">'),5)
+        self.assertIn('<summary>Bloccato sull’esca della prova 2?</summary>',first)
         self.assertNotIn('id="record-pesca-cal"',result[MCCLANE])
         self.assertNotIn("<iframe",first)
         self.assertNotIn("<img",first)
@@ -295,7 +299,7 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertEqual(first.count("youtube.com/watch?v=uVTDfFXzUoI&amp;t="),len(rows))
         for number,(fish,weight,lure,seconds,stamp) in enumerate(rows,1):
             with self.subTest(fish=fish):
-                row=first.split(f'<strong>{number}. {fish}</strong>',1)[1].split('</p>',1)[0]
+                row=first.split(f'<h5>{number}. {fish}</h5>',1)[1].split('</li>',1)[0]
                 self.assertIn(f'oltre <strong>{weight}</strong>',row)
                 self.assertIn(f'<strong>Esca:</strong> {lure}',row)
                 self.assertIn(f'https://www.youtube.com/watch?v=uVTDfFXzUoI&amp;t={seconds}s',row)
