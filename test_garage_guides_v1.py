@@ -275,6 +275,41 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertIn('<details class="vc-source" id="scelta-finale">',result[MCCLANE])
         self.assertIn("Non è chiaro se l’altra scelta",result[MCCLANE])
 
+    def test_scuttlebutt_fishing_records_are_strict_and_source_linked(self):
+        from garage_extra_routes_v1 import SCUTTLE, MCCLANE
+        result={path:body for path,_,_,body,_ in pages(BASE)}
+        page=result[SCUTTLE]
+        first=page.split('<li data-garage-step="1">',1)[1].split('<li data-garage-step="2">',1)[0]
+        self.assertIn('id="record-pesca-cal"',first)
+        self.assertNotIn('id="record-pesca-cal"',result[MCCLANE])
+        self.assertNotIn("<iframe",first)
+        self.assertNotIn("<img",first)
+        self.assertNotIn("data-open-gta-guide-map=",first)
+        rows=(
+            ("Stoplight Parrotfish","2 lb","piccola da mare",10,"0:10"),
+            ("Atlantic Spadefish","6 lb","media da mare",150,"2:30"),
+            ("Channel Catfish","6 lb 2 oz","media da acqua dolce",218,"3:38"),
+            ("Permit","20 lb 2 oz","grande da mare",282,"4:42"),
+            ("Cobia","21 lb 1 oz","grande da mare",325,"5:25"),
+        )
+        self.assertEqual(first.count("youtube.com/watch?v=uVTDfFXzUoI&amp;t="),len(rows))
+        for number,(fish,weight,lure,seconds,stamp) in enumerate(rows,1):
+            with self.subTest(fish=fish):
+                row=first.split(f'<strong>{number}. {fish}</strong>',1)[1].split('</p>',1)[0]
+                self.assertIn(f'oltre <strong>{weight}</strong>',row)
+                self.assertIn(f'<strong>Esca:</strong> {lure}',row)
+                self.assertIn(f'https://www.youtube.com/watch?v=uVTDfFXzUoI&amp;t={seconds}s',row)
+                self.assertIn(f'Video {fish} ({stamp})',row)
+        self.assertIn("superiore</strong> al record, non uguale",first)
+        self.assertIn("segnalino viola della prova attiva",first)
+        self.assertIn("Take Photo for Cal",first)
+        self.assertIn("Non è confermato un rimedio.",first)
+        self.assertIn("TroubleChute Basics · capitoli",page.split('id="fonti"',1)[1])
+        for citation in re.findall(r'href="#(garage-source-\d+)"',first):
+            self.assertEqual(page.count(f'id="{citation}"'),1)
+        self.assertIn("19sxlnuc1u3wj",page)
+        self.assertIn("1y75112",page)
+
     def test_thompson_map_stays_inside_the_destination_step(self):
         path=STORY+"thompson-court/"
         rendered=next(body for page,_,_,body,_ in pages(BASE) if page==path)

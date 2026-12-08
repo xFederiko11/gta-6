@@ -13,6 +13,19 @@ ARCHIVE = ((SCUTTLE, SCUTTLE_TITLE), (MCCLANE, MCCLANE_TITLE))
 OPEN_MAP = "https://fbritoferreira.github.io/gta6/?id="
 DATA = "https://github.com/fbritoferreira/gta6/blob/b57d65c20db2596eb33043724b7246745adc1aa3/public/data/locations.json"
 FISH = "https://etalongame.com/en/gta-6-cal-fishing-challenges/"
+FISH_FIRST = "https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/"
+FISH_ALL = "https://gtavillage.com/gta-6/guides/9786-cals-five-fishing-challenges-blazin-phoenix"
+FISH_VIDEO = "https://www.youtube.com/watch?v=uVTDfFXzUoI"
+FISH_EARLY = "https://www.reddit.com/r/GTA6/comments/1y169al/comment/19sxlnuc1u3wj/"
+FISH_ELSEWHERE = "https://www.reddit.com/r/GTA6unmoderated/comments/1y75112/stuck_on_cals_fishing_challenge/"
+# Original chapter positions published by TroubleChute Basics. In-game weights below are not rounded kg.
+FISH_RECORDS = (
+    ("Stoplight Parrotfish", "Gambit Bay, a ovest di Key Lento", "2 lb", "piccola da mare", 10),
+    ("Atlantic Spadefish", "Leonida Straits, vicino alla piattaforma al largo", "6 lb", "media da mare", 150),
+    ("Channel Catfish", "Buckskin Swamp, dalla riva fangosa accanto al guado", "6 lb 2 oz", "media da acqua dolce", 218),
+    ("Permit", "A est della punta sud di Catalan Key", "20 lb 2 oz", "grande da mare", 282),
+    ("Cobia", "Al largo di Ocean Beach", "21 lb 1 oz", "grande da mare", 325),
+)
 PHOENIX = "https://leonidamotorclub.com/gta-6/cars/blazin-phoenix/"
 KEEN = "https://www.keengamer.com/articles/guides/gta-6-all-garage-locations-and-prices/"
 VICE = "https://www.vice.com/en/article/gta-6-jasons-vapid-ganado-after-chapter-1/"
@@ -31,7 +44,7 @@ def link(url, label):
     return '<a href="'+e(url)+'" target="_blank" rel="noopener noreferrer">'+e(label)+'</a>'
 
 
-def _article(base, route, title, lead, facts_data, steps_data, sources, more, spoiler=""):
+def _article(base, route, title, lead, facts_data, steps_data, sources, more, spoiler="", *, step_links=None):
     from garage_guides_v1 import PATH, REGISTER, facts, internal, steps_with_sources, source_index
     credits=''.join('<li id="garage-source-'+str(n)+'">'+link(target,label)+'</li>'
                     for target,(n,label) in source_index(sources).items())
@@ -42,12 +55,39 @@ def _article(base, route, title, lead, facts_data, steps_data, sources, more, sp
         +internal(base,PATH+"#garage-extra","Garage EXTRA")+'</nav>'
         '<header class="vc-article-hero"><span class="vc-eyebrow">GTA VI · GARAGE EXTRA</span><h1>'+e(title)+'</h1>'
         '<p>'+e(lead)+'</p></header>'+facts(facts_data)+map_jump+spoiler+
-        steps_with_sources(steps_data,sources,route=route,map_aliases={map_step:'extra-map-title'})+more+
+        steps_with_sources(steps_data,sources,route=route,map_aliases={map_step:'extra-map-title'},step_links=step_links)+more+
         '<section class="vc-source" id="fonti"><h2>Fonti e verifica</h2><ol class="vc-source-list">'+credits+'</ol>'
         '<p>Gameplay originale presso gli autori, aperto solo su clic. Le illustrazioni e le mappe non provano lo sblocco.</p></section>'
         '<nav class="vc-related" aria-label="Guide correlate"><h2>Continua con</h2>'+
         internal(base,PATH+"#garage-extra","Tutti i Garage EXTRA")+
         internal(base,REGISTER,"Come conservare e registrare un’auto")+'</nav></article>')
+
+
+def _fishing_records(sources):
+    from garage_guides_v1 import citation, source_index
+
+    index = source_index(sources)
+    parts = ['<section id="record-pesca-cal" aria-labelledby="titolo-record-pesca-cal">'
+             '<h4 id="titolo-record-pesca-cal">I cinque pesci: dove, peso ed esca</h4>'
+             '<p>Il peso deve essere <strong>superiore</strong> al record, non uguale. '
+             'Se giochi in kg, usa il valore dell’obiettivo sullo schermo: i kg nel video sono arrotondati. '
+             'Segui il segnalino viola della prova attiva sulla mappa di gioco.</p>']
+    for number, (fish, area, weight, lure, seconds) in enumerate(FISH_RECORDS, 1):
+        stamp = f"{seconds // 60}:{seconds % 60:02d}"
+        parts.append(f'<p class="vc-check"><strong>{number}. {e(fish)}</strong><br>'
+                     f'{e(area)} · oltre <strong>{e(weight)}</strong><br>'
+                     f'<strong>Esca:</strong> {e(lure)} · ' +
+                     link(FISH_VIDEO + f"&t={seconds}s", f"Video {fish} ({stamp})") + '</p>')
+        if number == 2:
+            parts.append('<p><strong>Prima di partire:</strong> compra l’esca media da mare da Chuck’s Tackle &amp; Shot '
+                         'a Key Lento quando te la chiede Cal, poi avvisalo per ricevere il segnalino. '
+                         'Due giocatori riferiscono che «Buy a Fishing Lure» è rimasto attivo dopo un acquisto '
+                         'anticipato o fatto in un altro negozio. Non è confermato un rimedio. ' +
+                         citation(index, FISH_EARLY) + ' ' + citation(index, FISH_ELSEWHERE) + '</p>')
+    parts.append('<p><strong>Prima di rilasciare il pesce:</strong> controlla specie e peso e scegli '
+                 '«Take Photo for Cal» nella schermata della cattura. Se vedi solo l’opzione per rilasciarlo, '
+                 'verifica specie, peso e prova attiva. ' + citation(index, FISH_ALL) + '</p></section>')
+    return ''.join(parts)
 
 
 def scuttle(base):
@@ -57,9 +97,14 @@ def scuttle(base):
              ("KeenGamer · sblocco e posizione",KEEN),("Open GTA 6 Map · posizioni, CC BY 4.0",DATA),
              ("MonkeyKingHero · ingresso da Joey (0:29)",MONKEY+"29s"),
              ("MonkeyKingHero · messaggio di Cal (2:28)",MONKEY+"148s"),
-             ("CROWNED · scheda del posto auto (0:13)",CROWNED+"13s")]
+             ("CROWNED · scheda del posto auto (0:13)",CROWNED+"13s"),
+             ("PowerPyx · prima cattura dopo Feng Shui",FISH_FIRST),
+             ("GTAVillage · confronto dei cinque record e delle esche",FISH_ALL),
+             ("TroubleChute Basics · capitoli delle cinque catture",FISH_VIDEO),
+             ("Reddit · acquisto anticipato, segnalazione originale",FISH_EARLY),
+             ("Reddit · acquisto in un altro negozio, segnalazione originale",FISH_ELSEWHERE)]
     steps=(
-        ("Batti i record di Cal con Jason","Dopo Feng Shui apri i messaggi di Cal. Nelle cinque prove cerca pesce pappagallo, spadefish, pesce gatto, permit e cobia. Per ciascuno, usa la zona e l’esca indicate nel messaggio e invia la foto solo dopo aver battuto il peso. La cobia finale è al largo di Ocean Beach: porta l’esca grande da acqua salata.","Cal accetta la cobia e compare l’obiettivo per parlare con Joey. La prima vittoria di pesca da sola non basta.",FISH),
+        ("Batti i record di Cal con Jason","Nel Capitolo 1, dopo Feng Shui, apri il messaggio di Cal con Jason. Quando la prova è al largo, entra nella zona con la barca e cala l’ancora prima di lanciare.","Dopo aver mandato a Cal la foto della cobia, compare l’obiettivo per parlare con Joey. La prima vittoria di pesca da sola non basta.",FISH_FIRST),
         ("Ritira l’auto da Joey, non al garage","Segui «Talk to Joey» fino a Coastal Auto Care, nel sud-ovest di Key Lento. Entra a piedi dalla porta piccola a destra della serranda verde. Parla con Joey, esci nel cortile e sali sulla Phoenix rossa con l’uccello dorato sul cofano.","Hai la Blazin’ Phoenix e puoi partire dal cortile.",PHOENIX),
         ("Apri il messaggio e raggiungi Scuttlebutt Drive","Dopo essere ripartito, apri la scheda che Cal ti manda e imposta il percorso. Ti porta al deposito dietro il noleggio di kayak su Sunbelt, non all’officina di Joey.","La scheda di Scuttlebutt mostra il posto auto e, se ci lasci la Phoenix, risulta occupato.",CROWNED+"13s"),
     )
@@ -71,7 +116,8 @@ def scuttle(base):
           internal(base,"trofei/trofeo-20-esca-preparata/","La prima vittoria vale il trofeo Esca preparata")+
           ', non il garage. Scuttlebutt è un premio: non conta tra gli otto acquisti di Posto riservato.</p></section>')
     return _article(base,SCUTTLE,SCUTTLE_TITLE,"Il garage è gratuito, ma l’auto si ritira altrove. Vinci le sfide di Cal con Jason, passa da Joey e segui il messaggio che arriva dopo il ritiro.",
-        (("Personaggio","Jason"),("Sblocco","Sfide di Cal, a partire dal Capitolo 1"),("Capienza","1 posto auto"),("Ricompensa","’77 Imponte Blazin’ Phoenix"),("Acquisto","Nessuno")),steps,sources,more)
+        (("Personaggio","Jason"),("Sblocco","Sfide di Cal, a partire dal Capitolo 1"),("Capienza","1 posto auto"),("Ricompensa","’77 Imponte Blazin’ Phoenix"),("Acquisto","Nessuno")),steps,sources,more,
+        step_links={1: _fishing_records(sources)})
 
 
 def mcclane(base):
