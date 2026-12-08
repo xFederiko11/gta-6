@@ -71,6 +71,23 @@ class PatchObservationTests(unittest.TestCase):
         html = render_observations(result, [], lambda path: path)
         self.assertIn(release["source_url"], html)
 
+    def test_same_version_two_dates_link_to_one_reviewed_article(self):
+        from patch_archive_v1 import load as load_archive
+
+        first = self.standalone()
+        first.update(occurred_at="2026-11-30", first_observed_at="2026-11-30T12:00:00Z",
+                     last_observed_at="2026-12-08T11:00:00Z")
+        update = copy.deepcopy(first)
+        update.update(occurred_at="2026-12-08", first_observed_at="2026-12-08T11:00:00Z")
+        update["metadata"].update(entry_count=11, detail_count=3, content_sha256="b"*64)
+        raw = {**payload([first, update]), "generated_at": "2026-12-08T11:05:00Z"}
+        result = extract(raw, now=datetime(2026, 12, 8, 12, tzinfo=timezone.utc))
+        self.assertEqual([row["date"] for row in result["observations"]], ["2026-12-08", "2026-11-30"])
+        self.assertEqual([row["content_sha256"] for row in result["observations"]], ["b"*64, "a"*64])
+        html = render_observations(result, load_archive(), lambda path: path)
+        self.assertIn('href="patch/2026-11-30/#note-2026-12-08"', html)
+        self.assertNotIn('href="patch/2026-12-08/"', html)
+
     def test_standalone_cannot_broaden_sources_or_smuggle_version(self):
         good = self.standalone()
         url = good["source_url"]
