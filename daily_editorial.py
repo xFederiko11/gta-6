@@ -13,6 +13,7 @@ from time import sleep
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xml.etree.ElementTree as ET
+import article_reliability_v1 as reliability
 from zoneinfo import ZoneInfo
 
 BASE = "https://xfederiko11.github.io/gta-6/"
@@ -28,7 +29,7 @@ INDEPENDENT = {"www.powerpyx.com", "www.gtabase.com", "www.pcgamer.com", "gtaser
 COMMUNITY = {"www.reddit.com", "x.com", "gtaforums.com", "gta.fandom.com"}
 CATEGORIES = {"News e patch", "Approfondimenti", "Guide legittime", "Missioni", "Veicoli",
               "Garage", "Trofei", "Collezionabili", "Trucchi", "Glitch"}
-PUBLISHABLE = {"Ufficiale", "Verificata"}
+PUBLISHABLE = {"Ufficiale", "Verificata", "Community", "Working"}
 
 
 class FixedHost(HTTPRedirectHandler):
@@ -127,6 +128,14 @@ def review(row, today):
         raise ValueError("invalid article or topic slug")
     if row["status"] not in PUBLISHABLE or row["category"] not in CATEGORIES:
         raise ValueError("source classification is not publishable")
+    if row["status"] in {"Community", "Working"}:
+        state = reliability.validate(row.get("reliability"),
+                                     citations={source["url"] for source in row["sources"]},
+                                     published=None, today=today, path=path_for(row))
+        if state["state"] != row["status"].lower() or state["date"] != row["verified"]:
+            raise ValueError("Editorial badge must match the current reviewed evidence")
+    elif row.get("reliability"):
+        raise ValueError("New reliability history requires a Community or Working candidate")
     if row["kind"] not in {"news", "evergreen"}:
         raise ValueError("invalid editorial format")
     if (row["kind"] == "news") != (row["category"] == "News e patch"):
@@ -170,8 +179,11 @@ def review(row, today):
     urls = set()
     if not 1 <= len(row["sources"]) <= 4:
         raise ValueError("missing or too many sources")
+    evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
     for source in row["sources"]:
-        host = web_url(source["url"], OFFICIAL | INDEPENDENT)
+        host = web_url(source["url"], OFFICIAL | INDEPENDENT | evidence_hosts)
+        if host in evidence_hosts:
+            reliability.social_url(source["url"])
         field(source["name"], 3, 90)
         field(source["evidence"], 20, 165)
         published = date.fromisoformat(source["date"]) if source["date"] else None
@@ -211,6 +223,13 @@ def review(row, today):
 def corroborate(row):
     source_texts = []
     for source in row["sources"]:
+        # Social platforms may hide content and counters from anonymous requests.
+        # The original permalink, firsthand status and metric/test were checked in
+        # the evidence review; require reviewed excerpts and the exact signed row.
+        if (row["status"] in {"Community", "Working"}
+                and urlsplit(source["url"]).hostname in reliability.SOCIAL_ROUTES):
+            source_texts.append(source["evidence"])
+            continue
         page = VisibleText()
         page.feed(get(source["url"], 3_000_000).decode("utf-8", errors="replace"))
         source_texts.append(" ".join(page.chunks))
@@ -348,6 +367,9 @@ def build(write, layout, url, crumbs):
     from wyman_reader_v1 import START, enrich, navigation, render_step_reference
     paths = []
     history = releases()
+    unknown = set(reliability.registered()) - {path_for(row) for row in history}
+    if unknown:
+        raise ValueError("Unknown reviewed daily article path: " + ", ".join(sorted(unknown)))
     presented = [enrich(row) for row in history]
     references = photo_links(presented)
     for released, row in zip(history, presented, strict=True):
@@ -355,12 +377,22 @@ def build(write, layout, url, crumbs):
         published = escape(row["published"])
         title = escape(row["title"])
         visuals = references.get(row["id"], {})
+        checks = reliability.history_for(path, row.get("reliability"))
+        cited = reliability.add_review_sources(checks, row["sources"])
+        if checks is not None:
+            reliability.validate(checks, citations={source["url"] for source in cited},
+                                 published=None, today=datetime.now(ROME).date(), path=path)
+            if any(reliability.day(item["date"]) < reliability.day(row["published"])
+                   for item in reliability.registered().get(path, [])):
+                raise ValueError(f"{path}: an update predates publication")
+            checks = reliability.presented(checks)
+            cited = reliability.add_review_sources(checks, row["sources"])
         body = (crumbs([("Articoli", "articoli/"), (row["title"], path)])
                 + '<article class="ed-article" data-daily-editorial="' + fingerprint(released) + '">'
                 + '<header class="ed-intro"><h1>' + title + '</h1>'
                 + '<p class="ed-byline"><time datetime="' + published + '">' + published
-                + '</time> · ' + escape(status_label(row)) + ' · ' + escape(row["category"]) + '</p>'
-                + '<p>' + escape(row["answer"]) + '</p></header>')
+                + '</time> · ' + ('' if checks else escape(status_label(row)) + ' · ') + escape(row["category"]) + '</p>'
+                + reliability.render(checks) + '<p>' + escape(row["answer"]) + '</p></header>')
         def render_section(section):
             return ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
                     + escape(section["text"]) + '</p>'
@@ -388,11 +420,11 @@ def build(write, layout, url, crumbs):
                 for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
         body += "".join(render_section(section) for section in sections)
         body += navigation(row["id"], url)
-        body += ('<section class="ed-sources"><h2>Fonti e approfondimenti</h2><ul>'
+        body += ('<section class="ed-sources" id="fonti-articolo"><h2>Fonti e approfondimenti</h2><ul>'
                  + "".join('<li><a href="' + escape(source["url"], quote=True) + '">'
                            + escape(source["name"]) + '</a> · ' + (escape(source["date"]) if source["date"] else
-                             'consultata il ' + escape(row["verified"])) + '</li>'
-                           for source in row["sources"]) + (photo_source(url) if visuals else "")
+                             ('fonte di verifica' if source not in row["sources"] else 'consultata il ' + escape(row["verified"]))) + '</li>'
+                           for source in cited) + (photo_source(url) if visuals else "")
                  + (style_map_source(original_tiles=True) if path == STYLE_PLACES_PATH else "") + '</ul></section>'
                  + '<nav class="ed-related" aria-label="Articoli correlati">'
                  + "".join('<a href="' + url(target) + '">' + escape(target.rstrip("/").split("/")[-1].replace("-", " ").capitalize())
@@ -404,7 +436,7 @@ def build(write, layout, url, crumbs):
                       "title": row["title"], "summary": row["description"], "path": path
                   }, row["tags"]),
                   "author": {"@type": "Organization", "name": "GTA VI Italia", "url": url()},
-                  "citation": [source["url"] for source in row["sources"]]}
+                  "citation": [source["url"] for source in cited]}
         page = layout(row["title"], row["description"], path, body, "articles", card, structured=schema)
         write(path + "index.html", page)
         paths.append(path)

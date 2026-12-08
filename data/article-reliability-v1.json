@@ -1,0 +1,23 @@
+{
+  "schema": "gta6-article-reliability-v1",
+  "articles": {
+    "articoli/ps5-aggiornamento-26-08-14-40-00/": [
+      {
+        "state": "official",
+        "date": "2026-12-06",
+        "note": "La versione 26.08-14.40.00 è indicata nelle note Sony per il software di sistema di PS5.",
+        "sources": [
+          "https://www.playstation.com/it-it/support/hardware/ps5/system-software-info/"
+        ]
+      },
+      {
+        "state": "official",
+        "date": "2026-12-08",
+        "note": "Chiarimento: questo numero riguarda l’aggiornamento della console, non la versione di GTA VI.",
+        "sources": [
+          "https://www.playstation.com/it-it/support/hardware/ps5/system-software-info/"
+        ]
+      }
+    ]
+  }
+}

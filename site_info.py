@@ -75,7 +75,10 @@ def last_modified_at(path: str) -> datetime:
     if path.startswith("articoli/"):
         from daily_editorial import release_at, publication_time
         if row := release_at(path):
-            return publication_time(row).astimezone(timezone.utc)
+            from article_reliability_v1 import history_for, presented, when
+            original = publication_time(row).astimezone(timezone.utc)
+            history = presented(history_for(path, row.get("reliability")))
+            return max(original, when(history)) if history else original
     if path.startswith("scoperte/"):
         try:
             report=json.loads(Path("data/community_feed.json").read_text(encoding="utf-8"))

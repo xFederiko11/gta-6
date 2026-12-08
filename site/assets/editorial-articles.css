@@ -101,3 +101,35 @@
 [data-magazine-photo-nav]{margin-bottom:18px}
 .sunset-home [data-magazine-photo-nav] .ci-choice-image{height:190px}
 @media(max-width:760px){.sunset-home [data-magazine-photo-nav] .ci-choice-image{height:auto}}
+
+/* Dated editorial evidence. Text, not color, conveys the level of verification. */
+.article-reliability {
+  --verification-ink: #723069;
+  margin: 1.15rem 0;
+  padding: clamp(.85rem, 3vw, 1.2rem);
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 23%, transparent);
+  border-inline-start: .2rem solid var(--verification-ink);
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--verification-ink) 7%, transparent);
+  overflow-wrap: anywhere;
+}
+.article-reliability[data-article-reliability="working"] { --verification-ink: #125d57; }
+.article-reliability[data-article-reliability="official"] { --verification-ink: #254c9c; }
+.article-reliability[data-article-reliability="recheck"] { --verification-ink: #8a431d; }
+:root[data-theme="dark"] .article-reliability { --verification-ink: #ff9bca; }
+:root[data-theme="dark"] .article-reliability[data-article-reliability="working"] { --verification-ink: #4deeea; }
+:root[data-theme="dark"] .article-reliability[data-article-reliability="official"] { --verification-ink: #a9c5ff; }
+:root[data-theme="dark"] .article-reliability[data-article-reliability="recheck"] { --verification-ink: #ffc499; }
+.ed-intro .article-reliability p { margin: .25rem 0; font-size: .97rem; }
+.article-reliability .reliability-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; }
+.article-reliability .reliability-label { color: var(--verification-ink); }
+.article-reliability a, .article-reliability summary, .reliability-legend summary {
+  display: inline-flex; align-items: center; min-height: 44px; cursor: pointer;
+}
+.article-reliability a { text-decoration: underline; text-underline-offset: .2em; }
+.article-reliability summary::before, .reliability-legend summary::before { content: "＋"; margin-inline-end: .4rem; }
+.article-reliability details[open] summary::before, .reliability-legend[open] summary::before { content: "−"; }
+.reliability-legend { margin-block-start: .5rem; }
+.reliability-legend dt { font-weight: 700; }
+.reliability-legend dd { margin: 0 0 .45rem; }

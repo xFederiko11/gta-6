@@ -3,6 +3,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 import json,re
+import article_reliability_v1 as reliability
 import garage_extra_routes_v1 as garage_extra
 from permanent_boosts_v1 import archive_rows as boost_rows
 from daily_editorial import releases, path_for, release_at, status_label
@@ -173,7 +174,9 @@ def record(row):
             "summary":"Dettagli e requisiti nella guida. Possibili spoiler." if secret else "",
             "secret":secret,"image":"","credit":""}
     if article := release_at(p):
-        item.update(badge=status_label(article), summary=article["description"])
+        decision = reliability.latest(p, article.get("reliability"))
+        item.update(badge=reliability.LABELS[decision["state"]][0] if decision else status_label(article),
+                    summary=article["description"])
         return enrich_item(item, tag_ids=article["tags"])
     return enrich_item(item)
 
@@ -312,7 +315,7 @@ def archive_pages(write,layout,url,crumbs):
         if g:crumbs_parts.append((GROUPS[g][0],category_path(g)))
         if s:crumbs_parts.append((label,category_path(g,s)))
         if n>1:crumbs_parts.append(("Pagina "+str(n),p))
-        body=crumbs(crumbs_parts)+'<section class="ed-intro archive-intro"><h1>'+esc(heading)+'</h1><p>'+esc(desc)+'</p></section>'+archive_routes(url,g,s,n)+render(url,True,g,s,n)
+        body=crumbs(crumbs_parts)+'<section class="ed-intro archive-intro"><h1>'+esc(heading)+'</h1><p>'+esc(desc)+'</p>'+(reliability.legend() if p==INDEX else '')+'</section>'+archive_routes(url,g,s,n)+render(url,True,g,s,n)
         schema={"@context":"https://schema.org","@type":"CollectionPage","name":heading,"url":url(p),"inLanguage":"it-IT",
                 "mainEntity":{"@type":"ItemList","numberOfItems":len(rows[(n-1)*PAGE_SIZE:n*PAGE_SIZE]),"itemListElement":[{"@type":"ListItem","position":(n-1)*PAGE_SIZE+i,"url":url(row[0])} for i,row in enumerate(rows[(n-1)*PAGE_SIZE:n*PAGE_SIZE],1)]}}
         write(p+"index.html",layout(seo_title,desc,p,body,"articles",robots="index,follow" if indexable else "noindex,follow",structured=schema))
