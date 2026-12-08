@@ -25,6 +25,16 @@ MONTHS = (
 )
 
 
+
+# Route-specific public content updates, not build or theme changes. Add a
+# newer entry only when a substantive update to the guide itself is verified.
+VERIFIED_GUIDE_UPDATES = {
+    # Map for Watkins Auto Parts in step 1 (PR #267). First successful Pages
+    # deployment of that guide: actions/runs/47909919897, deploy ended 20:21:04Z.
+    "salvare-auto/": "2026-12-07T20:21:04+00:00",
+}
+
+
 def sources_for(path: str) -> tuple[str, ...]:
     """Identify source files that can change the rendered page."""
     shared = ("build_site.py", "site_info.py", "site/assets/style.css", "social_preview.py",
@@ -72,6 +82,8 @@ def sources_for(path: str) -> tuple[str, ...]:
 @lru_cache(maxsize=128)
 def last_modified_at(path: str) -> datetime:
     """Most recent source revision, including the bot scan for community pages."""
+    if verified := VERIFIED_GUIDE_UPDATES.get(path):
+        return datetime.fromisoformat(verified)
     if path.startswith("articoli/"):
         from daily_editorial import release_at, publication_time
         if row := release_at(path):

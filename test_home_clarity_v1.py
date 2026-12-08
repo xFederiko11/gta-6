@@ -232,6 +232,42 @@ class SimpleHomeTests(unittest.TestCase):
 
 
 
+
+class VerifiedGuideDateTests(unittest.TestCase):
+    def test_car_guide_keeps_page_specific_editorial_update_across_rebuilds(self):
+        import json
+        from unittest.mock import patch
+        from build_site import layout, schema_article, url
+        from site_info import last_modified_at
+
+        path = "salvare-auto/"
+        canonical = url(path)
+        stamp = "2026-12-07T20:21:04+00:00"
+        last_modified_at.cache_clear()
+        try:
+            # Even a new shared file commit must not replace the guide's date.
+            with patch("site_info.subprocess.run", side_effect=AssertionError("shared git date")):
+                schema = schema_article("Salvare un’auto", "Guida GTA VI", canonical)
+                markup = layout("Salvare un’auto", "Guida GTA VI", path, "<h1>Guida</h1>",
+                                structured=schema)
+        finally:
+            last_modified_at.cache_clear()
+        raw = re.search(r'<script type="application/ld\+json">(.*?)</script>', markup).group(1)
+        dates = json.loads(raw)
+        self.assertEqual(dates["datePublished"], "2026-11-20")
+        self.assertEqual(dates["dateModified"], stamp)
+        self.assertIn(f'<meta property="article:modified_time" content="{stamp}">', markup)
+        self.assertIn('Aggiornata il <time datetime="2026-12-07">7 dicembre 2026</time>', markup)
+        self.assertIn(f'<link rel="canonical" href="{canonical}">', markup)
+        self.assertIn('<meta name="robots" content="index,follow">', markup)
+
+    def test_production_guide_keeps_date_after_visual_transform(self):
+        markup = (SITE / "salvare-auto/index.html").read_text(encoding="utf-8")
+        self.assertIn('Aggiornata il <time datetime="2026-12-07">7 dicembre 2026</time>', markup)
+        self.assertIn('"datePublished":"2026-11-20"', markup)
+        self.assertIn('"dateModified":"2026-12-07T20:21:04+00:00"', markup)
+
+
 class EditorialSitemapDatesTests(unittest.TestCase):
     def test_only_reviewed_daily_paths_get_dates_without_changing_urls(self):
         from unittest.mock import patch
