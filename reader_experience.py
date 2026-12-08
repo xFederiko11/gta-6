@@ -258,7 +258,10 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
     from mask_step_media_v1 import PATH as MASKS, validate_page as validate_mask_players
     mask_canonical = BASE + MASKS
     is_masks = '<link rel="canonical" href="'+mask_canonical+'"' in page
-    if is_jack or is_masks or 'data-step-video-id="' in page:
+    from reviewed_gameplay_v1 import CLIPS as GAMEPLAY_CLIPS, validate_page as validate_gameplay
+    gameplay_canonical = next((BASE+path for path in GAMEPLAY_CLIPS
+                               if '<link rel="canonical" href="'+BASE+path+'"' in page), None)
+    if is_jack or is_masks or gameplay_canonical or 'data-step-video-id="' in page:
         # Only these explicitly reviewed articles can load a third-party
         # player inside numbered actions or their optional source references.
         reviewed_video_paths = ('salvare-auto/',
@@ -274,6 +277,8 @@ def transform(page, *, version, entry=None, discussion_path=None, gsc_token=None
             validate_jack_step_videos(page)
         elif is_masks:
             validate_mask_players(page, mask_canonical)
+        elif gameplay_canonical:
+            validate_gameplay(page, gameplay_canonical, BASE)
         elif not any('<link rel="canonical" href="'+BASE+path+'"' in page
                      for path in reviewed_video_paths):
             raise ValueError('Unexpected video player outside reviewed guides')

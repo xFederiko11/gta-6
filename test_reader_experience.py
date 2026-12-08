@@ -71,6 +71,25 @@ class ReaderTests(unittest.TestCase):
         for bad in ('x', 'token\" onload=\"danger', '<script>alert(1)</script>', 'ä'*30):
             with self.assertRaises(ValueError):gsc_verification_meta(bad)
 
+    def test_new_gameplay_players_require_exact_route_step_and_time(self):
+        from reviewed_gameplay_v1 import CLIPS, render
+        for path, steps in CLIPS.items():
+            n, (action, ident, secs, author) = next(iter(steps.items()))
+            clip = render(path, n, action)
+            self.assertEqual(render(path, n, "Passaggio diverso"), "")
+            self.assertIn(f"watch?v={ident}&amp;t={secs}s", clip)
+            self.assertIn(author, clip)
+            self.assertNotIn("<iframe", clip)
+            def page(body, route=path):
+                return '<html lang="it"><head><link rel="canonical" href="'+BASE+route+'"></head><body>'+body+'</body></html>'
+            good = transform(page(clip), version="unit")
+            self.assertEqual(good.count("assets/step-video-opt-in-v1.js"), 1)
+            for bad in (page(clip, "articoli/non-revisionato/"),
+                        page(clip.replace(f'data-step-video-seconds="{secs}"', 'data-step-video-seconds="999"')),
+                        page(clip+'<iframe></iframe>'), page(clip+clip), page('')):
+                with self.assertRaises(ValueError):
+                    transform(bad, version="unit")
+
     def test_jack_player_allowlist_rejects_unreviewed_markup_and_scope(self):
         from reader_experience import validate_jack_step_videos
         from jack_of_hearts_guide_v1 import GUIDE_PATH, VIDEO_ID, reviewed_video_pairs
