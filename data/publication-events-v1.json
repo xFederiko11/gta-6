@@ -193,6 +193,15 @@
       "first_verified_at": "2026-12-09T02:59:11.813762+01:00",
       "source_commit": "518f78416d3d3fbd4830af53578fa007156823e1",
       "state": "PUBLISHED_SITE"
+    },
+    "9072bf3f60824a698bf5686ebcf720cf9dc39f7ef29e2aefef9e3e41d7b120dd": {
+      "id": "gta-vi-thrax-andrew-node-no-flusher",
+      "revision": "9072bf3f60824a698bf5686ebcf720cf9dc39f7ef29e2aefef9e3e41d7b120dd",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-thrax-andrew-node-no-flusher/",
+      "cover_sha256": null,
+      "first_verified_at": "2026-12-09T09:00:04.969450+01:00",
+      "source_commit": "b122eca56fe57b20b92d806db000bfa9e56e6f10",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
