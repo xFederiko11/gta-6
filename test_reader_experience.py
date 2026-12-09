@@ -901,7 +901,11 @@ def browser_qa():
                         assert 'No Tracker' in tracker.inner_text() and 'Standard' in tracker.inner_text()
                         assert '16 consegne' in tracker.inner_text()
                         assert page.locator('[data-step-external-evidence="map"]').count()==1
-                        assert page.locator('[data-step-external-evidence="video"]').count()==2
+                        assert page.locator('[data-step-external-evidence="video"]').count()==3
+                        delivery=page.locator('#passaggio-7 [data-step-external-evidence="video"]')
+                        assert delivery.count()==1
+                        assert delivery.locator('a').get_attribute('href')=='https://www.youtube.com/watch?v=7N4DYyKM9vI&t=215s'
+                        assert delivery.locator('iframe,.v-step-video').count()==0
                         assert page.locator('[data-visual-proof-image="scooter-phone"]').count()==0
                         assert page.locator('.v-step').count()==7
                         refs=page.locator('.v-external-step-photo')

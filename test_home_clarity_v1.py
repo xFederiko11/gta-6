@@ -269,7 +269,7 @@ class VerifiedGuideDateTests(unittest.TestCase):
 
 
 class EditorialSitemapDatesTests(unittest.TestCase):
-    def test_only_reviewed_daily_paths_get_dates_without_changing_urls(self):
+    def test_only_reviewed_paths_get_dates_without_changing_urls(self):
         from unittest.mock import patch
         from xml.etree import ElementTree as ET
         from build_visual_site import add_editorial_sitemap_dates, url
@@ -279,15 +279,34 @@ class EditorialSitemapDatesTests(unittest.TestCase):
         for path in paths:
             row = ET.SubElement(root, NS + "url")
             ET.SubElement(row, NS + "loc").text = url(path)
-        # Replacing an explicit date on a registered article must not duplicate it.
-        ET.SubElement(root[-1], NS + "lastmod").text = "2026-12-01"
-        stamp = "2026-12-08T10:00:00+00:00"
-        with patch("build_visual_site.site_info.iso_modified", return_value=stamp) as date:
-            add_editorial_sitemap_dates(root, NS, ["articoli/reviewed/"])
-        date.assert_called_once_with("articoli/reviewed/")
+        # Replace documented dates in place; unknown routes must stay undated.
+        for i in (1, 3):
+            ET.SubElement(root[i], NS + "lastmod").text = "2026-12-01"
+        article_stamp = "2026-12-08T10:00:00+00:00"
+        guide_stamp = "2026-12-07T20:21:04+00:00"
+        from site_info import iso_modified
+        with patch("build_visual_site.site_info.iso_modified",
+                   side_effect=lambda path: article_stamp if path == paths[3] else iso_modified(path)) as date:
+            add_editorial_sitemap_dates(root, NS, [paths[3], "articoli/not-in-sitemap/"])
+        self.assertEqual([call.args[0] for call in date.call_args_list], [paths[1], paths[3]])
         self.assertEqual([row.findtext(NS + "loc") for row in root], [url(p) for p in paths])
-        self.assertEqual([row.findtext(NS + "lastmod") for row in root], [None, None, None, stamp])
-        self.assertEqual(len(root[-1].findall(NS + "lastmod")), 1)
+        self.assertEqual([row.findtext(NS + "lastmod") for row in root], [None, guide_stamp, None, article_stamp])
+        self.assertEqual([len(row.findall(NS + "lastmod")) for row in root], [0, 1, 0, 1])
+
+    def test_public_sitemap_dates_the_verified_car_guide_but_not_home(self):
+        from xml.etree import ElementTree as ET
+        from build_visual_site import url
+        from site_info import VERIFIED_GUIDE_UPDATES
+        sitemap=SITE/"sitemap.xml"
+        if not sitemap.exists():
+            self.skipTest("Generate the production site first")
+        ns="{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        root=ET.parse(sitemap).getroot()
+        for path, expected in (("", []), ("salvare-auto/", [VERIFIED_GUIDE_UPDATES["salvare-auto/"]])):
+            with self.subTest(path=path):
+                rows=[row for row in root.findall(ns+"url") if row.findtext(ns+"loc")==url(path)]
+                self.assertEqual(len(rows),1)
+                self.assertEqual([item.text for item in rows[0].findall(ns+"lastmod")],expected)
 
 
 if __name__=="__main__":

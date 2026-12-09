@@ -152,6 +152,41 @@ class GarageGuidesTests(unittest.TestCase):
         self.assertNotIn('href="'+BASE+atlas.EXTRAS[-1][5]+'"',html)
         self.assertNotIn("<iframe",html)
 
+    def test_atlas_surfaces_the_two_different_chapter_three_priorities(self):
+        import garage_atlas_v1 as atlas
+        html=atlas.render(BASE,{VANESSA,SOUTH})
+        section='id="garage-capitolo-3"'
+        self.assertLess(html.index(section),html.index('id="acquistabili"'))
+        priority=html.split(section,1)[1].split('</aside>',1)[0]
+        self.assertIn('aria-labelledby="garage-capitolo-3-title"',priority)
+        self.assertIn('href="'+BASE+VANESSA+'#procedura"',priority)
+        self.assertIn('href="'+BASE+SOUTH+'#southside-post-mancante"',priority)
+        self.assertIn("prima di avviare <strong>The Cartel Heist</strong>",priority)
+        self.assertIn("apri i commenti appena compare",priority)
+        self.assertIn("anche a 0/5",priority)
+        self.assertIn("non c’è una scadenza precisa confermata",priority)
+        self.assertNotIn("%",priority)
+        self.assertIn(atlas.SOUTHSIDE_SOURCE,html.split('id="fonti"',1)[1])
+        fallback=atlas.render(BASE,set()).split(section,1)[1].split('</aside>',1)[0]
+        for ident in ("del-rio-boulevard","southside-storage"):
+            self.assertIn(f'href="#{ident}"',fallback)
+            self.assertIn(f'id="{ident}"',html)
+
+    def test_del_rio_laptop_steps_show_the_actual_clues_and_preserve_maps(self):
+        import vehicle_catalog_v1 as vehicles
+        doc=vehicles.validate(vehicles.load())
+        car=next(item for item in doc["items"] if item["slug"]==vehicles.VANESSA_SLUG)
+        body=vehicles.article_body(car,BASE,doc["items"])
+        self.assertIn('id="procedura"',body)
+        self.assertIn('data-open-gta-guide-map="safehouse-002"',body)
+        self.assertIn('id="mappa-garage-del-rio"',body)
+        steps=body.split('id="procedura"',1)[1].split('</section>',1)[0]
+        self.assertIn("foto del cane sul tavolino rotondo",steps)
+        self.assertIn("il taccuino sulla toeletta",steps)
+        self.assertIn("Muffins, Queen e 15",steps)
+        self.assertIn("messaggio di Unknown",steps)
+        self.assertIn("codice 92665 nelle Note del telefono",steps)
+
     def test_atlas_missing_icon_links_to_existing_garage_objective(self):
         import garage_atlas_v1 as atlas
         from html.parser import HTMLParser
