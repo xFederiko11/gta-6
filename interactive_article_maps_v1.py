@@ -11,6 +11,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+from kingpin_bowling_v1 import PATH as KINGPIN_TROPHY_PATH
 import json
 import re
 
@@ -66,6 +67,7 @@ VEHICLE_MAP_ARTICLES={
 # Domestic Timbers has moved from nominal search to a local single-pin map.
 # Keep its source record for provenance, without counting it as an external embed.
 LEGACY_MAP_ARTICLES=tuple(path for path in VEHICLE_MAP_ARTICLES if path!="garage-gratuiti/domestic-timbers/")
+TROPHY_STEP_MAP_ROUTES = frozenset({KINGPIN_TROPHY_PATH})
 from garage_orientation_v1 import MAPS as FOCUSED_GARAGES
 LOCAL_GARAGE_ARTICLES=(
     "garage-gratuiti/domestic-timbers/",
@@ -129,7 +131,7 @@ def validate(guides,trophies,locations,collectibles):
             "trophy_articles":len(t),"collectible_pages":1,"directory_pages":1,
             "garage_guide_articles_with_map":1+len(LOCAL_GARAGE_ARTICLES),
             "local_focused_garage_maps":len(LOCAL_GARAGE_ARTICLES),
-            "pages_with_external_map_panel":len(g)+len(t)+3+len(LEGACY_MAP_ARTICLES),
+            "pages_with_external_map_panel":len(g)+len(t-TROPHY_STEP_MAP_ROUTES)+3+len(LEGACY_MAP_ARTICLES),
             "additional_vehicle_guide_articles_with_map":1,
             "articles_with_map":len(g)+len(t)+1+len(LEGACY_MAP_ARTICLES)+len(LOCAL_GARAGE_ARTICLES),
             "pages_with_interactive_map":len(g)+len(t)+3+len(LEGACY_MAP_ARTICLES)+len(LOCAL_GARAGE_ARTICLES),
@@ -362,7 +364,8 @@ def as_json(data):
     article_count = (expected_counts["guide_articles"] +
                      expected_counts["trophy_articles"] + 1 +
                      len(LEGACY_MAP_ARTICLES) + len(LOCAL_GARAGE_ARTICLES))
-    expected_counts["pages_with_external_map_panel"] = article_count - len(LOCAL_GARAGE_ARTICLES) + 2
+    expected_counts["pages_with_external_map_panel"] = (
+        article_count - len(LOCAL_GARAGE_ARTICLES) - len(TROPHY_STEP_MAP_ROUTES) + 2)
     expected_counts["articles_with_map"] = article_count
     expected_counts["pages_with_interactive_map"] = (
         article_count + expected_counts["directory_pages"] +

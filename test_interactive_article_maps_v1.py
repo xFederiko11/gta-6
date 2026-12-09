@@ -50,7 +50,7 @@ class EmbedMapTests(unittest.TestCase):
         self.assertEqual(report["trophy_articles"],55)
         self.assertEqual(report["garage_guide_articles_with_map"],6)
         self.assertEqual(report["local_focused_garage_maps"],5)
-        self.assertEqual(report["pages_with_external_map_panel"],71)
+        self.assertEqual(report["pages_with_external_map_panel"],70)
         self.assertEqual(report["articles_with_map"],74)
         self.assertEqual(report["pages_with_interactive_map"],76)
         self.assertEqual(report["guide_location_descriptions"],19)
@@ -177,13 +177,13 @@ class EmbedMapTests(unittest.TestCase):
     def test_exported_public_build_has_external_and_local_map_panels(self):
         if not (ROOT/"index.html").exists():
             self.skipTest("Production site not built yet")
-        from interactive_article_maps_v1 import LEGACY_MAP_ARTICLES, LOCAL_GARAGE_ARTICLES
+        from interactive_article_maps_v1 import LEGACY_MAP_ARTICLES, LOCAL_GARAGE_ARTICLES, TROPHY_STEP_MAP_ROUTES
         guides,trophies,_,_,_=fixture()
         report=json.loads((ROOT/"map-rollout-v1.json").read_text(encoding="utf-8"))
         self.assertEqual(json.loads(as_json(report)),report)
         self.assertEqual(report["pages_with_interactive_map"],76)
         g,t=article_paths(guides,trophies)
-        for path in [*g,*t,"collezionabili/percorsi/","mappe-guide/",*LEGACY_MAP_ARTICLES]:
+        for path in [*g,*sorted(t-TROPHY_STEP_MAP_ROUTES),"collezionabili/percorsi/","mappe-guide/",*LEGACY_MAP_ARTICLES]:
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")
             self.assertEqual(html.count("data-vi-map "),1,path)
             self.assertIn("interactive-map-v1.css?v=",html)
@@ -192,6 +192,12 @@ class EmbedMapTests(unittest.TestCase):
             self.assertIn('href="https://vice-map.com/"',html)
             self.assertIn('data-vim-load',html)
             self.assertIn("mappa-interattiva",html)
+        for path in TROPHY_STEP_MAP_ROUTES:
+            html=(ROOT/path/"index.html").read_text(encoding="utf-8")
+            self.assertEqual(html.count('id="mappa-interattiva"'),1)
+            self.assertEqual(html.count('data-open-gta-guide-map="gang-operation-004"'),1)
+            self.assertNotIn("data-vi-map ",html)
+            self.assertNotIn("interactive-map-v1.js?v=",html)
         for path in LOCAL_GARAGE_ARTICLES:
             html=(ROOT/path/"index.html").read_text(encoding="utf-8")
             self.assertEqual(html.count("data-open-gta-guide-map="),3 if path.endswith("/thompson-court/") else 1,path)
