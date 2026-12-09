@@ -930,6 +930,44 @@
         "source": "https://www.youtube.com/watch?v=VzIIbgwlbYg&t=2095s",
         "note": "Questo è un esempio di negozio dell’usato, non l’unico negozio di vestiti. Il video mostra assortimento e acquisto, non il cambio nel bagagliaio."
       }
+    ],
+    "articoli/gta-vi-orologi-lusso-isole-rialto/": [
+      {
+        "step": 1,
+        "id": "luxury-watch-010",
+        "match": "Casanova Island",
+        "name": "Casanova Island · villa a nord",
+        "x": 537,
+        "y": 467.90625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/luxury-watch-010/",
+        "note": "Il pin indica la villa. Cerca l’orologio al piano superiore come descritto nel passaggio."
+      },
+      {
+        "step": 2,
+        "id": "luxury-watch-012",
+        "match": "estremità sud-est",
+        "name": "Vespucci Island · villa sud-est",
+        "x": 532.4375,
+        "y": 476,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/luxury-watch-012/",
+        "note": "Il pin indica la villa. Cerca l’orologio al piano superiore come descritto nel passaggio."
+      },
+      {
+        "step": 3,
+        "id": "luxury-watch-013",
+        "match": "lato nord-ovest",
+        "name": "Vespucci Island · villa nord-ovest",
+        "x": 525.3125,
+        "y": 467.96875,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/luxury-watch-013/",
+        "note": "Il pin indica la villa. Cerca l’orologio al piano superiore come descritto nel passaggio."
+      }
     ]
   }
 }
