@@ -2229,5 +2229,121 @@
         }
       }
     ]
+  },
+  {
+    "id": "gta-vi-orologi-lusso-ocean-beach",
+    "topic": "orologi-lusso-ocean-beach",
+    "kind": "evergreen",
+    "category": "Collezionabili",
+    "status": "Community",
+    "verified": "2026-12-09",
+    "reviewer": "GTA VI Italia · confronto video e mappe",
+    "title": "GTA 6: i 2 orologi sui tetti di Ocean Beach",
+    "description": "Trova il Crowex Ratface al Luxx Artemis Heights e il Novak verde al Condatis: due ascensori, due divani e due mappe su Koko Boulevard.",
+    "answer": "Su Koko Boulevard, il Crowex Submerge Ratface è vicino alle buste ai piedi del divano bianco del Luxx Artemis Heights. Al Condatis, il Novak Laurent Haute Grandeur con quadrante verde è sul divano ad angolo in terrazza.",
+    "value": "Distingue due edifici sulla stessa strada e i riferimenti da cercare all’uscita dell’ascensore: buste ai piedi di un divano al Luxx, seduta del divano presso la piscina al Condatis.",
+    "procedure": {
+      "where": "Koko Boulevard, Ocean Beach: Luxx Artemis Heights e Condatis.",
+      "requirements": "Modalità Storia, quando puoi raggiungere Ocean Beach e usare gli ascensori dei due edifici. Puoi fare le tappe in qualsiasi ordine.",
+      "result": "Crowex Submerge ‘Ratface’ in acciaio e nero; Novak Laurent Haute Grandeur in platino con quadrante verde laccato.",
+      "warnings": "I pin indicano gli edifici, non l’ingresso o il divano. È un percorso Community: le fonti non indicano la build e non abbiamo provato la patch attuale.",
+      "done": "Dopo ogni ritiro controlla il nome e la variante mostrati dal gioco. Puoi ritrovare gli orologi raccolti nel guardaroba, sotto Accessori.",
+      "steps": [
+        {
+          "action": "Entra nel Luxx Artemis Heights da Koko Boulevard. Prendi l’ascensore sul lato ovest per l’attico e usa la porta a destra per uscire sulla terrazza.",
+          "check": "Vicino al divano bianco cerca le buste a terra. Raccogli il Crowex Submerge ‘Ratface’ in acciaio e nero. La scala porta ad altro bottino: per l’orologio resta su questo livello.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 695,
+            "label": "ViperMoose · Crowex Submerge Ratface (11:35)"
+          }
+        },
+        {
+          "action": "Resta su Koko Boulevard e cerca il Condatis. Usa l’ingresso sulla destra, sali in ascensore fino al tetto e, all’uscita, gira a sinistra.",
+          "check": "Prima dei gradini che salgono alla piscina, guarda il piccolo divano angolare accanto al braciere. L’orologio è sulla seduta: Novak Laurent Haute Grandeur, quadrante verde laccato.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 743,
+            "label": "ViperMoose · Novak Laurent Haute Grandeur verde (12:23)"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Stessa strada, due riferimenti diversi",
+        "text": "Se vedi le buste ai piedi del divano bianco, sei sulla terrazza del Luxx Artemis Heights. Al Condatis il riferimento è il braciere: cerca il divano ad angolo vicino ai gradini della piscina e guarda sulla seduta, non a terra."
+      },
+      {
+        "title": "Come controllare il modello dopo il ritiro",
+        "text": "Nel guardaroba apri Accessori e confronta i modelli. Il Novak trovato al Condatis ha il quadrante verde laccato; quello blu è un ritrovamento diverso. Questa guida copre due orologi, non un requisito obbligatorio per il completamento."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+        "name": "PowerPyx · ascensore ovest e verifica nel guardaroba",
+        "date": "2026-11-30",
+        "evidence": "Take west elevator of hotel to the penthouse."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+        "name": "ViperMoose · i due capitoli originali su PS5",
+        "date": "2026-12-02",
+        "evidence": "11:35 20. Crowex Submerge 'Ratface' - Steel & Black"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Dy1Br0RFk30",
+        "name": "Perfect Score · secondo percorso: Ratface e Haute Grandeur",
+        "date": null,
+        "evidence": "GTA 6 - All Luxury Watches Locations (Rolex, Patek Philippe & Audemars Piguet)"
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-orologi-lusso-capri/",
+      "articoli/gta-vi-orologi-lusso-isole-rialto/",
+      "trofei/trofeo-46-giochiamo-a-bowling/"
+    ],
+    "tags": [
+      "gta-vi",
+      "collezionabili"
+    ],
+    "cover": null,
+    "publish_after": "2026-12-09T00:00:00+01:00",
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Due percorsi originali nominano le stesse due varianti. Le mappe usano punti di edifici documentati; i riferimenti ai divani sono descritti nel testo. Nessuna prova sulla patch attuale.",
+        "claim_id": "due-orologi-tetti-ocean-beach",
+        "sources": [
+          "https://www.youtube.com/watch?v=5jycXM-xi4g",
+          "https://www.youtube.com/watch?v=Dy1Br0RFk30"
+        ],
+        "reports": [
+          {
+            "claim_id": "due-orologi-tetti-ocean-beach",
+            "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+            "author_id": "youtube-vipermoose",
+            "origin_id": "youtube-5jycXM-xi4g",
+            "firsthand": true
+          },
+          {
+            "claim_id": "due-orologi-tetti-ocean-beach",
+            "url": "https://www.youtube.com/watch?v=Dy1Br0RFk30",
+            "author_id": "youtube-perfect-score",
+            "origin_id": "youtube-Dy1Br0RFk30",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 450,
+          "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+          "observed_utc": "2026-12-09T10:04:04Z",
+          "count_type": "at_least"
+        }
+      }
+    ]
   }
 ]

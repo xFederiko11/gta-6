@@ -200,6 +200,15 @@
       "platform": "Indicazioni dei tasti PS5 confermate nelle fonti consultate; nessuna prova di piattaforma attribuita alla redazione.",
       "game_version": "Build non dichiarata dai creator; classificata Community, non Working.",
       "verification_method": "Confronto fra capitoli e metadati dei due gameplay originali; consultati senza riproduzione dei filmati. Preventivo e assenza tracker riscontrati anche nello screenshot WAiNK di GTA BOOM (https://www.gtaboom.com/gta-6-no-flusher-locations-andrew-nodes-thrax-1a99). Il garage è incrociato con la guida PC Gamer, il registro Open GTA 6 Map alla revisione indicata e GTA After Dark. Non sono state copiate immagini. Le due verifiche testuali usano estratti brevi delle fonti HTTP."
+    },
+    "gta-vi-orologi-lusso-ocean-beach": {
+      "fingerprint": "629643252e225edae9038971c13814f981fc51b323e181f6c4c760aa320528be",
+      "reviewer": "GTA VI Italia · confronto video e mappe",
+      "independent_structure": "Due tappe sulla stessa strada, ciascuna con accesso, punto cartografico dell’edificio e riscontro nell’arredo.",
+      "value_added": "Confronto immediato fra divano bianco con buste a terra e divano ad angolo vicino al braciere; non confonde orologi, tetti e contatore.",
+      "platform": "ViperMoose dichiara PlayStation 5 nei metadati; non è una prova redazionale di piattaforma.",
+      "game_version": "La build non è dichiarata; classificazione Community senza prova sulla patch attuale.",
+      "verification_method": "Metadati nativi dei capitoli ViperMoose 11:35 e 12:23, conferma nome e orari di Perfect Score 13:46 e 14:53 dall’indice del creator. Due fonti originali, un solo contatore osservato; playback non verificato direttamente. Le indicazioni dell’ascensore e degli arredi sono confrontate con PowerPyx e i due percorsi GTA After Dark indicati nel registro mappe; la scheda Condatis cita il capitolo Perfect Score a 14:53. Geometria Open GTA 6 Map alla revisione indicata, pin limitati agli edifici. Riscontro visivo delle due mappe in-game di Perfect Score riprodotte e accreditate da Beebom (https://beebom.com/gta-6-luxury-watches-locations/): entrambe mostrano il marker lato Ocean Beach e non Starfish Island. Nessuna immagine di terzi copiata."
     }
   }
 }
