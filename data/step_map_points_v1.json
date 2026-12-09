@@ -2,6 +2,21 @@
   "schema": "gta6-reviewed-step-map-points-v1",
   "revision": "912310a6f6d29a2c3e7480da03c0372f0767b1e3",
   "routes": {
+    "articoli/gta-vi-jet-cellerica-shamal/": [
+      {
+        "step": 6,
+        "id": "standout-vehicle-197",
+        "match": "pista privata",
+        "name": "Cellerica Shamal · pista privata di Belville",
+        "x": 464.190625,
+        "y": 401.9375,
+        "icon": "place",
+        "precision": "place",
+        "anchor": "mappa-pista-cellerica",
+        "note": "Il pin orienta verso l’area di sosta sul lato nord della pista; il jet compare dopo la serie di Andy.",
+        "source": "https://www.gtabase.com/gta-6/vehicles/cellerica-shamal"
+      }
+    ],
     "trofei/trofeo-46-giochiamo-a-bowling/": [
       {
         "step": 1,

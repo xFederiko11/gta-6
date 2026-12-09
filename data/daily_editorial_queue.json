@@ -1,5 +1,138 @@
 [
   {
+    "id": "gta-vi-jet-cellerica-shamal",
+    "topic": "cellerica-shamal",
+    "kind": "evergreen",
+    "status": "Community",
+    "category": "Veicoli",
+    "verified": "2026-12-09",
+    "reviewer": "GTA VI Italia · confronto documentale",
+    "title": "GTA 6: dove trovare il jet Cellerica Shamal a Belville",
+    "description": "Sblocca il jet Cellerica Shamal con Lucia nel Capitolo 3: tutte le missioni di Andy, quota BuckMe e mappa della pista privata a nord di Belville.",
+    "answer": "Non andare all’aeroporto di Vice City. Per trovare il Cellerica Shamal, gioca con Lucia nel Capitolo 3 e completa la serie di Andy fino a Puff Puff Pass. Poi cerca il jet all’estremità nord della pista privata a nord di Belville. La missione chiede 5.000 GTA$ su BuckMe, ma non per comprare l’aereo.",
+    "value": "Spiega il passaggio senza segnalino su BuckMe, indica la pista giusta con una mappa e separa l’accesso al jet dalla proprietà.",
+    "procedure": {
+      "where": "Pista privata di Chateau Cellerica, a nord di Belville, Leonard County. Cerca l’area di sosta all’estremità nord della pista.",
+      "requirements": "Modalità Storia, Capitolo 3. Usa Lucia dopo Mami Knows Best e Car Service. Tieni disponibili 5.000 GTA$ per la quota di Andy su BuckMe.",
+      "result": "Puoi raggiungere e pilotare la variante Cellerica del Buckingham Shamal dopo la serie di Andy.",
+      "warnings": "Lucia serve per sbloccare la serie. Il jet non è un acquisto e le prove non dimostrano che diventi un veicolo personale o che l’hangar venga assegnato al giocatore.",
+      "done": "Il controllo è vedere il Buckingham Cellerica Shamal alla pista privata e riuscire a salirci. Il solo trofeo conferma la fine della serie, non che il jet sia già comparso.",
+      "steps": [
+        {
+          "action": "Passa a Lucia e aspetta la chiamata di Andy.",
+          "check": "Nel Capitolo 3 completa Mami Knows Best e Car Service. Apri il messaggio con il nuovo indirizzo di Andy e segui il segnalino fino a casa sua a Belville."
+        },
+        {
+          "action": "Completa le tre consegne di Climbing the Cellerichain.",
+          "check": "Dopo ogni consegna aspetta che Andy ti richiami. Prima della seconda fotografa Andy; alla terza, in Ambrosia, puoi rifiutare di dare il pacco all’uomo fuori e aspettare la proprietaria."
+        },
+        {
+          "action": "Per Pay the Cellerica Fee, invia 5.000 GTA$ ad Andy da BuckMe.",
+          "check": "Usa il telefono di Lucia: non devi raggiungere un segnalino. Aspetta il messaggio che apre Peach! prima di tornare a Belville."
+        },
+        {
+          "action": "Completa Peach! e Read the Label come Lucia.",
+          "check": "Vai all’iniziazione quando arriva il messaggio di Andy. Poi aspetta la chiamata di Cecilia, recupera il furgone indicato e lascialo nell’area di consegna del magazzino."
+        },
+        {
+          "action": "Completa Puff Puff Pass e controlla i messaggi di Andy.",
+          "check": "Segui l’incarico che parte dal magazzino. A fine missione controlla il trofeo Percorso di riabilitazione e tieni d’occhio il telefono di Lucia: il video mostra un messaggio di Andy dopo la missione."
+        },
+        {
+          "action": "A nord di Belville raggiungi la pista privata e cerca il jet sul lato nord.",
+          "check": "Segui la pista fino all’area di sosta vicino all’hangar. Cerca la livrea Cellerica e verifica il nome Buckingham Cellerica Shamal: non è lo Shamal standard all’aeroporto di Vice City.",
+          "video_ref": {
+            "id": "cIaqMw5X6to",
+            "start": 0,
+            "label": "HarryNinetyFour · pista e decollo del Cellerica Shamal"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Hai pagato la quota. Hai comprato il jet?",
+        "text": "No. I 5.000 GTA$ servono per entrare nella Cellerica. Le guide alla missione finale riportano che l’incasso successivo compensa la quota. Non serve comprare o registrare un aereo per usare quello alla pista. Il ritorno dell’aereo è documentato in video, non garantito per ogni salvataggio o versione."
+      },
+      {
+        "title": "La pista è vuota: cosa controllare",
+        "text": "Controlla prima di essere al lato nord della pista giusta e di aver terminato Puff Puff Pass. Con Lucia, leggi i messaggi di Andy. Se non cambia nulla, MrDalekJD suggerisce di chiamarla, completare i dialoghi disponibili e, dopo aver salvato, ricaricare o tornare più tardi. È un tentativo segnalato dalla community, non una soluzione garantita."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-pay-the-cellerica-fee-walkthrough/",
+        "name": "PowerPyx · quota BuckMe con Lucia",
+        "date": "2026-11-18",
+        "evidence": "Simply open BuckMe app and pay the $5000 fee to Andy."
+      },
+      {
+        "url": "https://www.gtabase.com/gta-6/vehicles/cellerica-shamal",
+        "name": "GTABase · scheda e posizione del Cellerica Shamal",
+        "date": null,
+        "evidence": "Here is the exact location where you can find the Cellerica Shamal in GTA 6:"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=cIaqMw5X6to",
+        "name": "HarryNinetyFour · gameplay originale alla pista di Belville",
+        "date": "2026-12-04",
+        "evidence": "Il video documenta l’accesso al jet alla pista di Belville dopo l’ultima missione di Andy."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=_xdet198xgg",
+        "name": "MrDalekJD · guida originale, missioni e arrivo alla pista",
+        "date": "2026-12-05",
+        "evidence": "Il video documenta serie di Andy con Lucia, quota BuckMe, pista e tentativi se il jet non compare."
+      }
+    ],
+    "related": [
+      "trofei/trofeo-22-percorso-di-riabilitazione/",
+      "salvare-auto/"
+    ],
+    "tags": [
+      "gta-vi",
+      "auto-e-veicoli",
+      "veicoli-speciali",
+      "missioni"
+    ],
+    "cover": null,
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Due video originali documentano l’accesso allo Shamal dopo la serie di Andy. La build attuale non è stata provata; non è una dimostrazione di proprietà o ricomparsa permanente.",
+        "sources": [
+          "https://www.youtube.com/watch?v=cIaqMw5X6to",
+          "https://www.youtube.com/watch?v=_xdet198xgg"
+        ],
+        "claim_id": "cellerica-shamal-pista-belville-dopo-finale-andy",
+        "reports": [
+          {
+            "url": "https://www.youtube.com/watch?v=cIaqMw5X6to",
+            "author_id": "@HarryNinetyFour",
+            "origin_id": "youtube:cIaqMw5X6to",
+            "claim_id": "cellerica-shamal-pista-belville-dopo-finale-andy",
+            "firsthand": true
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=_xdet198xgg",
+            "author_id": "@MrDalekJD",
+            "origin_id": "youtube:_xdet198xgg",
+            "claim_id": "cellerica-shamal-pista-belville-dopo-finale-andy",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 1748,
+          "count_type": "at_least",
+          "observed_utc": "2026-12-09T22:25:00Z",
+          "url": "https://www.youtube.com/watch?v=_xdet198xgg"
+        }
+      }
+    ]
+  },
+  {
     "id": "salvataggi-gta-vi-ps5-cloud-usb",
     "topic": "salvataggi-ps5",
     "kind": "evergreen",

@@ -17,6 +17,65 @@ import daily_editorial as editorial
 DAY = date(2026, 11, 29)
 
 
+class CellericaShamalEditorialTests(unittest.TestCase):
+    ID = "gta-vi-jet-cellerica-shamal"
+    REVIEW_DAY = date(2026, 12, 9)
+
+    def setUp(self):
+        self.row = next(row for row in editorial.snapshot(editorial.QUEUE) if row["id"] == self.ID)
+
+    def test_payout_is_not_ownership_and_fee_has_no_map(self):
+        from step_guide_maps_v1 import render_for
+
+        editorial.review(self.row, self.REVIEW_DAY)
+        path = editorial.path_for(self.row)
+        steps = self.row["procedure"]["steps"]
+        self.assertIn("5.000 GTA$", steps[2]["action"])
+        self.assertIn("non devi raggiungere un segnalino", steps[2]["check"])
+        self.assertEqual(render_for(path, 3, steps[2]["action"]), "")
+        self.assertIn("non per comprare l’aereo", self.row["answer"])
+        self.assertIn("non dimostrano", self.row["procedure"]["warnings"])
+        self.assertEqual(self.row["status"], "Community")
+        self.assertIsNone(self.row["cover"])
+
+    def test_pin_and_click_only_original_video_are_tied_to_runway_step(self):
+        from step_guide_maps_v1 import render_for
+
+        path = editorial.path_for(self.row)
+        steps = self.row["procedure"]["steps"]
+        maps = [render_for(path, num, step["action"]) for num, step in enumerate(steps, 1)]
+        self.assertEqual(sum(bool(m) for m in maps), 1)
+        self.assertIn('data-open-gta-guide-map="standout-vehicle-197"', maps[-1])
+        self.assertIn('data-map-precision="place"', maps[-1])
+        self.assertIn('data-x="464.190625" data-y="401.9375"', maps[-1])
+        self.assertIn('id="mappa-pista-cellerica"', maps[-1])
+        video = editorial.step_video(steps[-1])
+        self.assertIn("https://www.youtube.com/watch?v=cIaqMw5X6to", video)
+        self.assertNotIn("&amp;t=", video)
+        self.assertNotIn("<iframe", video)
+
+    def test_real_inventory_and_reviewed_exact_passages_gate_selection(self):
+        from article_chronology_v1 import inventory
+        from editorial_originality_v1 import REVIEWS, signature
+
+        self.assertEqual(editorial.snapshot(REVIEWS)["items"][self.ID]["fingerprint"],
+                         signature(self.row))
+        history = [row for row in editorial.releases() if row["id"] != self.ID]
+        with patch("article_chronology_v1.releases", return_value=history):
+            paths = {route: title for route, title, _, _ in inventory()}
+        written = {source["url"]: ("<p>" + source["evidence"] + "</p>").encode()
+                   for source in self.row["sources"][:2]}
+        with patch.object(editorial, "get", side_effect=lambda url, _: written[url]) as fetch:
+            candidate, blocks = editorial.select([self.row], history, paths, set(), self.REVIEW_DAY)
+        self.assertEqual(candidate["id"], self.ID)
+        self.assertFalse(blocks)
+        self.assertEqual(fetch.call_count, 2)
+        with patch.object(editorial, "get", return_value=b"<p>Only the wrong source.</p>"):
+            candidate, blocks = editorial.select([self.row], history, paths, set(), self.REVIEW_DAY)
+        self.assertIsNone(candidate)
+        self.assertEqual(blocks, [self.ID + ": reviewed source passage unavailable"])
+
+
 def candidate(slug="guida-di-test"):
     return {
         "id": slug, "topic": "orientamento", "kind": "evergreen", "category": "Approfondimenti",
