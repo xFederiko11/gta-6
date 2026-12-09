@@ -175,6 +175,15 @@
       "first_verified_at": "2026-12-08T21:39:10.695910+01:00",
       "source_commit": "26b7fb6021cadaf7b678541faa4fb1347ad525f5",
       "state": "PUBLISHED_SITE"
+    },
+    "8253806e2b353547108d432a4a368598b56639a375fb1320f1b8c7ea05a8af20": {
+      "id": "gta-vi-orologi-lusso-capri",
+      "revision": "8253806e2b353547108d432a4a368598b56639a375fb1320f1b8c7ea05a8af20",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-orologi-lusso-capri/",
+      "cover_sha256": null,
+      "first_verified_at": "2026-12-09T01:08:11.604345+01:00",
+      "source_commit": "d447c3aad97bcd77aec4675dd52b4cc2f2cf4ea6",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
