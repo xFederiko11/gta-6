@@ -52,6 +52,20 @@ class FirstCarPilotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(broken)
 
+    def test_bonus_stanier_note_is_specific_and_credited(self):
+        from vehicle_progression_guides_v1 import sell_body, STANIER_PS5, VINTAGE_ROCKSTAR
+        base=CANON.removesuffix('salvare-auto/')
+        html=sell_body(base)
+        note=html.split('id="stanier-bonus"',1)[1].split('</section>',1)[0]
+        self.assertIn('Vintage Vice City Pack',note)
+        self.assertIn('Can’t sell bonus vehicles',note)
+        self.assertIn('non riguarda le Stanier normali',note)
+        self.assertIn(base+'articoli/tutti-i-garage-gta-6/#shore-court',note)
+        self.assertIn(STANIER_PS5,note)
+        self.assertIn(VINTAGE_ROCKSTAR,html)
+        self.assertNotIn('<img',note)
+        self.assertNotIn('<iframe',note)
+
     def test_generated_article_matches_source_and_rights(self):
         path=ROOT/"salvare-auto"/"index.html"
         if not path.exists():

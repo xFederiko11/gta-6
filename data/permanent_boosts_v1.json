@@ -211,8 +211,8 @@
           "url": "https://www.powerpyx.com/gta-6-mushroom-easter-egg/"
         },
         {
-          "title": "Postmode · video originale",
-          "url": "https://www.youtube.com/watch?v=rhwfYZfsmFc"
+          "title": "Postmode · banco e scatola nel video originale (0:45)",
+          "url": "https://www.youtube.com/watch?v=rhwfYZfsmFc&t=45s"
         },
         {
           "title": "GTA Boss · guida originale di Francis Sinclair",
@@ -250,10 +250,14 @@
         },
         {
           "title": "Entra nel container aperto al centro",
-          "text": "Cerca tre container dietro il tavolo da picnic e il barbecue. Apri l’interazione con i tre punti interrogativi sul banco all’interno di quello centrale.",
+          "text": "Cerca tre container dietro il tavolo da picnic e il barbecue. In quello centrale cerca il banco illuminato e la scatola con un occhio dipinto. Apri l’interazione con i tre punti interrogativi.",
           "visual": {
             "label": "Riconosci il container aperto al centro",
             "url": "https://img.gtaboss.gg/articles/gta-6-mushroom-trip-hero-camp.webp"
+          },
+          "supplemental_visual": {
+            "label": "Riconosci il banco e la scatola nel video di Postmode (0:45)",
+            "url": "https://www.youtube.com/watch?v=rhwfYZfsmFc&t=45s"
           }
         },
         {

@@ -94,6 +94,64 @@ class EditorialTests(unittest.TestCase):
                         with Image.open(derivative) as photo:
                             self.assertEqual(photo.width,int(width.removesuffix('w')))
 
+    def test_tallaloko_step_two_preserves_exterior_and_adds_link_only_workbench(self):
+        import permanent_boosts_v1 as boosts
+        photo = 'https://img.gtaboss.gg/articles/gta-6-mushroom-trip-hero-camp.webp'
+        video = 'https://www.youtube.com/watch?v=rhwfYZfsmFc&amp;t=45s'
+        owner = 'mushroom-trip-lago-tallaloko'
+        uses = []
+        for row in boosts.read():
+            markup = boosts.procedure(row)
+            for number in range(1, len(row['steps']) + 1):
+                step = markup.split(f'<li data-boost-step="{number}">', 1)[1].split('</li>', 1)[0]
+                if video in step:
+                    uses.append((row['id'], number))
+                    self.assertLess(step.index(photo), step.index(video))
+                    self.assertEqual(step.count(video), 1)
+                    self.assertIn('scatola con un occhio dipinto', step)
+                    self.assertIn('Postmode (0:45)', step)
+                    self.assertEqual(step.count('rel="noopener noreferrer"'), 2)
+                    for tag in ('<iframe', '<img', 'data-step-video-id', 'data-load-youtube'):
+                        self.assertNotIn(tag, step)
+        self.assertEqual(uses, [(owner, 2)])
+
+    def test_tallaloko_rejects_unreviewed_side_links(self):
+        from copy import deepcopy
+        from unittest.mock import patch
+        import permanent_boosts_v1 as boosts
+        data = json.loads(boosts.DATA.read_text(encoding="utf-8"))
+        original = next(row for row in data['articles'] if row['id'] == 'mushroom-trip-lago-tallaloko')
+        for change in ('wrong step', 'wrong timestamp', 'missing exterior'):
+            modified = deepcopy(original)
+            second = modified['steps'][1]
+            if change == 'wrong step':
+                modified['steps'][2]['supplemental_visual'] = second.pop('supplemental_visual')
+            elif change == 'wrong timestamp':
+                wrong = second['supplemental_visual']['url'] = second['supplemental_visual']['url'].replace('45s', '46s')
+                modified['sources'].append({'title': 'Timestamp non verificato', 'url': wrong})
+            else:
+                second.pop('visual')
+            with self.subTest(change=change), patch.object(boosts, 'DATA') as mocked:
+                mocked.read_text.return_value = json.dumps({'articles': [modified]})
+                with self.assertRaisesRegex(ValueError, 'Unreviewed supplemental visual link'):
+                    boosts.read()
+
+    def test_generated_tallaloko_preserves_canonical_and_links_both_sources(self):
+        path = 'articoli/mushroom-trip-lago-tallaloko/'
+        canonical = 'https://xfederiko11.github.io/gta-6/' + path
+        root = Path('_site')
+        target = root / path / 'index.html'
+        if not target.is_file():
+            self.skipTest('Generated site not available')
+        html = target.read_text(encoding='utf-8')
+        self.assertIn(f'<link rel="canonical" href="{canonical}">', html)
+        self.assertEqual((root / 'sitemap.xml').read_text(encoding='utf-8').count('<loc>'+canonical+'</loc>'), 1)
+        second = html.split('<li data-boost-step="2">', 1)[1].split('</li>', 1)[0]
+        self.assertIn('https://img.gtaboss.gg/articles/gta-6-mushroom-trip-hero-camp.webp', second)
+        self.assertIn('https://www.youtube.com/watch?v=rhwfYZfsmFc&amp;t=45s', second)
+        self.assertNotIn('<iframe', html)
+        self.assertNotIn('youtube-nocookie.com/embed/', html)
+
     def test_eight_distinct_boost_guides_and_hub(self):
         import permanent_boosts_v1 as boosts
         from collections import Counter

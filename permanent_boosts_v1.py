@@ -10,6 +10,10 @@ BOOSTS = {"resistenza": "Resistenza", "salute": "Salute",
           "concentrazione": "Concentrazione", "tutte": "Tutte e tre"}
 HUB = "guide-e-tutorial/#potenziamenti-permanenti"
 STRATEGY = "strategia-jason-lucia"
+# This timed link adds the interior view without replacing the existing exterior reference.
+SUPPLEMENTAL_VISUALS = {
+    ("mushroom-trip-lago-tallaloko", 2): "https://www.youtube.com/watch?v=rhwfYZfsmFc&t=45s",
+}
 
 
 def e(value):
@@ -41,11 +45,19 @@ def read():
             urls.add(source["url"])
         if len(urls) < 2:
             raise ValueError(f"Insufficient sourcing: {ident}")
-        for step in row["steps"]:
+        for number, step in enumerate(row["steps"], 1):
             if not all(step[field].strip() for field in ("title", "text")):
                 raise ValueError(f"Empty step: {ident}")
             if "visual" in step and step["visual"]["url"] not in urls:
                 raise ValueError(f"Unattributed visual link: {ident}")
+            if "supplemental_visual" in step:
+                extra = step["supplemental_visual"]
+                if ("visual" not in step or not isinstance(extra, dict)
+                        or set(extra) != {"label", "url"}
+                        or not isinstance(extra["label"], str) or not extra["label"].strip()
+                        or not isinstance(extra["url"], str) or extra["url"] not in urls
+                        or extra["url"] != SUPPLEMENTAL_VISUALS.get((ident, number))):
+                    raise ValueError(f"Unreviewed supplemental visual link: {ident}, step {number}")
     return rows
 
 
@@ -150,11 +162,12 @@ def procedure(row):
     steps = []
     for i, step in enumerate(row["steps"]):
         visual = step.get("visual") if i and i+1 not in CLIPS.get(path(row), {}) else None
-        link = ('<p><a href="' + e(visual["url"]) + '" target="_blank" rel="noopener noreferrer">' +
-                e(visual["label"]) + ' ↗</a></p>') if visual else ""
+        supplemental = step.get("supplemental_visual")
+        links = "".join('<p><a href="' + e(item["url"]) + '" target="_blank" rel="noopener noreferrer">' +
+                        e(item["label"]) + ' ↗</a></p>' for item in (visual, supplemental) if item)
         steps.append(f'<li data-boost-step="{i+1}"><h3>' + e(step["title"]) + "</h3><p>"
                      + e(step["text"]) + "</p>" + step_map(path(row), i+1, step["title"]+" "+step["text"])
-                     + gameplay(path(row), i+1, step["title"]) + link + "</li>")
+                     + gameplay(path(row), i+1, step["title"]) + links + "</li>")
     overview = "".join("<dt><strong>" + label + "</strong></dt><dd>" + e(value) + "</dd>" for label, value in fields)
     visual = row["steps"][0].get("visual")
     map_link = ('<p><a href="' + e(visual["url"]) + '" target="_blank" rel="noopener noreferrer">' +
