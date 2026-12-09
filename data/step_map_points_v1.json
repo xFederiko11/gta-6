@@ -254,6 +254,21 @@
         "source": "https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"
       }
     ],
+    "articoli/gta-vi-sneaker-rosse-verdi-dr-froogal/": [
+      {
+        "step": 1,
+        "id": "clothing-069",
+        "match": "Dr Froogal",
+        "name": "Dr Froogal · Stockyard",
+        "x": 500.3,
+        "y": 455.4,
+        "icon": "shop",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+        "anchor": "mappa-dr-froogal",
+        "note": "Il pin indica il negozio, non lo scaffale. Per le sneaker entra e vai in fondo."
+      }
+    ],
     "articoli/stock-305-negozio-ultimate/": [
       {
         "step": 3,

@@ -39,6 +39,15 @@
       "game_version": "Build delle guide non dichiarata.",
       "verification_method": "Confronto dei passaggi con fonti dirette elencate. Nessun test personale di gameplay."
     },
+    "gta-vi-sneaker-rosse-verdi-dr-froogal": {
+      "fingerprint": "cd4bf974adaa31e60a706cacc36740fedda46c63b63816357120aa7c35d628ee",
+      "reviewer": "GTA VI Italia · confronto documentale 09/12/2026",
+      "independent_structure": "Separazione fra scelta del personaggio, negozio, scaffale e controllo del modello/variante; nessuna ripresa integrale della fonte.",
+      "value_added": "Identifica la variante da cercare con Lucia, distingue il negozio dal vicino Stock 305 e mostra la differenza tra un soprannome social e il nome nel menu.",
+      "platform": "Modalità Storia senza comandi specifici. Nessun test redazionale di piattaforma.",
+      "game_version": "Build non dichiarata nelle riprese; classificazione Community, non Working.",
+      "verification_method": "Mappa PowerPyx e Open GTA 6 Map clothing-069 (blob 39f81f5a2f8314ca2b1a0fc896442c07701e0e5e). Confrontati navigazione di Jackknife Finnegan, metadati oEmbed originali e capitolo LaazrGaming 26:13; nessun secondo preciso del modello nel video lungo. Nome, colore e cifra a menu: cattura NiaMeowDB collegata da GTA6 Japan. Non confermata l’identità con la scheda X originale; nessuna immagine ripubblicata."
+    },
     "stock-305-negozio-ultimate": {
       "fingerprint": "d2a289876e41f4eca40a0147ab169ca0d5a32f6922a0c0ce85ec59418b28715e",
       "reviewer": "GTA VI Italia · CODEX01",
