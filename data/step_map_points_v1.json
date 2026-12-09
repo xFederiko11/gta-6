@@ -2,6 +2,21 @@
   "schema": "gta6-reviewed-step-map-points-v1",
   "revision": "912310a6f6d29a2c3e7480da03c0372f0767b1e3",
   "routes": {
+    "articoli/moto-drequan-kds-sfb-1000/": [
+      {
+        "step": 2,
+        "id": "pay-n-spray-010",
+        "match": "Ronald’s Auto Repair",
+        "name": "Ronald’s Auto Repair · Pay ’n’ Spray La Perle",
+        "x": 476.8,
+        "y": 474.2,
+        "icon": "shop",
+        "precision": "place",
+        "anchor": "mappa-officina-la-perle",
+        "note": "Il pin indica l’officina, non la moto: entra nel cortile posteriore e cerca la serranda blu.",
+        "source": "https://allthings.how/gta-6-drequans-gift/"
+      }
+    ],
     "trofei/trofeo-46-giochiamo-a-bowling/": [
       {
         "step": 1,

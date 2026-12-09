@@ -1,5 +1,131 @@
 [
   {
+    "id": "moto-drequan-kds-sfb-1000",
+    "topic": "moto-drequan",
+    "kind": "evergreen",
+    "status": "Community",
+    "category": "Veicoli",
+    "verified": "2026-12-09",
+    "reviewer": "GTA VI Italia · confronto documentale",
+    "title": "GTA 6: la moto di Dre’Quan, dove trovarla e quando registrarla",
+    "description": "Dove ritirare la Nagasaki KD’s SFB 1000 a La Perle dopo Photo/Shoot e cosa controllare prima di spendere 3.150 GTA$ per registrarla.",
+    "answer": "Prima di pagare, scegli cosa vuoi tenere. Il menu documentato del Pay ’n’ Spray chiede 3.150 GTA$ per registrare la moto e avvisa che perderai il nome unico KD’S. Se tieni al nome, non confermare: il gioco indica un parcheggio temporaneo, non un salvataggio permanente.",
+    "value": "Distingue il ritiro gratuito dalla scelta a pagamento, il nome unico dal modello registrato e il parcheggio temporaneo dalla proprietà.",
+    "procedure": {
+      "where": "La Perle, Vice City. La moto è nel cortile dietro Ronald’s Auto Repair, il Pay ’n’ Spray del quartiere.",
+      "requirements": "Capitolo 4: completa Photo/Shoot e aspetta il messaggio di Dre’Quan e il segnalino. Il ritiro non costa nulla.",
+      "result": "Ritiri la KD’s SFB 1000 e decidi se registrarla oppure conservare per ora il suo nome originale.",
+      "warnings": "I 3.150 GTA$ sono il prezzo visto nella schermata documentata, non una tariffa garantita. Il prezzo da seguire è quello mostrato nella tua partita.",
+      "done": "Se registri, verifica che il gioco la indichi come tua. Se non registri, controlla il nome KD’S e non dare per scontato che resti dopo un ricaricamento.",
+      "steps": [
+        {
+          "action": "Finisci Photo/Shoot e aspetta il messaggio di Dre’Quan.",
+          "check": "Cerca Dre’Quan’s Gift in Mappa → Esplorazione: è il punto di domanda viola a La Perle. Il tempo di attesa non è un numero fisso verificato."
+        },
+        {
+          "action": "Raggiungi Ronald’s Auto Repair, poi aggira l’officina fino al cortile.",
+          "check": "Vicino a Jeff’s Discount Center riconosci l’insegna dell’officina. Passa dal cancello a rete accanto al muro blu e cerca la grande serranda blu."
+        },
+        {
+          "action": "Sali sulla moto alla destra della serranda blu.",
+          "check": "Prima di spostarti, verifica che il gioco mostri Nagasaki KD’S SFB 1000. Il nome distingue la ricompensa dal modello normale.",
+          "video_ref": {
+            "id": "J8dpbb1NPUU",
+            "start": 0,
+            "label": "SpookyFairy · ritiro della moto di Dre’Quan"
+          }
+        },
+        {
+          "action": "Se vuoi la proprietà, entra con la moto nel Pay ’n’ Spray e apri Register.",
+          "check": "Prima di confermare, leggi prezzo e avviso sul cambio di nome. Se vuoi tenere KD’S, annulla quando il gioco chiede conferma."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Vuoi tenere il nome KD’S?",
+        "text": "Lascia la moto non registrata. Il suggerimento a schermo cita un garage o lo Y Hotel per custodirla per un po’. È un deposito temporaneo: non sappiamo quanto duri né se la moto sopravviva a un ricaricamento. Non scambiarlo per un modo di aggiungerla stabilmente alla collezione."
+      },
+      {
+        "title": "Il messaggio non arriva?",
+        "text": "Controlla che Photo/Shoot sia conclusa e che sia passato un po’ di tempo nel gioco. L’esempio illustrato mostra Jason; PowerPyx indica entrambi i protagonisti. Vai a La Perle dopo che il regalo compare in Esplorazione: il pin dell’officina serve a orientarti, non ad attivare l’evento."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://allthings.how/gta-6-drequans-gift/",
+        "name": "All Things How · schermate originali di cortile, prezzo e conferma",
+        "date": "2026-12-03",
+        "evidence": "This is a unique vehicle. Are you sure you want to register this vehicle and lose the unique name?"
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-drequans-gift-walkthrough/",
+        "name": "PowerPyx · Photo/Shoot, messaggio e ritiro a La Perle",
+        "date": null,
+        "evidence": "Dre’Quan will contact you saying he’s left you a gift at a spot in La Perle"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=J8dpbb1NPUU",
+        "name": "SpookyFairy · video originale sul ritiro della KD’s SFB 1000",
+        "date": "2026-11-24",
+        "evidence": "La descrizione di YouTube identifica il ritiro e la registrazione della KD’s SFB 1000 dopo Photo/Shoot."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=xFPNNSEHfH4",
+        "name": "WITS Gaming · video originale su Dre’Quan’s Gift",
+        "date": "2026-12-01",
+        "evidence": "La descrizione identifica una ripresa PS5 Pro della missione, della posizione e del ritiro della moto."
+      }
+    ],
+    "related": [
+      "salvare-auto/",
+      "guide-e-tutorial/vendere-veicoli/",
+      "guide-e-tutorial/scansionare-veicoli/"
+    ],
+    "tags": [
+      "gta-vi",
+      "auto-e-veicoli",
+      "veicoli-speciali",
+      "capitolo-4"
+    ],
+    "cover": null,
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Due video indipendenti documentano il ritiro della moto di Dre’Quan. Le schermate mostrano il costo e l’avviso sul nome; non è stata verificata la build attuale.",
+        "sources": [
+          "https://www.youtube.com/watch?v=J8dpbb1NPUU",
+          "https://www.youtube.com/watch?v=xFPNNSEHfH4"
+        ],
+        "claim_id": "kds-sfb-1000-ritiro-drequan-la-perle",
+        "reports": [
+          {
+            "url": "https://www.youtube.com/watch?v=J8dpbb1NPUU",
+            "author_id": "@SpookyFairy",
+            "origin_id": "youtube:J8dpbb1NPUU",
+            "claim_id": "kds-sfb-1000-ritiro-drequan-la-perle",
+            "firsthand": true
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=xFPNNSEHfH4",
+            "author_id": "@wits.gaming",
+            "origin_id": "youtube:xFPNNSEHfH4",
+            "claim_id": "kds-sfb-1000-ritiro-drequan-la-perle",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 4358,
+          "count_type": "at_least",
+          "observed_utc": "2026-12-09T12:22:00Z",
+          "url": "https://www.youtube.com/watch?v=J8dpbb1NPUU"
+        }
+      }
+    ]
+  },
+  {
     "id": "salvataggi-gta-vi-ps5-cloud-usb",
     "topic": "salvataggi-ps5",
     "kind": "evergreen",

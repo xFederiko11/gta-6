@@ -30,6 +30,11 @@ OFFICIAL_REVIEWED_XBOX = {
 }
 INDEPENDENT = {"www.powerpyx.com", "www.gtabase.com", "www.pcgamer.com", "gtaseries.com",
                "www.ign.com", "insider-gaming.com"}
+# Screen-backed source for one article only. It still goes through live excerpt
+# corroboration; it is not an official source or a replacement for Community evidence.
+REVIEWED_INDEPENDENT_BY_ARTICLE = {
+    "moto-drequan-kds-sfb-1000": {"https://allthings.how/gta-6-drequans-gift/"},
+}
 COMMUNITY = {"www.reddit.com", "x.com", "gtaforums.com", "gta.fandom.com"}
 CATEGORIES = {"News e patch", "Approfondimenti", "Guide legittime", "Missioni", "Veicoli",
               "Garage", "Trofei", "Collezionabili", "Trucchi", "Glitch"}
@@ -208,7 +213,8 @@ def review(row, today):
     evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
     for source in row["sources"]:
         source_url = source["url"]
-        host = web_url(source_url, None if source_url in OFFICIAL_REVIEWED_XBOX
+        scoped_source = source_url in REVIEWED_INDEPENDENT_BY_ARTICLE.get(row["id"], ())
+        host = web_url(source_url, None if scoped_source or source_url in OFFICIAL_REVIEWED_XBOX
                        else OFFICIAL | INDEPENDENT | evidence_hosts)
         key = (reliability.social_url(source["url"]) if host in evidence_hosts
                else source_key(source["url"]))
