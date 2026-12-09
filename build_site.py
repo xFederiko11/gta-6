@@ -320,7 +320,7 @@ def trophy_detail(t, guides, trophies):
     elif t["number"]==29:
         task+=render_bret_tutorial()
     elif path == kingpin_bowling_v1.PATH:
-        task+=kingpin_bowling_v1.render()
+        task+=kingpin_bowling_v1.render(url)
     elif t.get("tip_it"):
         task+=('<div class="tg-guidance"><strong>COME FARLO · CONSIGLIO DOCUMENTATO</strong>'
                '<p>'+e(t["tip_it"])+'</p></div>')

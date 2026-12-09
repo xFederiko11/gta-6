@@ -2,9 +2,10 @@
 from html import escape
 
 from step_guide_maps_v1 import render_for as render_step_map
+from watch_guide_links_v1 import BOWLING, BOWLING_WATCH_ID, more_watches
 
 
-PATH = "trofei/trofeo-46-giochiamo-a-bowling/"
+PATH = BOWLING
 POWERPYX = "https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/"
 PUSH_SQUARE = "https://www.pushsquare.com/guides/gta-6-lets-go-bowling-trophy-walkthrough"
 VIDEO_CONTEXT = "https://vicecity.forum/en/guides/kingpin-bowling-three-valuables"
@@ -38,17 +39,21 @@ def link(url, label):
     return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
 
 
-def render():
+def render(url):
     parts = ['<div class="tg-guidance" id="kingpin-tutorial" data-kingpin-tutorial>',
              '<strong>COME FARLO · CONSIGLIO DOCUMENTATO</strong>',
              '<p>Recupera tre preziosi e poi scappa: l’orologio da solo non sblocca il trofeo.</p>',
              '<ol class="tg-linear-steps">']
     for number, (title, action, check) in enumerate(STEPS, 1):
-        parts.append(f'<li data-trophy-step="{number}"><h3>{escape(title)}</h3><p>{escape(action)}</p>')
+        anchor = f' id="{BOWLING_WATCH_ID}"' if number == 2 else ""
+        parts.append(f'<li data-trophy-step="{number}"{anchor}><h3>{escape(title)}</h3><p>{escape(action)}</p>')
         parts.append(render_step_map(PATH, number, action))
         if number == 2:
             parts.append('<p>' + link(WATCH_VIDEO, "Guarda il ritiro dell’orologio a 1:16 · 360GameTV ↗") + '</p>')
-        parts.append(f'<p><b>Controllo:</b> {escape(check)}</p></li>')
+        parts.append(f'<p><b>Controllo:</b> {escape(check)}</p>')
+        if number == 2:
+            parts.append(more_watches(url))
+        parts.append('</li>')
     parts.append('</ol></div>')
     return "".join(parts)
 
