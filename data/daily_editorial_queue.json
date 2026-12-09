@@ -458,6 +458,130 @@
     }
   },
   {
+    "id": "gta-vi-sneaker-rosse-verdi-dr-froogal",
+    "topic": "dr-froogal-sneaker-vintage",
+    "kind": "evergreen",
+    "category": "Guide legittime",
+    "status": "Community",
+    "verified": "2026-12-09",
+    "reviewer": "GTA VI Italia · confronto documentale",
+    "title": "GTA 6: dove trovare le sneaker rosse e verdi di Lucia",
+    "description": "Trova le Weathered Eris Rise Low da Dr Froogal a Stockyard: mappa del negozio, reparto Vintage Sneakers, variante rosso-verde e prezzo osservato.",
+    "answer": "Con Lucia vai da Dr Froogal, il negozio di abiti usati a Stockyard. Nel reparto Vintage Sneakers scegli le Weathered Eris Rise Low nella variante Red-Green Stripes & Marbled. Nella schermata documentata costano 179 GTA$.",
+    "value": "Identifica la variante da cercare con Lucia, distingue il negozio dal vicino Stock 305 e mostra la differenza tra un soprannome social e il nome nel menu.",
+    "procedure": {
+      "where": "Dr Froogal, Stockyard (Vice City), vicino a Stock 305. Sono due negozi diversi.",
+      "requirements": "Modalità Storia: usa Lucia quando puoi cambiare personaggio e raggiungere Stockyard. Il primo capitolo utile non è documentato.",
+      "result": "Trovi la variante di sneaker basse a strisce rosse e verdi con motivo marmorizzato.",
+      "warnings": "179 GTA$ è il prezzo visto nel menu documentato. Prima di acquistare controlla prezzo e variante nella tua partita.",
+      "done": "In anteprima leggi Weathered Eris Rise Low e verifica il colore Red-Green Stripes & Marbled. Conferma solo quando entrambi coincidono.",
+      "steps": [
+        {
+          "action": "Passa a Lucia e raggiungi Dr Froogal a Stockyard.",
+          "check": "Cerca l’insegna Dr Froogal. Se sei davanti a Stock 305, sei vicino ma non nel negozio giusto.",
+          "video_ref": {
+            "id": "sVUijdZ_LlM",
+            "start": 1573,
+            "label": "LaazrGaming · Dr Froogal, dall’inizio del capitolo (26:13)"
+          }
+        },
+        {
+          "action": "Entra e cerca la zona delle scarpe in fondo al negozio. Apri Vintage Sneakers.",
+          "check": "Nel menu cerca Weathered Eris Rise Low. Non fermarti a un’altra variante dello stesso modello.",
+          "video_ref": {
+            "id": "cucrV56tp20",
+            "start": 0,
+            "label": "Jackknife Finnegan · vetrina e scarpe di Lucia"
+          }
+        },
+        {
+          "action": "Seleziona Red-Green Stripes & Marbled e guarda l’anteprima su Lucia.",
+          "check": "Cerca le strisce rosse e verdi e il motivo marmorizzato. La schermata mostra 179 GTA$; leggi il prezzo del tuo salvataggio prima di confermare."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Non trovi la variante?",
+        "text": "Controlla prima il personaggio: la schermata di questo paio è di Lucia. Poi torna allo scaffale Vintage Sneakers e cerca sia il nome sia il colore. Un altro prezzo o una scarpa con lo stesso nome non bastano a identificarlo."
+      },
+      {
+        "title": "Che cosa vuol dire “fire shoes”?",
+        "text": "È un’espressione del post, non una voce del catalogo. Il confronto con le Freddy Krueger Dunk descrive lo stile; il paio nel menu si chiama Eris, non Nike. Qui mostriamo una variante documentata, non confermiamo che sia lo stesso paio della scheda virale né verifichiamo gli altri modelli."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-clothing-stores-locations/",
+        "name": "PowerPyx · posizione e mappa di Dr Froogal",
+        "date": null,
+        "evidence": "Aline’s Thrift Store #66 – Dr Froogal"
+      },
+      {
+        "url": "https://gta6-japan.com/en/tips/freddy-krueger-style-sneakers-dr-froogal/",
+        "name": "GTA6 Japan · scheda con link alla cattura NiaMeowDB di Lucia",
+        "date": "2026-11-29",
+        "evidence": "Displayed price 179 in-game dollars (documented November 29, 2026)"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=cucrV56tp20",
+        "name": "Jackknife Finnegan · filmato originale sul modello di Lucia",
+        "date": null,
+        "evidence": "How to Get the Freddy Krueger Dunks in GTA 6"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=sVUijdZ_LlM",
+        "name": "LaazrGaming · filmato originale, capitolo Dr Froogal",
+        "date": "2026-11-23",
+        "evidence": "26:13 - Dr Froogal (Stockyard, Vice City) - Outfits, Tops & Shoes"
+      }
+    ],
+    "related": [
+      "articoli/vestiti-guardaroba-bagagliaio/",
+      "articoli/stock-305-negozio-ultimate/"
+    ],
+    "tags": [
+      "gta-vi",
+      "vice-city"
+    ],
+    "cover": null,
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Due video originali documentano Dr Froogal e le sneaker in vendita; la cattura del menu documenta variante e prezzo per Lucia. Nessun test sulla build attuale.",
+        "sources": [
+          "https://www.youtube.com/watch?v=cucrV56tp20",
+          "https://www.youtube.com/watch?v=sVUijdZ_LlM"
+        ],
+        "claim_id": "dr-froogal-sneaker-vintage-lucia",
+        "reports": [
+          {
+            "url": "https://www.youtube.com/watch?v=cucrV56tp20",
+            "author_id": "@JackknifeFinnegan",
+            "origin_id": "youtube:cucrV56tp20",
+            "claim_id": "dr-froogal-sneaker-vintage-lucia",
+            "firsthand": true
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=sVUijdZ_LlM",
+            "author_id": "@LaazrGaming",
+            "origin_id": "youtube:sVUijdZ_LlM",
+            "claim_id": "dr-froogal-sneaker-vintage-lucia",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 12984,
+          "count_type": "at_least",
+          "observed_utc": "2026-12-09T22:42:00Z",
+          "url": "https://www.youtube.com/watch?v=sVUijdZ_LlM"
+        }
+      }
+    ]
+  },
+  {
     "id": "stock-305-negozio-ultimate",
     "topic": "stock-305-negozio-ultimate",
     "kind": "evergreen",

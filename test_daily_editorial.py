@@ -235,3 +235,67 @@ class InlineEditorialMediaTests(unittest.TestCase):
                 registry.write_text(json.dumps([{**item, **change}]))
                 with self.assertRaises(ValueError):
                     inline.load([row], registry=registry, site_root=root)
+
+
+class DrFroogalSneakerTests(unittest.TestCase):
+    """The reviewed route identifies one real menu variant, not the viral card."""
+
+    ID = "gta-vi-sneaker-rosse-verdi-dr-froogal"
+    DAY = date(2026, 12, 9)
+
+    def setUp(self):
+        self.row = next(r for r in editorial.snapshot(editorial.QUEUE) if r["id"] == self.ID)
+
+    def test_scoped_source_and_fingerprint_require_live_corroboration(self):
+        from copy import deepcopy
+        from urllib.error import HTTPError
+
+        editorial.review(self.row, self.DAY)
+        written = {s["url"]: ("<p>" + s["evidence"] + "</p>").encode()
+                   for s in self.row["sources"][:2]}
+        with patch.object(editorial, "get", side_effect=lambda url, _: written[url]) as fetch:
+            editorial.corroborate(self.row)
+        self.assertEqual(fetch.call_count, 2)
+        source = self.row["sources"][1]["url"]
+        with patch.object(editorial, "get", side_effect=HTTPError(source, 403, "Forbidden", {}, None)):
+            with self.assertRaises(HTTPError):
+                editorial.corroborate(self.row)
+        for key in ("wrong-article", "wrong-article-url"):
+            with self.subTest(key=key):
+                row = deepcopy(self.row)
+                if key == "wrong-article":
+                    row["id"] = key
+                else:
+                    row["sources"][1]["url"] += "?another=page"
+                with self.assertRaisesRegex(ValueError, "allowed sources"):
+                    editorial.review(row, self.DAY)
+
+    def test_map_and_video_appear_only_under_the_relevant_actions(self):
+        from step_guide_maps_v1 import render_for
+
+        route = editorial.path_for(self.row)
+        steps = self.row["procedure"]["steps"]
+        self.assertIn("179 GTA$", self.row["answer"])
+        self.assertIn("Red-Green Stripes & Marbled", self.row["answer"])
+        self.assertIsNone(self.row["cover"])
+        self.assertEqual(self.row["status"], "Community")
+        marker = render_for(route, 1, steps[0]["action"])
+        self.assertIn('data-open-gta-guide-map="clothing-069"', marker)
+        self.assertIn('data-map-precision="place"', marker)
+        self.assertIn("Centra", marker)
+        self.assertNotIn("Zoom con due dita", marker)
+        self.assertEqual(render_for(route, 2, steps[1]["action"]), "")
+        self.assertIn("sVUijdZ_LlM&amp;t=1573s", editorial.step_video(steps[0]))
+        video = editorial.step_video(steps[1])
+        self.assertIn("cucrV56tp20", video)
+        self.assertNotIn("<iframe", video)
+        self.assertNotIn("&amp;t=", video)
+
+    def test_related_links_are_from_the_existing_site(self):
+        from article_chronology_v1 import inventory as article_inventory
+
+        history = [r for r in editorial.releases() if r["id"] != self.ID]
+        with patch("article_chronology_v1.releases", return_value=history):
+            known = {route: title for route, title, _, _ in article_inventory()}
+        self.assertTrue(set(self.row["related"]) <= known.keys())
+        self.assertNotIn(editorial.path_for(self.row), known)

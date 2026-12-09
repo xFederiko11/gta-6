@@ -30,6 +30,11 @@ OFFICIAL_REVIEWED_XBOX = {
 }
 INDEPENDENT = {"www.powerpyx.com", "www.gtabase.com", "www.pcgamer.com", "gtaseries.com",
                "www.ign.com", "insider-gaming.com"}
+# Only this article can use this screen-backed citation, still subject to the live excerpt check.
+SNEAKER_REVIEWED_SOURCE = (
+    "gta-vi-sneaker-rosse-verdi-dr-froogal",
+    "https://gta6-japan.com/en/tips/freddy-krueger-style-sneakers-dr-froogal/",
+)
 COMMUNITY = {"www.reddit.com", "x.com", "gtaforums.com", "gta.fandom.com"}
 CATEGORIES = {"News e patch", "Approfondimenti", "Guide legittime", "Missioni", "Veicoli",
               "Garage", "Trofei", "Collezionabili", "Trucchi", "Glitch"}
@@ -208,7 +213,8 @@ def review(row, today):
     evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
     for source in row["sources"]:
         source_url = source["url"]
-        host = web_url(source_url, None if source_url in OFFICIAL_REVIEWED_XBOX
+        reviewed_sneaker_source = (row["id"], source_url) == SNEAKER_REVIEWED_SOURCE
+        host = web_url(source_url, None if reviewed_sneaker_source or source_url in OFFICIAL_REVIEWED_XBOX
                        else OFFICIAL | INDEPENDENT | evidence_hosts)
         key = (reliability.social_url(source["url"]) if host in evidence_hosts
                else source_key(source["url"]))
