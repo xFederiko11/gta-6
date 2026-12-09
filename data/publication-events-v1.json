@@ -184,6 +184,15 @@
       "first_verified_at": "2026-12-09T01:08:11.604345+01:00",
       "source_commit": "d447c3aad97bcd77aec4675dd52b4cc2f2cf4ea6",
       "state": "PUBLISHED_SITE"
+    },
+    "4c62ec0da1bbc04487e6afbc727cb7ff905fd584dfd4da2521e223ffe262ea14": {
+      "id": "gta-vi-orologi-lusso-isole-rialto",
+      "revision": "4c62ec0da1bbc04487e6afbc727cb7ff905fd584dfd4da2521e223ffe262ea14",
+      "url": "https://xfederiko11.github.io/gta-6/articoli/gta-vi-orologi-lusso-isole-rialto/",
+      "cover_sha256": null,
+      "first_verified_at": "2026-12-09T02:59:11.813762+01:00",
+      "source_commit": "518f78416d3d3fbd4830af53578fa007156823e1",
+      "state": "PUBLISHED_SITE"
     }
   }
 }
