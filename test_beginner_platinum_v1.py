@@ -96,6 +96,30 @@ class BeginnerPlatinumTests(unittest.TestCase):
         self.assertIn('data-trophy-done="46"', page)
         self.assertIn("gta-6-lets-go-bowling-trophy-walkthrough", page)
 
+    def test_published_watch_guides_link_to_the_bowling_watch_and_back(self):
+        from daily_editorial import fingerprint, path_for, releases
+        from watch_guide_links_v1 import BOWLING, BOWLING_WATCH_ID, CAPRI, RIALTO, add_to_watch_guide
+
+        base = "https://xfederiko11.github.io/gta-6/"
+        ledger = {path_for(row): row for row in releases()}
+        trophy = (ROOT/BOWLING/"index.html").read_text(encoding="utf-8")
+        self.assertEqual(trophy.count(f'id="{BOWLING_WATCH_ID}"'), 1)
+        self.assertIn(f'data-trophy-step="2" id="{BOWLING_WATCH_ID}"', trophy)
+        for path in (CAPRI, RIALTO):
+            with self.subTest(path=path):
+                article = (ROOT/path/"index.html").read_text(encoding="utf-8")
+                row = ledger[path]
+                self.assertEqual(article.count(f'data-daily-editorial="{fingerprint(row)}"'), 1)
+                self.assertIn(f'<time datetime="{row["published"]}">', article)
+                self.assertIn(f'<link rel="canonical" href="{base}{path}">', article)
+                self.assertIn('data-article-cover="shared-social"', article)
+                self.assertEqual(article.count(f'href="{base}{BOWLING}#{BOWLING_WATCH_ID}"'), 1)
+                self.assertEqual(article.count("data-watch-crosslink"), 1)
+                self.assertIn(f'href="{base}{path}"', trophy)
+        self.assertEqual(add_to_watch_guide("articoli/another-tutorial/", "<p>Other body</p>", str), "<p>Other body</p>")
+        with self.assertRaises(ValueError):
+            add_to_watch_guide(CAPRI, "<p>Unexpected body</p>", str)
+
     def test_cecchino_checklist_is_still_complete_but_optional_to_expand(self):
         page=(ROOT/"trofei/trofeo-17-cecchino/index.html").read_text(encoding="utf-8")
         self.assertIn('<details class="tg-deep" id="dettagli-cecchino">',page)

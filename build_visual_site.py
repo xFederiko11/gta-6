@@ -16,6 +16,7 @@ import editorial_articles
 import permanent_boosts_v1 as boosts
 import daily_editorial
 from step_guide_maps_v1 import render_for as render_step_map
+from watch_guide_links_v1 import add_to_watch_guide
 import patch_archive_v1
 import cinematic_site
 import garage_guides_v1 as garage_guides
@@ -152,6 +153,7 @@ def layout(title,desc,path,body,section=None,image=None,robots='index,follow',st
                 raise ValueError(f"{path}: migrate the existing map explicitly instead of rendering two maps")
             if 'data-vim-native="'+native_row["map_id"]+'"' not in body:
                 body+=render_native(native_row,url)
+    body=add_to_watch_guide(path,body,url)
     page=ORIGINAL_LAYOUT(title,desc,path,body,section,image,robots,structured)
     page=re.sub(r'<header class="site-header">.*?</header>',lambda _:header(path),page,count=1,flags=re.S)
     page=re.sub(r'<footer class="footer">.*?</footer>',lambda _:footer(),page,count=1,flags=re.S)
