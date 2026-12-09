@@ -1941,5 +1941,129 @@
         }
       }
     ]
+  },
+  {
+    "id": "gta-vi-orologi-lusso-isole-rialto",
+    "topic": "orologi-lusso-isole-rialto",
+    "kind": "evergreen",
+    "category": "Collezionabili",
+    "status": "Community",
+    "verified": "2026-12-09",
+    "reviewer": "GTA VI Italia · confronto video e mappe",
+    "title": "GTA 6: dove trovare 3 orologi di lusso alle Isole Rialto",
+    "description": "Tre orologi di lusso a Casanova e Vespucci Island: riconosci le ville, orientati con le mappe e guarda i passaggi nei video originali.",
+    "answer": "Alle Isole Rialto cerca il Kaleidoscope nella villa sulla costa nord di Casanova Island. A Vespucci Island ci sono due ville diverse su Neptune Circle: Chronograph Rose sul tavolino della casa a sud-est, Ambassador oro e diamanti sul mobile TV della casa a nord-ovest.",
+    "value": "Mette tre riferimenti cartografici nel punto giusto e distingue le due ville sulla stessa strada e i modelli da non confondere con quelli di Capri.",
+    "procedure": {
+      "where": "Isole Rialto: Rialto Causeway sulla costa nord di Casanova Island e i due estremi di Neptune Circle a Vespucci Island.",
+      "requirements": "Modalità Storia, quando le isole sono raggiungibili e puoi entrare nelle tre ville. Puoi seguire le tappe nell’ordine che preferisci.",
+      "result": "Crowex Octane Kaleidoscope, Ark Royal Ashore Chronograph Rose e Crowex Ambassador Diamonds & Gold.",
+      "warnings": "Ogni mappa indica la villa, non l’ingresso o il punto dentro la stanza. La build non è dichiarata: i riferimenti sono Community.",
+      "done": "Avvicinati all’arredo giusto per vedere l’icona dorata. Dopo il ritiro confronta la variante nel guardaroba, sotto Accessori.",
+      "steps": [
+        {
+          "action": "Segui Rialto Causeway sul lungomare nord di Casanova Island. Cerca la villa bianca con vetrate verdi e sali al piano superiore.",
+          "check": "Nella camera che affaccia sull’acqua, guarda sul tavolino rotondo accanto alla poltrona rossa, prima della porta del balcone. È il Kaleidoscope con zaffiri e oro.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 630,
+            "label": "ViperMoose · Crowex Octane Kaleidoscope (10:30)"
+          }
+        },
+        {
+          "action": "A Vespucci Island, vai all’estremità sud-est di Neptune Circle. Sali nella camera al piano superiore della villa moderna bianca e verde.",
+          "check": "Cerca il tavolino vicino alla vetrata, accanto alla poltrona verde. Il Chronograph è la variante Rose; il Crowex sul mobile TV è nell’altra villa.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 671,
+            "label": "ViperMoose · Ark Royal Ashore Chronograph (Rose) (11:11)"
+          }
+        },
+        {
+          "action": "Torna su Neptune Circle e seguilo fino al lato nord-ovest di Vespucci Island. Entra nella villa bianca e turchese affacciata sull’acqua.",
+          "check": "Sali in camera e guarda il mobile della TV di fronte al letto. Cerca l’Ambassador in oro e diamanti, non il modello in platino di Capri.",
+          "video_ref": {
+            "id": "5jycXM-xi4g",
+            "start": 653,
+            "label": "ViperMoose · Crowex Ambassador (Diamonds & Gold) (10:53)"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Come riconoscere le due ville di Neptune Circle",
+        "text": "Se dalla camera vedi il mobile lungo con la TV di fronte al letto, sei nella casa del Crowex. Per il Chronograph Rose resta sulla stessa strada ma cerca la villa a sud-est: in camera il riferimento è un tavolino accanto alla vetrata. Non fermarti al nome della strada."
+      },
+      {
+        "title": "Stesso modello non significa stessa variante",
+        "text": "L’Ambassador raccolto a Vespucci è la versione Diamonds & Gold. A Capri, nella casa in fondo a Coconut Cove Court, c’è invece la versione Diamonds & Platinum. Controlla la finitura prima di concludere che ne hai già raccolto uno."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+        "name": "PowerPyx · come controllare gli orologi raccolti",
+        "date": "2026-11-30",
+        "evidence": "you can view collected ones in the wardrobe at your home under Accessories"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+        "name": "ViperMoose · tre capitoli dedicati su PS5",
+        "date": "2026-12-02",
+        "evidence": "10:30 17. Crowex Octane 'Kaleidoscope' - Sapphires & Gold"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Dy1Br0RFk30",
+        "name": "Perfect Score · secondo percorso sulle tre ville",
+        "date": null,
+        "evidence": "GTA 6 - All Luxury Watches Locations (Rolex, Patek Philippe & Audemars Piguet)"
+      }
+    ],
+    "related": [
+      "articoli/gta-vi-orologi-lusso-capri/",
+      "collezionabili/percorsi/"
+    ],
+    "tags": [
+      "gta-vi",
+      "collezionabili"
+    ],
+    "cover": null,
+    "publish_after": "2026-12-09T00:00:00+01:00",
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Due percorsi di gioco indipendenti nominano gli stessi tre modelli. Le ville sono incrociate con la mappa Community, il punto interno è descritto nel testo. Nessuna prova diretta sulla versione attuale.",
+        "claim_id": "tre-orologi-isole-rialto",
+        "sources": [
+          "https://www.youtube.com/watch?v=5jycXM-xi4g",
+          "https://www.youtube.com/watch?v=Dy1Br0RFk30"
+        ],
+        "reports": [
+          {
+            "claim_id": "tre-orologi-isole-rialto",
+            "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+            "author_id": "youtube-vipermoose",
+            "origin_id": "youtube-5jycXM-xi4g",
+            "firsthand": true
+          },
+          {
+            "claim_id": "tre-orologi-isole-rialto",
+            "url": "https://www.youtube.com/watch?v=Dy1Br0RFk30",
+            "author_id": "youtube-perfect-score",
+            "origin_id": "youtube-Dy1Br0RFk30",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 450,
+          "url": "https://www.youtube.com/watch?v=5jycXM-xi4g",
+          "observed_utc": "2026-12-08T23:51:38Z",
+          "count_type": "at_least"
+        }
+      }
+    ]
   }
 ]
