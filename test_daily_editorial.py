@@ -283,7 +283,10 @@ class DrequanGiftEditorialTests(unittest.TestCase):
     def test_source_rows_and_original_review_are_required_at_selection(self):
         approved = editorial.snapshot(originality.REVIEWS)
         self.assertEqual(approved["items"][DREQUAN_ID]["fingerprint"], originality.signature(self.row))
-        inventory = {path: "Guida collegata: " + path for path in self.row["related"]}
+        from article_chronology_v1 import inventory as article_inventory
+
+        inventory = {route: title for route, title, _, _ in article_inventory()}
+        self.assertTrue(set(self.row["related"]) <= inventory.keys())
         written = {source["url"]: ("<p>" + source["evidence"] + "</p>").encode()
                    for source in self.sources[:2]}
         with patch.object(editorial, "get", side_effect=lambda url, _: written[url]) as fetch:
