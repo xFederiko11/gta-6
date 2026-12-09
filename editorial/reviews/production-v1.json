@@ -191,6 +191,15 @@
       "platform": "I metadati di ViperMoose indicano PlayStation 5; nessuna prova effettuata dalla redazione.",
       "game_version": "Build non dichiarata. Classificato Community, senza riproduzione redazionale sulla patch attuale.",
       "verification_method": "Capitoli originali ViperMoose 10:30, 11:11 e 10:53, confrontati con Perfect Score 11:36, 12:18 e 13:04 e le descrizioni delle tre ville nel catalogo The Games Wiki e gta6map.io. I dati dei tre pin corrispondono alla revisione indicata di Open GTA 6 Map, con riscontro dei singoli ID nei percorsi GTA After Dark, precisione limitata alla villa; nessuna riproduzione diretta del gameplay. Contatore originale dal riscontro precedente, non somma di fonti."
+    },
+    "gta-vi-thrax-andrew-node-no-flusher": {
+      "fingerprint": "3ed605890fbfd03893d4fef3d5efcce05f9744184c8a09f5654cc927c755ef3b",
+      "reviewer": "GTA VI Italia · confronto video, mappa e fonti",
+      "independent_structure": "Guida per segnali verificabili: contatore, invito, foglietto, bacheca, garage e passaggio esplicito da ritrovamento a registrazione.",
+      "value_added": "Separa soglia della missione e raccolta regionale, i due garage e il ramo Final Flush. Mostra il punto della villa senza forzare l'ingresso o il codice.",
+      "platform": "Indicazioni dei tasti PS5 confermate nelle fonti consultate; nessuna prova di piattaforma attribuita alla redazione.",
+      "game_version": "Build non dichiarata dai creator; classificata Community, non Working.",
+      "verification_method": "Confronto fra capitoli e metadati dei due gameplay originali; consultati senza riproduzione dei filmati. Preventivo e assenza tracker riscontrati anche nello screenshot WAiNK di GTA BOOM (https://www.gtaboom.com/gta-6-no-flusher-locations-andrew-nodes-thrax-1a99). Il garage è incrociato con la guida PC Gamer, il registro Open GTA 6 Map alla revisione indicata e GTA After Dark. Non sono state copiate immagini. Le due verifiche testuali usano estratti brevi delle fonti HTTP."
     }
   }
 }

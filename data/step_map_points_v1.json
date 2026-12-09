@@ -968,6 +968,20 @@
         "source": "https://gtaafterdark.com/guides/luxury-watch-013/",
         "note": "Il pin indica la villa. Cerca l’orologio al piano superiore come descritto nel passaggio."
       }
+    ],
+    "articoli/gta-vi-thrax-andrew-node-no-flusher/": [
+      {
+        "step": 5,
+        "id": "standout-vehicle-049",
+        "match": "Starfish Island",
+        "name": "Starfish Island · villa di Andrew Node",
+        "x": 537.8,
+        "y": 498.6,
+        "icon": "garage",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/standout-vehicle-049/",
+        "note": "Il pin indica la villa. Per il garage segui il percorso a piedi dal pontile; la mappa non indica la serranda esatta."
+      }
     ]
   }
 }

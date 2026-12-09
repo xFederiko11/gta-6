@@ -2065,5 +2065,169 @@
         }
       }
     ]
+  },
+  {
+    "id": "gta-vi-thrax-andrew-node-no-flusher",
+    "topic": "auto-no-flusher",
+    "status": "Community",
+    "kind": "evergreen",
+    "category": "Veicoli",
+    "verified": "2026-12-09",
+    "reviewer": "Redazione GTA VI Italia",
+    "title": "GTA 6: come trovare e registrare la Thrax di Andrew Node",
+    "description": "Scansiona 10 tag No Flusher con WAiNK, trova il garage a Starfish Island e scopri quanto costa tenere la Thrax di Andrew Node.",
+    "answer": "In modalità Storia scansiona 10 tag No Flusher con WAiNK. L'invito in chat ti porta prima al rifugio di Ocean Beach, poi al garage di Andrew Node su Starfish Island. Non paghi per trovare e prendere l’auto. Per tenerla, le fonti riportano 70.000 GTA$ per la registrazione: controlla il preventivo nel tuo salvataggio.",
+    "value": "Distingue dieci scansioni richieste da quindici tag censiti, i due garage della missione, e il ritiro gratuito dalla registrazione. Ogni fase ha un segnale di conferma; la mappa è limitata alla villa.",
+    "procedure": {
+      "where": "Vice Beach per le scansioni, Ocean Beach per il rifugio e Starfish Island per la villa.",
+      "requirements": "Modalità Storia, WAiNK disponibile sul telefono; per tenere l’auto servono anche il servizio di registrazione e un posto libero.",
+      "result": "La Thrax di Andrew Node, blu e nera. Si può prendere senza acquistarla, ma non diventa tua senza registrazione.",
+      "warnings": "Non confondere il rifugio con il garage della villa, né questa pista con The Final Flush. Le fonti non indicano la versione del gioco: non è un test sulla patch attuale.",
+      "done": "Apri l’elenco dei veicoli registrati e cerca la Thrax. La dicitura «Nessun tracker» indica il tipo di auto, non la proprietà.",
+      "steps": [
+        {
+          "action": "Vai a Vice Beach e cerca un piccolo disegno turchese a forma di WC sul marciapiede. Apri WAiNK e inquadralo per fare la prima scansione.",
+          "check": "Su PS5 usa R1 per scansionare. La notifica di una scansione vicina non basta: aspetta che il gioco confermi il tag No Flusher.",
+          "video_ref": {
+            "id": "KUhQdfvETlo",
+            "start": 3,
+            "label": "Luh Haiti · prima scansione su Shore Dr (0:03)"
+          }
+        },
+        {
+          "action": "Apri la chat quando Cal ti invita. Continua a scansionare marciapiedi finché non hai dieci tag No Flusher distinti.",
+          "check": "Guarda Progressi → Collezioni → WAiNK → No Flusher Tags. Se il totale non sale, verifica di aver scansionato un nuovo simbolo invece di fotografarlo.",
+          "video_ref": {
+            "id": "91UD2QJFcyM",
+            "start": 196,
+            "label": "HiddenFrame · decimo tag nel suo percorso (3:16)"
+          }
+        },
+        {
+          "action": "Leggi il nuovo messaggio che indica il quartier generale a Ocean Beach. Al rifugio, gira il foglietto accanto alla tastiera e leggi il retro.",
+          "check": "Inserisci il numero che leggi nel gioco. Usa quel foglietto come riferimento, non il numero di un altro tutorial.",
+          "video_ref": {
+            "id": "91UD2QJFcyM",
+            "start": 243,
+            "label": "HiddenFrame · dove leggere il foglietto al rifugio (4:03)"
+          }
+        },
+        {
+          "action": "Entra nel rifugio e controlla la bacheca, la mappa e i messaggi sul computer. Segui l’indizio che porta ad Andrew Node.",
+          "check": "La destinazione della Thrax è Starfish Island. Non cercare l’auto nel rifugio di Ocean Beach.",
+          "video_ref": {
+            "id": "91UD2QJFcyM",
+            "start": 285,
+            "label": "HiddenFrame · indizi nel rifugio (4:45)"
+          }
+        },
+        {
+          "action": "Raggiungi la villa sulla riva sud di Starfish Island. Dal pontile risali lungo il lato sinistro della casa e cerca la serranda bianca.",
+          "check": "Usa il comando Apri vicino alla serranda. Cerca la Thrax blu e nera e leggi «Andrew Node's Thrax» nello scanner. Il pin indica il complesso della villa, non la porta.",
+          "video_ref": {
+            "id": "91UD2QJFcyM",
+            "start": 422,
+            "label": "HiddenFrame · serranda e auto nel garage (7:02)"
+          }
+        },
+        {
+          "action": "Se vuoi tenerla, controlla il preventivo WAiNK, porta l’auto a un’officina che offra Registra e verifica di avere un posto libero.",
+          "check": "Nella schermata documentata il preventivo era di 70.000 GTA$. Conferma solo dopo aver verificato il prezzo della registrazione e che non sia selezionata la vendita.",
+          "video_ref": {
+            "id": "KUhQdfvETlo",
+            "start": 498,
+            "label": "Luh Haiti · deposito e registrazione della Thrax (8:18)"
+          }
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Dieci per la Thrax, quindici nel catalogo",
+        "text": "Il totale della raccolta di zona e la soglia per questa pista non sono la stessa cosa. PowerPyx censisce 15 tag No Flusher, ma nei due percorsi documentati bastano 10 scansioni registrate. Se a dieci non hai ancora l’indirizzo, apri la chat e continua a giocare mentre aspetti il messaggio separato del rifugio. I capitoli del video al primo passo mostrano un giro completo di dieci punti."
+      },
+      {
+        "title": "Prima di partire, decidi se la vuoi tenere",
+        "text": "I 70.000 GTA$ non si pagano per aprire il garage o guidare l’auto: sono il costo documentato per metterla a tuo nome. Se non hai ancora accesso alla registrazione o non hai spazio, prepara prima questi requisiti. Non contare su un secondo ritrovamento e non consegnare l’auto per errore."
+      },
+      {
+        "title": "Il poster di The Final Flush segue un’altra strada",
+        "text": "Qui cerchi simboli sul pavimento per la pista della Thrax. Il poster con codice QR della guida The Final Flush porta invece a una missione per la resistenza: non vale come uno dei dieci tag di questo percorso."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-truffade-thrax-andrew-node-no-flusher/",
+        "name": "PC Gamer · rifugio, villa e prezzo di registrazione",
+        "date": "2026-11-26",
+        "evidence": "You'll need 70k to register the car."
+      },
+      {
+        "url": "https://www.powerpyx.com/gta-6-all-no-flusher-tag-utility-markings-locations/",
+        "name": "PowerPyx · i 15 tag e il contatore WAiNK",
+        "date": "2026-11-26",
+        "evidence": "There are 15 No Flusher Tags (Utility Markings) in GTA 6 (Grand Theft Auto VI)."
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=KUhQdfvETlo",
+        "name": "Luh Haiti e Quest Volt · dieci scansioni e registrazione",
+        "date": "2026-12-04",
+        "evidence": "8:18 Storing and Registering the Thrax"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=91UD2QJFcyM",
+        "name": "HiddenFrame · gameplay originale dal rifugio alla villa",
+        "date": "2026-12-03",
+        "evidence": "7:02 Open the garage and find the Thrax"
+      }
+    ],
+    "related": [
+      "collezionabili/percorsi/",
+      "salvare-auto/",
+      "articoli/the-final-flush-resistenza/"
+    ],
+    "tags": [
+      "gta-vi",
+      "auto-rare",
+      "waink",
+      "collezionabili"
+    ],
+    "cover": null,
+    "publish_after": "2026-12-09T00:00:00+01:00",
+    "reliability": [
+      {
+        "state": "community",
+        "date": "2026-12-09",
+        "note": "Due gameplay originali concordano sul percorso delle dieci scansioni e sul garage. Preventivo riscontrato separatamente nelle fonti scritte; nessuna prova nella build attuale.",
+        "claim_id": "thrax-andrew-node-dieci-tag",
+        "sources": [
+          "https://www.youtube.com/watch?v=KUhQdfvETlo",
+          "https://www.youtube.com/watch?v=91UD2QJFcyM"
+        ],
+        "reports": [
+          {
+            "claim_id": "thrax-andrew-node-dieci-tag",
+            "url": "https://www.youtube.com/watch?v=KUhQdfvETlo",
+            "author_id": "youtube-luh-haiti",
+            "origin_id": "youtube-KUhQdfvETlo",
+            "firsthand": true
+          },
+          {
+            "claim_id": "thrax-andrew-node-dieci-tag",
+            "url": "https://www.youtube.com/watch?v=91UD2QJFcyM",
+            "author_id": "youtube-hiddenframe",
+            "origin_id": "youtube-91UD2QJFcyM",
+            "firsthand": true
+          }
+        ],
+        "signal": {
+          "kind": "views",
+          "value": 169,
+          "url": "https://www.youtube.com/watch?v=91UD2QJFcyM",
+          "observed_utc": "2026-12-09T07:22:00Z",
+          "count_type": "at_least"
+        }
+      }
+    ]
   }
 ]
