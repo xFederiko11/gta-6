@@ -8,11 +8,14 @@ from tempfile import TemporaryDirectory
 from contextlib import redirect_stdout
 from io import StringIO
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from PIL import Image
 
 import daily_editorial as editorial
+import editorial_originality_v1 as originality
+from step_guide_maps_v1 import render_for
 
 DAY = date(2026, 11, 29)
 
@@ -235,3 +238,62 @@ class InlineEditorialMediaTests(unittest.TestCase):
                 registry.write_text(json.dumps([{**item, **change}]))
                 with self.assertRaises(ValueError):
                     inline.load([row], registry=registry, site_root=root)
+
+
+DREQUAN_ID = "moto-drequan-kds-sfb-1000"
+DREQUAN_REVIEW_DAY = date(2026, 12, 9)
+
+
+class DrequanGiftEditorialTests(unittest.TestCase):
+    def setUp(self):
+        self.row = next(row for row in editorial.snapshot(editorial.QUEUE) if row["id"] == DREQUAN_ID)
+        self.sources = self.row["sources"]
+
+    def test_scoped_source_and_independent_community_evidence(self):
+        editorial.review(self.row, DREQUAN_REVIEW_DAY)
+        self.assertEqual(self.row["status"], "Community")
+        self.assertIsNone(self.row["cover"])
+        for article_id, url in (
+            (DREQUAN_ID, self.sources[0]["url"] + "?another=page"),
+            ("altra-guida", self.sources[0]["url"]),
+        ):
+            with self.subTest(article_id=article_id, url=url):
+                row = deepcopy(self.row)
+                row["id"], row["sources"][0]["url"] = article_id, url
+                with self.assertRaisesRegex(ValueError, "allowed sources"):
+                    editorial.review(row, DREQUAN_REVIEW_DAY)
+
+    def test_fee_and_name_before_steps_then_shop_point_and_click_only_video(self):
+        path = editorial.path_for(self.row)
+        steps = self.row["procedure"]["steps"]
+        self.assertIn("3.150 GTA$", self.row["answer"])
+        self.assertIn("perderai il nome unico KD’S", self.row["answer"])
+        self.assertIn("non un salvataggio permanente", self.row["answer"])
+        marker = render_for(path, 2, steps[1]["action"])
+        self.assertIn('data-open-gta-guide-map="pay-n-spray-010"', marker)
+        self.assertIn('data-map-precision="place"', marker)
+        self.assertIn("non la moto", marker)
+        self.assertEqual(marker.count("data-open-gta-guide-map="), 1)
+        self.assertEqual(render_for(path, 2, "Un altro posto"), "")
+        video = editorial.step_video(steps[2])
+        self.assertIn("https://www.youtube.com/watch?v=J8dpbb1NPUU", video)
+        self.assertNotIn("&amp;t=", video)
+        self.assertNotIn("<iframe", video)
+
+    def test_source_rows_and_original_review_are_required_at_selection(self):
+        approved = editorial.snapshot(originality.REVIEWS)
+        self.assertEqual(approved["items"][DREQUAN_ID]["fingerprint"], originality.signature(self.row))
+        inventory = {path: "Guida collegata: " + path for path in self.row["related"]}
+        written = {source["url"]: ("<p>" + source["evidence"] + "</p>").encode()
+                   for source in self.sources[:2]}
+        with patch.object(editorial, "get", side_effect=lambda url, _: written[url]) as fetch:
+            candidate, blocks = editorial.select([self.row], [], inventory, set(), DREQUAN_REVIEW_DAY)
+        self.assertEqual(candidate["id"], DREQUAN_ID)
+        self.assertFalse(blocks)
+        self.assertEqual(fetch.call_count, 2)
+
+        forbidden = HTTPError(self.sources[0]["url"], 403, "Forbidden", {}, None)
+        with patch.object(editorial, "get", side_effect=forbidden):
+            candidate, blocks = editorial.select([self.row], [], inventory, set(), DREQUAN_REVIEW_DAY)
+        self.assertIsNone(candidate)
+        self.assertTrue(blocks[0].startswith(DREQUAN_ID + ":"))

@@ -1,6 +1,15 @@
 {
   "schema": "botx-editorial-review-v1",
   "items": {
+    "moto-drequan-kds-sfb-1000": {
+      "fingerprint": "a7c70d66ff25cce718f45516a3b8452d5615cf4076febc4751483a27f901e002",
+      "reviewer": "GTA VI Italia · confronto documentale 09/12/2026",
+      "independent_structure": "Prima la decisione su nome e proprietà, poi i riferimenti per il ritiro. Nessuna traduzione integrale o narrazione della fonte.",
+      "value_added": "Distingue il ritiro gratuito dalla scelta a pagamento, il nome unico dal modello registrato e il parcheggio temporaneo dalla proprietà.",
+      "platform": "Una seconda fonte video dichiara PS5 Pro. Non si presume lo stesso comportamento su altre piattaforme.",
+      "game_version": "Build non dichiarata nelle riprese; nessun test diretto o dichiarazione Working sulla versione attuale.",
+      "verification_method": "Confronto tra walkthrough PowerPyx, schermate pubbliche di All Things How e metadati dei due video originali, verificati tramite indice e YouTube oEmbed. Cartografia Open GTA 6 Map: punto della proprietà, non della moto."
+    },
     "gta-vi-ps5-lucchetto-ripristino-licenze": {
       "fingerprint": "981931bc9c67a3fdec0230187d28b312682f9b8461560173a238f130841ec0ad",
       "reviewer": "BOT X, revisione originale 01/12/2026",
