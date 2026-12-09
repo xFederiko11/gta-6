@@ -417,12 +417,13 @@ def build(write, layout, url, crumbs):
     from step_guide_maps_v1 import render_for as step_map
     from mask_step_media_v1 import PATH as MASKS, render as mask_media
     from wyman_reader_v1 import START, enrich, navigation, render_step_reference
+    from xbox_cloud_tv_v1 import enrich as xbox_tv_update
     paths = []
     history = releases()
     unknown = set(reliability.registered()) - {path_for(row) for row in history}
     if unknown:
         raise ValueError("Unknown reviewed daily article path: " + ", ".join(sorted(unknown)))
-    presented = [enrich(row) for row in history]
+    presented = [xbox_tv_update(enrich(row)) for row in history]
     references = photo_links(presented)
     inline = inline_media(presented)
     for released, row in zip(history, presented, strict=True):

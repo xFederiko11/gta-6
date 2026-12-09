@@ -8,6 +8,8 @@ import re
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
+from xbox_cloud_tv_v1 import PATH as XBOX_CLOUD_PATH, WIRE_REMOTE, WIRE_TV
+
 REGISTRY = Path("data/article-reliability-v1.json")
 THRESHOLDS = {"views": 50, "interactions": 10}
 INTERACTION_KINDS = {"reposts", "comments", "likes"}
@@ -129,7 +131,8 @@ def validate(history, *, citations, published, today, path):
         if not isinstance(refs, list) or not refs or len(refs) != len(set(refs)) or not set(refs) <= citations:
             raise ValueError(f"{path}: evidence must be listed among the article sources")
         hosts = {checked_url(ref).hostname for ref in refs}
-        if state == "official" and not hosts & OFFICIAL:
+        xbox_official = path == XBOX_CLOUD_PATH and bool({WIRE_REMOTE, WIRE_TV}.intersection(refs))
+        if state == "official" and not (hosts & OFFICIAL or xbox_official):
             raise ValueError(f"{path}: official source required")
         if state == "community":
             claim = clean(row["claim_id"], 3, 100)

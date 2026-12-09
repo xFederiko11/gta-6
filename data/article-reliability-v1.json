@@ -18,6 +18,27 @@
           "https://www.playstation.com/it-it/support/hardware/ps5/system-software-info/"
         ]
       }
+    ],
+    "articoli/gta-vi-xbox-cloud-remote-play/": [
+      {
+        "state": "official",
+        "date": "2026-12-08",
+        "note": "Pubblicazione iniziale: Xbox documenta lo streaming dal cloud su Xbox One e distingue Remote Play dalla propria Series X|S.",
+        "sources": [
+          "https://news.xbox.com/en-us/2026/11/23/grand-theft-auto-vi-xbox-cloud-and-remote-play/"
+        ]
+      },
+      {
+        "state": "official",
+        "date": "2026-12-09",
+        "note": "Annuncio Xbox Wire dell’8 dicembre: GTA VI si può avviare dall’app Xbox su alcuni TV Samsung senza console o download del gioco. Compatibilità e opzioni di streaming da verificare sul proprio dispositivo e account.",
+        "sources": [
+          "https://news.xbox.com/en-us/2026/12/08/grand-theft-auto-6-xbox-cloud-samsung-tvs-gta/"
+        ],
+        "source_labels": {
+          "https://news.xbox.com/en-us/2026/12/08/grand-theft-auto-6-xbox-cloud-samsung-tvs-gta/": "Xbox Wire · GTA VI nell’app Xbox su TV Samsung (8 dicembre 2026)"
+        }
+      }
     ]
   }
 }
