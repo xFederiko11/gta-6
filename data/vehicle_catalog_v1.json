@@ -768,7 +768,7 @@
         "Cerca la villa bianca a nord della strada presso l’incrocio centrale.",
         "Individua la porta stretta a vetri accanto alla serranda del garage.",
         "Usa l’interazione prevista e verifica livrea, targa e nome con WAiNK.",
-        "Controlla tracker e requisiti; se vuoi conservarla, verifica la registrazione prima di modificare la livrea."
+        "Controlla il tracker con WAiNK. Prima di scegliere Registra o Rivernicia, confronta le due opzioni in Come conservarla."
       ],
       "check": "La Penumbra FF verde corrisponde agli indizi visivi. Il possesso permanente richiede una verifica distinta.",
       "status": "Verificata",
