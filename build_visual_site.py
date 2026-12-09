@@ -485,6 +485,24 @@ def home(guides):
     return cinematic_site.home(guides,url).replace('<nav class="focus-choice-grid" aria-label="Scegli cosa cercare">','<nav class="focus-choice-grid" data-magazine-photo-nav aria-label="Scegli cosa cercare">',1).replace('<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p></section>','<p class="ci-credit">Immagini promozionali Rockstar Games, usate per illustrare i percorsi.</p>'+boosts.feature(url)+video_links+chronology.render(url)+'</section>',1)
 
 
+def vehicle_guide_routes():
+    """Keep the next garage and vehicle choices visible without JS or filters."""
+    routes=(
+        ('auto-speciali/', 'Auto speciali', 'Cerca un modello e controlla i requisiti prima di consegnarlo o registrarlo.'),
+        (garage_atlas.PATH, 'Tutti i garage di GTA 6', 'Confronta quelli acquistabili, di storia, nascosti e bonus.'),
+        (garage_guides.PATH, 'Garage gratuiti', 'Scegli una ricompensa senza passare dalle proprietà in vendita.'),
+        (garage_guides.SOUTH, 'Southside Storage', 'Cerca il post @1010, poi segui i cinque murales.'),
+        (garage_guides.DOMESTIC, 'Domestic Timbers', 'Controlla dove porta la catena di Randy e come ritirare la Tempesta.'),
+        ('veicoli/maibatsu-penumbra-ff-verde/', 'Penumbra FF verde', 'Riconosci la villa e verifica cosa serve per tenere l’auto.'),
+    )
+    items=''.join(f'<li><a href="{e(url(path))}">{e(label)}</a> · {e(reason)}</li>'
+                  for path,label,reason in routes)
+    return ('<aside class="v-cash-safety" id="percorsi-auto-garage" aria-labelledby="percorsi-auto-garage-title">'
+            '<h2 id="percorsi-auto-garage-title">Auto e garage: scegli il prossimo passo</h2>'
+            '<p>Se hai già un’auto da tenere, parti dalla registrazione qui sopra. Se ti manca il veicolo '
+            'o un posto auto, apri la guida adatta:</p><ul>'+items+'</ul></aside>')
+
+
 def directory(guides,kind='all'):
     config={
         'all':('Guide GTA 6: scegli cosa fare','Tutti i percorsi in italiano. Cerca un obiettivo, apri una guida e segui i passaggi.','guide-e-tutorial/'),
@@ -499,7 +517,7 @@ def directory(guides,kind='all'):
         body+=('<p class="v-guide-video-crosslink" data-editorial-route="salvare-auto">Vuoi conservare una macchina? '
                '<a href="'+url('salvare-auto/')+'">Come salvare e registrare un’auto in GTA 6 →</a> · '
                '<a href="'+url('articoli/categoria/veicoli/')+'">Tutte le guide su veicoli e garage</a></p>')
-        body+=garage_atlas.gateway(BASE+'/')
+        body+=vehicle_guide_routes()
         body+=('<p class="v-guide-video-crosslink">🎬 Preferisci vedere il passaggio? '
                '<a href="'+url(CREATOR_VIDEO_PATH)+'">Vai ai video tutorial dei creator →</a></p>')
     if kind=='auto':
