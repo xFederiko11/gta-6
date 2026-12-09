@@ -143,6 +143,28 @@ class SimpleHomeTests(unittest.TestCase):
         self.assertIn('href="'+BASE+'articoli/categoria/veicoli/"',guide)
         print("MAGAZINE_SEO_METADATA_OK",len(titles))
 
+    def test_indexed_guide_hub_exposes_contextual_vehicle_links_without_js(self):
+        from internal_link_graph_v1 import BASE, sitemap_urls
+        guide=(SITE/"guide-e-tutorial/index.html").read_text(encoding="utf-8")
+        block=guide.split('id="percorsi-auto-garage"',1)[1].split('</aside>',1)[0]
+        self.assertIn('id="percorsi-auto-garage-title"',block)
+        self.assertNotIn('<details',block)
+        self.assertNotIn('<script',block)
+        self.assertIn('Cerca il post @1010',block)
+        self.assertIn('ritirare la Tempesta',block)
+        expected=(
+            'auto-speciali/', 'articoli/tutti-i-garage-gta-6/', 'garage-gratuiti/',
+            'garage-gratuiti/southside-storage/', 'garage-gratuiti/domestic-timbers/',
+            'veicoli/maibatsu-penumbra-ff-verde/',
+        )
+        self.assertEqual(re.findall(r'href="([^"]+)"',block),[BASE+path for path in expected])
+        sitemap=sitemap_urls(SITE)
+        for path in expected:
+            self.assertIn(BASE+path,sitemap)
+            target=(SITE/path/"index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<link rel="canonical" href="{BASE+path}">',target)
+            self.assertNotIn('content="noindex',target)
+
     def test_saving_a_car_has_its_own_search_landing_page(self):
         from article_chronology_v1 import BASE
         target = BASE+"salvare-auto/"
