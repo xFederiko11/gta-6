@@ -59,11 +59,42 @@ class BeginnerPlatinumTests(unittest.TestCase):
                     body=page.split('data-bret-tutorial',1)[1].split('class="tg-verify"',1)[0]
                     self.assertNotIn('<img',body)
                     self.assertNotIn('<iframe',body)
+                elif t["number"]==46:
+                    self.assertEqual(page.count('data-trophy-step='),5)
+                    self.assertLess(page.index('data-kingpin-tutorial'),page.index('class="tg-verify"'))
+                    self.assertIn("CONSIGLIO DOCUMENTATO",page)
                 elif t.get("tip_it"):
                     self.assertIn(escape(t["tip_it"],quote=True),page)
                     self.assertIn("CONSIGLIO DOCUMENTATO",page)
                 else:
                     self.assertIn("Nessun passaggio extra confermato",page)
+
+    def test_kingpin_guide_connects_pickup_video_to_the_watch_not_the_exterior_map(self):
+        path = "trofei/trofeo-46-giochiamo-a-bowling/"
+        page = (ROOT/path/"index.html").read_text(encoding="utf-8")
+        guide = page.split('data-kingpin-tutorial', 1)[1].split('class="tg-verify"', 1)[0]
+        steps = guide.split('data-trophy-step=')[1:]
+        self.assertIn("Coffee Break", steps[0])
+        self.assertIn('data-open-gta-guide-map="gang-operation-004"', steps[0])
+        self.assertIn('data-x="312.4" data-y="411.5"', steps[0])
+        self.assertIn("non l’ingresso o la posizione dei preziosi", steps[0])
+        self.assertIn("Crowex Octane ‘Orca’", steps[1])
+        self.assertIn("ufficio a sud-est", steps[1])
+        self.assertIn("contatore dei preziosi", steps[1])
+        self.assertIn('href="https://www.youtube.com/watch?v=-GkijbKtHGU&amp;t=76s"', steps[1])
+        self.assertIn("tavolo da biliardo verde", steps[2])
+        self.assertIn("Gutterball Moreland 850", steps[2])
+        self.assertIn("Staff Only", steps[3])
+        self.assertIn("raccogli il contenuto", steps[3])
+        self.assertNotIn("0300", steps[3])
+        self.assertIn("dopo che ti sei allontanato", steps[4])
+        self.assertIn("può ricomparire dopo un’attesa in gioco", steps[4])
+        self.assertIn("Capitolo 3", steps[4])
+        self.assertNotIn("<iframe", guide)
+        self.assertNotIn("<img", guide)
+        self.assertIn(f'<link rel="canonical" href="https://xfederiko11.github.io/gta-6/{path}">', page)
+        self.assertIn('data-trophy-done="46"', page)
+        self.assertIn("gta-6-lets-go-bowling-trophy-walkthrough", page)
 
     def test_cecchino_checklist_is_still_complete_but_optional_to_expand(self):
         page=(ROOT/"trofei/trofeo-17-cecchino/index.html").read_text(encoding="utf-8")

@@ -93,7 +93,7 @@ class ReviewedStepTests(unittest.TestCase):
                     self.assertEqual(tag,"aside")
                     n = int(attrs["data-reviewed-step-map"])
                     self.assertIn(str(n), {li.get(k) for k in (
-                        "data-garage-step","data-editorial-step","data-boost-step","data-field-step","data-vehicle-step"
+                        "data-garage-step","data-editorial-step","data-boost-step","data-field-step","data-vehicle-step","data-trophy-step"
                     )} | {li.get("id","").removeprefix("passaggio-")})
                     row = expected[n]
                     self.assertEqual(page.ids.count(row["anchor"]),1)

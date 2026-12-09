@@ -2,6 +2,21 @@
   "schema": "gta6-reviewed-step-map-points-v1",
   "revision": "912310a6f6d29a2c3e7480da03c0372f0767b1e3",
   "routes": {
+    "trofei/trofeo-46-giochiamo-a-bowling/": [
+      {
+        "step": 1,
+        "id": "gang-operation-004",
+        "match": "Kingpin Bowling",
+        "name": "Kingpin Bowling · Port Gellhorn",
+        "x": 312.4,
+        "y": 411.5,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/",
+        "anchor": "mappa-interattiva",
+        "note": "Il pin indica l’edificio del bowling, non l’ingresso o la posizione dei preziosi all’interno."
+      }
+    ],
     "articoli/gta-vi-orologi-lusso-capri/": [
       {
         "step": 1,

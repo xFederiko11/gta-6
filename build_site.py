@@ -23,6 +23,7 @@ from related_research import for_guide as new_related_research, for_catalog as n
 from trophy_experience import ornament, related_trophies, shootist_content, SHOOTING_SOURCE, video_panel
 from kenton_tutorial_v1 import render as render_kenton_tutorial
 from bret_tutorial_v1 import render as render_bret_tutorial
+import kingpin_bowling_v1
 from social_preview import render as render_social_preview
 from guide_source_validation import validate_guide_source
 from commands_guide_v1 import render as render_commands_guide, render_sources as render_command_sources
@@ -318,6 +319,8 @@ def trophy_detail(t, guides, trophies):
         task+=render_kenton_tutorial()
     elif t["number"]==29:
         task+=render_bret_tutorial()
+    elif path == kingpin_bowling_v1.PATH:
+        task+=kingpin_bowling_v1.render()
     elif t.get("tip_it"):
         task+=('<div class="tg-guidance"><strong>COME FARLO · CONSIGLIO DOCUMENTATO</strong>'
                '<p>'+e(t["tip_it"])+'</p></div>')
@@ -351,6 +354,7 @@ def trophy_detail(t, guides, trophies):
              + (f'<p><a href="{e(SHOOTING_SOURCE)}" target="_blank" rel="noopener noreferrer">'
                 'PowerPyx — guida completa alle 42 medaglie Oro ↗</a></p>'
                 if is_shootist else '')
+             + (kingpin_bowling_v1.sources() if path == kingpin_bowling_v1.PATH else '')
              + '<p>Le istruzioni sono sintesi originali del sito. '
              'La presenza di fonti non garantisce che un exploit mantenga attivi i trofei.</p></details>')
     article=(
