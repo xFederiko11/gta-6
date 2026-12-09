@@ -10,6 +10,8 @@ P_MISSION="https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorruss
 G_CLONER="https://www.gtabase.com/gta-6/articles/how-to-get-key-cloner-in-gta-6-to-steal-keyless-cars"
 G_SELL="https://www.gtabase.com/gta-6/articles/how-to-sell-cars-and-other-vehicles-in-gta-6"
 P_MONEY="https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"
+STANIER_PS5="https://howtovideogame.com/gta-6-sell-55-stanier/"
+VINTAGE_ROCKSTAR="https://www.rockstargames.com/VI/add-ons/vintage-vice-city"
 G_MISSION="https://www.gtabase.com/gta-6/missions/steal-the-zorrusso-for-randy"
 G_COMPANION="https://www.gta-companion.com/guides/key-cloner"
 # Public indexed creator description checked 28 November 2026.
@@ -68,8 +70,16 @@ def sell_body(base):
       ("Segui Randy per le auto di fascia alta","Sblocca Key Cloner e consegna le auto richieste. Per vendere genericamente quelle con tracker avanzato, PowerPyx colloca Dale Mamba nel Capitolo 3 dopo alcune consegne, mentre GTABase indica Photo/Shoot nel Capitolo 4. Segui il contatto effettivo di Randy e, dopo la consegna della Mamba GT, aspetta la notifica di sblocco. Non garantiamo il capitolo.","Il servizio di vendita accetta la categoria; non dare per scontato un numero fisso di consegne.",G_SELL),
       ("Gestisci il limite e la collezione","Se il gioco blocca ulteriori vendite, attendi un nuovo giorno di gioco. Conserva prima le varianti rare che desideri registrare.","Controlla saldo, garage e disponibilità del servizio prima di ripetere.",P_MONEY),
     )).replace("Come sbloccarlo:","Come vendere:").replace('data-garage-step=','data-legit-step=')
+    body+=(
+        '<section class="vc-source" id="stanier-bonus"><h2>Perché non riesci a vendere la ’55 Stanier?</h2>'
+        '<p>Se stai usando la <strong>’55 Vapid Stanier del Vintage Vice City Pack</strong>, non è il tracker: '
+        'nelle catture PS5 di How to Video Game, al Pay ’n’ Spray di Ocean Beach, la voce Vendita ha il lucchetto. '
+        'Anche nella scheda Veicoli in deposito compare «Can’t sell bonus vehicles».</p>'
+        '<p>Se ti serve spazio, controlla il '+internal(base,"articoli/tutti-i-garage-gta-6/#shore-court","garage Shore Court del pacchetto")+
+        '. Non cercare di liberare un posto vendendo questa Stanier. Il riscontro non riguarda le Stanier normali '
+        'né dimostra cosa succede su una patch successiva.</p>'+ref(STANIER_PS5,"Guarda i due menu nelle schermate originali ↗")+'</section>')
     body+='<p class="vc-check">Non vendere auto speciali potenzialmente mancabili se vuoi collezionarle. La vendita non equivale a registrare un’auto. Aerei e imbarcazioni non rientrano nel servizio descritto. Nessun glitch o ricavo garantito.</p>'
-    return body+finish(base,[("GTABase — vendita e tracker",G_SELL),("PowerPyx — guadagni",P_MONEY)],[("Sbloccare Key Cloner",CLONER),("Scanner WAiNK","guide-e-tutorial/scansionare-veicoli/"),("Registrare un veicolo","salvare-auto/"),("Garage gratuiti","garage-gratuiti/")])
+    return body+finish(base,[("GTABase — vendita e tracker",G_SELL),("PowerPyx — guadagni",P_MONEY),("How to Video Game — verifica della Stanier su PS5",STANIER_PS5),("Rockstar — Stanier e garage Shore Court",VINTAGE_ROCKSTAR)],[("Sbloccare Key Cloner",CLONER),("Scanner WAiNK","guide-e-tutorial/scansionare-veicoli/"),("Registrare un veicolo","salvare-auto/"),("Garage gratuiti","garage-gratuiti/")])
 def pages(base):
     for (path,title,desc),renderer in zip(ARTICLES,(cloner_body,sell_body)):
         yield path,title,desc,renderer(base)
