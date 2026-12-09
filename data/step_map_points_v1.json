@@ -997,6 +997,32 @@
         "source": "https://gtaafterdark.com/guides/standout-vehicle-049/",
         "note": "Il pin indica la villa. Per il garage segui il percorso a piedi dal pontile; la mappa non indica la serranda esatta."
       }
+    ],
+    "articoli/gta-vi-orologi-lusso-ocean-beach/": [
+      {
+        "step": 1,
+        "id": "luxury-watch-017",
+        "match": "Luxx Artemis Heights",
+        "name": "Luxx Artemis Heights · Koko Boulevard",
+        "x": 557.3125,
+        "y": 508.5625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/luxury-watch-017/",
+        "note": "Il pin indica l’edificio. Per l’attico usa l’ascensore sul lato ovest e segui il passaggio fino al divano."
+      },
+      {
+        "step": 2,
+        "id": "luxury-watch-034",
+        "match": "Condatis",
+        "name": "Condatis · Koko Boulevard",
+        "x": 562.84375,
+        "y": 517.5625,
+        "icon": "place",
+        "precision": "place",
+        "source": "https://gtaafterdark.com/guides/pin-67fe2c6542a1ec76/",
+        "note": "Il pin indica l’edificio. Il divano si trova accanto al braciere sulla terrazza del tetto."
+      }
     ]
   }
 }
