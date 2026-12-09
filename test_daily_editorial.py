@@ -285,18 +285,23 @@ class DrequanGiftEditorialTests(unittest.TestCase):
         self.assertEqual(approved["items"][DREQUAN_ID]["fingerprint"], originality.signature(self.row))
         from article_chronology_v1 import inventory as article_inventory
 
-        inventory = {route: title for route, title, _, _ in article_inventory()}
+        # Pages preview writes the candidate into a synthetic release ledger
+        # before running tests. Exercise pre-publication selection independently.
+        history = [row for row in editorial.releases() if row["id"] != DREQUAN_ID]
+        with patch("article_chronology_v1.releases", return_value=history):
+            inventory = {route: title for route, title, _, _ in article_inventory()}
         self.assertTrue(set(self.row["related"]) <= inventory.keys())
+        self.assertNotIn(editorial.path_for(self.row), inventory)
         written = {source["url"]: ("<p>" + source["evidence"] + "</p>").encode()
                    for source in self.sources[:2]}
         with patch.object(editorial, "get", side_effect=lambda url, _: written[url]) as fetch:
-            candidate, blocks = editorial.select([self.row], [], inventory, set(), DREQUAN_REVIEW_DAY)
+            candidate, blocks = editorial.select([self.row], history, inventory, set(), DREQUAN_REVIEW_DAY)
         self.assertEqual(candidate["id"], DREQUAN_ID)
         self.assertFalse(blocks)
         self.assertEqual(fetch.call_count, 2)
 
         forbidden = HTTPError(self.sources[0]["url"], 403, "Forbidden", {}, None)
         with patch.object(editorial, "get", side_effect=forbidden):
-            candidate, blocks = editorial.select([self.row], [], inventory, set(), DREQUAN_REVIEW_DAY)
+            candidate, blocks = editorial.select([self.row], history, inventory, set(), DREQUAN_REVIEW_DAY)
         self.assertIsNone(candidate)
-        self.assertTrue(blocks[0].startswith(DREQUAN_ID + ":"))
+        self.assertEqual(blocks, [DREQUAN_ID + ": HTTPError"])
