@@ -173,6 +173,15 @@
       "platform": "La cattura indipendente presenta comandi PlayStation; piattaforma e build dei video non indicate nei metadati verificati.",
       "game_version": "Versione non dichiarata. Classificato Community, senza verifica redazionale in gioco né conferma sulla patch dell’8 dicembre.",
       "verification_method": "Metadati nativi dei video CROWNED e Perfect Score, autore, titolo, contatori e capitolo; non riprodotti i filmati. Esaminate direttamente le catture originali di Quentin (https://www.actugaming.net/voiture-dwnply-downplay-gta-6-835253/), che mostrano variante, nome francese e mappa; riscontro dell’area in GTABase. Minuti 0:02, 0:38 e 0:47 e avviso registrazione attribuiti a Leonida Motor Club (https://leonidamotorclub.com/gta-6/cars/dwnplys-schutzen/). Headliners è il punto di controllo descritto da AltChar, non un primo trigger certificato."
+    },
+    "gta-vi-orologi-lusso-capri": {
+      "fingerprint": "1541232ae935455c486b5034aeee89784d101a5570250a0974ac543186611b63",
+      "reviewer": "GTA VI Italia · confronto video e riferimenti",
+      "independent_structure": "Percorso testuale a tre strade, con quattro controlli di arredo e distinzione finale tra totale degli orologi e completamento.",
+      "value_added": "Distingue le due ville di Coconut Cove Court senza forzare l’ordine o il protagonista; rende ogni passaggio riconoscibile anche senza video.",
+      "platform": "I metadati di ViperMoose dichiarano PlayStation 5; nessuna prova effettuata dalla redazione.",
+      "game_version": "Build non dichiarata. Classificato Community, senza riproduzione redazionale sulla patch attuale.",
+      "verification_method": "Titolo, capitoli e contatore osservati nella scheda nativa YouTube di ViperMoose. Titolo originale Perfect Score controllato su YouTube; capitoli riscontrati nella descrizione indicizzata e, per Ravella, Clovis e Ambassador, nei rimandi esatti GTA After Dark. Riferimenti delle stanze confrontati con https://thegameswiki.com/gta6/map/luxury-watches e per le due ville anche con https://gta6-pocket.com/en/map/watch. Lettura dei contatori PowerPyx. Filmati non riprodotti dalla redazione, nessun pin dedotto, nessuna immagine copiata."
     }
   }
 }
