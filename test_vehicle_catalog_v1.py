@@ -211,6 +211,21 @@ class VehicleCatalogTests(unittest.TestCase):
             self.assertEqual('data-open-gta-guide-map="garage-016"' in html,
                              car["slug"]=="pfister-vanessas-growler")
 
+    def test_penumbra_registration_distinguishes_paint_plate_and_ownership(self):
+        car=next(x for x in ITEMS if x["slug"]=="maibatsu-penumbra-ff-verde")
+        body=article_body(car,BASE,ITEMS)
+        section=body.split("Come conservarla</h2>",1)[1].split("</section>",1)[0]
+        self.assertIn("Prima registrazione gratis da Moses",section)
+        for clue in ("riverniciare", "185 GTA$", "6.750 GTA$", "Capitolo 3",
+                     "sostituisce la targa HAD YOU", "veicoli registrati"):
+            self.assertIn(clue,section)
+        self.assertIn("ZSr87yzdV8c&amp;t=167s",body)
+        self.assertIn("e4q29_Qokk0&amp;t=106s",body)
+        self.assertNotIn("<iframe",body)
+        self.assertIsNone(social_text(car,BASE))
+        other=next(x for x in ITEMS if x["slug"]=="invetero-spiderweb-coquette")
+        self.assertNotIn("6.750 GTA$",article_body(other,BASE,ITEMS))
+
     def test_new_hidden_cars_map_and_source_distinctions(self):
         for slug,clue in (("invetero-spiderweb-coquette","092319"),("declasse-applesauce-bobcat","360782"),("pfister-vanessas-growler","92665"),("maibatsu-penumbra-ff-verde","Vespucci Island")):
             car=next(x for x in ITEMS if x["slug"]==slug)

@@ -25,6 +25,12 @@ BALLER_SLUG="gallivanter-baller-st-d"
 BALLER_PHOTO_SOURCE="https://www.pushsquare.com/guides/gta-6-randys-wish-list-vehicle-locations#Gallivanter_Baller_STD_Locations"
 BALLER_SECOND_SOURCE="https://www.pcgamer.com/games/grand-theft-auto/gta-6-gallivanter-baller-std-location/"
 
+PENUMBRA_SLUG="maibatsu-penumbra-ff-verde"
+PENUMBRA_RESTORE="https://www.gtaboom.com/how-to-get-paul-walkers-mitsubishi-eclipse-in-gta-6-36b8"
+PENUMBRA_LA_PERLE="https://guided.news/en/guides/gta-6-paul-walker-fast-furious-car-location/"
+PENUMBRA_RESTORE_VIDEO="https://www.youtube.com/watch?v=ZSr87yzdV8c&t=167s"
+PENUMBRA_LA_PERLE_VIDEO="https://www.youtube.com/watch?v=e4q29_Qokk0&t=106s"
+
 VANESSA_SLUG="pfister-vanessas-growler"
 VANESSA_SCREENSHOT_SOURCE=(
     "https://alcasthq.com/gta-6-vanessas-growler/"
@@ -201,6 +207,13 @@ def article_body(car,base,all_cars):
             ("https://leonidamotorclub.com/gta-6/map/del-rio-boulevard-garage/",
              "Leonida Motor Club: strada, varco e tenda rossa (gameplay)"),
         ])
+    if slug==PENUMBRA_SLUG:
+        source_rows.extend([
+            (PENUMBRA_RESTORE,"GTA BOOM: schermata del ripristino a Vice Vinyl"),
+            (PENUMBRA_LA_PERLE,"Guided.news: schermata del preventivo a La Perle"),
+            (PENUMBRA_RESTORE_VIDEO,"GTA BOOM: video originale, 2:47"),
+            (PENUMBRA_LA_PERLE_VIDEO,"Jay Dunna: video originale, 1:46"),
+        ])
     source_list={}
     for url,label in source_rows:
         if url not in source_list:
@@ -211,6 +224,29 @@ def article_body(car,base,all_cars):
         title=(label+"; " if label else "")+f"Fonte {number}: {source_label}"
         return (f'<a href="#fonte-veicolo-{number}" aria-label="{e(title)}">'
                 f'{e(label+" " if label else "")}[{number}]</a>')
+
+    registration=""
+    if slug==PENUMBRA_SLUG:
+        registration=(
+            '<h3>Prima registrazione gratis da Moses</h3>'
+            '<p>Se non hai ancora usato la sua offerta, puoi registrarla gratis, '
+            'ma la missione richiede di riverniciare l’auto. Per rimettere la livrea verde, '
+            'passa da Vice Vinyl a Stockyard e cerca <strong>Ripristina verniciatura</strong>. '
+            'Nella prova costava <strong>185 GTA$</strong>, riparazioni escluse. '
+            'Se la voce non compare, il ripristino non è garantito. '
+            +cite(PENUMBRA_RESTORE,"Vedi la schermata del ripristino")+' · '
+            +cite(PENUMBRA_RESTORE_VIDEO,"Video, 2:47")+'</p>'
+            '<h3>Registrazione diretta a La Perle</h3>'
+            '<p>Dal Capitolo 3, con un posto libero, cerca <strong>Registra</strong> al '
+            'Pay ’n’ Spray di La Perle. Nel menu della prova l’auto è ancora verde e '
+            'il prezzo indicato è <strong>6.750 GTA$</strong>. Controlla il tuo preventivo '
+            'prima di pagare e non confondere la livrea con la targa: il menu avverte '
+            'che registrando l’auto si sostituisce la targa HAD YOU. '
+            +cite(PENUMBRA_LA_PERLE,"Vedi la schermata del preventivo")+' · '
+            +cite(PENUMBRA_LA_PERLE_VIDEO,"Video, 1:46")+'</p>'
+            '<p><strong>Prima di uscire:</strong> cerca la Penumbra tra i veicoli '
+            'registrati. Salire a bordo o parcheggiarla non basta.</p>'
+        )
 
     def step_content(n,step):
         if not (vanessa and n==4):
@@ -308,6 +344,7 @@ def article_body(car,base,all_cars):
         (f'<p>{e(car.get("tracker") or "Scansiona con WAiNK prima di tentare il furto.")}</p>'
          if not vanessa or car.get("tracker") else ""),
         '<p>',e(car["note"]),'</p>',
+        registration,
         '<p>Vuoi tenerla invece di consegnarla? Verifica prima ',
         f'<a href="{e(base+"salvare-auto/")}">come registrare un’auto personale</a>. ',
         'Controlla tracker, garage e limiti nel gioco: non tutte le auto ',
