@@ -148,6 +148,55 @@ class ReliabilityTest(unittest.TestCase):
                          "Ufficiale")
 
 
+    def test_samsung_cloud_update_preserves_release_and_remote_play_media(self):
+        from xbox_cloud_tv_v1 import PATH, WIRE_TV, enrich
+
+        released = editorial.release_at(PATH)
+        fingerprint = editorial.fingerprint(released)
+        self.assertNotIn("Samsung", released["answer"])
+        updated = enrich(released)
+        self.assertEqual(editorial.fingerprint(released), fingerprint)
+        self.assertEqual(updated["procedure"]["steps"][:3], released["procedure"]["steps"])
+        self.assertEqual(updated["published"], released["published"])
+        self.assertEqual(updated["cover"], released["cover"])
+        content = {}
+
+        def layout(title, desc, path, body, *args, **kwargs):
+            content[path] = (body, kwargs["structured"])
+            return body
+
+        editorial.build(lambda path, body: None, layout, lambda p="": editorial.BASE + p, lambda items: "")
+        body, schema = content[PATH]
+        self.assertIn(f'data-daily-editorial="{fingerprint}"', body)
+        self.assertIn('data-article-reliability="official"', body)
+        for text in ("Samsung dal 2021", "controller Bluetooth", "20 Mbps", "Wi‑Fi a 5 GHz",
+                     "tempo cloud", "ore acquistabili", "non rende gratuito il gioco"):
+            self.assertIn(text, body)
+        self.assertIn(WIRE_TV, schema["citation"])
+        self.assertEqual(schema["datePublished"], released["published"])
+        self.assertEqual(schema["url"], editorial.BASE + PATH)
+        self.assertEqual(site_info.local_modified(PATH)[0], "2026-12-09")
+        second = body.split('data-editorial-step="2"', 1)[1].split('data-editorial-step="3"', 1)[0]
+        self.assertIn("xbox-series-s-asmodean.webp", second)
+        self.assertNotIn("Samsung", second)
+
+    def test_xbox_wire_official_exception_only_accepts_reviewed_url_and_route(self):
+        from xbox_cloud_tv_v1 import PATH, WIRE_TV
+
+        history = {"state": "official", "date": "2026-12-09", "note": "Annuncio Xbox TV Samsung verificato.",
+                   "sources": [WIRE_TV]}
+        for route, ref, allowed in ((PATH, WIRE_TV, True), (ROUTE, WIRE_TV, False),
+                                    (PATH, WIRE_TV + "?x=1", False)):
+            with self.subTest(route=route, ref=ref):
+                row = {**history, "sources": [ref]}
+                kwargs = dict(citations={ref}, published=None, today=date(2026, 12, 9), path=route)
+                if allowed:
+                    self.assertEqual(reliability.validate([row], **kwargs), row)
+                else:
+                    with self.assertRaisesRegex(ValueError, "official source required"):
+                        reliability.validate([row], **kwargs)
+
+
 class CommunityPublisherTest(unittest.TestCase):
     def setUp(self):
         # Reuse the production publisher's image fixture without collecting its tests twice.
