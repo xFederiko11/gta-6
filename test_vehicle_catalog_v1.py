@@ -70,6 +70,25 @@ class VehicleCatalogTests(unittest.TestCase):
         other=next(x for x in ITEMS if x["slug"]=="pfister-growler")
         self.assertNotIn("4Sq6mZ-_zPI",article_body(other,BASE,ITEMS))
 
+    def test_dolphin_drive_pickups_are_optional_and_sourced_in_the_upstairs_step(self):
+        car=next(x for x in ITEMS if x["slug"]=="invetero-spiderweb-coquette")
+        body=article_body(car,BASE,ITEMS)
+        upstairs=body.split('data-vehicle-step="3">',1)[1].split('</li>',1)[0]
+        self.assertIn("prima camera a sinistra",upstairs)
+        self.assertIn("Novak Laurent Alcázar",upstairs)
+        self.assertIn("Pêche 2",upstairs)
+        self.assertIn("Vanno raccolti separatamente",upstairs)
+        self.assertNotIn("data-reviewed-step-map",upstairs)
+        self.assertEqual(body.count('data-reviewed-step-map='),1)
+        self.assertLess(body.index("Pêche 2"),body.index('data-vehicle-step="4">'))
+        sources=body.split("Fonti e posizione sulla mappa",1)[1]
+        for fragment in ('cPIYgQblfag', 'id=magazine-025'):
+            self.assertEqual(body.count(fragment),1)
+            self.assertIn(fragment,sources)
+        self.assertNotIn("<iframe",body)
+        other=next(x for x in ITEMS if x["slug"]=="pfister-growler")
+        self.assertNotIn("Pêche 2",article_body(other,BASE,ITEMS))
+
     def test_reviewed_vehicle_maps_render_only_inside_the_location_step(self):
         from step_guide_maps_v1 import registry
 

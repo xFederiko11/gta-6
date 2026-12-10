@@ -200,6 +200,14 @@ def article_body(car,base,all_cars):
             (BALLER_PHOTO_SOURCE,"Push Square: mappa e foto di gioco della fila di SUV a Southside"),
             (BALLER_SECOND_SOURCE,"PC Gamer: dove cercare la Baller ST-D a Southside"),
         ])
+    dolphin_drive = slug == "invetero-spiderweb-coquette"
+    party_watch_video = "https://www.youtube.com/watch?v=cPIYgQblfag"
+    party_magazine_map = "https://fbritoferreira.github.io/gta6/?id=magazine-025"
+    if dolphin_drive:
+        source_rows.extend([
+            (party_watch_video, "Postmode: gameplay della casa e raccolta dell’Alcázar"),
+            (party_magazine_map, "Open GTA 6 Map: Pêche 2 nella camera al piano di sopra"),
+        ])
     if vanessa:
         source_rows.extend([
             (VANESSA_SCREENSHOT_SOURCE,"AlcastHQ: schermata dell’ingresso e del tastierino"),
@@ -255,6 +263,15 @@ def article_body(car,base,all_cars):
                 '<p class="vc-map">' + cite(BALLER_PHOTO_SOURCE, "Vedi mappa e foto di gioco della fila di SUV") + '</p>'
                 if slug==BALLER_SLUG and n==2 else ""
             )
+            if dolphin_drive and n == 3:
+                visual_reference = (
+                    '<p><strong>Già che sei al piano di sopra:</strong> prima di scendere '
+                    'al garage, entra nella prima camera a sinistra. Cerca l’orologio '
+                    '<strong>Novak Laurent Alcázar</strong> e la rivista <strong>Pêche 2</strong>. '
+                    'Vanno raccolti separatamente. '
+                    + cite(party_watch_video, "Video della casa") + ' · '
+                    + cite(party_magazine_map, "Mappa della rivista") + '</p>'
+                )
             paragraph = f'<p>{e(step)}</p>'
             if visual_reference:
                 paragraph = f'<div>{paragraph}{visual_reference}</div>'
