@@ -307,19 +307,22 @@ def south_body(base):
     body+='<section id="southside-non-si-sblocca"><h2>Non si sblocca? Controlla dove ti sei fermato</h2>'
     body+=('<div class="southside-feed-check" id="southside-post-mancante"><h3>Il post @1010 non c’è</h3>'
            '<p><strong>Community · 8 dicembre 2026.</strong> Due giocatori hanno raccontato di non aver trovato '
-           'il post dopo aver cercato nel proprio feed. Uno era nel Capitolo 3 su PS5 (930.087.001). '
+           'il post dopo aver cercato nel proprio feed. Uno era al Capitolo 3 su PS5, dopo l’aggiornamento del 30 novembre, secondo l’autore. '
            'Sono due segnalazioni, non una conferma Rockstar. '+citation(index,SOUTH_COMMUNITY_FEED)+' '+
            citation(index,SOUTH_COMMUNITY_PS5)+'</p>'
            '<ol><li><strong>Apri Mappa → Esplorazione.</strong> Se vedi già la voce dei murales, anche a 0/5, '
-           'la caccia è attiva. Non serve ritrovare il post: vai alle mappe qui sotto.</li>'
+           'la caccia è attiva. Non serve ritrovare il post. Se il murale di Ocean Beach è ancora in elenco, '
+           'puoi iniziare dal <a href="#mappa-southside-5">murale di Barlow Street (passo 5)</a>: '
+           'scatta dal segno sul marciapiede e controlla che il contatore salga.</li>'
            '<li><strong>Se la voce non c’è, ricontrolla Snapmatic.</strong> Apri la scheda con l’occhio e cerca '
            '«New 1010 X Grotti Collab» di @1010. Nella prova di Rare Thief la foto era il retro '
            'di un’auto rosa e viola; aprendo i commenti è apparsa la notifica di aggiornamento della mappa. '+
            citation(index,SOUTH_RARE,"Guarda i riferimenti visivi originali")+' Altri giocatori hanno provato a '
            'passare davanti a Southside Storage e ricontrollare il feed, con esiti diversi.</li>'
            '<li><strong>Solo se vuoi riprovare una partita precedente:</strong> salva prima la partita attuale '
-           'in un altro slot. Alcuni ci sono riusciti da un salvataggio precedente del Capitolo 3, '
-           'ma non è una soluzione garantita. Non sovrascrivere il salvataggio attuale.</li></ol></div>')
+           'in un altro slot. Rare Thief ha ritrovato il post in un salvataggio del Capitolo 3 vicino a '
+           '<strong>Crosstown Traffic</strong>, mentre in quello di <strong>Hidden Charges</strong> non compariva. '
+           'Se hai un salvataggio vicino a Crosstown Traffic, puoi controllare il feed anche lì. Non è una soluzione garantita. Non sovrascrivere il salvataggio attuale.</li></ol></div>')
     body+='<h3>La foto non conta</h3><p>Controlla prima il contatore in Esplorazione. Se la caccia è attiva, sali sul segno di 1010 e usa la Fotocamera del telefono, non WAiNK. Conta solo se arriva la conferma in WhatUp e il numero sale. A Crosstown aspetta il treno dipinto fermo. Se «Apri in Snapmatic» mostra un’immagine diversa, segui il nome ancora in Esplorazione e il punto sulla mappa: in una prova di Rare Thief quattro indizi su cinque rimandavano a un altro murale. Quando la foto conta, il nome sparisce dall’elenco.</p>'
     body+='<h3>Il tastierino non risponde</h3><p>Verifica 5/5 e apri il messaggio finale di 1010 in WhatUp. Poi cerca la serranda a nord di Slator Towing: il tastierino è a destra della porta. Il codice 1010 non sostituisce la caccia. Le note Rockstar della 930.087.001 non indicano una correzione specifica per questo blocco.</p>'
     body+='<h3>Lo slot c’è, ma l’auto non risulta tua</h3><p>Il garage è gratuito. La Cheetah va registrata a parte: nel test di Rare Thief costava 32.750 GTA$. Controlla il prezzo nella tua partita prima di pagare.</p></section>'
