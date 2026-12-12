@@ -298,7 +298,7 @@
     "kind": "evergreen",
     "category": "Guide legittime",
     "status": "Ufficiale",
-    "verified": "2026-12-01",
+    "verified": "2026-12-11",
     "reviewer": "GTA VI Italia · CODEX 01",
     "title": "GTA VI su PS5: come preparare Remote Play su smartphone e tablet",
     "description": "Configura PS Remote Play per GTA VI su smartphone e tablet: impostazioni PS5, accesso dall’app, controllo della connessione e limiti da conoscere.",
@@ -344,11 +344,15 @@
       },
       {
         "title": "Se la PS5 non viene trovata",
-        "text": "Torna al controllo locale e consulta la risoluzione dei problemi Sony. Questa guida riguarda la configurazione della console: non propone correzioni ai salvataggi, glitch o vantaggi in gioco. Lo streaming cloud su PS Portal è un servizio distinto, con requisiti propri."
+        "text": "Torna al controllo locale e consulta la risoluzione dei problemi Sony. Questa guida riguarda la configurazione della console: non propone correzioni ai salvataggi, glitch o vantaggi in gioco."
+      },
+      {
+        "title": "Hai un PlayStation Portal? Cloud e Riproduzione remota sono due cose diverse",
+        "text": "Con lo streaming nel cloud non devi installare GTA VI sulla tua PS5: sul Portal usa lo stesso account che possiede la licenza digitale e ha PlayStation Plus Premium. Apri Streaming nel cloud → Streaming dei giochi nella tua raccolta → GTA VI → Streaming. Se non lo vedi tra i giochi recenti, usa Cerca e controlla che licenza e Premium siano sullo stesso account. Premium abilita lo streaming: non basta da solo per possedere il gioco. Se hai la confezione Code-in-Box, non cercare un disco: riscatta il codice sullo stesso account. Se usi invece Riproduzione remota, GTA VI deve essere installato sulla PS5 a cui ti colleghi. Se passi dalla tua PS5 al cloud, chiudi GTA VI e verifica che il salvataggio sia sincronizzato. Trovi la guida al salvataggio nel cloud tra gli articoli correlati qui sotto."
       },
       {
         "title": "Come abbiamo verificato la guida",
-        "text": "I passaggi sono stati confrontati con le tre fonti ufficiali PlayStation il 1 dicembre 2026. Non abbiamo misurato latenza, qualità dell’immagine o prestazioni del gioco tramite Remote Play, né testato una build di GTA VI sulla console. Il supporto al titolo è separato dalle prestazioni effettive della sessione. La copertina è uno schema originale, non gameplay."
+        "text": "I passaggi per smartphone e tablet sono stati confrontati con le fonti ufficiali PlayStation il 1 dicembre 2026. Il paragrafo su PS Portal e Code-in-Box è stato verificato sulle pagine Sony l’11 dicembre 2026. Non abbiamo misurato latenza, qualità dell’immagine o prestazioni del gioco tramite Remote Play, né testato una build di GTA VI sulla console. Il supporto al titolo è separato dalle prestazioni effettive della sessione. La copertina è uno schema originale, non gameplay."
       }
     ],
     "sources": [
@@ -369,6 +373,24 @@
         "name": "PlayStation Italia · PS Remote Play",
         "date": null,
         "evidence": "PS Remote Play ti consente di riprodurre in streaming"
+      },
+      {
+        "url": "https://store.playstation.com/it-it/product/EP1004-PPSA01547_00-GTAVISTANDARD001",
+        "name": "PlayStation Store Italia · GTA VI Standard",
+        "date": null,
+        "evidence": "Streaming nel cloud su PS5 e PS Portal supportato solo con abbonamento Premium"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/subscriptions/psportal-cloud-game-streaming/",
+        "name": "Supporto PlayStation · Streaming nel cloud su PS Portal",
+        "date": null,
+        "evidence": "Streaming dei giochi nella tua raccolta"
+      },
+      {
+        "url": "https://www.playstation.com/it-it/support/games/gta-vi-support/",
+        "name": "Supporto PlayStation · GTA VI Code-in-Box",
+        "date": null,
+        "evidence": "Il disco non è incluso nella confezione."
       }
     ],
     "related": [
