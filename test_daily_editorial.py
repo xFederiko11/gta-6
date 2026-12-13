@@ -235,3 +235,36 @@ class InlineEditorialMediaTests(unittest.TestCase):
                 registry.write_text(json.dumps([{**item, **change}]))
                 with self.assertRaises(ValueError):
                     inline.load([row], registry=registry, site_root=root)
+
+
+class TenebraeReaderTests(unittest.TestCase):
+    def test_follow_up_enriches_only_target_render_without_mutating_release(self):
+        from tenebrae_reader_v1 import ARTICLE, LAYOUTS, WALKTHROUGH
+
+        original_releases = editorial.releases()
+        original = deepcopy(original_releases)
+        target = next(row for row in original if row["id"] == ARTICLE)
+        written = {}
+        with patch.object(editorial, "releases", return_value=original_releases):
+            editorial.build(
+                written.__setitem__,
+                lambda title, description, path, body, area, card, structured: (body, structured),
+                lambda path="": editorial.BASE + path,
+                lambda _: "",
+            )
+        self.assertEqual(original_releases, original)
+        path = editorial.path_for(target)
+        body, schema = written[path + "index.html"]
+        self.assertIn(editorial.fingerprint(target), body)
+        self.assertIn("Exit Game", body)
+        self.assertEqual(body.count("Il tuo tabellone è diverso?"), 1)
+        self.assertIn("Entrambi gli approfondimenti mostrano anche i finali", body)
+        self.assertEqual(schema["datePublished"], target["published"])
+        self.assertEqual(schema["url"], editorial.BASE + path)
+        self.assertEqual(schema["citation"], [source["url"] for source in target["sources"]] + [
+            WALKTHROUGH, LAYOUTS,
+        ])
+        for source in (WALKTHROUGH, LAYOUTS):
+            self.assertEqual(body.count(source), 1)
+            self.assertTrue(all(source not in page[0] for name, page in written.items()
+                                if name != path + "index.html"))
