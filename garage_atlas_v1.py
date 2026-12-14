@@ -191,6 +191,16 @@ def _render(base, available, trophy, free, register, store):
         '<section id="bonus"><h2>Garage inclusi in bonus</h2>'
         '<p>Controlla i contenuti che possiedi già. Nessuno di questi serve per il trofeo.</p>'
         '<div class="vc-grid" role="list">'+''.join(bonuses)+'</div></section>'
+        '<section id="garage-ritiro-refurtiva"><h2>Posso far ritirare la refurtiva dal garage?</h2>'
+        '<p>Nel Capitolo 3, prima di ripetere incarichi, controlla il telefono di gioco: cerca il messaggio di '
+        '<strong>Nico</strong> per Yasmani o di <strong>Dook</strong> per Tyrone. Guarda anche la scheda del ricettatore sulla mappa. '
+        'Il messaggio e l’avviso di gioco indicano che ti è stato offerto il ritiro. '
+        'Se non li vedi, non dare per scontato che l’opzione sia già attiva nel tuo salvataggio.</p>'
+        '<p>Il ritiro costa una parte del ricavato in più rispetto alla consegna di persona. '
+        'Vendere a Yasmani al negozio di Tropik Haze è una consegna di persona, non un ritiro dal garage. '
+        'Non abbiamo verificato quali garage siano compatibili né una percentuale fissa.</p>'
+        '<p>In una prova su PS5, l’offerta di Nico è arrivata dopo la vendita della collana Donovan Banks &amp; Co. '
+        'Non è un requisito confermato per tutti. <a href="#fonti-ritiro-refurtiva">Fonti del ritiro</a>.</p></section>'
         '<section id="da-verificare"><h2>Da verificare: non contarli come posti tuoi</h2>'
         '<p><strong>Diablo Roofing:</strong> PowerPyx lo segnala come premio della street art di Ahol; '
         'manca una prova indipendente del posto utilizzabile. Non è incluso nelle quattro categorie sopra.</p>'
@@ -207,6 +217,12 @@ def _render(base, available, trophy, free, register, store):
         external(DEL_RIO_SOURCE,"Rare Thief · passaggi del portatile di Vanessa")+' · '+
         external(SOUTHSIDE_SOURCE,"Rare Thief · verifica del post 1010 in tre salvataggi")+'</li><li>'+
         external(MAP_DATA,"Open GTA 6 Map · pin (CC BY 4.0)")+
-        '. I pin indicano la posizione; le etichette della community non provano proprietà o sblocco.</li><li>'+
+        '. I pin indicano la posizione; le etichette della community non provano proprietà o sblocco.</li><li id="fonti-ritiro-refurtiva">'+
+        external("https://theleonida.com/guides/gta-6-where-to-sell-stolen-goods",
+                 "The Leonida · messaggi di Nico e Dook")+' · '+
+        external("https://theleonida.com/guides/gta-6-yasmanis-jewelry-jobs-walkthrough#after-the-mission",
+                 "The Leonida · prova su PS5 dopo la vendita")+' · '+
+        external("https://allthings.how/gta-6-robberies-list/#tyrone-and-yasmani-garage-pick-up-for-an-extra-cut",
+                 "All Things How · schede dei ricettatori")+'</li><li>'+
         external(ULTIMATE,"Rockstar · Ultimate Edition")+' · '+external(VINTAGE,"Rockstar · Vintage Vice City Pack")+
         ' · '+external(PLUS,"Rockstar · GTA+")+'</li></ul></section></article>')
