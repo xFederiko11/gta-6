@@ -111,6 +111,25 @@ class WymanReaderTests(unittest.TestCase):
         self.assertTrue(all("wyman_screenshot" not in step for step in wyman.enrich(row)["procedure"]["steps"]))
         self.assertNotIn(wyman.TRANS_SOURCE, wyman.enrich(row)["sources"])
 
+    def test_riata_message_is_optional_without_changing_original_steps(self):
+        slug = "wyman-riata"
+        row = self.rows[slug]
+        original = deepcopy(row)
+        updated = wyman.enrich(row)
+        self.assertEqual(row, original)
+        self.assertEqual(updated["procedure"]["steps"], original["procedure"]["steps"])
+        self.assertEqual(updated["sections"], original["sections"])
+        page = self.page(slug)
+        requirements = page.split("<dt>Prerequisiti</dt><dd>", 1)[1].split("</dd>", 1)[0]
+        self.assertNotIn(original["procedure"]["requirements"], page)
+        self.assertIn("Transgressor già ritirato", requirements)
+        self.assertIn("«Cerca i Riata» in Mappa → Esplorazione", requirements)
+        self.assertIn("In una prova di Rare Thief", requirements)
+        source = wyman.RIATA_SOURCE["url"]
+        self.assertEqual(page.count(source), 1)
+        self.assertIn(source, page.split('class="ed-sources"', 1)[1])
+        self.assertNotIn(source, self.page("wyman-transgressor"))
+
     def test_photos_and_prices_are_not_mixed(self):
         self.assertIn("e25367246ca5d2957173", self.section("wyman-mamba-gt", "Dalla scansione alla Endurance Mamba GT"))
         reynolds = self.section("wyman-kit-car", wyman.REYNOLDS)
