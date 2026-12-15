@@ -19,6 +19,14 @@ START_SOURCES = (
 )
 
 
+RIATA_SOURCE = {
+    "url": ("https://rarethief.com/gta-vi-find-cars-for-wyman-guide/"
+            "#do-you-have-to-wait-for-wyman-to-text-you-about-the-next-car"),
+    "name": "Rare Thief · prova di scansione senza il messaggio",
+    "date": "consultata il 2026-12-15",
+}
+
+
 TRANS_SOURCE = {
     "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-transgressor-locations-wyman/",
     "name": "GamesRadar+ · schermate dei tre relitti (© Rockstar Games)",
@@ -66,6 +74,18 @@ def enrich(row):
         }
         return with_transgressor_references({**row, "sections": [intro, *row["sections"]],
                                             "sources": [*row["sources"], *START_SOURCES]})
+    if slug == "wyman-riata":
+        return {
+            **row,
+            "procedure": {
+                **row["procedure"],
+                "requirements": ("Ultimate Edition e Transgressor già ritirato. Se il messaggio di Wyman "
+                                 "non arriva, prova a scansionare il primo relitto a Key Lento con WAiNK. "
+                                 "In una prova di Rare Thief la scansione ha fatto comparire "
+                                 "«Cerca i Riata» in Mappa → Esplorazione anche senza il messaggio."),
+            },
+            "sources": [*row["sources"], RIATA_SOURCE],
+        }
     if slug == "wyman-kit-car":
         shared = "Due pagamenti per due auto diverse"
         if sum(s["title"] == shared for s in row["sections"]) != 1:
