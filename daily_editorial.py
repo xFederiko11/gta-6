@@ -1,4 +1,5 @@
 """Select, build and verify one source-reviewed article in the scheduled Pages run."""
+import editorial_claim_labels as claims
 import argparse
 from datetime import date, datetime, time, timedelta
 from difflib import SequenceMatcher
@@ -33,7 +34,7 @@ INDEPENDENT = {"www.powerpyx.com", "www.gtabase.com", "www.pcgamer.com", "gtaser
 COMMUNITY = {"www.reddit.com", "x.com", "gtaforums.com", "gta.fandom.com"}
 CATEGORIES = {"News e patch", "Approfondimenti", "Guide legittime", "Missioni", "Veicoli",
               "Garage", "Trofei", "Collezionabili", "Trucchi", "Glitch"}
-PUBLISHABLE = {"Ufficiale", "Verificata", "Community", "Working"}
+PUBLISHABLE = {"Ufficiale", "Verificata", "Community", "Working", "Per affermazione"}
 
 
 class FixedHost(HTTPRedirectHandler):
@@ -148,6 +149,7 @@ def review(row, today):
         raise ValueError("invalid article or topic slug")
     if row["status"] not in PUBLISHABLE or row["category"] not in CATEGORIES:
         raise ValueError("source classification is not publishable")
+    claims.validate(row, OFFICIAL)
     if row["status"] in {"Community", "Working"}:
         state = reliability.validate(row.get("reliability"),
                                      citations={source["url"] for source in row["sources"]},
@@ -170,7 +172,7 @@ def review(row, today):
     field(row["reviewer"], 2, 100)
     if not 2 <= len(row["sections"]) <= 8 or not 1 <= len(row["related"]) <= 4:
         raise ValueError("incomplete article or related pages")
-    if row["kind"] == "evergreen" and row["category"] != "Approfondimenti":
+    if row["kind"] == "evergreen" and row["category"] != "Approfondimenti" and not (row.get("claim_labels") and "procedure" not in row):
         guide = row["procedure"]
         for key in ("where", "requirements", "result", "warnings", "done"):
             field(guide[key], 6, 280)
@@ -205,7 +207,7 @@ def review(row, today):
     urls = set()
     if not 1 <= len(row["sources"]) <= 4:
         raise ValueError("missing or too many sources")
-    evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working"} else set()
+    evidence_hosts = set(reliability.SOCIAL_ROUTES) if row["status"] in {"Community", "Working", "Per affermazione"} else set()
     for source in row["sources"]:
         source_url = source["url"]
         host = web_url(source_url, None if source_url in OFFICIAL_REVIEWED_XBOX
@@ -447,27 +449,27 @@ def build(write, layout, url, crumbs):
                 + '<header class="ed-intro"><h1>' + title + '</h1>'
                 + '<p class="ed-byline"><time datetime="' + published + '">' + published
                 + '</time> · ' + ('' if checks else escape(status_label(row)) + ' · ') + escape(row["category"]) + '</p>'
-                + reliability.render(checks) + '<p>' + escape(row["answer"]) + '</p></header>')
+                + reliability.render(checks) + claims.badge(row,'answer') + '<p>' + escape(row["answer"]) + '</p></header>')
         if row.get("cover") is None and not inline_steps:
             body += '<p class="ed-photo-link"><small>Supporto visivo in aggiornamento: la guida è già consultabile.</small></p>'
         def render_section(section):
             return ('<section class="ed-section"><h2>' + escape(section["title"]) + '</h2><p>'
-                    + escape(section["text"]) + '</p>'
+                    + claims.badge(row,'section-'+str(row['sections'].index(section)+1)) + escape(section["text"]) + '</p>'
                     + photo_link(visuals.get(section["title"]), url) + '</section>')
 
         sections = row["sections"]
         if row["id"] == "wyman-transgressor" and sections[0]["title"] == START:
             body += render_section(sections[0])
             sections = sections[1:]
-        if row["kind"] == "evergreen" and row["category"] != "Approfondimenti":
+        if row["kind"] == "evergreen" and row["category"] != "Approfondimenti" and not (row.get("claim_labels") and "procedure" not in row):
             guide = row["procedure"]
             body += '<dl class="ed-section">' + "".join(
-                "<dt>" + label + "</dt><dd>" + escape(guide[key]) + "</dd>"
+                "<dt>" + label + "</dt><dd>" + claims.badge(row,key) + escape(guide[key]) + "</dd>"
                 for label, key in (("Posizione", "where"), ("Prerequisiti", "requirements"),
                                    ("Risultato", "result"), ("Avvisi", "warnings"))) + "</dl>"
             step_scope = ' data-style-places' if path == STYLE_PLACES_PATH else ''
             body += '<h2>Passaggi</h2><ol class="ed-section"'+step_scope+'>' + "".join(
-                f'<li data-editorial-step="{i}"><strong>' + escape(step["action"]) + "</strong><p>"
+                f'<li data-editorial-step="{i}">' + claims.badge(row,f'step-{i}') + '<strong>' + escape(step["action"]) + "</strong><p>"
                 + escape(step["check"]) + "</p>"
                 + step_map(path, i, step["action"])
                 + inline_image(inline_steps.get(i), url)
@@ -477,7 +479,7 @@ def build(write, layout, url, crumbs):
                 + ('<p>Se cerchi i vestiti, <a href="' + escape(url(STOCK_305_PATH)+"#stock-305-orientation-title")
                    + '">apri la mappa di Stock 305</a>.</p>' if path == STYLE_PLACES_PATH and i == 3 else "")
                 + (mask_media(step, i) if path == MASKS else step_video(step)) + render_step_reference(step) + photo_link(visuals.get(i), url) + "</li>"
-                for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + escape(guide["done"]) + "</p>"
+                for i, step in enumerate(guide["steps"], 1)) + "</ol><p>" + claims.badge(row,"done") + escape(guide["done"]) + "</p>"
         body += "".join(render_section(section) for section in sections)
         body += navigation(row["id"], url)
         body += ('<section class="ed-sources" id="fonti-articolo"><h2>Fonti e approfondimenti</h2><ul>'

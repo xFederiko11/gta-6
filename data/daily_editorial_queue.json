@@ -2233,14 +2233,14 @@
   {
     "id": "recalibration-cal-pesca-griglia",
     "topic": "recalibration-cal-pesca-griglia",
-    "status": "Verificata",
+    "status": "Per affermazione",
     "kind": "evergreen",
     "category": "Missioni",
     "verified": "2026-12-21",
     "reviewer": "GTA VI Italia · redazione",
     "title": "Recalibration in GTA VI: come pescare con Cal e finire la grigliata",
     "description": "Dove trovare Cal, come recuperare il pesce e quando girare i tre pezzi sulla griglia durante Recalibration, la missione di Jason e Lucia a Key Lento.",
-    "answer": "Con Jason, torna a casa da Lucia e segui la tappa al negozio. Cal ti aspetta dietro casa sua, vicino all’acqua. La pesca è solo la prima metà della visita: al ritorno devi cucinare il pesce e raggiungere Lucia.",
+    "answer": "Nel capitolo 1 Jason e Lucia fanno visita a Cal in Recalibration. Di seguito trovi il percorso descritto da PowerPyx e i segnali che la guida indica per passare alla fase successiva.",
     "value": "Riferimenti sul posto e segnali visivi per distinguere la cattura, la cottura e la fine della visita.",
     "procedure": {
       "where": "Key Lento: casa di Jason, abitazione e pontile di Cal.",
@@ -2297,6 +2297,153 @@
         "date": null,
         "evidence": "Recalibration Jason and Lucia hang with Cal."
       }
-    ]
+    ],
+    "claim_labels": {
+      "answer": {
+        "label": "VERIFICATO",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
+          "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/"
+        ],
+        "independent_comparison": true,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Confrontate le due guide sul contesto della missione.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "where": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "result": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "warnings": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "requirements": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "done": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "section-1": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "section-2": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "step-1": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "step-2": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "step-3": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      },
+      "step-4": {
+        "label": "COMMUNITY · DA VERIFICARE",
+        "sources": [
+          "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/"
+        ],
+        "independent_comparison": false,
+        "date": "2026-12-21",
+        "platform": "Console",
+        "version": "Build non indicata",
+        "observed": "Descrizione di PowerPyx.",
+        "unknown": "Nessun test diretto della redazione."
+      }
+    }
   }
 ]
