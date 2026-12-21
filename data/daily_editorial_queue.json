@@ -2229,5 +2229,74 @@
         }
       }
     ]
+  },
+  {
+    "id": "recalibration-cal-pesca-griglia",
+    "topic": "recalibration-cal-pesca-griglia",
+    "status": "Verificata",
+    "kind": "evergreen",
+    "category": "Missioni",
+    "verified": "2026-12-21",
+    "reviewer": "GTA VI Italia · redazione",
+    "title": "Recalibration in GTA VI: come pescare con Cal e finire la grigliata",
+    "description": "Dove trovare Cal, come recuperare il pesce e quando girare i tre pezzi sulla griglia durante Recalibration, la missione di Jason e Lucia a Key Lento.",
+    "answer": "Con Jason, torna a casa da Lucia e segui la tappa al negozio. Cal ti aspetta dietro casa sua, vicino all’acqua. La pesca è solo la prima metà della visita: al ritorno devi cucinare il pesce e raggiungere Lucia.",
+    "value": "Riferimenti sul posto e segnali visivi per distinguere la cattura, la cottura e la fine della visita.",
+    "procedure": {
+      "where": "Key Lento: casa di Jason, abitazione e pontile di Cal.",
+      "requirements": "Capitolo 1, dopo la chiamata di Lucia che invita Jason a tornare a casa.",
+      "result": "La visita a Cal termina con il rientro a casa insieme a Lucia.",
+      "warnings": "Percorso documentato da PowerPyx. Build non indicata. La guida contiene dettagli sulla missione.",
+      "done": "Dopo la grigliata riaccompagna Lucia a casa e verifica che inizi la scena successiva.",
+      "steps": [
+        {
+          "action": "Torna da Lucia, poi fermati al negozio indicato e prendi una confezione da sei dal frigorifero.",
+          "check": "Jason porta con sé la confezione. Prosegui fino a casa di Cal."
+        },
+        {
+          "action": "Passa sul retro della casa e parla con Cal sulla sdraio vicino all’acqua.",
+          "check": "Quando l’obiettivo passa alla barca, sali a bordo e raggiungi il punto di pesca segnato."
+        },
+        {
+          "action": "Lancia, aspetta che il pesce abbocchi e aggancialo. Muovi la levetta sinistra in senso opposto alla fuga e ruota la destra per recuperare.",
+          "check": "Quando l’obiettivo indica il ritorno, riporta la barca al pontile di Cal."
+        },
+        {
+          "action": "Segui Cal alla griglia e gira i tre pezzi di pesce. Controlla il colore su entrambi i lati.",
+          "check": "Cal prende i pezzi pronti. Raggiungi Lucia davanti alla casa e accompagnala a casa vostra."
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Se sei ancora sul pontile",
+        "text": "Controlla la destinazione dell’obiettivo. All’andata devi raggiungere il punto di pesca in barca. Al ritorno il riferimento è il pontile dal quale sei partito: la fase successiva si svolge a terra, accanto a Cal."
+      },
+      {
+        "title": "Come capire se il pesce è pronto",
+        "text": "PowerPyx descrive un segnale visivo: il colore cambia mentre il pesce cuoce. Gira ogni pezzo per controllare anche il lato inferiore. È Cal a raccogliere i pezzi pronti; quando ha finito, cerca Lucia davanti alla casa."
+      }
+    ],
+    "related": [
+      "guide-e-tutorial/meditazione-capitolo-1/",
+      "trofei/trofeo-20-esca-preparata/"
+    ],
+    "tags": [
+      "gta-vi"
+    ],
+    "sources": [
+      {
+        "name": "PowerPyx · percorso e obiettivi di Recalibration",
+        "url": "https://www.powerpyx.com/gta-6-recalibration-talk-to-lucia-walkthrough/",
+        "date": "2026-11-18",
+        "evidence": "Cal is sitting on the lounger behind the house, at the water."
+      },
+      {
+        "name": "PC Gamer · capitolo e protagonisti della missione",
+        "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-mission-list/",
+        "date": null,
+        "evidence": "Recalibration Jason and Lucia hang with Cal."
+      }
+    ]
   }
 ]

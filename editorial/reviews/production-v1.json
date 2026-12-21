@@ -200,6 +200,15 @@
       "platform": "Indicazioni dei tasti PS5 confermate nelle fonti consultate; nessuna prova di piattaforma attribuita alla redazione.",
       "game_version": "Build non dichiarata dai creator; classificata Community, non Working.",
       "verification_method": "Confronto fra capitoli e metadati dei due gameplay originali; consultati senza riproduzione dei filmati. Preventivo e assenza tracker riscontrati anche nello screenshot WAiNK di GTA BOOM (https://www.gtaboom.com/gta-6-no-flusher-locations-andrew-nodes-thrax-1a99). Il garage è incrociato con la guida PC Gamer, il registro Open GTA 6 Map alla revisione indicata e GTA After Dark. Non sono state copiate immagini. Le due verifiche testuali usano estratti brevi delle fonti HTTP."
+    },
+    "recalibration-cal-pesca-griglia": {
+      "fingerprint": "f57a6819e29b556dcdb9f5c2d5928934f61e0f30f21f7407c958187b4927e4a6",
+      "reviewer": "GTA VI Italia · redazione",
+      "independent_structure": "Organizzazione per obiettivo e segnale di completamento.",
+      "value_added": "Riferimenti sul posto e segnali visivi per distinguere la cattura, la cottura e la fine della visita.",
+      "platform": "Console PS5 e Xbox Series; nessun tasto specifico.",
+      "game_version": "Build non dichiarata dalle guide.",
+      "verification_method": "PC Gamer conferma missione e protagonisti. PowerPyx documenta la procedura. Ordinale discordante escluso. Nessun test di gioco eseguito."
     }
   }
 }
