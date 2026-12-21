@@ -235,3 +235,18 @@ class InlineEditorialMediaTests(unittest.TestCase):
                 registry.write_text(json.dumps([{**item, **change}]))
                 with self.assertRaises(ValueError):
                     inline.load([row], registry=registry, site_root=root)
+
+class ClaimLabels(unittest.TestCase):
+    def test_community_passage_cannot_be_rendered_as_official_or_verified(self):
+        import copy
+        import json
+        from pathlib import Path
+        from editorial_claim_labels import badge, validate, COMMUNITY
+        row=next(r for r in json.loads(Path('data/daily_editorial_queue.json').read_text()) if r['id']=='recalibration-cal-pesca-griglia')
+        validate(row, {'www.rockstargames.com'})
+        self.assertIn(COMMUNITY,badge(row,'step-1'))
+        self.assertNotIn('<strong>VERIFICATO',badge(row,'step-1'))
+        for label in ['UFFICIALE','VERIFICATO']:
+            changed=copy.deepcopy(row)
+            changed['claim_labels']['step-1']['label']=label
+            with self.assertRaises(ValueError):validate(changed, {'www.rockstargames.com'})
